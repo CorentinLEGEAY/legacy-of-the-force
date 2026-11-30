@@ -22,13 +22,15 @@ import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 @EventBusSubscriber(modid="legacyoftheforce",value=Dist.CLIENT)
 public final class AdventureJourneyClientDriver {
     public static BlockPos entrance() {return entrance;}
-    private static BlockPos source,entrance,workshop;private static boolean installed;private static String stage="SITE";private static NativeWalkingDriver walking;private static int mining;private static long ready,miningAt;private static Vec3 pickupStart;
+    private static BlockPos source,entrance,workshop;private static boolean installed,ritualReady,ritualSaved;private static String stage="SITE";private static NativeWalkingDriver walking;private static int mining;private static long ready,miningAt;private static Vec3 pickupStart;
     @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event) {
         if(!Boolean.getBoolean("lotf.validation.adventureJourney"))return;String message=event.getMessage().getString();
         if(message.startsWith("LOTF_JOURNEY_SITE ")) {var n=message.substring(18).split(" ");source=new BlockPos(Integer.parseInt(n[0]),Integer.parseInt(n[1]),Integer.parseInt(n[2]));entrance=new BlockPos(Integer.parseInt(n[3]),Integer.parseInt(n[4]),Integer.parseInt(n[5]));}
         if(message.startsWith("LOTF_JOURNEY_PATH "))NativeWalkingDriver.receive(message.substring(18));
         if(message.startsWith("LOTF_JOURNEY_BUSY "))NativeWalkingDriver.busy(Integer.parseInt(message.substring(18)));
         if(message.equals("LOTF_JOURNEY_INSTALLED"))installed=true;
+        if(message.equals("LOTF_JOURNEY_RITUAL_READY"))ritualReady=true;
+        if(message.equals("LOTF_JOURNEY_RITUAL_SAVED"))ritualSaved=true;
     }
     private static void stage(String next,long tick,int delay) {stage=next;ready=tick+delay;LegacyOfTheForce.LOGGER.info("ADVENTURE_JOURNEY_CLIENT_STAGE {}",next);}
     private static void require(boolean value,String reason) {if(!value)throw new IllegalStateException(reason);}
@@ -63,7 +65,24 @@ public final class AdventureJourneyClientDriver {
             String label=Component.translatable("workshop.legacyoftheforce.crystal").getString();var button=mc.screen.children().stream().filter(w->w instanceof Button b&&b.getMessage().getString().equals(label)).map(w->(Button)w).findFirst().orElseThrow();require(button.active&&button.visible,"Native crystal button required");button.onPress();stage("INSTALLED",tick,16);return false;
         }
         if(stage.equals("INSTALLED")) {
-            var menu=(SaberWorkshopMenu)mc.player.containerMenu;require(menu.status()==SaberWorkshopMenu.Status.INSERTED,"Native crystal must actually install");capture(mc,"adventure-crystal-installed.png");mc.player.closeContainer();stage("IGNITE",tick,12);return false;
+            var menu=(SaberWorkshopMenu)mc.player.containerMenu;require(menu.status()==SaberWorkshopMenu.Status.INSERTED,"Native crystal must actually install");capture(mc,"adventure-crystal-installed.png");
+            require(!mc.player.getMainHandItem().get(SaberContent.ASSEMBLY.get()).active(),"Dormant insertion must leave the blade off");
+            mc.getConnection().sendCommand("lotf_adventure_journey ritual_before");stage("BOND_READY",tick,12);return false;
+        }
+        if(stage.equals("BOND_READY")) {
+            if(!ritualReady)return false;
+            var label=Component.translatable("workshop.legacyoftheforce.bond").getString();
+            var button=mc.screen.children().stream().filter(child->child instanceof Button value&&value.visible&&value.active&&value.getMessage().getString().equals(label)).map(child->(Button)child).findFirst().orElseThrow();
+            button.onPress();button.onPress();stage("BONDED",tick,16);return false;
+        }
+        if(stage.equals("BONDED")) {
+            var menu=(SaberWorkshopMenu)mc.player.containerMenu;
+            var data=mc.player.getMainHandItem().get(SaberContent.ASSEMBLY.get());
+            require(menu.status()==SaberWorkshopMenu.Status.COOLDOWN&&data.crystal().orElseThrow().state().orElseThrow().bondLevel()==1&&!data.active(),"Paid bond and refused immediate replay must reach the native client");
+            capture(mc,"adventure-crystal-bonded.png");mc.getConnection().sendCommand("lotf_adventure_journey ritual_after");stage("BOND_SAVED",tick,12);return false;
+        }
+        if(stage.equals("BOND_SAVED")) {
+            if(!ritualSaved)return false;mc.player.closeContainer();stage("IGNITE",tick,12);return false;
         }
         if(stage.equals("IGNITE")) {mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND);stage("REPORT",tick,16);return false;}
         if(stage.equals("REPORT")) {

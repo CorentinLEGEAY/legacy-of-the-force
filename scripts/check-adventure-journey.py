@@ -55,6 +55,23 @@ def verify(repo, run, preparation, prefix_of_full_run=False):
     assert kyber['schemaVersion'] == 1 and kyber['originPlanet'] == MOD + 'ilum' and kyber['baseKind'] == 'blue'
     assert .55 <= kyber['purity'] <= .90 and .60 <= kyber['stability'] <= .95
     assert kyber['bondLevel'] == kyber['bondProgress'] == 0
+    assert crystal['ritualAmethyst'] == 4 and crystal['ritualLapis'] == 2
+    before_ritual, after_ritual = crystal['ritualBefore'], crystal['ritualAfter']
+    initial_hilt = stacks(before_ritual)[MOD + 'lightsaber']['components'][MOD + 'saber_assembly']
+    mature_hilt = stacks(after_ritual)[MOD + 'lightsaber']['components'][MOD + 'saber_assembly']
+    assert initial_hilt['crystal'] == kyber and not initial_hilt['active'] and not mature_hilt['active']
+    awakened = mature_hilt['crystal']
+    immutable = dict(awakened); practice = immutable.pop('bondPractice'); immutable['bondLevel'] = 0
+    assert immutable == kyber and awakened['bondLevel'] == 1 and awakened['bondProgress'] == 0
+    assert practice['schemaVersion'] == 1 and practice['windowStart'] >= crystal['ritualEarliestTick']
+    assert practice['nextAction'] == practice['windowStart'] and practice['specialization'] == 'none' and practice['targets'] == practice['activities'] == []
+    paid = prep.counts(before_ritual['Inventory'])
+    prep.spend(paid, 'minecraft:amethyst_shard', crystal['ritualAmethyst'])
+    prep.spend(paid, 'minecraft:lapis_lazuli', crystal['ritualLapis'])
+    assert prep.counts(after_ritual['Inventory']) == paid
+    normalized = dict(mature_hilt); normalized['crystal'] = kyber
+    assert normalized == initial_hilt
+
     owners = [prep.ilum.uid(a['owner']) for a in proof['actors']]
     assert len(set(owners)) == 2 and prep.ilum.uid(pickup['owner']) == owners[0]
     pids, terminals = [proof['pid']], set()
@@ -93,6 +110,9 @@ def verify(repo, run, preparation, prefix_of_full_run=False):
             if label == 'decoded': prep.spend(ledger, MOD + 'ilum_coordinates')
             if label == 'arrival': prep.spend(ledger, MOD + 'speeder_energy_cell', 2)
             if label == 'crystal' and index == 0: prep.spend(ledger, MOD + 'saber_workshop')
+            if label == 'crystal' and index == 0:
+                prep.spend(ledger, 'minecraft:amethyst_shard', crystal['ritualAmethyst'])
+                prep.spend(ledger, 'minecraft:lapis_lazuli', crystal['ritualLapis'])
             if label == 'portable': prep.spend(ledger, MOD + 'galactic_terminal')
             assert prep.counts(vanilla['Inventory']) == prep.counts(client_stages[client_label]['Inventory']) == ledger, (owner, label)
             assert travel.components(vanilla['Inventory']) == travel.components(client_stages[client_label]['Inventory']), (owner, label, 'components')
@@ -106,7 +126,7 @@ def verify(repo, run, preparation, prefix_of_full_run=False):
         original = stacks(actor['before'])[MOD + 'lightsaber']['components'][MOD + 'saber_assembly']
         assert saber['saberId'] == original['saberId'] and saber['parts'] == original['parts']
         if index == 0:
-            assert saber['crystal'] == kyber and saber['active']
+            assert saber['crystal'] == awakened and saber['active']
             assert stacks(endpoint)['minecraft:iron_pickaxe']['components']['minecraft:damage'] == 3
         else:
             assert 'crystal' not in saber
@@ -128,6 +148,7 @@ def verify(repo, run, preparation, prefix_of_full_run=False):
         assert math.dist([movement[-1][k] for k in ['x','y','z']], [x, y, z]) < 10
         log = (profile / 'logs/latest.log').read_text(encoding='utf-8-sig')
         assert 'ADVENTURE_JOURNEY_CLIENT_PASS' in log and 'ADVENTURE_JOURNEY_CLIENT_FAILED' not in log
+        assert 'Development window display=3 monitor=' in log, 'Native journey client must confirm display3'
     vehicles = [e for e in prep.entities(world) if e['id'] == MOD + 'speeder']
     assert len(vehicles) == len(terminals) == 2 and len(set(pids)) == 3
     assert {prep.ilum.uid(v['UUID']) for v in vehicles} == {prep.ilum.uid(v['UUID']) for v in source['vehicles']}

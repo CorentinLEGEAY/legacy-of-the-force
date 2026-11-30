@@ -69,17 +69,41 @@ public final class AdventureJourneyValidation {
                 record.put("nodes",nodes);s.paths.add(record);send(actor,message.toString());LegacyOfTheForce.LOGGER.info("ADVENTURE_JOURNEY_PATH owner={} goal={} nodes={} end={}",actor.getGameProfile().getName(),goal,nodes.size(),path.getEndNode().asBlockPos());return 1;
             }))))
             .then(Commands.literal("cavern").executes(context->{var actor=context.getSource().getPlayerOrException();var s=SESSIONS.get(actor.server);require(s!=null&&s.source!=null&&actor.blockPosition().distManhattan(s.source)<10,"Actual native cavern arrival required");s.arrived.add(actor.getUUID());return 1;}))
+            .then(Commands.literal("ritual_before").executes(context->{
+                var actor=context.getSource().getPlayerOrException();var s=SESSIONS.get(actor.server);
+                require(s!=null&&s.actors.getFirst()==actor&&s.arrived.size()==2&&!s.installed&&!s.proof.contains("ritualBefore")&&actor.containerMenu instanceof SaberWorkshopMenu,"Bound native ritual observation required");
+                var data=actor.getMainHandItem().get(SaberContent.ASSEMBLY.get());
+                require(data!=null&&!data.active()&&data.crystal().orElseThrow().tag().equals(originalCrystal(s)),"The dormant original must be installed before the paid ritual");
+                s.proof.putInt("ritualAmethyst",SaberConfig.BOND_AMETHYST.get());s.proof.putInt("ritualLapis",SaberConfig.BOND_LAPIS.get());
+                s.proof.putLong("ritualEarliestTick",actor.server.overworld().getGameTime());
+                try{s.proof.put("ritualBefore",new VerifiedPlayerSaveBarrier().persist(actor));}catch(java.io.IOException failure){throw new java.io.UncheckedIOException(failure);}
+                send(actor,"RITUAL_READY");return 1;
+            }))
+            .then(Commands.literal("ritual_after").executes(context->{
+                var actor=context.getSource().getPlayerOrException();var s=SESSIONS.get(actor.server);
+                require(s!=null&&s.actors.getFirst()==actor&&s.proof.contains("ritualBefore")&&!s.proof.contains("ritualAfter")&&actor.containerMenu instanceof SaberWorkshopMenu menu&&menu.status()==SaberWorkshopMenu.Status.COOLDOWN,"One paid native ritual and rejected replay required");
+                var data=actor.getMainHandItem().get(SaberContent.ASSEMBLY.get());require(data!=null&&!data.active()&&sameAwakenedCrystal(s,data.crystal().orElseThrow().tag()),"Native ritual may only awaken the original crystal");
+                try{var saved=new VerifiedPlayerSaveBarrier().read(actor);require(saved.getList("Inventory",Tag.TAG_COMPOUND).equals(actor.getInventory().save(new ListTag())),"Ritual must already be in the native file before final fixture persistence");s.proof.put("ritualAfter",saved);}catch(java.io.IOException failure){throw new java.io.UncheckedIOException(failure);}
+                send(actor,"RITUAL_SAVED");return 1;
+            }))
             .then(Commands.literal("installed").then(Commands.argument("workshop",BlockPosArgument.blockPos()).executes(context->{
                 var actor=context.getSource().getPlayerOrException();var s=SESSIONS.get(actor.server);require(s!=null&&s.actors.getFirst()==actor&&s.arrived.size()==2&&!s.installed,"Two actual cavern visitors required");var pos=BlockPosArgument.getBlockPos(context,"workshop");
                 require(actor.level().getBlockState(pos).is(SaberContent.WORKSHOP.get())&&actor.canInteractWithBlock(pos,0),"Real paid workshop within reach required");
                 require(s.proof.contains("pickup")&&actor.level().getBlockState(s.source).isAir(),"Native source must be consumed and actual drop picked up");
                 var saber=actor.getMainHandItem().get(SaberContent.ASSEMBLY.get());require(saber!=null&&saber.crystal().isPresent()&&saber.active(),"Identified crystal must actually be installed and active");
-                require(saber.crystal().orElseThrow().tag().equals(s.proof.getCompound("drop").getCompound("stack").getCompound("components").getCompound("legacyoftheforce:kyber")),"Native dropped crystal identity must be preserved");
+                require(s.proof.contains("ritualAfter")&&sameAwakenedCrystal(s,saber.crystal().orElseThrow().tag()),"Native dropped crystal identity and paid awakening must be preserved");
                 try {
                     var players=new ListTag();for(var p:s.actors)players.add(new VerifiedPlayerSaveBarrier().persist(p));s.proof.put("players",players);s.proof.putIntArray("workshop",new int[]{pos.getX(),pos.getY(),pos.getZ()});new VerifiedChunkSaveBarrier().persist(actor.serverLevel(),Set.of(pos,s.source));
                     AtomicNbtFile.write(s.root.resolve("validation/adventure-crystal-stage.nbt"),s.proof,1048576);s.installed=true;for(var p:s.actors)send(p,"INSTALLED");LegacyOfTheForce.LOGGER.info("ADVENTURE_JOURNEY_CRYSTAL_PASS");return 1;
                 } catch(java.io.IOException failure) {throw new java.io.UncheckedIOException(failure);}
             }))));
+    }
+    private static CompoundTag originalCrystal(Session s){return s.proof.getCompound("drop").getCompound("stack").getCompound("components").getCompound("legacyoftheforce:kyber");}
+    private static boolean sameAwakenedCrystal(Session s,CompoundTag crystal){
+        if(crystal.getInt("bondLevel")!=1||crystal.getInt("bondProgress")!=0||!crystal.contains("bondPractice",Tag.TAG_COMPOUND))return false;
+        var practice=crystal.getCompound("bondPractice");
+        if(practice.getInt("schemaVersion")!=1||practice.getLong("windowStart")<s.proof.getLong("ritualEarliestTick")||practice.getLong("nextAction")!=practice.getLong("windowStart")||!practice.getString("specialization").equals("none")||!practice.getList("targets",Tag.TAG_STRING).isEmpty()||!practice.getList("activities",Tag.TAG_STRING).isEmpty())return false;
+        var original=crystal.copy();original.remove("bondPractice");original.putInt("bondLevel",0);return original.equals(originalCrystal(s));
     }
     @SubscribeEvent public static void tick(ServerTickEvent.Post event) {
         var server=event.getServer();var s=SESSIONS.get(server);if(s==null||s.failed)return;

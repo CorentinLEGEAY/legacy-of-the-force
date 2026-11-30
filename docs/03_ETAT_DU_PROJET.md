@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Campagne Journey — v1j1 réussie, prochaine boucle complète
+
+Launcher Journey v1j1 et oracle --preparation v1ap1 sortie0.3JVM17412/23152/20888 distinctes, deux sockets non-OP, écrans3, sorties0 sans forçage, sauvegardes. Deux joueurs marchent vers mine générée73/59/106, un vrai cristal extrait/ramassé/inséré ; rituel natif payé4améthystes+2lapis, replay COOLDOWN, sauvegarde relue avant persistance finale, immuables du même cristal exacts, lien1/pratique initiale, puis allumage et retours sûrs. Deux speeders d’origine intacts. Aucun grant RPG/cristal/véhicule ; guide de chemin explicite. Rapport docs/validation/V1_CAMPAIGN_03_PARTY_JOURNEY.md, mondes/logs conservés ; session47369 terminée. P4-05 incomplet car pas de boss/personnalisation dans ce run.
+
+Prochain mini-plan : Journey v1jd1 avec -Duel depuis copie arrêtée v1ap1, puis check-adventure-complete.py. Contrôler projection réseau du sabre éveillé vers le pair via équipement de l’autre joueur (AdventureJourneyClientDriver, preuve client AdventureTravelClientDriver, oracle Journey), sans modifier le gameplay. Audit préalable : boutons peinture encore présents et primaire conserve le schéma historique1 du plan ; journal de peinture primaire reste3. Le boss réel, trois phases, contributions/récompenses et paiement peinture restent des conditions de l’oracle, pas des succès anticipés. P2–P7/V1 NON VALIDÉS.
+
+## Campagne Journey — mini-plan rituel réel
+
+Dépôt propre88607f5, précédent tour = progrès vérifié. Audit de l’ancien scénario : installation puis activation immédiate dormant, incompatible LIGHT-06. Modifier AdventureJourneyClientDriver (vrai bouton Liaison et replay), AdventureJourneyValidation (observations natives avant/après, coûts configurés, identité immuable et activation), check-adventure-journey.py (débit réel4améthystes/2lapis et cristal éveillé sans autres mutations), journal/rapport. Aucun grant ni changement du gameplay. Lire la sauvegarde après rituel avant que le harnais n’écrive sa preuve finale, vérifier le même cristal d’origine avec seul bondLevel/pratique initiale changés. Lancer nouveau v1j1 depuis copie arrêtée v1ap1, deux clients écran3, puis oracle. Journey ne certifie pas douze boss ni P4-05 complet.
+
 ## Point de reprise — narration native et nouveau JAR vérifiés
 
 SaberWorkshopScreen : six sélecteurs annoncent désormais famille/pièce courante/stock requis via Builder.createNarration sans modifier visuel/stock/paquets. Build138JUnit sans échec, compilation main/pilotes réussie. v1sg2 petite fenêtre640×480, GUI320×240 : deux clients écran3,18annonces collectées chacun via ScreenNarrationCollector, contrôles orbitaux/clic/retour même menu+échelle/inventaire, captures modèle présentes et différentes, profils/régions relus. Launcher+oracle --recovery v1sg2 sortie0. Pas d’écoute voix système ni clavier physique/narrateur complet ; cinq types/finissions et garage3D non validés.

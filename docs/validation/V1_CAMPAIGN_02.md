@@ -53,3 +53,15 @@ L’oracle relit preuves clients/serveur et profils natifs, recoupe les vrais é
 Le vérificateur exige désormais `Development window display=3 monitor=` dans les six journaux clients ; confirmé. Capture Admin examinée : monde vanilla, HUD niveau1/XP0/énergie100/alignement0 et retour « protocole3 prêt » visibles ; ce contrôle n’apprécie pas le design des items/ateliers ni l’ensemble des réglages. Six PNG existent et sont lisibles, chaque capture au moins800×450.
 
 Résultats et logs `.tools/core-protocol-v1cp1-*`, mondes/profils `run-core-protocol-*-v1cp1` conservés. **Portée : protocole de diagnostic/version et sécurité réseau de ce scénario, pas certification gameplay/charge ni JAR installé avec clients.** La campagne utilise les classes de développement et harnais exclus de la distribution.
+
+## Préparation jouable à deux clients — v1ap1
+
+`scripts/test-adventure-preparation.ps1 -Run v1ap1 -Mode Prep`, puis `check-adventure-preparation.py v1ap1` : sorties0 après correction de l’oracle décrite ci-dessous. Trois JVM natives PID18588/20988/23172, deux sockets distinctes, clients sur écran3 confirmés par journaux, tous arrêtés normalement et dimensions sauvegardées.
+
+Depuis le matériel vanilla initial explicitement fourni par la fixture (pas de grant de niveau, cristal, sabre ni véhicule),64crafts natifs recoupés entre serveur/clients et recettes réelles. Deux stations de chaque type posées, deux poignées de sabre sans cristal payées, deux plans et deux véhicules distincts sauvegardés ; inventaires/armures/matériaux réconciliés aux profils, journaux de fabrication et toutes les régions entités. Aucun objet mod perdu au sol ni véhicule supplémentaire dans les régions. Ce préfixe ne certifie pas P4-05 complet, les six voyages/douze boss ou progression1–100.
+
+Oracle historique attendait schema1 des sabres. Ma première adaptation à3 a échoué : withAppearance(original) retourne intentionnellement l’enveloppe sans migration ; create(type) produit2 et les finitions sont implicites. Relecture du code et des deux fichiers natifs, puis attente explicite2/single/sans appearance ni secondaryEmitter/sans cristal/inactif/non usé. Oracle2 complet réussit ; aucun changement runtime pour satisfaire l’oracle.
+
+Captures natives atelier et garage examinées,854×480 : panneaux, inventaire et boutons visibles ; grandes info-bulles masquent une partie des objets. Ce n’est pas une validation des contrôles d’aperçu orbital/finissions ni des petites résolutions. Les screenshots restent dans `run-adventure-client-{one,two}-v1ap1/screenshots`, preuves monde `run-adventure-v1ap1/world/validation`, résultats/logs `.tools/adventure-preparation-v1ap1-*`.
+
+Prochaine campagne : atelier sabre réseau et cycle de vie à partir d’une copie arrêtée de cette préparation neuve, puis reprise après redémarrage. Conserver v1ap1 intact.

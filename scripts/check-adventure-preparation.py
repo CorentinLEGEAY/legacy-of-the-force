@@ -136,7 +136,10 @@ def verify(repo, run):
         assert all(stacks[MOD + n]['count'] == count for n, count in
                    [('lightsaber', 1), ('speeder_blueprint', 1), ('ilum_coordinates', 1), ('galactic_terminal', 1), ('speeder_energy_cell', 4)])
         hilt = stacks[MOD + 'lightsaber']['components'][MOD + 'saber_assembly']
-        assert hilt['schemaVersion'] == 1 and hilt['type'] == 'single' and 'crystal' not in hilt
+        assert hilt['schemaVersion'] == 2 and hilt['type'] == 'single' and 'crystal' not in hilt
+        # withAppearance(original) preserves schema2: original finishes are implicit, not migrated.
+        assert 'appearance' not in hilt and 'secondaryEmitter' not in hilt
+        assert not hilt.get('active', False) and hilt.get('condition', 100) == 100
         assert hilt['parts'] == {p: MOD + p + '_basic' for p in PARTS}
         hilts.add(ilum.uid(hilt['saberId']))
         bp = stacks[MOD + 'speeder_blueprint']['components'][MOD + 'speeder_blueprint']
@@ -179,6 +182,7 @@ def verify(repo, run):
                 image.verify()
         log = (repo / f'.tools/adventure-preparation-{run}-{client["name"]}-console.log').read_text(encoding='utf-8-sig')
         assert 'ADVENTURE_PREPARATION_CLIENT_PASS' in log and 'ADVENTURE_PREPARATION_CLIENT_FAILED' not in log
+        assert 'Development window display=3 monitor=' in log, 'Native preparation window did not confirm display3'
     assert len(set(pids)) == 3 and len(hilts) == len(blueprints) == len(operations) == 2
     log = (repo / f'run-adventure-{run}/logs/latest.log').read_text(encoding='utf-8-sig')
     assert 'ADVENTURE_PREPARATION_SERVER_PASS' in log and 'ADVENTURE_PREPARATION_SERVER_FAILED' not in log

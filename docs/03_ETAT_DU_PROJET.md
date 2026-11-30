@@ -1,5 +1,19 @@
 # 03 — Journal d'avancement
 
+## Campagne aventure — préfixe v1ap1 validé dans sa portée
+
+test-adventure-preparation.ps1 -Run v1ap1 -Mode Prep et oracle2 check-adventure-preparation.py sortie0. Deux sockets/3JVM PID18588/20988/23172, écran3 confirmé, sorties0,64crafts natifs, inventaires/armures/matériaux réconciliés,2poignées sans cristal et2véhicules uniques payés/sauvegardés, plans et journaux cohérents. Fixture matérielle initiale vanilla explicite, aucun grant RPG/cristal/véhicule. Ce test prouve preparation_only, pas P4-05 complet. Oracle1 fausse hypothèse3 conservée ci-dessous, corrigée à2 implicite d’après withAppearance no-op et les fichiers.
+
+Captures854×480 atelier/garage examinées : contrôles visibles ; info-bulles recouvrent des objets, contrôle orbital/finissions et petite résolution non validés. Détails V1_CAMPAIGN_02.md. Session73034 terminée. Prochaine tâche : scripts/test-adventure-preparation.ps1 -Run v1sw1 -Mode SaberWorkshop -PreparationRun v1ap1, copie neuve de source arrêtée, cycle sabre/dépôt/mort/réapparition puis oracle ; ancien checker schema1 devra être audité explicitement selon formats réellement prévus. P2–P7 et V1 NON VALIDÉS.
+
+## Campagne aventure — correction de l’oracle après lecture native
+
+Prep v1ap1 termine normalement avec preuves serveur/deux clients. Oracle1 échoue sur mon adaptation trop stricte à schema3 : relecture du chemin withAppearance(original) retourne volontairement l’enveloppe inchangée, donc fabrication create(type) en schema2 sans appearance explicite ; deux profils/régions le confirment. Corriger l’oracle exactement à2, aucune appearance/secondaryEmitter, dormant/non usé, sans élargir à un intervalle de versions ni retoucher runtime. Aucun succès de préparation n’est encore revendiqué avant oracle2 complet. Captures ateliers/garage vues : panneaux et contrôles visibles, grandes info-bulles masquent une partie de l’inventaire ; qualité visuelle/aperçu orbital/finissions restent à contrôler.
+
+## Campagne aventure — mini-plan oracle initial (hypothèse3 corrigée ci-dessus)
+
+Prep v1ap1 en cours (session73034). Inspection préventive de check-adventure-preparation.py : ancien assert schema1 du sabre alors que le chemin réel SaberWorkshopActions crée désormais schema3 avec SaberAppearance.original. Actualiser cette attente explicitement à3 et vérifier exactement les cinq finitions/couleurs/gravure, sans autoriser indistinctement tous formats ni modifier le runtime. Ajouter exigence écran3 sur les deux journaux. Attendre terminaison puis oracle avant preuve de réussite ; préserver monde et profils.
+
 ## Campagne réseau — six cas natifs réussis
 
 v1cp1 : test-core-protocol.ps1 et oracle check-core-protocol.py sortie0. Sept PID distincts (serveur+6JVMclientes), sorties0 non forcées ; Admin/Guest simultanés, révocation de permission, replay/rate/Long.MAX, reconnexion séquence0, mauvaise direction ignorée, VarLong malformé déconnecté et version999 refusée avant PLAY. Profils inventaire/RPG/gameMode natifs inchangés ; les six journaux confirment écran3. Capture Admin examinée : HUD et protocole3 visibles, pas de test du design item. Journal/proofs/limites dans V1_CAMPAIGN_02.md. Session57457 terminée, aucun serveur/client de ce run encore à attendre. Classes de développement+harnais, ce résultat n’est pas une certification JAR/client ni gameplay complet.

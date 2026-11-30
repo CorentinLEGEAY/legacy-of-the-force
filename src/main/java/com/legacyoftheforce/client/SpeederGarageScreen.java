@@ -9,7 +9,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
-public final class SpeederGarageScreen extends AbstractContainerScreen<SpeederGarageMenu> {
+public final class SpeederGarageScreen extends ResponsiveContainerScreen<SpeederGarageMenu> {
     private static final int PAINT_WIDTH = 82;
     private int paintWidth = PAINT_WIDTH;
     private int layer;
@@ -26,7 +26,7 @@ public final class SpeederGarageScreen extends AbstractContainerScreen<SpeederGa
     private Button dyeButton, zoneButton, paintButton;
     private Button recycleButton;
     public SpeederGarageScreen(SpeederGarageMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title); imageWidth = 260 + PAINT_WIDTH + 8; imageHeight = 230; inventoryLabelX = 47; inventoryLabelY = 130;
+        super(menu, inventory, title); imageWidth = 260 + PAINT_WIDTH + 8; imageHeight = 252; inventoryLabelX = 47; inventoryLabelY = 130;
     }
     private void click(int button) { minecraft.gameMode.handleInventoryButtonClick(menu.containerId, button); }
     @Override protected void init() {
@@ -81,7 +81,7 @@ public final class SpeederGarageScreen extends AbstractContainerScreen<SpeederGa
         paintButton = addRenderableWidget(Button.builder(Component.empty(), b -> click(menu.diagnostic() ? 65 : 64)).bounds(leftPos + 260, topPos + 82, paintWidth, 16).build());
         recycleButton = addRenderableWidget(Button.builder(Component.empty(), b -> click(66)).bounds(leftPos + 260, topPos + 202, paintWidth, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.recycle_help"))).build());
-        updateMode();
+        updateMode();initPreview();
     }
     private void updateMode() {
         for (var widget : editorWidgets) { widget.visible = !menu.diagnostic(); widget.active = !menu.diagnostic(); }

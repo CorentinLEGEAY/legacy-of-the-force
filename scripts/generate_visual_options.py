@@ -21,3 +21,10 @@ for locale,labels in [('fr_fr',FR),('en_us',EN)]:
     path=ROOT/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'))
     values.update({'visual.legacyoftheforce.'+key:value for key,value in labels.items()})
     path.write_text(json.dumps(values,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+PREVIEW_FR={'open':'Aperçu 3D','title':'Aperçu du plan — lecture seule','help':'Glisser : orbite · Molette : zoom · Flèches : rotation · Début : réinitialiser · Échap : retour. Croix blanche : centre de masse ; flèches jaunes : propulsion.','left':'Gauche','right':'Droite','up':'Haut','down':'Bas','out':'Zoom −','in':'Zoom +','reset':'Réinitialiser','back':'Retour','mass':'Centre de masse du brouillon vide : %s / %s / %s','invalid':'Plan non valide : centre de masse indisponible'}
+PREVIEW_EN={'open':'3D preview','title':'Read-only design preview','help':'Drag: orbit · Wheel: zoom · Arrows: rotate · Home: reset · Escape: back. White cross: mass center; yellow arrows: thrust.','left':'Left','right':'Right','up':'Up','down':'Down','out':'Zoom −','in':'Zoom +','reset':'Reset','back':'Back','mass':'Empty draft mass center: %s / %s / %s','invalid':'Invalid design: mass center unavailable'}
+for locale,labels in [('fr_fr',PREVIEW_FR),('en_us',PREVIEW_EN)]:
+    path=ROOT/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'))
+    values.update({'preview.legacyoftheforce.'+key:value for key,value in labels.items()})
+    path.write_text(json.dumps(values,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

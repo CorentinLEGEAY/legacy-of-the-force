@@ -19,3 +19,7 @@ Cet audit ne remplace ni les SPEC ni les gates P0–P7. Il recense des écarts c
 Continuer la lecture de tous les modules, décisions/équilibrage/catalogue et contrats persistants avant d’affirmer que le développement est achevé. Inventorier les chemins de survie/solo, boucles de dépendances, six planètes/douze boss, progression1–100, rétablissement des sauvegardes et claims ; les anciennes preuves natives concernent d’anciens binaires. Documenter chaque écart avec source et test d’acceptation, sans transformer un contrôle partiel en garantie globale.
 
 Prochain lot concret : aperçu/contrôles et petites fenêtres des ateliers, avec projection serveur du centre de masse/propulsion et conservation des protocoles natifs. Ensuite nom du plan/audio et manques confirmés restants, puis campagnes regroupées. La restriction des transferts rares non adaptés reste explicite dans03/README ; elle n’autorise pas à omettre les parcours manuels prescrits.
+
+## Mise à jour après lot ateliers
+
+Les trois premières lignes possèdent maintenant un chemin codé (aperçu orbital du menu existant, zoom/rotation et canevas adaptatif) ; leurs observations précédentes décrivent la source antérieure au lot. Ne pas les marquer validées : compilation uniquement, matrices natives/visuelles dans09 toujours non exécutées. Prochaine implémentation confirmée : nommage des plans et audio original/moteur, puis poursuite de l’audit transversal.

@@ -32,6 +32,8 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     private final DataSlot[] cells = new DataSlot[420], owned = new DataSlot[SpeederContent.PART_NAMES.size()];
     private final DataSlot gridWidth=DataSlot.standalone(),gridHeight=DataSlot.standalone(),gridDepth=DataSlot.standalone(),vehicleClass=DataSlot.standalone(),seats=DataSlot.standalone();
     private final DataSlot selected = DataSlot.standalone(), rotation = DataSlot.standalone(), status = DataSlot.standalone(), error = DataSlot.standalone();
+    private final DataSlot centerReady=DataSlot.standalone();
+    private final ProjectedFloat centerX=new ProjectedFloat(),centerY=new ProjectedFloat(),centerZ=new ProjectedFloat();
     private final ProjectedFloat handlingResponse=new ProjectedFloat(),handlingTrim=new ProjectedFloat();
     private final ProjectedFloat mass = new ProjectedFloat(), thrust = new ProjectedFloat(), lift = new ProjectedFloat(), capacity = new ProjectedFloat(), stability = new ProjectedFloat();
     private final class ProjectedFloat {
@@ -60,13 +62,19 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
         addDataSlot(selected); addDataSlot(rotation); addDataSlot(status); addDataSlot(error);
         for (var projection : List.of(diagnostic, diagnosticStatus, integrity, damaged, modules, rechargeStatus)) addDataSlot(projection);
         addDataSlot(paintDye); addDataSlot(paintZone); addDataSlot(dyeCost);addDataSlot(chosenPattern);addDataSlot(draftPattern);addDataSlot(instancePattern);
-        addDataSlot(recycleArmed);
+        addDataSlot(recycleArmed);addDataSlot(centerReady);
         for (int i = 0; i < vehicleId.length; i++) { vehicleId[i] = DataSlot.standalone(); addDataSlot(vehicleId[i]); }
         status.set((readOnly ? Status.READ_ONLY : originalId == null ? Status.HOLD_BLUEPRINT : Status.EDITING).ordinal());
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 47 + col * 18, 142 + row * 18));
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 47 + col * 18, 200));
     }
     public int moduleAt(int cell) { return cell>=0&&cell<45 ? gridModuleAt(cell%5,cell/15,cell/5%3) : -1; }
+    public boolean previewCenterReady(){return !diagnostic()&&centerReady.get()==1;}
+    public float previewCenterX(){return finite(centerX.get(),12);}
+    public float previewCenterY(){return finite(centerY.get(),7);}
+    public float previewCenterZ(){return finite(centerZ.get(),5);}
+    private static float finite(float value,int max){return Float.isFinite(value)?Math.clamp(value,0,max):0;}
+    public boolean gridHasThrust(int x,int y,int z){return x>=0&&x<12&&y>=0&&y<7&&z>=0&&z<5&&(cells[x+12*(z+5*y)].get()&1024)!=0;}
     public int rotationAt(int cell) { return cell>=0&&cell<45 ? gridRotationAt(cell%5,cell/15,cell/5%3) : 0; }
     public int gridModuleAt(int x,int y,int z) { return x>=0&&x<12&&y>=0&&y<7&&z>=0&&z<5 ? (cells[x+12*(z+5*y)].get()&255)-1 : -1; }
     public int gridRotationAt(int x,int y,int z) { return x>=0&&x<12&&y>=0&&y<7&&z>=0&&z<5 ? cells[x+12*(z+5*y)].get()>>>8&3 : 0; }
@@ -135,14 +143,14 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
             draft.plan().ifPresent(plan -> plan.modules().forEach(module -> {
                 var at = module.at(); int index = at.x() + 12 * (at.z() + 5 * at.y()); int kind = SpeederContent.index(module.kind());
                 if (at.x() >= 0 && at.x() < 12 && at.y() >= 0 && at.y() < 7 && at.z() >= 0 && at.z() < 5 && kind >= 0)
-                    cells[index].set(kind + 1 | module.rotation() << 8);
+                    cells[index].set(kind + 1 | module.rotation() << 8 | (SpeederCatalog.definitions().containsKey(module.kind())&&SpeederCatalog.definitions().get(module.kind()).thrust()>0?1024:0));
             }));
             for (int part = 0; part < owned.length; part++) { int count = 0; for (int slot = 0; slot < inventory.getContainerSize(); slot++) if (inventory.getItem(slot).is(SpeederContent.part(part))) count += inventory.getItem(slot).getCount(); owned[part].set(count); }
             var result = BlueprintValidator.inspect(draft, SpeederCatalog.definitions(), SpeederConfig.limits()); error.set(result.error().ordinal());
             if(result.valid()) {var plan=draft.plan().orElseThrow();vehicleClass.set(SpeederClass.of(plan,result.stats().mass(),SpeederCatalog.definitions()).ordinal());seats.set((int)plan.modules().stream().filter(p->{var family=SpeederCatalog.definitions().get(p.kind()).family();return family==SpeederModule.Family.PILOT||family==SpeederModule.Family.PASSENGER;}).count());} else seats.set(0);
             if(!diagnostic()){
-                if(result.valid()){var handling=SpeederHandling.draft(draft.plan().orElseThrow(),SpeederCatalog.definitions(),SpeederConfig.handling());handlingResponse.set(handling.response());handlingTrim.set(handling.thrustTrim());}
-                else {handlingResponse.set(1);handlingTrim.set(0);}
+                if(result.valid()){var handling=SpeederHandling.draft(draft.plan().orElseThrow(),SpeederCatalog.definitions(),SpeederConfig.handling());handlingResponse.set(handling.response());handlingTrim.set(handling.thrustTrim());centerX.set(handling.centerX()*2);centerZ.set(handling.centerZ()*2);double sum=0,weightedY=0;for(var part:draft.plan().orElseThrow().modules()){double m=SpeederCatalog.definitions().get(part.kind()).mass();sum+=m;weightedY+=m*part.at().y();}centerY.set(sum>0?weightedY/sum:0);centerReady.set(1);}
+                else {handlingResponse.set(1);handlingTrim.set(0);centerReady.set(0);}
             }
             mass.set(result.stats().mass()); thrust.set(result.stats().thrust()); lift.set(result.stats().lift()); capacity.set(result.stats().capacity()); stability.set(result.stats().stability());
         }

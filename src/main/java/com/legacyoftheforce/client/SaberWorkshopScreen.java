@@ -7,12 +7,12 @@ import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
-public final class SaberWorkshopScreen extends AbstractContainerScreen<SaberWorkshopMenu> {
+public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWorkshopMenu> {
     private Button secondaryButton,zoneButton,finishButton,colorButton,engravingButton,refinishButton;
     private boolean styling;
     private final java.util.List<Button> partWidgets=new java.util.ArrayList<>(),styleWidgets=new java.util.ArrayList<>();
     public SaberWorkshopScreen(SaberWorkshopMenu menu, Inventory inventory, Component title) {
-        super(menu, inventory, title); imageWidth = 360; imageHeight = 252; inventoryLabelX = 47; inventoryLabelY = 130;
+        super(menu, inventory, title); imageWidth = 360; imageHeight = 274; inventoryLabelX = 47; inventoryLabelY = 130;
     }
     @Override protected void init() {
         super.init();partWidgets.clear();styleWidgets.clear();
@@ -34,6 +34,7 @@ public final class SaberWorkshopScreen extends AbstractContainerScreen<SaberWork
         for(int i=0;i<actions.length;i++) {int action=4+i;addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce."+actions[i]),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+251,topPos+54+i*22,100,20).build());}
         updateStyle();
         String[] ceremonies={"corrupt","purify","focus"};for(int i=0;i<ceremonies.length;i++){int action=10+i;addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce."+ceremonies[i]),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+8+i*112,topPos+226,108,18).build());}
+        initPreview();
     }
     private Button styleButton(int action,int y){var result=addRenderableWidget(Button.builder(Component.empty(),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+8,topPos+y,156,16).build());styleWidgets.add(result);return result;}
     private Component quote(boolean craft){

@@ -27,3 +27,6 @@ config="legacyoftheforce.lightsaber.mixins.json"
 
 [[mixins]]
 config="legacyoftheforce.force.mixins.json"
+
+[[mixins]]
+config="legacyoftheforce.client.mixins.json"

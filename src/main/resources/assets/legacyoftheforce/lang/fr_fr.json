@@ -890,5 +890,18 @@
   "visual.legacyoftheforce.help": "Options locales, sans effet sur les dégâts ou les collisions. Le profil module densité et distance de détails. Les indications de danger restent visibles. Tab/Entrée pour naviguer.",
   "visual.legacyoftheforce.page": "Page %s",
   "visual.legacyoftheforce.previous": "Page précédente",
-  "visual.legacyoftheforce.next": "Page suivante"
+  "visual.legacyoftheforce.next": "Page suivante",
+  "preview.legacyoftheforce.open": "Aperçu 3D",
+  "preview.legacyoftheforce.title": "Aperçu du plan — lecture seule",
+  "preview.legacyoftheforce.help": "Glisser : orbite · Molette : zoom · Flèches : rotation · Début : réinitialiser · Échap : retour. Croix blanche : centre de masse ; flèches jaunes : propulsion.",
+  "preview.legacyoftheforce.left": "Gauche",
+  "preview.legacyoftheforce.right": "Droite",
+  "preview.legacyoftheforce.up": "Haut",
+  "preview.legacyoftheforce.down": "Bas",
+  "preview.legacyoftheforce.out": "Zoom −",
+  "preview.legacyoftheforce.in": "Zoom +",
+  "preview.legacyoftheforce.reset": "Réinitialiser",
+  "preview.legacyoftheforce.back": "Retour",
+  "preview.legacyoftheforce.mass": "Centre de masse du brouillon vide : %s / %s / %s",
+  "preview.legacyoftheforce.invalid": "Plan non valide : centre de masse indisponible"
 }

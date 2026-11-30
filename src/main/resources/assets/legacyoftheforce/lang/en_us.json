@@ -890,5 +890,18 @@
   "visual.legacyoftheforce.help": "Local options do not change damage or collisions. The profile scales density and detail distance. Danger indicators remain visible. Navigate with Tab/Enter.",
   "visual.legacyoftheforce.page": "Page %s",
   "visual.legacyoftheforce.previous": "Previous page",
-  "visual.legacyoftheforce.next": "Next page"
+  "visual.legacyoftheforce.next": "Next page",
+  "preview.legacyoftheforce.open": "3D preview",
+  "preview.legacyoftheforce.title": "Read-only design preview",
+  "preview.legacyoftheforce.help": "Drag: orbit · Wheel: zoom · Arrows: rotate · Home: reset · Escape: back. White cross: mass center; yellow arrows: thrust.",
+  "preview.legacyoftheforce.left": "Left",
+  "preview.legacyoftheforce.right": "Right",
+  "preview.legacyoftheforce.up": "Up",
+  "preview.legacyoftheforce.down": "Down",
+  "preview.legacyoftheforce.out": "Zoom −",
+  "preview.legacyoftheforce.in": "Zoom +",
+  "preview.legacyoftheforce.reset": "Reset",
+  "preview.legacyoftheforce.back": "Back",
+  "preview.legacyoftheforce.mass": "Empty draft mass center: %s / %s / %s",
+  "preview.legacyoftheforce.invalid": "Invalid design: mass center unavailable"
 }

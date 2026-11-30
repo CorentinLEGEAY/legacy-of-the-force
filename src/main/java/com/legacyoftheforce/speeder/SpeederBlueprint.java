@@ -80,6 +80,11 @@ public record SpeederBlueprint(CompoundTag tag) {
         if(a.pattern()!=b.pattern()){changed++;expected=before.withPattern(b.pattern());}
         return changed==1&&expected.equals(after);
     }
+    public static boolean validName(String name){
+        if(name==null||name.isBlank()||name.length()>40||!name.equals(name.strip()))return false;
+        for(int i=0;i<name.length();i++){char c=name.charAt(i);if(Character.isISOControl(c)||c=='§')return false;if(Character.isHighSurrogate(c)){if(i+1>=name.length()||!Character.isLowSurrogate(name.charAt(++i)))return false;}else if(Character.isLowSurrogate(c))return false;}return true;
+    }
+    public SpeederBlueprint withName(String name){plan().orElseThrow(()->new IllegalArgumentException("Unsupported blueprint"));if(!validName(name))throw new IllegalArgumentException("Invalid blueprint name");var updated=tag.copy();updated.putString("name",name);return new SpeederBlueprint(updated);}
     public SpeederBlueprint withGrid(int width, int height, int depth) {
         var plan = plan().orElseThrow(() -> new IllegalArgumentException("Unsupported blueprint"));
         if (width < 1 || width > 12 || height < 1 || height > 7 || depth < 1 || depth > 5

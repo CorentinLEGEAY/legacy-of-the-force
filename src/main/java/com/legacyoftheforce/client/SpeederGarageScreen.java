@@ -12,6 +12,10 @@ import net.minecraft.world.item.ItemStack;
 public final class SpeederGarageScreen extends ResponsiveContainerScreen<SpeederGarageMenu> {
     private static final int PAINT_WIDTH = 82;
     private int paintWidth = PAINT_WIDTH;
+    private net.minecraft.client.gui.components.EditBox nameBox;
+    private Button nameApply;
+    private String editedName="";
+    private long nameSequence;
     private int layer;
     private int partPage;
     private final List<Button> partButtons = new ArrayList<>();
@@ -81,9 +85,15 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         paintButton = addRenderableWidget(Button.builder(Component.empty(), b -> click(menu.diagnostic() ? 65 : 64)).bounds(leftPos + 260, topPos + 82, paintWidth, 16).build());
         recycleButton = addRenderableWidget(Button.builder(Component.empty(), b -> click(66)).bounds(leftPos + 260, topPos + 202, paintWidth, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.recycle_help"))).build());
+        nameBox=addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font,leftPos+8,topPos+imageHeight-22,96,18,Component.translatable("speeder.legacyoftheforce.draft_name")));
+        nameBox.setMaxLength(40);nameBox.setValue(editedName);nameBox.setHint(Component.translatable("speeder.legacyoftheforce.draft_name"));nameBox.setResponder(value->editedName=value);
+        nameApply=addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.name_apply"),b->submitName()).bounds(leftPos+108,topPos+imageHeight-22,84,18).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.name_help"))).build());
         updateMode();initPreview();
     }
+    private void submitName(){if(nameBox!=null&&nameSequence<Long.MAX_VALUE&&SpeederBlueprint.validName(nameBox.getValue()))net.neoforged.neoforge.network.PacketDistributor.sendToServer(new BlueprintNameRequest(menu.containerId,menu.nameSession(),nameSequence++,nameBox.getValue()));}
+    @Override public boolean keyPressed(int key,int scan,int modifiers){if(!previewOpen()&&nameBox!=null&&nameBox.isFocused()){if(key==256){setFocused(null);nameBox.setFocused(false);return true;}if(key==257||key==335){submitName();return true;}if(key==258)return super.keyPressed(key,scan,modifiers);nameBox.keyPressed(key,scan,modifiers);return true;}return super.keyPressed(key,scan,modifiers);}
     private void updateMode() {
+        if(nameBox!=null){nameApply.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.name_help").append("\n").append(Component.translatable("speeder.legacyoftheforce.name_current",menu.draftName()))));nameBox.visible=!menu.diagnostic();nameApply.visible=nameBox.visible;nameApply.active=nameBox.visible&&SpeederBlueprint.validName(nameBox.getValue())&&!menu.nameSession().equals(new UUID(0,0))&&menu.status()!=SpeederGarageMenu.Status.READ_ONLY&&menu.status()!=SpeederGarageMenu.Status.HOLD_BLUEPRINT;if(nameBox.getValue().isEmpty()&&!nameBox.isFocused()&&!menu.draftName().isEmpty())nameBox.setValue(menu.draftName());}
         for (var widget : editorWidgets) { widget.visible = !menu.diagnostic(); widget.active = !menu.diagnostic(); }
         layer=Math.min(layer,menu.gridHeight()-1);layerButton.setMessage(Component.translatable("speeder.legacyoftheforce.layer",layer+1));
         int step=cellStep();

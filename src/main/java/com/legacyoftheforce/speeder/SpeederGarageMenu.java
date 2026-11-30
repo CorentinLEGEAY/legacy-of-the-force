@@ -8,13 +8,16 @@ import net.minecraft.world.item.ItemStack;
 
 public final class SpeederGarageMenu extends AbstractContainerMenu implements com.legacyoftheforce.core.api.PlayerInventoryOnlyMenu {
     public enum Status { EDITING, SAVED, HOLD_BLUEPRINT, READ_ONLY, CHANGED, TOO_FAR, COOLDOWN,
-        BUILD_BUILT, BUILD_INVALID, BUILD_SAVE_FIRST, BUILD_CLEAR_CURSOR, BUILD_MISSING, BUILD_SPACE, BUILD_PERMISSION, BUILD_BUSY, BUILD_UNAVAILABLE, BUILD_PENDING }
+        BUILD_BUILT, BUILD_INVALID, BUILD_SAVE_FIRST, BUILD_CLEAR_CURSOR, BUILD_MISSING, BUILD_SPACE, BUILD_PERMISSION, BUILD_BUSY, BUILD_UNAVAILABLE, BUILD_PENDING, NAME_CHANGED, NAME_INVALID, NAME_DENIED, SAVE_UNAVAILABLE, SAVE_PENDING }
     private final Inventory inventory;
     private final ContainerLevelAccess access;
-    private SpeederBlueprint draft;
+    private SpeederBlueprint draft,savedBlueprint;
+    private final UUID nameSession;
+    private final DataSlot[] nameSessionWords=new DataSlot[8],nameCharacters=new DataSlot[40];
+    private final DataSlot nameLength=DataSlot.standalone();
     private final UUID originalId;
     private final boolean readOnly;
-    private long nextAction;
+    private long nextAction,lastNameSequence=-1;
     private boolean assemblyAttemptClosed;
     private UUID inspectedVehicle;
     private long nextInspection;
@@ -51,11 +54,13 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     public SpeederGarageMenu(int id, Inventory inventory) { this(id, inventory, ContainerLevelAccess.NULL); }
     public SpeederGarageMenu(int id, Inventory inventory, ContainerLevelAccess access) {
         super(SpeederContent.MENU.get(), id); this.inventory = inventory; this.access = access;
+        nameSession=inventory.player instanceof ServerPlayer?UUID.randomUUID():new UUID(0,0);
         var held = inventory.getSelected(); if (inventory.player instanceof ServerPlayer actor) BlueprintItem.identify(held, actor);
         var data = held.is(SpeederContent.BLUEPRINT_ITEM.get()) && held.getCount() == 1 ? held.get(SpeederContent.BLUEPRINT.get()) : null;
         originalId = data != null && data.plan().isPresent() ? data.plan().get().id() : null;
         readOnly = data != null && (data.plan().isEmpty() || data.plan().get().modules().stream().anyMatch(module -> SpeederContent.index(module.kind()) < 0));
         draft = data != null && !readOnly ? data : SpeederBlueprint.blank(UUID.randomUUID(), inventory.player.getUUID());
+        savedBlueprint=data;
         for (int i = 0; i < cells.length; i++) { cells[i] = DataSlot.standalone(); addDataSlot(cells[i]); }
         for (int i = 0; i < owned.length; i++) { owned[i] = DataSlot.standalone(); addDataSlot(owned[i]); }
         for(var projection:List.of(gridWidth,gridHeight,gridDepth,vehicleClass,seats))addDataSlot(projection);
@@ -64,9 +69,33 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
         addDataSlot(paintDye); addDataSlot(paintZone); addDataSlot(dyeCost);addDataSlot(chosenPattern);addDataSlot(draftPattern);addDataSlot(instancePattern);
         addDataSlot(recycleArmed);addDataSlot(centerReady);
         for (int i = 0; i < vehicleId.length; i++) { vehicleId[i] = DataSlot.standalone(); addDataSlot(vehicleId[i]); }
+        addDataSlot(nameLength);for(int i=0;i<40;i++){nameCharacters[i]=DataSlot.standalone();addDataSlot(nameCharacters[i]);}
+        for(int i=0;i<8;i++){nameSessionWords[i]=DataSlot.standalone();addDataSlot(nameSessionWords[i]);nameSessionWords[i].set((short)((i<4?nameSession.getMostSignificantBits():nameSession.getLeastSignificantBits())>>>(48-(i%4)*16)));}
         status.set((readOnly ? Status.READ_ONLY : originalId == null ? Status.HOLD_BLUEPRINT : Status.EDITING).ordinal());
         for (int row = 0; row < 3; row++) for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col + row * 9 + 9, 47 + col * 18, 142 + row * 18));
         for (int col = 0; col < 9; col++) addSlot(new Slot(inventory, col, 47 + col * 18, 200));
+    }
+    public String draftName(){int length=Math.clamp(nameLength.get(),0,40);var text=new StringBuilder(length);for(int i=0;i<length;i++)text.append((char)(nameCharacters[i].get()&65535));return text.toString();}
+    public UUID nameSession(){long high=0,low=0;for(int i=0;i<4;i++){high=high<<16|(nameSessionWords[i].get()&65535L);low=low<<16|(nameSessionWords[i+4].get()&65535L);}return new UUID(high,low);}
+    private boolean mayEdit(ServerPlayer actor){return actor.server.isSameThread()&&actor.containerMenu==this&&inventory.player==actor&&stillValid(actor)&&!diagnostic()&&!readOnly&&!assemblyAttemptClosed&&originalId!=null&&com.legacyoftheforce.core.api.PlayerInventoryHooks.ready(actor)&&access.evaluate((level,pos)->new com.legacyoftheforce.core.security.VanillaProtectedWorldService().mayUseContainer(actor,(net.minecraft.server.level.ServerLevel)level,pos),false);}
+    private boolean sourceUnchanged(ServerPlayer actor){var held=actor.getMainHandItem();var data=held.get(SpeederContent.BLUEPRINT.get());return held.is(SpeederContent.BLUEPRINT_ITEM.get())&&held.getCount()==1&&savedBlueprint!=null&&savedBlueprint.equals(data)&&data.plan().map(plan->originalId.equals(plan.id())).orElse(false);}
+    public void renameDraft(ServerPlayer actor,UUID session,long sequence,String name){
+        if(!actor.server.isSameThread()||actor.containerMenu!=this||inventory.player!=actor||!nameSession.equals(session)||sequence<0||sequence<=lastNameSequence)return;lastNameSequence=sequence;if(!mayEdit(actor)){if(actor.containerMenu==this&&inventory.player==actor){status.set(Status.NAME_DENIED.ordinal());broadcastChanges();}return;}long now=actor.server.overworld().getGameTime();if(now<nextAction){status.set(Status.COOLDOWN.ordinal());broadcastChanges();return;}nextAction=now+10;
+        if(!sourceUnchanged(actor)){status.set(Status.CHANGED.ordinal());broadcastChanges();return;}
+        if(!SpeederBlueprint.validName(name)){status.set(Status.NAME_INVALID.ordinal());broadcastChanges();return;}
+        draft=draft.withName(name);status.set(Status.NAME_CHANGED.ordinal());broadcastChanges();
+    }
+    private boolean saveDraft(ServerPlayer actor){
+        if(!mayEdit(actor)||!sourceUnchanged(actor)){status.set(Status.CHANGED.ordinal());broadcastChanges();return false;}
+        if(!BlueprintValidator.inspect(draft,SpeederCatalog.definitions(),SpeederConfig.limits()).valid()){status.set(Status.EDITING.ordinal());broadcastChanges();return false;}
+        nextAction=actor.server.overworld().getGameTime()+10;
+        try{com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor);}catch(RuntimeException invalid){status.set(Status.SAVE_UNAVAILABLE.ordinal());broadcastChanges();return false;}
+        actor.getMainHandItem().set(SpeederContent.BLUEPRINT.get(),draft);inventory.setChanged();
+        try{
+            var expected=com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor);var saved=new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().persist(actor);
+            if(!com.legacyoftheforce.core.operation.NativeOwnedItems.read(saved).equals(expected)||!com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor).equals(expected))throw new java.io.IOException("Native blueprint aggregate differs");
+            savedBlueprint=draft;status.set(Status.SAVED.ordinal());actor.inventoryMenu.broadcastChanges();broadcastChanges();return true;
+        }catch(java.io.IOException|RuntimeException failure){status.set(Status.SAVE_PENDING.ordinal());com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Blueprint save uncertain; retaining live items for native recovery",failure);actor.connection.disconnect(net.minecraft.network.chat.Component.translatable("speeder.legacyoftheforce.save_pending"));return false;}
     }
     public int moduleAt(int cell) { return cell>=0&&cell<45 ? gridModuleAt(cell%5,cell/15,cell/5%3) : -1; }
     public boolean previewCenterReady(){return !diagnostic()&&centerReady.get()==1;}
@@ -124,6 +153,7 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
                 if (rechargeStatus() == SpeederRechargeService.Result.CONFIRM_RECYCLE) rechargeStatus.set(SpeederRechargeService.Result.NONE.ordinal());
             }
             recycleArmed.set(recycleTarget != null && inventory.player.level().getGameTime() <= recycleUntil ? 1 : 0);
+            var name=draft.plan().map(SpeederBlueprint.Plan::name).orElse("");nameLength.set(name.length());for(int i=0;i<40;i++)nameCharacters[i].set(i<name.length()?(short)name.charAt(i):0);
             dyeCost.set(SpeederConfig.PAINT_DYE_COST.get());
             draftAccent.set(draft.plan().map(SpeederBlueprint.Plan::accent).orElse(0));draftLighting.set(draft.plan().map(SpeederBlueprint.Plan::lighting).orElse(0));draftPattern.set(draft.plan().map(SpeederBlueprint.Plan::pattern).orElse(0));
             draftPrimary.set(draft.plan().map(SpeederBlueprint.Plan::primary).orElse(0)); draftSecondary.set(draft.plan().map(SpeederBlueprint.Plan::secondary).orElse(0));
@@ -214,15 +244,7 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
             status.set(Status.valueOf("BUILD_" + result.name()).ordinal()); nextAction = tick + 10; broadcastChanges();
             return result == SpeederAssemblyService.Result.BUILT;
         }
-        if (button == 56) {
-            var held = actor.getMainHandItem(); var current = held.get(SpeederContent.BLUEPRINT.get());
-            if (!held.is(SpeederContent.BLUEPRINT_ITEM.get()) || held.getCount() != 1 || originalId == null) { status.set(Status.HOLD_BLUEPRINT.ordinal()); return false; }
-            if (current == null || current.plan().isEmpty() || !originalId.equals(current.plan().get().id())) { status.set(Status.CHANGED.ordinal()); return false; }
-            var result = BlueprintValidator.inspect(draft, SpeederCatalog.definitions(), SpeederConfig.limits());
-            if (!result.valid()) { status.set(Status.EDITING.ordinal()); broadcastChanges(); return false; }
-            held.set(SpeederContent.BLUEPRINT.get(), draft); inventory.setChanged(); status.set(Status.SAVED.ordinal()); nextAction = tick + 10;
-            actor.inventoryMenu.broadcastChanges(); broadcastChanges(); return true;
-        }
+        if (button == 56) {nextAction=tick+10;return saveDraft(actor);}
         if (button == 57) { draft = draft.withModules(SpeederContent.starterModules()); selected.set(0); rotation.set(0); }
         else if (button >= 50 && button <= 54) selected.set(button == 54 ? SpeederContent.PART_NAMES.size() : button - 50);
         else if (button >= 2100) selected.set(button - 2100);

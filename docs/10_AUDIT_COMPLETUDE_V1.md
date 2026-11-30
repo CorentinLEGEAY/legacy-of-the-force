@@ -23,3 +23,5 @@ Prochain lot concret : aperçu/contrôles et petites fenêtres des ateliers, ave
 ## Mise à jour après lot ateliers
 
 Les trois premières lignes possèdent maintenant un chemin codé (aperçu orbital du menu existant, zoom/rotation et canevas adaptatif) ; leurs observations précédentes décrivent la source antérieure au lot. Ne pas les marquer validées : compilation uniquement, matrices natives/visuelles dans09 toujours non exécutées. Prochaine implémentation confirmée : nommage des plans et audio original/moteur, puis poursuite de l’audit transversal.
+
+Nommage : code, interface, sauvegarde native relue et tests ajoutés au lot suivant ; compilation seulement. L’écart d’implémentation est traité, validations manuelles/IO et tests restent ouverts. Audio original/moteur est le prochain manque confirmé.

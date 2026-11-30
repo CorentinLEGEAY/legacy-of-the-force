@@ -1,5 +1,13 @@
 # 03 — Journal d'avancement
 
+## Lot plans — nommage et preuve de sauvegarde codés
+
+- Champ de nom du brouillon, confirmation/écho serveur et saisie isolée des raccourcis hotbar. Nom1–40 unités UTF16, Unicode valide, sans contrôle/§/espaces aux extrémités. Blueprint.withName conserve schéma1/2, UUID/auteur/modules/palette/champs inconnus. Le nom confirmé reste un brouillon jusqu’à Enregistrer un plan valide.
+- BlueprintNameRequest1 borné : menu, nonce de session, séquence monotone et texte ; refus ancienne session/rejeu/cooldown10ticks, acteur/conteneur/permissions/état/inventaire engagé contrôlés. Auteur d’un plan partagé préservé ; la possession de l’item et la session autorisent l’édition, pas un droit sur un véhicule d’autrui. Projections noms40chars/nonce8mots ; canal obligatoire ModNetwork3 refuse les anciens layouts.
+- Enregistrer exige composant du plan tenu exactement identique à l’image chargée/dernier succès ; ne remplace pas une modification concurrente avec seulement le même UUID. NativeOwnedItems core capture Inventory/EnderItems/menu opaque sans restaurer de profil. Sauvegarde native et comparaison disque+vivant de tout cet agrégat avant SAVED. Incertitude conserve l’état vivant et déconnecte sans rollback. Budget220Ko, rate aussi sur tentative invalide.
+- compileJava1/2/finale/finale2 réussies (.tools/lot-blueprint-names-compile*.log). BlueprintNamingTest/NativeOwnedItemsTest ajoutés, **non compilés/exécutés** ; campagne toujours différée. Vérifier en natif nonce/rejeu/Unicode, clavier/resize/aperçu, plan partagé/source changée, profils anciens/futurs, IO réel au save/logout et nouvelle JVM ; ancien ou nouveau plan entier avec tous les autres items intacts. Aucun test de réseau/panne prétendu depuis cette compilation.
+- Suite : banque audio originale et moteur modulé, dernier audit des manques puis campagne groupée. V1/P7 NON VALIDÉS.
+
 ## Lot ateliers — aperçus orbitaux et canevas adaptatif codés
 
 - Plan exécuté : ResponsiveContainerScreen/RenderContext, deux mixins déclarés uniquement côté client, WorkshopPreviewRenderer, écrans sabre/garage, menu/projections speeder, langues/générateur/TOML. Mise à l’échelle commune du canevas, widgets, clics/release/drag/molette et infobulles différées ; dimensions logiques bornées à partir de la vraie fenêtre, contexte rétabli en finally. Scissors et tests de points recadrés dans le même espace. Pas de changement des coordonnées des slots serveur ni des paquets de clic.

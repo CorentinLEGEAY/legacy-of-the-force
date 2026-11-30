@@ -33,6 +33,7 @@ public final class LegacyOfTheForce {
 
     public LegacyOfTheForce(IEventBus modBus, ModContainer container) {
         com.legacyoftheforce.core.api.VisualEffects.register(modBus);
+        modBus.addListener(com.legacyoftheforce.speeder.BlueprintNameRequest::register);
         container.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, ForceConfig.SPEC, "legacyoftheforce-force.toml");
         TransactionContent.register(modBus);

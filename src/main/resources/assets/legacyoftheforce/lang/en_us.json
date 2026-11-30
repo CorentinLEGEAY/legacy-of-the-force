@@ -903,5 +903,14 @@
   "preview.legacyoftheforce.reset": "Reset",
   "preview.legacyoftheforce.back": "Back",
   "preview.legacyoftheforce.mass": "Empty draft mass center: %s / %s / %s",
-  "preview.legacyoftheforce.invalid": "Invalid design: mass center unavailable"
+  "preview.legacyoftheforce.invalid": "Invalid design: mass center unavailable",
+  "speeder.legacyoftheforce.draft_name": "Draft name",
+  "speeder.legacyoftheforce.name_apply": "Apply name",
+  "speeder.legacyoftheforce.name_help": "Changes the draft name on the server. Then click Save to persist the complete design. No materials are included.",
+  "speeder.legacyoftheforce.name_current": "Confirmed name: %s",
+  "speeder.legacyoftheforce.name_changed": "Draft name changed; save the design.",
+  "speeder.legacyoftheforce.name_invalid": "Name: 1–40 characters, no controls, formatting or leading/trailing whitespace.",
+  "speeder.legacyoftheforce.name_denied": "Naming refused: protected garage, unavailable state or pending inventory.",
+  "speeder.legacyoftheforce.save_unavailable": "Save unavailable; held design retained.",
+  "speeder.legacyoftheforce.save_pending": "Design save is pending. Reconnect to reload the native profile."
 }

@@ -28,3 +28,10 @@ for locale,labels in [('fr_fr',PREVIEW_FR),('en_us',PREVIEW_EN)]:
     path=ROOT/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'))
     values.update({'preview.legacyoftheforce.'+key:value for key,value in labels.items()})
     path.write_text(json.dumps(values,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+NAME_FR={'draft_name':'Nom du brouillon','name_apply':'Valider le nom','name_help':'Modifie le nom du brouillon sur le serveur. Cliquez ensuite Enregistrer pour sauvegarder le plan complet. Aucun matériau inclus.','name_current':'Nom confirmé : %s','name_changed':'Nom du brouillon modifié ; enregistrez le plan.','name_invalid':'Nom : 1–40 caractères, sans contrôle, mise en forme ni espaces aux extrémités.','name_denied':'Nommage refusé : atelier protégé, état indisponible ou inventaire engagé.','save_unavailable':'Enregistrement indisponible ; plan tenu conservé.','save_pending':'Sauvegarde du plan en attente. Reconnectez-vous pour recharger le profil natif.'}
+NAME_EN={'draft_name':'Draft name','name_apply':'Apply name','name_help':'Changes the draft name on the server. Then click Save to persist the complete design. No materials are included.','name_current':'Confirmed name: %s','name_changed':'Draft name changed; save the design.','name_invalid':'Name: 1–40 characters, no controls, formatting or leading/trailing whitespace.','name_denied':'Naming refused: protected garage, unavailable state or pending inventory.','save_unavailable':'Save unavailable; held design retained.','save_pending':'Design save is pending. Reconnect to reload the native profile.'}
+for locale,labels in [('fr_fr',NAME_FR),('en_us',NAME_EN)]:
+    path=ROOT/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'))
+    values.update({'speeder.legacyoftheforce.'+key:value for key,value in labels.items()})
+    path.write_text(json.dumps(values,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

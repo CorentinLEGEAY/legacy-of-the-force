@@ -78,7 +78,7 @@ public final class SaberMenuState {
         var image=(CompoundTag)stack.save(actor.registryAccess());image.putByte("Slot",(byte)5);carrier.legacyoftheforce$deferredCursor(image);
     }
     public static void recoverDeferred(ServerPlayer actor) {
-        if(!ready(actor)||!hasDeferred(actor)||!actor.isAlive())return;
+        if(!ready(actor)||!hasDeferred(actor)||!actor.isAlive()||RareDeaths.pending(actor))return;
         int free=actor.getInventory().getFreeSlot();if(free<0)return;
         var carrier=(SaberMenuStateCarrier)actor;var image=carrier.legacyoftheforce$deferredCursor();var stack=ItemStack.parse(actor.registryAccess(),image).orElseThrow(()->new IllegalArgumentException("Unreadable recovery cursor"));
         if(stack.isEmpty()||stack.getCount()>stack.getMaxStackSize())throw new IllegalArgumentException("Invalid recovery cursor count");

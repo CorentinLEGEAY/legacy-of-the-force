@@ -23,6 +23,7 @@ public final class SaberGuiDrops {
         return true;
     }
     public static void clicked(AbstractContainerMenu menu,int slot,int button,ClickType type,Player player,Operation<Void> original) {
+        if(player instanceof ServerPlayer pending&&RareDeaths.pending(pending)){menu.broadcastFullState();return;}
         if(player instanceof ServerPlayer actor&&menu!=actor.inventoryMenu&&!SaberMenuState.foreignReady(actor)) {actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.cursor_waiting"),true);menu.broadcastFullState();return;}
         if(SaberStorageTransactions.clicked(menu,slot,button,type,player,original))return;
         boolean potential=type==ClickType.PICKUP&&slot==-999&&RareItemIdentity.relevant(menu.getCarried())
@@ -36,6 +37,7 @@ public final class SaberGuiDrops {
         finally {FRAMES.remove(actor);if(completed)frame.finish();else frame.restore();}
     }
     public static void externalRemoved(AbstractContainerMenu menu,Player player,Operation<Void> original) {
+        if(player instanceof ServerPlayer pending&&RareDeaths.protectMenus(pending))return;
         if(player instanceof ServerPlayer actor&&menu!=actor.inventoryMenu&&menu==actor.containerMenu&&(actor.hasDisconnected()||SaberStorageTransactions.pendingMenuClose(actor))) {
             // Player.remove closes menus after the logout save. A direct vanilla drop would escape the journal.
             if(SaberMenuState.ready(actor)&&!menu.getCarried().isEmpty())SaberMenuState.retainExternal(actor);
@@ -57,6 +59,7 @@ public final class SaberGuiDrops {
         }
     }
     public static void removed(AbstractContainerMenu menu,Player player,Operation<Void> original) {
+        if(player instanceof ServerPlayer pending&&RareDeaths.protectMenus(pending))return;
         if(player instanceof ServerPlayer actor&&menu==actor.inventoryMenu&&(actor.hasDisconnected()||SaberStorageTransactions.pendingMenuClose(actor)))return;
         if(!(player instanceof ServerPlayer actor)||menu!=actor.inventoryMenu||!actor.isAlive()||!SaberMenuState.ready(actor)||FRAMES.containsKey(actor)) {original.call(player);return;}
         Frame frame;

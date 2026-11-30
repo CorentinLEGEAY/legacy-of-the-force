@@ -868,5 +868,6 @@
   "workshop.legacyoftheforce.finished": "Finition sauvegardée ; cristal et identité conservés.",
   "workshop.legacyoftheforce.finish_materials": "Matériaux ordinaires de finition manquants.",
   "workshop.legacyoftheforce.finish_unavailable": "Catalogue de finition indisponible ou choix non pris en charge.",
-  "workshop.legacyoftheforce.engraving_help": "Gravure cosmétique ajoutée à la poignée. Les reliefs d’une pièce déjà gravée restent présents ; changer de pièce demande une modification distincte."
+  "workshop.legacyoftheforce.engraving_help": "Gravure cosmétique ajoutée à la poignée. Les reliefs d’une pièce déjà gravée restent présents ; changer de pièce demande une modification distincte.",
+  "saber.legacyoftheforce.death_pending": "Les objets du décès attendent leur sauvegarde. Reconnectez-vous dans quelques instants ; si cela persiste, faites vérifier le stockage du serveur."
 }

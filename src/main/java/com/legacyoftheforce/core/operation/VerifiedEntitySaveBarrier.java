@@ -23,6 +23,23 @@ public final class VerifiedEntitySaveBarrier {
             }
         } catch (RuntimeException failure) { throw new IOException("Cannot prove durable entity removal", failure); }
     }
+    /** One native flush for a bounded same-level batch, followed by an exact check of every UUID. */
+    public void persistAll(Collection<? extends Entity> batch)throws IOException{
+        if(batch.isEmpty())return;if(batch.size()>128)throw new IOException("Entity batch exceeds budget");
+        ServerLevel level=null;var expected=new LinkedHashMap<UUID,CompoundTag>();var chunks=new HashMap<UUID,ChunkPos>();
+        for(var entity:batch){
+            if(!(entity.level() instanceof ServerLevel current)||!current.getServer().isSameThread()||entity.isRemoved()||entity.isPassenger()||current.getEntity(entity.getUUID())!=entity||level!=null&&level!=current)throw new IOException("Invalid native entity batch");
+            level=current;var tag=new CompoundTag();if(!entity.save(tag)||expected.put(entity.getUUID(),tag)!=null)throw new IOException("Duplicate or unserializable batch entity");chunks.put(entity.getUUID(),entity.chunkPosition());
+        }
+        try{
+            level.entityManager.saveAll();var regions=new HashMap<ChunkPos,Optional<CompoundTag>>();
+            for(var id:expected.keySet()){
+                var chunk=chunks.get(id);var stored=regions.get(chunk);if(stored==null){stored=read(level,chunk);regions.put(chunk,stored);}int count=0;
+                if(stored.isPresent())for(var value:stored.get().getList("Entities",Tag.TAG_COMPOUND)){var actual=(CompoundTag)value;if(actual.hasUUID("UUID")&&actual.getUUID("UUID").equals(id)){count++;if(!actual.equals(expected.get(id)))throw new IOException("Native batch entity differs");}}
+                if(count!=1)throw new IOException("Native batch UUID is not stored exactly once");
+            }
+        }catch(RuntimeException failure){throw new IOException("Cannot prove native entity batch",failure);}
+    }
     public void persist(Entity entity) throws IOException {
         if (!(entity.level() instanceof ServerLevel level) || !level.getServer().isSameThread()
                 || entity.isRemoved() || entity.isPassenger() || level.getEntity(entity.getUUID()) != entity) throw new IOException("Invalid entity save barrier");

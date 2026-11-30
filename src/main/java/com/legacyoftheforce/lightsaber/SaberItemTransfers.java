@@ -39,12 +39,14 @@ public final class SaberItemTransfers {
     static boolean validMenuItem(ItemEntity entity) {return entity!=null&&!entity.isRemoved()&&identity(entity.getItem()).isPresent();}
     static DropOutcome commitMenuDrop(ServerPlayer actor,ItemEntity entity) {var service=SERVICES.get(actor.server);return service==null?DropOutcome.REFUSED:service.commitDrop(actor,entity);}
     public static boolean worldLocked(ItemEntity item){
+        if(RareDeaths.worldLocked(item))return true;
         if(!(item.level() instanceof ServerLevel level)||!relevant(item.getItem()))return false;
         if(!level.getServer().isSameThread())return true;
         var service=SERVICES.get(level.getServer());return service==null||!service.healthy||service.locked(item);
     }
     public static boolean movementReady(ServerPlayer actor,Entity target) {
         if(!(target instanceof ItemEntity item))return true;
+        if(RareDeaths.worldLocked(item))return false;
         if(!relevant(item.getItem()))return true;
         var service=SERVICES.get(actor.server);return service!=null&&service.ready(actor)&&!service.locked(item)&&identity(item.getItem()).isPresent();
     }
@@ -65,7 +67,9 @@ public final class SaberItemTransfers {
     @SubscribeEvent public void stopping(ServerStoppingEvent event) {var service=SERVICES.get(event.getServer());if(service!=null)service.releaseLease();}
     @SubscribeEvent(priority=EventPriority.LOWEST,receiveCanceled=true) public void toss(ItemTossEvent event) {
         if(!(event.getPlayer() instanceof ServerPlayer actor))return;
-        if(SaberStorageTransactions.defer(event)||SaberGuiDrops.defer(event)||!actor.isAlive()||!relevant(event.getEntity().getItem())||event.isCanceled())return;
+        if(SaberStorageTransactions.defer(event)||SaberGuiDrops.defer(event)||event.isCanceled())return;
+        if(RareDeaths.pending(actor)&&actor.isAlive()){event.setCanceled(true);refund(actor,event.getEntity().getItem());return;}
+        if(!actor.isAlive()||!relevant(event.getEntity().getItem()))return;
         // Foreign menus still need their own aggregate barrier; personal clicks are wrapped above.
         if(!Service.inventoryReady(actor))return;
         event.setCanceled(true);var service=SERVICES.get(actor.server);
@@ -75,7 +79,7 @@ public final class SaberItemTransfers {
     /** Called at the native boundary after every Pre listener has finished, including late claim handlers. */
     public static void pickupAfterPre(ItemEntityPickupEvent.Pre event) {
         if(!(event.getPlayer() instanceof ServerPlayer actor))return;
-        var item=event.getItemEntity();boolean nativeAllowed=event.canPickup()!=TriState.FALSE&&(event.canPickup()==TriState.TRUE||!item.hasPickUpDelay()&&(item.getTarget()==null||item.getTarget().equals(actor.getUUID())));
+        var item=event.getItemEntity();if(RareDeaths.worldLocked(item)){event.setCanPickup(TriState.FALSE);return;}boolean nativeAllowed=event.canPickup()!=TriState.FALSE&&(event.canPickup()==TriState.TRUE||!item.hasPickUpDelay()&&(item.getTarget()==null||item.getTarget().equals(actor.getUUID())));
         event.setCanPickup(TriState.FALSE);var service=SERVICES.get(actor.server);
         if(nativeAllowed&&service!=null&&service.ready(actor)&&!service.locked(item)&&identity(item.getItem()).isPresent())service.pickup(actor,item);
     }
@@ -126,7 +130,7 @@ public final class SaberItemTransfers {
         private static boolean inventoryReady(ServerPlayer actor) {
             return (SaberMenuState.playerOnlyMenu(actor,actor.containerMenu)||SaberStorageTransactions.supportedMenu(actor))&&SaberMenuState.ready(actor);
         }
-        private boolean ready(ServerPlayer actor) {return healthy&&server.isSameThread()&&actor.server==server&&actor.isAlive()&&!actor.hasDisconnected()&&!actor.isFakePlayer()&&!actor.isSpectator()&&inventoryReady(actor)&&!pendingActor(actor.getUUID())&&!SaberStorageTransactions.busy(actor)&&actor.getData(SaberContent.TRANSFER_RECEIPT.get()).stamp().isPresent();}
+        private boolean ready(ServerPlayer actor) {return healthy&&!RareDeaths.pending(actor)&&server.isSameThread()&&actor.server==server&&actor.isAlive()&&!actor.hasDisconnected()&&!actor.isFakePlayer()&&!actor.isSpectator()&&inventoryReady(actor)&&!pendingActor(actor.getUUID())&&!SaberStorageTransactions.busy(actor)&&actor.getData(SaberContent.TRANSFER_RECEIPT.get()).stamp().isPresent();}
         private CompoundTag payload(ServerPlayer actor,ItemEntity entity,UUID operation,String direction) {
             var next=actor.getData(SaberContent.TRANSFER_RECEIPT.get()).next(operation);boolean kyber=entity.getItem().is(SaberContent.KYBER.get());var tag=new CompoundTag();tag.putInt("schemaVersion",kyber?2:1);if(kyber)tag.putString("kind","kyber");tag.putString("direction",direction);tag.putUUID("actor",actor.getUUID());tag.putUUID("entityId",entity.getUUID());tag.putUUID(kyber?"itemId":"saberId",identity(entity.getItem()).orElseThrow());tag.putString("dimension",actor.serverLevel().dimension().location().toString());tag.put("entity",entity.saveWithoutId(new CompoundTag()));tag.put("receipt",next.tag());return tag;
         }

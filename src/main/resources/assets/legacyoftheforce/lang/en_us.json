@@ -868,5 +868,6 @@
   "workshop.legacyoftheforce.finished": "Finish saved; kyber and identity preserved.",
   "workshop.legacyoftheforce.finish_materials": "Missing ordinary finishing materials.",
   "workshop.legacyoftheforce.finish_unavailable": "Finish catalog unavailable or selection unsupported.",
-  "workshop.legacyoftheforce.engraving_help": "Additional cosmetic grip engraving. Relief on an already engraved part remains; changing the part is a separate modification."
+  "workshop.legacyoftheforce.engraving_help": "Additional cosmetic grip engraving. Relief on an already engraved part remains; changing the part is a separate modification.",
+  "saber.legacyoftheforce.death_pending": "Death items are awaiting durable storage. Reconnect shortly; if this persists, have the server storage checked."
 }

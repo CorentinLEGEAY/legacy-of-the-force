@@ -12,7 +12,11 @@
     "StorageInventoryLockMixin",
     "RareItemPickupMixin",
     "RareItemMovementMixin",
-    "HopperRarePickupMixin"
+    "HopperRarePickupMixin",
+    "RareDeathEntryMixin",
+    "RareDeathEquipmentMixin",
+    "RareDeathDropsMixin",
+    "RareDeathRespawnMixin"
   ],
   "injectors": {
     "defaultRequire": 1

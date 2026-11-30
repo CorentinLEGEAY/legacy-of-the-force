@@ -35,3 +35,11 @@ Commande `./scripts/test-packaged-server.ps1 -Run v1c2`, puis `check-packaged-se
 Les règles mondiales sont restaurées et joueurs retirés après chaque assertion finale. Ces tests ne remplacent ni interruptions de JVM aux frontières, annulation par un autre mod, reprise offline, ni deux sockets et les observations graphiques.
 
 Prochains gates : campagne JAR/solo/deux clients sur écran3, reprise native après interruptions, intégration complète six planètes/douze boss/progression, rendu/audio/performance et audit d’acceptation P0–P7.
+
+## Stockages natifs ajoutés
+
+`./scripts/gradle.ps1 runGameTestServer '-PlotfGameTestDirectory=.tools/campaign-v1-gametest-5' --console=plain`, log `.tools/campaign-v1-gametest6.log` : **143/143 tests requis passent, sortie0**.
+
+Quatre nouveaux tests effectuent des clics vanilla retrait/dépôt sur les vrais menus shulker/dispenser/dropper/hopper et leurs vrais BlockEntity. Source/cible, composants/UUID, sept lingots inchangés, deux reçus successifs et curseur sont comparés aux régions/profils natifs ; replay immédiat refusé. Le hopper est désactivé pour isoler les clics des transferts automatiques.
+
+Deux tests Ender supplémentaires : coffre natif actif, retrait vers curseur puis dépôt ; le même fichier joueur est relu pour EnderItems et menu, instance exacte conservée. Doublon préalable refusé sans effacement, autre conteneur Ender non reconnu comme propriété de l’acteur, bloc actif retiré ne permet plus de transfert. Les connexions sont embarquées et ne constituent pas deux clients réseau ; aucun kill/IO n’est revendiqué ici.

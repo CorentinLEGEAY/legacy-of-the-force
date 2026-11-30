@@ -24,7 +24,7 @@ public final class CoreProtocolFaultBootstrap {
         var registrations=protocols.get(ConnectionProtocol.PLAY);
         for(var id:java.util.List.of(DiagnosticRequest.TYPE.id(),ProgressSnapshotPayload.TYPE.id())) {
             PayloadRegistration old=registrations.get(id);
-            if(old==null||!old.version().equals("1")||old.optional())throw new IllegalStateException("Required production protocol expected");
+            if(old==null||!old.version().equals(ModNetwork.PROTOCOL_VERSION)||old.optional())throw new IllegalStateException("Required production protocol expected");
             registrations.put(id,new PayloadRegistration(old.type(),old.codec(),old.handler(),old.protocols(),old.flow(),"999",false));
         }
         injected=true;

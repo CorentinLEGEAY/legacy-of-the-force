@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Campagne — stockages natifs143/143 verts
+
+Six nouveaux GameTests réussis : vrais menus shulker/dispenser/dropper/hopper retrait+dépôt, deux reçus, même sabre/UUID/composants et stock commun relus dans régions/profils, replay immédiat refusé ; Ender aller-retour du même sabre entre coffre actif/curseur avec relecture du même fichier joueur, refus de doublon/menu étranger/bloc absent. Total143/143 requis, sortie0, log .tools/campaign-v1-gametest6.log, répertoire5 conservé. Pas de preuve d’automatisation hopper, kill JVM ni deux sockets dans ces tests.
+
+Prochain mini-plan : CoreProtocolFaultBootstrap.java doit vérifier la version courante3 au lieu de sa vieille attente1, puis lancer scripts/test-core-protocol.ps1 sur profils neufs avec préférence écran3 héritée de build.gradle et vérifier scripts/check-core-protocol.py. Cela couvre les vrais sockets/replay/rate/direction/taille/incompatibilité sans confondre avec la jouabilité complète. P2–P7 et V1 NON VALIDÉS.
+
+## Campagne — mini-plan stockages natifs
+
+Ajouter NativeStorageGameTests.java : quatre vrais menus shulker/dispenser/dropper/hopper, retrait/dépôt par clic vanilla, UUID/composants et reçus comparés aux régions/profils ; Ender coffre réel et actif, allers-retours entre Ender/curseur avec vérification du même fichier joueur, refus de menu étranger et doublon. Conserver les protections et intervalles, aucune invocation directe du moteur de mutation. Compiler et lancer une campagne dans nouveau répertoire5 ; documents de validation et journal à actualiser selon résultat.
+
 ## Campagne2 — extension mort native137/137 verte
 
 GameTests répertoire4, log .tools/campaign-v1-gametest5.log :137/137 requis passent, sortie0. Deux nouveaux lots isolés : mort vanilla publie une fois le lot inventaire+curseur (3entités/9objets, UUID/composants relus dans région, source joueur native vide, reçu1 clôturé) ; keepInventory pris à la mort reste appliqué même si règle changée avant vrai PlayerList.respawn, exact sabre et cristal curseur rendus au joueur vivant de remplacement et relus dans son fichier, escrow libéré sans nouveau paiement. Pas de simulation de Service, pas de test désactivé. Limites : santé0 posée par fixture puis die vanilla, aucune revendication d’un kill combat, de sockets ou crash de JVM issue de ces tests. Reprise détaillée docs/validation/V1_CAMPAIGN_02.md. Prochaine tâche : élargir Ender/conteneurs natifs récents et pannes de mort, puis clients écran3/campagne globale. V1 NON VALIDÉE.

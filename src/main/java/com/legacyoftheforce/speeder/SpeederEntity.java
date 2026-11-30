@@ -372,7 +372,7 @@ public final class SpeederEntity extends Entity implements VehicleForceTargetPro
         if (Math.abs(actual.y - dy) > .00001 || Math.abs(actual.x) + Math.abs(actual.z) > .00001) { releaseLift(); return false; }
         state = state.withMotion(new VehicleState.Pose(world.dimension().location(), getX(), getY(), getZ()), new SpeederMotion.State(0, 0, snapshot.get().motion().yaw(), snapshot.get().motion().energy()));
         setDeltaMovement(actual); intent = SpeederMotion.Input.parked(); lastInput = Long.MIN_VALUE; hurtMarked = true; project();
-        if (tickCount % 6 == 0) world.sendParticles(net.minecraft.core.particles.ParticleTypes.ENCHANT, getX(), getY() + .2, getZ(), 3, getBbWidth() / 2, .15, getBbWidth() / 2, .01);
+        if (tickCount % 6 == 0) world.sendParticles(com.legacyoftheforce.core.api.VisualEffects.SPEEDER_WAKE.get(), getX(), getY() + .2, getZ(), 3, getBbWidth() / 2, .15, getBbWidth() / 2, .01);
         return true;
     }
     private OptionalDouble clearance() {

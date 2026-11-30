@@ -40,7 +40,7 @@ public final class CompositeSaberRenderer extends BlockEntityWithoutLevelRendere
         return switch(crystal.getString("baseKind")){case "yellow"->0xffdb48;case "green"->0x54e881;case "orange"->0xff953e;case "cyan"->0x4fe1ea;case "purple"->0xb27aff;default->0x4c9dff;};}
     private static void blade(PoseStack poses,MultiBufferSource buffers,float length,int color){glow(poses,buffers,.465f,13.65f/16,.465f,.535f,13.65f/16+length,.535f,color);}
     private static void glow(PoseStack poses,MultiBufferSource buffers,float x0,float y0,float z0,float x1,float y1,float z1,int color){
-        box(poses,buffers,x0,y0,z0,x1,y1,z1,color,.45f);
+        if(VisualQuality.halo()>0)box(poses,buffers,x0,y0,z0,x1,y1,z1,color,.45f*VisualQuality.halo());
         boolean vertical=(y1-y0)>=(x1-x0);float dx=vertical?(x1-x0)*.28f:0,dz=(z1-z0)*.28f,dy=vertical?0:(y1-y0)*.28f;
         box(poses,buffers,x0+dx,y0+dy,z0+dz,x1-dx,y1-dy,z1-dz,0xf4fbff,1);
     }

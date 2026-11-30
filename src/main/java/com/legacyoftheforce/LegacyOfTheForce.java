@@ -32,6 +32,7 @@ public final class LegacyOfTheForce {
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public LegacyOfTheForce(IEventBus modBus, ModContainer container) {
+        com.legacyoftheforce.core.api.VisualEffects.register(modBus);
         container.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, ForceConfig.SPEC, "legacyoftheforce-force.toml");
         TransactionContent.register(modBus);

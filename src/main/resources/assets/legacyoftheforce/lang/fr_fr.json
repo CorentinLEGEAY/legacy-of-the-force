@@ -873,5 +873,22 @@
   "saber.legacyoftheforce.ender_pending": "Sauvegarde du coffre de l’Ender en attente. Reconnectez-vous pour recharger le profil natif.",
   "saber.legacyoftheforce.ender_wait": "Transfert Ender refusé ou trop rapproché. Pour jeter une pile ordinaire, placez-la d’abord dans votre inventaire et fermez le coffre.",
   "saber.legacyoftheforce.manual_transfer": "Utilisez l’atelier ou un stockage adapté : ce menu ne peut pas transférer cet objet rare.",
-  "saber.legacyoftheforce.manual_tooltip": "Transferts manuels ; automatismes non pris en charge."
+  "saber.legacyoftheforce.manual_tooltip": "Transferts manuels ; automatismes non pris en charge.",
+  "visual.legacyoftheforce.title": "Image et accessibilité",
+  "visual.legacyoftheforce.profile": "Profil : %s",
+  "visual.legacyoftheforce.profile_vanilla": "Vanilla",
+  "visual.legacyoftheforce.profile_enhanced": "Amélioré",
+  "visual.legacyoftheforce.profile_cinematic": "Cinématographique",
+  "visual.legacyoftheforce.motion": "Animation réduite : %s",
+  "visual.legacyoftheforce.contrast": "Contraste / repères daltoniens : %s",
+  "visual.legacyoftheforce.hud": "HUD du mod : %s",
+  "visual.legacyoftheforce.atmosphere": "Brumes planétaires : %s",
+  "visual.legacyoftheforce.density": "Particules cosmétiques : %s %%",
+  "visual.legacyoftheforce.halo": "Halo des lames : %s %%",
+  "visual.legacyoftheforce.detail": "Détails des speeders jusqu’à %s blocs",
+  "visual.legacyoftheforce.vanilla_accessibility": "Sous-titres, narration et secousse (Minecraft)",
+  "visual.legacyoftheforce.help": "Options locales, sans effet sur les dégâts ou les collisions. Le profil module densité et distance de détails. Les indications de danger restent visibles. Tab/Entrée pour naviguer.",
+  "visual.legacyoftheforce.page": "Page %s",
+  "visual.legacyoftheforce.previous": "Page précédente",
+  "visual.legacyoftheforce.next": "Page suivante"
 }

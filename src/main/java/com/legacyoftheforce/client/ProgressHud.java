@@ -24,6 +24,7 @@ public final class ProgressHud {
         int availableWidth = Math.max(1, graphics.guiWidth() - 12);
         var lines = minecraft.font.split(label, availableWidth);
         int textHeight = lines.size() * minecraft.font.lineHeight;
+        if(ClientConfig.HIGH_CONTRAST.get())graphics.fill(3,top-3,graphics.guiWidth()-3,top+textHeight+9,0xee10141c);
         graphics.drawWordWrap(minecraft.font, label, 6, top, availableWidth, 0xFFFFFFFF);
         int barY = top + textHeight + 3;
         HudLayout.progressBottom(value.unavailable() ? top + textHeight : barY + 4);

@@ -12,3 +12,6 @@ for locale,fr in [('fr_fr',True),('en_us',False)]:
     entries['manual_tooltip']='Transferts manuels ; automatismes non pris en charge.' if fr else 'Manual transfers; automation is not supported.'
     for key,value in entries.items():v['saber.legacyoftheforce.'+key]=value
     path.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+import runpy
+runpy.run_path(str(Path(__file__).with_name("generate_visual_options.py")))

@@ -873,5 +873,22 @@
   "saber.legacyoftheforce.ender_pending": "Ender chest save is pending. Reconnect to reload the native profile.",
   "saber.legacyoftheforce.ender_wait": "Ender transfer refused or too soon. To drop an ordinary stack, move it into your inventory and close the chest first.",
   "saber.legacyoftheforce.manual_transfer": "Use the workshop or supported storage: this menu cannot transfer this rare item.",
-  "saber.legacyoftheforce.manual_tooltip": "Manual transfers; automation is not supported."
+  "saber.legacyoftheforce.manual_tooltip": "Manual transfers; automation is not supported.",
+  "visual.legacyoftheforce.title": "Graphics and accessibility",
+  "visual.legacyoftheforce.profile": "Profile: %s",
+  "visual.legacyoftheforce.profile_vanilla": "Vanilla",
+  "visual.legacyoftheforce.profile_enhanced": "Enhanced",
+  "visual.legacyoftheforce.profile_cinematic": "Cinematic",
+  "visual.legacyoftheforce.motion": "Reduced animation: %s",
+  "visual.legacyoftheforce.contrast": "Contrast / color-blind cues: %s",
+  "visual.legacyoftheforce.hud": "Mod HUD: %s",
+  "visual.legacyoftheforce.atmosphere": "Planet atmosphere: %s",
+  "visual.legacyoftheforce.density": "Cosmetic particles: %s %%",
+  "visual.legacyoftheforce.halo": "Blade halo: %s %%",
+  "visual.legacyoftheforce.detail": "Speeder detail up to %s blocks",
+  "visual.legacyoftheforce.vanilla_accessibility": "Subtitles, narration and camera tilt (Minecraft)",
+  "visual.legacyoftheforce.help": "Local options do not change damage or collisions. The profile scales density and detail distance. Danger indicators remain visible. Navigate with Tab/Enter.",
+  "visual.legacyoftheforce.page": "Page %s",
+  "visual.legacyoftheforce.previous": "Previous page",
+  "visual.legacyoftheforce.next": "Next page"
 }

@@ -12,6 +12,7 @@ public final class SpeederHud {
         if (minecraft.player == null || minecraft.options.hideGui || !ClientConfig.SHOW_HUD.get()
                 || !(minecraft.player.getVehicle() instanceof SpeederEntity vehicle)) return;
         int top = HudLayout.vehicleTop();
+        if(ClientConfig.HIGH_CONTRAST.get())event.getGuiGraphics().fill(3,top-3,event.getGuiGraphics().guiWidth()-3,Math.min(event.getGuiGraphics().guiHeight(),top+50),0xee10141c);
         event.getGuiGraphics().drawString(minecraft.font, Component.translatable("hud.legacyoftheforce.speeder",
                 String.format(Locale.ROOT, "%.1f", Math.abs(vehicle.speed()) * 20), Math.round(vehicle.charge())), 6, top, 0xFFFFFFFF);
         event.getGuiGraphics().drawString(minecraft.font, Component.translatable("hud.legacyoftheforce.speeder_integrity", vehicle.integrity(), vehicle.damagedModules())

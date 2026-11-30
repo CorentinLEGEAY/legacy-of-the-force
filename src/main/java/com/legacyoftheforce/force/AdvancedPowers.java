@@ -123,7 +123,7 @@ final class AdvancedPowers {
             if(path(channel.power()).equals("drain")&&hit&&health>target.getHealth())actor.heal(Math.min((float)def.magnitude()/2,health-target.getHealth()));
             if(path(channel.power()).equals("choke"))target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN,ForceConfig.CHANNEL_INTERVAL.get()*2,3));
             if(path(channel.power()).equals("chain_lightning"))targets(actor,def).stream().filter(mob->mob!=target&&mob.distanceToSqr(target)<=ForceConfig.CHAIN_RADIUS.get()*ForceConfig.CHAIN_RADIUS.get()).limit(ForceConfig.CHAIN_TARGETS.get()-1).forEach(mob->mob.hurt(actor.damageSources().indirectMagic(actor,actor),(float)def.magnitude()/2));
-            actor.serverLevel().sendParticles(ParticleTypes.ELECTRIC_SPARK,target.getX(),target.getEyeY(),target.getZ(),3,.15,.2,.15,.02);channels.put(entry.getKey(),new Channel(channel.power(),channel.target(),channel.end(),now+ForceConfig.CHANNEL_INTERVAL.get()));
+            actor.serverLevel().sendParticles(com.legacyoftheforce.core.api.VisualEffects.FORCE_ARC.get(),target.getX(),target.getEyeY(),target.getZ(),3,.15,.2,.15,.02);channels.put(entry.getKey(),new Channel(channel.power(),channel.target(),channel.end(),now+ForceConfig.CHANNEL_INTERVAL.get()));
         }
     }
     void cancel(UUID actor) {suspensions.cancel(actor);channels.remove(actor);requests.remove(actor);practice.remove(actor);progress.setChanneling(actor,false);}

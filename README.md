@@ -175,3 +175,9 @@ Le journal de transfert au sol couvre désormais aussi les cristaux bruts identi
 Les sabres et cristaux identifiés se transfèrent manuellement par inventaire, atelier/garage et stockages natifs adaptés : coffres/barils, boîtes de Shulker, distributeurs/droppers/entonnoirs ouverts à la main et coffre de l’Ender. La dépose/collecte au sol utilise le journal serveur. Ces extensions compilent ; leur campagne native reste à exécuter.
 
 L’automatisation de ces items est désactivée : hoppers/wagonnets, comportements de distributeur/dropper et wrappers NeoForge refusent leur transfert en conservant la source. Les objets ordinaires continuent normalement. Les menus de transformation/stockages tiers sans adapter, cadres, porte-armures et Allays ne prennent pas ces objets ; les commandes administrateur et modifications directes de données restent hors contrat. Les tooltips signalent les transferts manuels. Dans un menu Ender protégé, déposer une pile ordinaire demande de la placer dans son inventaire puis fermer le coffre.
+
+## Options graphiques — lot P7 non validé
+
+Dans **Mods → Legacy of the Force → Configuration**, choisir Vanilla, Amélioré ou Cinématographique, puis régler indépendamment animation réduite, contraste/repères daltoniens, HUD/brumes, densité des particules cosmétiques, halo des lames et distance de détails des speeders. Tab/Entrée et les pages utilisent les widgets Minecraft ; Done ou Esc sauvegarde le TOML client. Un bouton ouvre l’accessibilité Minecraft (sous-titres, narration, secousse native).
+
+À distance, le speeder utilise des modules simplifiés suivant son plan réel. La densité vise uniquement les particules d’arc de Force et de sillage, pas les avertissements des boss. Réduire le halo à0 conserve le cœur de lame ; le contraste ajoute fonds HUD et segments de danger. Ces options compilent mais rendu, lisibilité et performance attendent la campagne native ; aucun gain de FPS garanti.

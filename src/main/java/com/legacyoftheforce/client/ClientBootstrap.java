@@ -13,6 +13,8 @@ import net.neoforged.bus.api.IEventBus;
 public final class ClientBootstrap {
     public ClientBootstrap(ModContainer container, IEventBus modBus) {
         container.registerConfig(ModConfig.Type.CLIENT, ClientConfig.SPEC);
+        container.registerExtensionPoint(net.neoforged.neoforge.client.gui.IConfigScreenFactory.class,(net.neoforged.neoforge.client.gui.IConfigScreenFactory)(mod,parent)->new GraphicsOptionsScreen(parent));
+        modBus.addListener(CosmeticParticles::register);
         NeoForge.EVENT_BUS.addListener(new DevelopmentWindowPlacement()::tick);
         NeoForge.EVENT_BUS.register(new PlanetAtmosphere());
         var hud = new ProgressHud();

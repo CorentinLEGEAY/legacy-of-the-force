@@ -1,0 +1,23 @@
+"""Original steady cosmetic sprites and client accessibility labels, reproducible without media downloads."""
+import json, math
+from pathlib import Path
+from PIL import Image
+ROOT=Path(__file__).resolve().parents[1]/'src/main/resources/assets/legacyoftheforce'
+for name,wake in [('force_arc',False),('speeder_wake',True)]:
+    sprite=Image.new('RGBA',(16,16))
+    for y in range(16):
+        for x in range(16):
+            dx=(x-7.5)/7.5;dy=(y-7.5)/7.5
+            distance=math.hypot(dx,dy) if wake else max(abs(dx)*.45,abs(dy))*1.15
+            alpha=round(255*max(0,1-distance)**2)
+            if not wake and abs(dx+dy*.25)>.23:alpha=0
+            sprite.putpixel((x,y),(235,247,255,alpha))
+    path=ROOT/'textures/particle'/f'{name}.png';path.parent.mkdir(parents=True,exist_ok=True);sprite.save(path)
+    path=ROOT/'particles'/f'{name}.json';path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps({'textures':[f'legacyoftheforce:{name}']},indent=2)+'\n',encoding='utf-8')
+FR={'title':'Image et accessibilité','profile':'Profil : %s','profile_vanilla':'Vanilla','profile_enhanced':'Amélioré','profile_cinematic':'Cinématographique','motion':'Animation réduite : %s','contrast':'Contraste / repères daltoniens : %s','hud':'HUD du mod : %s','atmosphere':'Brumes planétaires : %s','density':'Particules cosmétiques : %s %%','halo':'Halo des lames : %s %%','detail':'Détails des speeders jusqu’à %s blocs','vanilla_accessibility':'Sous-titres, narration et secousse (Minecraft)','help':'Options locales, sans effet sur les dégâts ou les collisions. Le profil module densité et distance de détails. Les indications de danger restent visibles. Tab/Entrée pour naviguer.','page':'Page %s','previous':'Page précédente','next':'Page suivante'}
+EN={'title':'Graphics and accessibility','profile':'Profile: %s','profile_vanilla':'Vanilla','profile_enhanced':'Enhanced','profile_cinematic':'Cinematic','motion':'Reduced animation: %s','contrast':'Contrast / color-blind cues: %s','hud':'Mod HUD: %s','atmosphere':'Planet atmosphere: %s','density':'Cosmetic particles: %s %%','halo':'Blade halo: %s %%','detail':'Speeder detail up to %s blocks','vanilla_accessibility':'Subtitles, narration and camera tilt (Minecraft)','help':'Local options do not change damage or collisions. The profile scales density and detail distance. Danger indicators remain visible. Navigate with Tab/Enter.','page':'Page %s','previous':'Previous page','next':'Next page'}
+for locale,labels in [('fr_fr',FR),('en_us',EN)]:
+    path=ROOT/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'))
+    values.update({'visual.legacyoftheforce.'+key:value for key,value in labels.items()})
+    path.write_text(json.dumps(values,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

@@ -1,5 +1,17 @@
 # 03 — Journal d'avancement
 
+## Ender deux sockets et reprise normale validés dans leur portée
+
+v1en3 et oracle --source v1sw2 réussis : trois JVM22860/20692/6160,4clics et12snapshots natifs/acteur, contenu privé unique et aucune mutation RPG. v1en2 SaberEnderRecover depuis copie arrêtée v1en3 et oracle --recovery réussis : trois nouvelles JVM23548/21692/6180,2clics/6snapshots par acteur, mêmes quatre sabres payés et composants exacts, régions Ender sans Items et aucun journal externe/objet au sol de ces identités. Deux non-OP sockets et écran3 confirmés, sorties0 sans forçage. Build19s/138JUnit0échec/erreur/skip ; hash JAR4D0F97603D6C153B991C63C99280EFC92704FB636F91A64C5709CB40258D0B75 inchangé. Rapport V1_CAMPAIGN_06_ENDER.md. Sessions86849échec/62707/3162/10398 toutes terminées. Prochaine tranche : mort native avec curseur rare, keepfalse puis keeptrue, Ender conservé et pair connecté ; toujours laisser ouverts crash/IO/claims non exercés.
+
+## Ender v1en1 — parcours exécuté, rapport refusé par sa limite
+
+Compilation réussie. v1en1 lance deux clients écran3 et exécute dépôt/retrait/re-dépôt/fermeture avec acquittements, mais AtomicNbtFile.write du rapport final dépasse4MiB : répétition des profils natifs complets à chaque checkpoint et frame. Session86849 sortie1, clients/serveur arrêtés normalement, fichiers/logs conservés. Réduire uniquement la preuve intermédiaire aux agrégats NativeOwnedItems (Inventory+EnderItems+personal_menu) déjà comparés, garder profils complets initiaux/finaux et budget4MiB inchangé. Aucune assertion retirée ni code de production modifié. Nouvelle campagne v1en3 sur copie arrêtée v1sw2 (v1en2 réservé à reprise).
+
+## Ender deux sockets — mini-plan après9164329
+
+Tour précédent = progrès vérifié, worktree propre. Références relues : AGENTS, roadmap P2-01/P7,05_TESTS (mort/reconnexion/pas de duplication), LIGHT-01/02, contrats Ender/RareDeaths/NativeOwnedItems de01_ARCHITECTURE et code épinglé existant. Ender a un agrégat mono-playerdata, distinct du journal de coffre ; ne pas recycler artificiellement les révisions externes. Ajouter SaberEnderNetworkValidation/ClientDriver et modes SaberEnder/SaberEnderRecover aux deux scripts d’aventure, oracle check-saber-ender-network.py et rapport/journal/audit. Observer les trois RareEnderCheckpoint sans modifier les items. Deux vrais clients non-OP écran3, plans/sabres déjà payés depuis copie arrêtée v1sw2 ; seuls deux blocs Ender vides de banc sont posés. Dépôt/retrait via vrais clics/cursor, snapshots fichiers avant/après, conservation identités/RPG, distinction des stocks des deux propriétaires. Reprise nouvelle JVM sur copie arrêtée, mêmes objets sans grant. Compiler puis campagne v1en1 et reprise v1en2 ; ensuite frontières de panne et décès selon preuves. Aucun test Ender embarqué existant annoncé comme preuve réseau, aucune modification production prévue sauf défaut reproductible.
+
 ## Point de reprise — garage, sauvegarde nommée et JAR final vérifiés
 
 v1gg4 launcher+oracle --source v1gg3 réussis, trois nouvelles JVM17688serveur/16524/18384clients, écran3, arrêt normal sans forçage. Noms déjà chargés depuis playerdata avant saisie, mêmes objets et inventaires exacts, nouveaux13frames/cycles3/5/7 verts. Oracle final rattache PID observateur au nouveau préfixe serveur et refuse les preuves héritées. v1gg3 également revérifié avec cette exigence et positions exactes des slots : sortie0. Rapport `docs/validation/V1_CAMPAIGN_05_GARAGE.md`.

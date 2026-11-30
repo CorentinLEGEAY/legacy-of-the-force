@@ -12,14 +12,14 @@ import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.entity.*;
 
-/** Native chest/barrel endpoints. Other block-entity inventories remain explicit future adapters. */
+/** Explicit native stock-only endpoints; transforming and foreign menus require their own contracts. */
 final class SaberStorageImages {
     static final String ID="legacyoftheforce:saber_storage";
-    static boolean supported(BlockEntity entity) {return entity instanceof ChestBlockEntity||entity instanceof BarrelBlockEntity;}
+    static boolean supported(BlockEntity entity) {if(!(entity instanceof ChestBlockEntity||entity instanceof BarrelBlockEntity||entity instanceof ShulkerBoxBlockEntity||entity instanceof DispenserBlockEntity||entity instanceof HopperBlockEntity))return false;try{return size(BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(entity.getType()).toString())==((Container)entity).getContainerSize();}catch(IllegalArgumentException unknown){return false;}}
     static boolean knownIdentity(BlockEntity entity) {
         var data=entity.getPersistentData();if(!data.contains(ID))return true;
         if(!data.contains(ID,Tag.TAG_COMPOUND))return false;var image=data.getCompound(ID);
-        return image.sizeInBytes()<=1024&&image.getInt("schemaVersion")==1&&image.hasUUID("id");
+        return image.sizeInBytes()<=1024&&image.contains("schemaVersion",Tag.TAG_INT)&&image.getInt("schemaVersion")==1&&image.hasUUID("id")&&!image.getUUID("id").equals(new UUID(0,0));
     }
     static UUID identity(BlockEntity entity) {
         if(!knownIdentity(entity))throw new IllegalStateException("Unsupported storage identity; original retained");
@@ -32,16 +32,25 @@ final class SaberStorageImages {
         return false;
     }
     static List<BlockEntity> endpoints(AbstractContainerMenu menu) {
-        if(!(menu instanceof ChestMenu chest))return List.of();var result=new ArrayList<BlockEntity>();
-        if(!collect(chest.getContainer(),result)||result.isEmpty()||result.size()>2)return List.of();return List.copyOf(result);
+        var result=new ArrayList<BlockEntity>();
+        if(menu.getClass()==ChestMenu.class){if(!collect(((ChestMenu)menu).getContainer(),result))return List.of();}
+        else if(menu.getClass()==ShulkerBoxMenu.class||menu.getClass()==DispenserMenu.class||menu.getClass()==HopperMenu.class){
+            for(var slot:menu.slots){if(slot.container instanceof net.minecraft.world.entity.player.Inventory)continue;if(!result.contains(slot.container)&&!collect(slot.container,result))return List.of();}
+        }else return List.of();
+        if(result.isEmpty()||result.size()>(menu.getClass()==ChestMenu.class?2:1))return List.of();
+        for(var endpoint:result){boolean correct=menu.getClass()==ChestMenu.class?(endpoint instanceof ChestBlockEntity||endpoint instanceof BarrelBlockEntity):menu.getClass()==HopperMenu.class?endpoint instanceof HopperBlockEntity:menu.getClass()==DispenserMenu.class?endpoint instanceof DispenserBlockEntity:endpoint instanceof ShulkerBoxBlockEntity;if(!correct)return List.of();}
+        for(var slot:menu.slots)if(!(slot.container instanceof net.minecraft.world.entity.player.Inventory)&&!covered(slot.container,result))return List.of();
+        return List.copyOf(result);
     }
+    private static boolean covered(Container container,List<BlockEntity> endpoints){var found=new ArrayList<BlockEntity>();return collect(container,found)&&endpoints.containsAll(found);}
+    static int size(String type){return switch(type){case "minecraft:chest","minecraft:trapped_chest","minecraft:barrel","minecraft:shulker_box"->27;case "minecraft:dispenser","minecraft:dropper"->9;case "minecraft:hopper"->5;default->throw new IllegalArgumentException("Unsupported storage type");};}
     static ListTag items(BlockEntity entity) {
         var container=(Container)entity;var result=new ListTag();
         for(int slot=0;slot<container.getContainerSize();slot++) {var stack=container.getItem(slot);if(!stack.isEmpty()) {var image=(CompoundTag)stack.save(entity.getLevel().registryAccess());image.putByte("Slot",(byte)slot);result.add(image);}}
         validate(result,container.getContainerSize());return result;
     }
     static void validate(ListTag items,int size) {
-        if(size!=27)throw new IllegalArgumentException("Unsupported storage size");NativeInventoryImage.validate(items);
+        if(size!=27&&size!=9&&size!=5)throw new IllegalArgumentException("Unsupported storage size");NativeInventoryImage.validate(items);
         for(var value:items)if((((CompoundTag)value).getByte("Slot")&255)>=size)throw new IllegalArgumentException("Invalid storage slot");
     }
     static CompoundTag image(BlockEntity entity) {

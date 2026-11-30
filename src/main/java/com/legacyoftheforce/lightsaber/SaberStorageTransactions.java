@@ -29,7 +29,7 @@ import net.neoforged.neoforge.event.level.*;
 import net.neoforged.neoforge.event.server.*;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
-/** One authoritative player aggregate commits each chest/barrel inventory click. */
+/** One authoritative player aggregate commits each explicitly adapted native storage click. */
 public final class SaberStorageTransactions implements ProtectionPolicy {
     static final String RECEIPT="legacyoftheforce:saber_storage_receipt";
     private static final Map<MinecraftServer,Service> SERVICES=new IdentityHashMap<>();
@@ -103,7 +103,8 @@ public final class SaberStorageTransactions implements ProtectionPolicy {
         boolean locked(ServerLevel level,BlockPos pos) {var key=new Key(level.dimension().location(),pos.asLong());return active.contains(key)||locks.containsKey(key);}
         boolean rate(ServerPlayer actor) {long now=server.overworld().getGameTime();if(now<nextClick.getOrDefault(actor.getUUID(),0L))return false;nextClick.put(actor.getUUID(),now+SaberConfig.STORAGE_INTERVAL.get());return true;}
         boolean ready(ServerPlayer actor,AbstractContainerMenu menu,List<BlockEntity> endpoints) {
-            if(!healthy||executing||!server.isSameThread()||!actor.isAlive()||actor.isSpectator()||actor.isFakePlayer()||actor.containerMenu!=menu||!menu.stillValid(actor)||pendingActor(actor.getUUID())||SaberItemTransfers.pending(actor)||!SaberMenuState.foreignReady(actor)||actor.getData(SaberContent.STORAGE_RECEIPT.get()).stamp().isEmpty())return false;
+            if(!healthy||executing||!server.isSameThread()||!actor.isAlive()||actor.isSpectator()||actor.isFakePlayer()||actor.containerMenu!=menu||!menu.stillValid(actor)||pendingActor(actor.getUUID())||SaberItemTransfers.pending(actor)||RareDeaths.pending(actor)||!SaberMenuState.foreignReady(actor)||actor.getData(SaberContent.STORAGE_RECEIPT.get()).stamp().isEmpty())return false;
+            if(menu.slots.stream().anyMatch(slot->slot.container instanceof net.minecraft.world.entity.player.Inventory&&slot.container!=actor.getInventory()))return false;
             var permissions=new VanillaProtectedWorldService();for(var entity:endpoints)if(entity.getLevel()!=actor.level()||locked(actor.serverLevel(),entity.getBlockPos())||!SaberStorageImages.knownIdentity(entity)||!permissions.mayUseContainer(actor,actor.serverLevel(),entity.getBlockPos()))return false;return true;
         }
         private void finish(Frame frame) {
@@ -133,6 +134,7 @@ public final class SaberStorageTransactions implements ProtectionPolicy {
         }
         private void persistPlayer(ServerPlayer actor,CompoundTag expected,CompoundTag receipt) throws IOException {
             var saved=new VerifiedPlayerSaveBarrier().persist(actor);
+            if(!SaberStorageImages.player(actor).equals(expected)||receipt!=null&&!actor.getData(SaberContent.STORAGE_RECEIPT.get()).tag().equals(receipt))throw new IOException("Live storage payment differs");
             if(!saved.getList("Inventory",Tag.TAG_COMPOUND).equals(expected.getList("Inventory",Tag.TAG_COMPOUND))||!saved.getCompound(SaberMenuState.KEY).equals(expected.getCompound(SaberMenuState.KEY))||receipt!=null&&!saved.getCompound("neoforge:attachments").getCompound(RECEIPT).equals(receipt))throw new IOException("Native storage payment differs");
         }
         private boolean commit(Frame frame,CompoundTag afterPlayer,List<CompoundTag> after) throws IOException {
@@ -159,13 +161,13 @@ public final class SaberStorageTransactions implements ProtectionPolicy {
             var receipt=new SaberTransferReceipt(data.getCompound("receipt")).stamp().orElseThrow(()->new IOException("Unsupported storage receipt"));if(!entry.id().equals(receipt.operation())||receipt.revision()==0)throw new IOException("Storage receipt identity mismatch");
             for(String key:List.of("beforePlayer","afterPlayer")) {var image=data.getCompound(key);NativeInventoryImage.validate(image.getList("Inventory",Tag.TAG_COMPOUND));SaberMenuState.fromPlayer(image);}
             var containers=data.getList("containers",Tag.TAG_COMPOUND);if(containers.isEmpty()||containers.size()>2)throw new IOException("Invalid storage endpoint count");var positions=new HashSet<Long>();
-            for(var raw:containers) {var image=(CompoundTag)raw;var pos=BlockPos.of(image.getLong("pos"));if(!image.contains("pos",Tag.TAG_LONG)||Math.abs(pos.getX())>30000000||Math.abs(pos.getZ())>30000000||!image.hasUUID("identity")||!positions.add(image.getLong("pos"))||!Set.of("minecraft:chest","minecraft:trapped_chest","minecraft:barrel").contains(image.getString("type")))throw new IOException("Invalid storage endpoint identity");SaberStorageImages.validate(image.getList("items",Tag.TAG_COMPOUND),27);SaberStorageImages.validate(image.getList("after",Tag.TAG_COMPOUND),27);}
+            for(var raw:containers) {var image=(CompoundTag)raw;var pos=BlockPos.of(image.getLong("pos"));if(!image.contains("pos",Tag.TAG_LONG)||Math.abs(pos.getX())>30000000||Math.abs(pos.getZ())>30000000||!image.hasUUID("identity")||!positions.add(image.getLong("pos"))||image.getUUID("identity").equals(new UUID(0,0)))throw new IOException("Invalid storage endpoint identity");int size=SaberStorageImages.size(image.getString("type"));SaberStorageImages.validate(image.getList("items",Tag.TAG_COMPOUND),size);SaberStorageImages.validate(image.getList("after",Tag.TAG_COMPOUND),size);}
         }
         void retry() {
             if(!healthy||pending.isEmpty())return;long now=server.overworld().getGameTime();if(now<nextRetry)return;nextRetry=now+SaberConfig.TRANSFER_RETRY.get();var entry=pending.values().iterator().next();
             try {internal(()->{try {recover(entry);}catch(IOException failure) {throw new java.io.UncheckedIOException(failure);}return null;});}
             catch(RuntimeException failure) {if(now>=nextWarning) {nextWarning=now+200;LegacyOfTheForce.LOGGER.error("Storage recovery waiting; original operation retained",failure);}}
-            if(pending.containsKey(entry.id())) {pending.remove(entry.id());pending.put(entry.id(),entry);}
+            if(pending.containsKey(entry.id())) {var current=pending.remove(entry.id());pending.put(entry.id(),current);}
         }
         private void recover(StoredOperation cached) throws IOException {
             boolean absent=Files.notExists(directory.resolve(cached.id()+".nbt"));if(absent&&!uncertainPrepare.contains(cached.id()))throw new IOException("Storage journal disappeared unexpectedly");
@@ -175,7 +177,7 @@ public final class SaberStorageTransactions implements ProtectionPolicy {
             var nativePlayer=AtomicNbtFile.read(server.getWorldPath(LevelResource.PLAYER_DATA_DIR).resolve(data.getUUID("actor")+".dat"),4194304);NativeInventoryImage.validate(nativePlayer.getList("Inventory",Tag.TAG_COMPOUND));
             if(nativePlayer.contains("neoforge:attachments")&&!nativePlayer.contains("neoforge:attachments",Tag.TAG_COMPOUND))throw new IOException("Malformed native attachment envelope");var attachments=nativePlayer.getCompound("neoforge:attachments");if(attachments.contains(RECEIPT)&&!attachments.contains(RECEIPT,Tag.TAG_COMPOUND))throw new IOException("Malformed native storage receipt");var raw=attachments.getCompound(RECEIPT);var actual=(!attachments.contains(RECEIPT)?SaberTransferReceipt.empty():new SaberTransferReceipt(raw)).stamp().orElseThrow(()->new IOException("Unsupported native storage receipt"));var expected=new SaberTransferReceipt(data.getCompound("receipt")).stamp().orElseThrow();boolean paid=actual.revision()==expected.revision()&&entry.id().equals(actual.operation());
             if(absent&&paid)throw new IOException("A missing prepare cannot have committed payment");
-            if(!paid&&(actual.revision()>=expected.revision()||entry.phase().equals("HELD")))throw new IOException("Native storage receipt conflicts with journal");
+            if(!paid&&(actual.revision()!=expected.revision()-1||entry.phase().equals("HELD")))throw new IOException("Native storage receipt conflicts with journal");
             var target=data.getCompound(paid?"afterPlayer":"beforePlayer");if(!SaberStorageImages.stock(nativePlayer,List.of()).equals(SaberStorageImages.stock(target,List.of())))throw new IOException("Native player aggregate conflicts with storage intent");
             var level=server.getLevel(ResourceKey.create(Registries.DIMENSION,ResourceLocation.parse(data.getString("dimension"))));if(level==null)throw new IOException("Storage dimension unavailable");var positions=new HashSet<BlockPos>();
             for(var value:data.getList("containers",Tag.TAG_COMPOUND)) {

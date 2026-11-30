@@ -10,6 +10,11 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class BossContent {
+    private static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS=DeferredRegister.create(Registries.SOUND_EVENT,"legacyoftheforce");
+    private static final java.util.Map<BossKind,Supplier<net.minecraft.sounds.SoundEvent>> WARNINGS=new java.util.EnumMap<>(BossKind.class),PHASES=new java.util.EnumMap<>(BossKind.class);
+    static{for(var kind:BossKind.values()){String warning="boss_"+kind.path+"_warning",phase="boss_"+kind.path+"_phase";WARNINGS.put(kind,SOUNDS.register(warning,()->net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("legacyoftheforce",warning))));PHASES.put(kind,SOUNDS.register(phase,()->net.minecraft.sounds.SoundEvent.createVariableRangeEvent(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("legacyoftheforce",phase))));}}
+    public static net.minecraft.sounds.SoundEvent warning(BossKind kind){return WARNINGS.get(kind).get();}
+    public static net.minecraft.sounds.SoundEvent phaseSound(BossKind kind){return PHASES.get(kind).get();}
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks("legacyoftheforce");
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems("legacyoftheforce");
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, "legacyoftheforce");
@@ -54,7 +59,7 @@ public final class BossContent {
     public static EntityType<IlumBossEntity> entity(BossKind kind) { return switch (kind) { case GUARDIAN -> GUARDIAN.get(); case FROST_LORD -> FROST_LORD.get(); case WANDERING_KNIGHT -> KNIGHT.get(); case DESERT_EXILE -> EXILE.get(); case NATURE_KEEPER -> NATURE.get(); case NIGHT_ASSASSIN -> ASSASSIN.get(); case RUINS_PROTECTOR -> PROTECTOR.get(); case FLAME_LORD -> FLAME.get(); case FORCE_HERMIT -> HERMIT.get(); case ILLUSION_MASTER -> ILLUSION_MASTER.get(); case TEMPLE_GUARDIAN -> TEMPLE.get(); case RELIC_LORD -> RELIC_LORD.get(); }; }
     public static final Supplier<EntityType<ArenaIceEntity>> ICE = ENTITIES.register("arena_ice", () -> EntityType.Builder.<ArenaIceEntity>of(ArenaIceEntity::new, MobCategory.MISC).sized(.95f, .95f).clientTrackingRange(10).updateInterval(1).noSummon().build("legacyoftheforce:arena_ice"));
     public static void register(IEventBus bus) {
-        BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); TILES.register(bus); ATTACHMENTS.register(bus);
+        SOUNDS.register(bus); BLOCKS.register(bus); ITEMS.register(bus); ENTITIES.register(bus); TILES.register(bus); ATTACHMENTS.register(bus);
         bus.addListener((net.neoforged.neoforge.event.entity.EntityAttributeCreationEvent event) -> {
             event.put(GUARDIAN.get(), IlumBossEntity.attributes().build()); event.put(FROST_LORD.get(), IlumBossEntity.attributes().build()); event.put(ICE.get(), ArenaIceEntity.attributes().build());
             event.put(TEMPLE.get(), IlumBossEntity.attributes().build()); event.put(RELIC_LORD.get(), IlumBossEntity.attributes().build());

@@ -24,6 +24,7 @@ public final class ClientBootstrap {
         NeoForge.EVENT_BUS.addListener(new DiagnosticCommands()::register);
         var forceKeys = new ForceKeys();
         NeoForge.EVENT_BUS.addListener(new SpeederControls()::tick);
+        NeoForge.EVENT_BUS.addListener(new SpeederAudio()::tick);
         NeoForge.EVENT_BUS.addListener(new SpeederHud()::render);
         modBus.addListener(SpeederColors::register);
         modBus.addListener(SaberFinishColors::register);

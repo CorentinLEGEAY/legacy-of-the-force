@@ -14,3 +14,5 @@
 - Terminal P4-02 : géométrie cuboïde originale produite par `scripts/generate_travel_assets.py`, références aux textures vanilla iron_block/sea_lantern et carte vanilla pour l'item. Aucune image copiée ; aucun asset de film/jeu tiers extrait. Interface de navigation et traductions FR/EN créées dans le projet.
 
 Particules cosmétiques force_arc/speeder_wake : sprites16×16 originaux générés mathématiquement par scripts/generate_visual_options.py (masque effilé/radial), aucun média externe. LOD distant référence la texture white_concrete fournie par Minecraft sans recopier son fichier. Ces ajouts et l’écran d’options restent à valider visuellement en jeu.
+
+Banque gameplay (lot audio) :27Ogg mono22,05kHz originaux synthétisés par generate_gameplay_audio.py (oscillateurs, harmoniques et bruit déterministe ; moteur à cycles entiers pour boucle), sans échantillon externe. Deux sons sabre, moteur et24cues des12boss. NumPy/SoundFile/libsndfile sont uniquement des outils de développement, non inclus dans le JAR. Relecture de format réalisée ; écoute et mixage à valider en jeu.

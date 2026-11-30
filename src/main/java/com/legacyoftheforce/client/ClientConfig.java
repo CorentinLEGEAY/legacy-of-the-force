@@ -7,7 +7,7 @@ public final class ClientConfig {
     public enum Profile { VANILLA, ENHANCED, CINEMATIC }
     public static final ModConfigSpec.EnumValue<Profile> PROFILE;
     public static final ModConfigSpec.BooleanValue HIGH_CONTRAST;
-    public static final ModConfigSpec.DoubleValue EFFECT_DENSITY, GLOW_INTENSITY;
+    public static final ModConfigSpec.DoubleValue EFFECT_DENSITY, GLOW_INTENSITY, ENGINE_VOLUME;
     public static final ModConfigSpec.IntValue DETAIL_DISTANCE;
     public static final ModConfigSpec.BooleanValue SHOW_HUD;
     public static final ModConfigSpec.BooleanValue REDUCED_MOTION;
@@ -17,6 +17,7 @@ public final class ClientConfig {
     public static final ModConfigSpec.DoubleValue SWAMP_FOG_DISTANCE;
     static {
         var builder = new ModConfigSpec.Builder();
+        ENGINE_VOLUME=builder.defineInRange("speederEngineVolume",.6d,0,1);
         PROFILE=builder.defineEnum("graphicsProfile",Profile.ENHANCED);
         HIGH_CONTRAST=builder.define("highContrast",false);
         EFFECT_DENSITY=builder.defineInRange("cosmeticParticleDensity",1d,0,1);

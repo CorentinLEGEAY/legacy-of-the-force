@@ -10,5 +10,249 @@
     "sounds": [
       "legacyoftheforce:saber/extinguish"
     ]
+  },
+  "saber_parry": {
+    "subtitle": "subtitles.legacyoftheforce.saber_parry",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:saber/parry",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "saber_impact": {
+    "subtitle": "subtitles.legacyoftheforce.saber_impact",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:saber/impact",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "speeder_engine": {
+    "subtitle": "subtitles.legacyoftheforce.speeder_engine",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:speeder/engine",
+        "attenuation_distance": 32,
+        "stream": true
+      }
+    ]
+  },
+  "boss_ilum_guardian_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_ilum_guardian_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/ilum_guardian_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_ilum_guardian_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_ilum_guardian_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/ilum_guardian_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_ilum_frost_lord_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_ilum_frost_lord_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/ilum_frost_lord_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_ilum_frost_lord_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_ilum_frost_lord_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/ilum_frost_lord_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_tatooine_wandering_knight_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_tatooine_wandering_knight_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/tatooine_wandering_knight_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_tatooine_wandering_knight_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_tatooine_wandering_knight_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/tatooine_wandering_knight_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_tatooine_desert_exile_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_tatooine_desert_exile_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/tatooine_desert_exile_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_tatooine_desert_exile_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_tatooine_desert_exile_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/tatooine_desert_exile_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_endor_nature_keeper_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_endor_nature_keeper_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/endor_nature_keeper_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_endor_nature_keeper_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_endor_nature_keeper_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/endor_nature_keeper_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_endor_night_assassin_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_endor_night_assassin_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/endor_night_assassin_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_endor_night_assassin_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_endor_night_assassin_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/endor_night_assassin_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_mustafar_ruins_protector_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_mustafar_ruins_protector_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/mustafar_ruins_protector_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_mustafar_ruins_protector_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_mustafar_ruins_protector_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/mustafar_ruins_protector_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_mustafar_flame_lord_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_mustafar_flame_lord_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/mustafar_flame_lord_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_mustafar_flame_lord_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_mustafar_flame_lord_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/mustafar_flame_lord_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_dagobah_force_hermit_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_dagobah_force_hermit_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/dagobah_force_hermit_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_dagobah_force_hermit_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_dagobah_force_hermit_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/dagobah_force_hermit_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_dagobah_illusion_master_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_dagobah_illusion_master_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/dagobah_illusion_master_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_dagobah_illusion_master_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_dagobah_illusion_master_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/dagobah_illusion_master_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_jedha_temple_guardian_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_jedha_temple_guardian_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/jedha_temple_guardian_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_jedha_temple_guardian_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_jedha_temple_guardian_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/jedha_temple_guardian_phase",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_jedha_relic_lord_warning": {
+    "subtitle": "subtitles.legacyoftheforce.boss_jedha_relic_lord_warning",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/jedha_relic_lord_warning",
+        "attenuation_distance": 16
+      }
+    ]
+  },
+  "boss_jedha_relic_lord_phase": {
+    "subtitle": "subtitles.legacyoftheforce.boss_jedha_relic_lord_phase",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:boss/jedha_relic_lord_phase",
+        "attenuation_distance": 16
+      }
+    ]
   }
 }

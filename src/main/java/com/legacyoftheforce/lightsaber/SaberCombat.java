@@ -193,6 +193,11 @@ public final class SaberCombat {
         double bonus=actor.getData(SaberContent.ENDURANCE).consumeHitBonus(event.getEntity().getUUID(),now(actor));
         if(Double.isFinite(event.getAmount())&&event.getAmount()>0)event.setAmount((float)Math.min(SaberConfig.MELEE_DAMAGE_CAP.get(),event.getAmount()*bonus));
     }
+    @SubscribeEvent(priority=EventPriority.HIGHEST) public void resolvedSound(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event){
+        if(event.getEntity().level().isClientSide()||!Float.isFinite(event.getNewDamage())||event.getNewDamage()<0)return;
+        if(event.getEntity() instanceof ServerPlayer defender&&event.getSource().getEntity() instanceof LivingEntity attacker&&defender.hasData(SaberContent.ENDURANCE)&&defender.getData(SaberContent.ENDURANCE).consumeParryAudio(attacker.getUUID(),now(defender)))defender.serverLevel().playSound(null,defender.blockPosition(),SaberContent.PARRY.get(),net.minecraft.sounds.SoundSource.PLAYERS,SaberConfig.SOUND_VOLUME.get().floatValue(),1);
+        if(event.getNewDamage()>0&&event.getSource().getEntity() instanceof ServerPlayer actor&&event.getSource().getDirectEntity()==actor&&event.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)&&profile(actor.getItemInHand(strikeHand(actor,event.getEntity().getUUID()))).isPresent())actor.serverLevel().playSound(null,event.getEntity().blockPosition(),SaberContent.IMPACT.get(),net.minecraft.sounds.SoundSource.PLAYERS,SaberConfig.SOUND_VOLUME.get().floatValue(),1);
+    }
     @SubscribeEvent public void landed(net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post event){
         if(!(event.getSource().getEntity() instanceof ServerPlayer actor)||event.getSource().getDirectEntity()!=actor
                 ||!event.getSource().is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)||!Float.isFinite(event.getNewDamage())||event.getNewDamage()<SaberConfig.COMBO_MIN_DAMAGE.get()||profile(actor.getItemInHand(strikeHand(actor,event.getEntity().getUUID()))).isEmpty())return;
@@ -223,6 +228,7 @@ public final class SaberCombat {
         arrow.setDeltaMovement(look.scale(Math.min(SaberConfig.DEFLECT_SPEED.get(),motion.length()*SaberConfig.DEFLECT_RETENTION.get())));
         arrow.setBaseDamage(Math.min(arrow.getBaseDamage(),SaberConfig.DEFLECT_DAMAGE_CAP.get()));arrow.setCritArrow(false);arrow.hasImpulse=true;arrow.hurtMarked=true;
         metadata.putInt("legacyoftheforce:deflection",1);metadata.putLong("legacyoftheforce:deflectionTick",tick);event.setCanceled(true);
+        actor.serverLevel().playSound(null,actor.blockPosition(),SaberContent.PARRY.get(),net.minecraft.sounds.SoundSource.PLAYERS,SaberConfig.SOUND_VOLUME.get().floatValue(),1.15f);
         feedback(actor,"saber.legacyoftheforce.deflected");
         if(shooter!=null)net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new com.legacyoftheforce.core.api.SaberProjectileDeflected(actor.getUUID(),arrow.getUUID(),shooter.getUUID(),actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).crystal().orElseThrow().state().orElseThrow().id(),actor.level().dimension(),tick));
     }

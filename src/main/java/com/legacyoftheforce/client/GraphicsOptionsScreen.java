@@ -16,6 +16,7 @@ public final class GraphicsOptionsScreen extends Screen {
     @Override protected void init(){
         var choices=new ArrayList<Choice>();
         choices.add(new Choice(()->label("profile",Component.translatable("visual.legacyoftheforce.profile_"+ClientConfig.PROFILE.get().name().toLowerCase(Locale.ROOT))),()->ClientConfig.PROFILE.set(ClientConfig.Profile.values()[(ClientConfig.PROFILE.get().ordinal()+1)%3])));
+        choices.add(new Choice(()->label("engine_volume",Math.round(ClientConfig.ENGINE_VOLUME.get()*100)),()->ClientConfig.ENGINE_VOLUME.set(ClientConfig.ENGINE_VOLUME.get()>=.99?0:Math.min(1,ClientConfig.ENGINE_VOLUME.get()+.25))));
         choices.add(flag("motion",ClientConfig.REDUCED_MOTION));choices.add(flag("contrast",ClientConfig.HIGH_CONTRAST));choices.add(flag("hud",ClientConfig.SHOW_HUD));choices.add(flag("atmosphere",ClientConfig.PLANET_ATMOSPHERE));
         choices.add(new Choice(()->label("density",Math.round(ClientConfig.EFFECT_DENSITY.get()*100)),()->ClientConfig.EFFECT_DENSITY.set(ClientConfig.EFFECT_DENSITY.get()>=.99?0:Math.min(1,ClientConfig.EFFECT_DENSITY.get()+.25))));
         choices.add(new Choice(()->label("halo",Math.round(ClientConfig.GLOW_INTENSITY.get()*100)),()->ClientConfig.GLOW_INTENSITY.set(ClientConfig.GLOW_INTENSITY.get()>=.99?0:Math.min(1,ClientConfig.GLOW_INTENSITY.get()+.25))));

@@ -114,7 +114,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         if (kind.swamp() && phase() > 0) swampCombat.tick(this);
         if (phase() > 0) {
             int nextPhase = getHealth() <= getMaxHealth() * .3 ? 3 : getHealth() <= getMaxHealth() * .7 ? 2 : 1;
-            if (nextPhase > phase()) { entityData.set(PHASE, nextPhase); playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 1, kind == BossKind.GUARDIAN ? 1.2f : .7f); }
+            if (nextPhase > phase()) { entityData.set(PHASE, nextPhase); playSound(BossContent.phaseSound(kind), .9f, 1); }
         }
         if (kind.sacred() && sacredCombat.channeling()) return;
         if (cooldown > 0) {
@@ -145,7 +145,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         if (kind.sacred()) sacredCombat.begin(this);
         entityData.set(ATTACK, chosen.ordinal()); entityData.set(WINDUP, BossConfig.windup(chosen)); getNavigation().stop();
         bar.setName(Component.translatable("entity.legacyoftheforce." + kind.path).append(" — ").append(Component.translatable("boss.legacyoftheforce.attack." + chosen.name().toLowerCase(Locale.ROOT))));
-        playSound(SoundEvents.AMETHYST_BLOCK_CHIME, .8f, chosen == BossAttack.HEAVY || chosen == BossAttack.NOVA ? .5f : 1.1f);
+        playSound(BossContent.warning(kind), .8f, chosen == BossAttack.HEAVY || chosen == BossAttack.NOVA ? .85f : 1.1f);
     }
     private BossAttack choose() {
         int turn = sequence; sequence = (sequence + 1) & Integer.MAX_VALUE;

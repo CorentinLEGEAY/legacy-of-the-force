@@ -1,5 +1,13 @@
 # 03 — Journal d'avancement
 
+## Lot audio — banque originale et moteur codés
+
+-27nouveaux Ogg originaux : parade/impact, moteur périodique et avertissement/phase pour chacun des12boss. Synthèse oscillateurs/bruit déterministe sans samples externes, generate_gameplay_audio.py repris par generate_saber_sounds.py. Sous-titres FR/EN nommant chaque boss, sons existants conservés, registres dans leurs modules. Génération et relecture Ogg mono22,05kHz/plage finie réussies,127549octets au total ; **aucune appréciation auditive/native** déduite.
+- Sons sabre après vraie résolution LivingDamageEvent.Post (parade avant consommation de sa preuve Kyber et sans la consommer), impact seulement dégâts positifs, déviation après paiement/mutation autorisés. Sons boss sur début de windup et transition de phase, pas par tick ; télégraphes visuels/textuels conservés.
+- Moteur client uniquement, charge/HP de moteur/occupation/vitesse projetés, volume/pitch lissés, rayon32blocs et maximum8boucles suivies. Nettoyage monde/logout/arrêt/reload, refus valeurs non finies ; Native SoundManager stop explicite, volume local0–1 et catégorie blocs. Pas de nouvelle donnée gameplay ni de paquet d’autorité. Les types moteur natifs engine_* sont reconnus ; extension de catalogue avec autre nom demandera son propre mapping audio.
+- compileJava1/finale réussies (.tools/lot-audio-compile*.log) ; dernière compilation finale2 après catégorie audio. Pas de tests JUnit/GameTest/client/dédié/écoute lancés. Rejouer coupe/recharge/casse, plusieurs véhicules, volume0/reload/F3T/pause/dimension/reconnexion, deux clients aux réglages opposés, boss12×phases et parades/dégâts réellement annulés. Mesurer budget et recouvrement/latence, écouter boucle sans clic et intelligibilité des cues.
+- Reprise accélérée : nommage a211c9f enregistré ; audio groupé terminé en code. Suite de l’audit des fonctionnalités de CONTENT-02 (support d’examen de cristal, station de charge séparée, mécanisme réellement activé par Force) avant campagne. FORCE-08 qualifie explicitement la projection95 de fonctionnalité future : ne pas l’inventer comme prérequis V1. V1/P7 NON VALIDÉS.
+
 ## Lot plans — nommage et preuve de sauvegarde codés
 
 - Champ de nom du brouillon, confirmation/écho serveur et saisie isolée des raccourcis hotbar. Nom1–40 unités UTF16, Unicode valide, sans contrôle/§/espaces aux extrémités. Blueprint.withName conserve schéma1/2, UUID/auteur/modules/palette/champs inconnus. Le nom confirmé reste un brouillon jusqu’à Enregistrer un plan valide.

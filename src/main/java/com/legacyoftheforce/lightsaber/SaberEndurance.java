@@ -13,7 +13,7 @@ public final class SaberEndurance implements INBTSerializable<CompoundTag> {
     private boolean supported = true;
     private CompoundTag unknown;
     private java.util.UUID parryTarget, parryCrystal;
-    private long parryTick = -1;
+    private long parryTick = -1,parryAudioTick=-1;
     private SaberStyle style=SaberStyle.BALANCED;
     private long nextStyle,nextDodge;
     private CompoundTag retained=new CompoundTag();
@@ -37,6 +37,7 @@ public final class SaberEndurance implements INBTSerializable<CompoundTag> {
     boolean landedHit(java.util.UUID target,java.util.UUID saber,long tick){if(tick!=hitTick||!target.equals(hitTarget)||!saber.equals(hitSaber))return false;comboTarget=target;comboSaber=saber;comboStep=(hitStep+1)%SaberConfig.COMBO_HITS.get();comboUntil=add(tick,SaberConfig.COMBO_WINDOW.get());hitTarget=null;hitSaber=null;hitTick=-1;return true;}
     void clearCombat(){endGuard();clearCounterRequest();acceptedCounterTick=-1;counterTarget=null;counterSaber=null;counterUntil=-1;comboTarget=null;comboSaber=null;comboStep=0;comboUntil=-1;hitTarget=null;hitSaber=null;hitTick=-1;}
     void noteParry(java.util.UUID target, java.util.UUID crystal, long tick) { parryTarget = target; parryCrystal = crystal; parryTick = tick; }
+    boolean consumeParryAudio(java.util.UUID target,long tick){if(tick!=parryTick||!target.equals(parryTarget)||parryAudioTick==tick)return false;parryAudioTick=tick;return true;}
     java.util.UUID consumeParryProof(java.util.UUID target, long tick) {
         var proof = tick == parryTick && target.equals(parryTarget) ? parryCrystal : null;
         parryTarget = null; parryCrystal = null; parryTick = -1; return proof;

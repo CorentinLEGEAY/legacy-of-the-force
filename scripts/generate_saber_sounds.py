@@ -24,3 +24,6 @@ for name, duration, start, end in [("ignite", 0.42, 150, 620), ("extinguish", 0.
     assert rate == sample_rate and decoded.ndim == 1 and decoded.size == t.size
     assert np.isfinite(decoded).all() and np.max(np.abs(decoded)) <= 1 and path.stat().st_size > 100
     print(f"{name}: {decoded.size} mono samples, {rate} Hz, verified OGG/Vorbis")
+
+import runpy
+runpy.run_path(str(Path(__file__).with_name("generate_gameplay_audio.py")))

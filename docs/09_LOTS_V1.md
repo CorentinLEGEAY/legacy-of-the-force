@@ -21,12 +21,7 @@ Les processus lancés avant cette consigne sont menés à leur terme et leurs pr
 
 ## État courant
 
-Développement groupé commencé ; aucune phase supplémentaire validée, campagnes globales à venir.
-
-- Atelier : actions serveur de modification avec restitution, démontage avec même cristal, entretien/condition, plans réutilisables, statistiques projetées et aperçu tournant codés. Recette/FR/EN et réduction des animations intégrées. Catalogue25 pièces, cinq types et rendu composite désormais codés ; plans avancés à distribuer dans le contenu naturel et finition/validation à mener.
-- Compétences/Force :17 définitions de pouvoirs, arbre à trois branches, apprentissages versionnés et sauvegardés avec les points, suspension selon alignement sans oubli ; commandes et touchesI/K/O. Contrôleurs serveur de mobilité, perception, protection/soin/soutien, contrôles et canalisations drain/éclairs codés. Les groupes/rotation/projection de vrais blocs sont désormais codés dans un journal distinct ; maîtrise individuelle des17 pouvoirs apprise et projetée, défis serveur/plafonds persistants codés. Restent primitives historiques, affinage des contrôles et sécurité en charge.
-- Compilations d'intégration Java ponctuelles réussies ; aucune campagne exécutée pour ces nouveaux lots. Ne pas les présenter comme fonctionnels et vérifiés sur cette base.
-- Speeders : onze pièces, effets serveur, grandes grilles, classes calculées, invitations et sièges passagers, HUD/recettes et première refonte mécanique des dix modèles codés. Stockage embarqué transactionnel, masse réelle, menu sans curseur et reçu de finalisation de maintenance codés ; la finition et les campagnes restent ouvertes. Trois styles, contre/combo/esquive et déviation de flèches codés. Types et catalogue de sabres intégrés ; six familles de kyber, rituels et affinités intégrés ; dual wield/formes avancées, Tatooine, Endor, Mustafar et Dagobah avec leurs combats et contenus locaux sont désormais codés ; Jedha et deux boss, compléments communs, suite du design et finition restent à implémenter. L'état précis et les limites sont consignés dans03.
+Les lots Force/sabres/speeders/sixplanètes-douzeboss/PNJ/quêtes et finitions récentes sont codés, non globalement validés.17pièces speeder et25pièces sabre, noms des plans, vues orbitale/adaptative et banque audio ajoutés. Les rapports historiques restent intacts ; compilation seule pour les nouveaux lots. L’audit10 conserve les écarts et03 l’état réel. Campagnes détaillées ci-dessous restent NON EXÉCUTÉES sauf rapport explicitement lié à un binaire identifié.
 
 ## Matrice assemblages à inclure dans la campagne
 
@@ -326,3 +321,7 @@ Ancien guide déjà marqué : ne pas effacer son historique sans preuve ; l’UU
 ## Campagne nommage (NON EXÉCUTÉE)
 
 Exécuter BlueprintNamingTest/NativeOwnedItemsTest, puis deux clients non-OP : Unicode40/41, surrogates/contrôles/§, anciennonce/mauvaismenu/replay/séquence/cooldown, état protégé/occupé/décédé/inventaire engagé. Taper nombres/Entrée/Esc/Tab, resize et aperçu sans swap de hotbar. Nom modifie seulement brouillon ; Save exige plan valide et source exacte (même UUID mais données différentes refusé). Roundtrip schémas1/2/champs opaques/auteur d’un plan partagé. IO Windows/kill au save et logout, nouvelle JVM et relecture indépendante : ancien ou nouveau plan complet, autres items Inventory/Ender/menu inchangés, pas de SAVED prématuré ni rollback d’inventaire. Client2 refusé/core3 accepté, payload nom1 borné, aucune création de matériau ou véhicule.
+
+## Campagne audio (NON EXÉCUTÉE)
+
+Vérifier JSON/registries et27Ogg en resource reload puis écouter : boucle moteur sans clic/volume/pitch bornés, arrêt énergie0/moteursHP0/descente/épave/unload/dimension/logout/F3T/pause, maximum8boucles à32blocs et clients aux volumes opposés. Charger nouvel état sans ancien son fantôme. Dégâts réels/parade résolue/déviation payée audibles une fois, attaques annulées/vides sans impact ; preuve Kyber inchangée.12boss ont warning et phase propres, sous-titres FR/EN/attaque et barres lisibles en sons coupés. Source Ogg synthétique ne constitue pas un test de qualité sonore ; mesurer charge/latence et écouter mixage en conditions réelles.

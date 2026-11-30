@@ -17,6 +17,8 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class SpeederContent {
+    private static final DeferredRegister<net.minecraft.sounds.SoundEvent> SOUNDS=DeferredRegister.create(Registries.SOUND_EVENT,LegacyOfTheForce.MOD_ID);
+    public static final Supplier<net.minecraft.sounds.SoundEvent> ENGINE_SOUND=SOUNDS.register("speeder_engine",()->net.minecraft.sounds.SoundEvent.createVariableRangeEvent(id("speeder_engine")));
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, LegacyOfTheForce.MOD_ID);
@@ -52,7 +54,7 @@ public final class SpeederContent {
                 new SpeederBlueprint.PlacedModule(id("battery_small"), new SpeederBlueprint.Cell(3, 1, 1), 0),
                 new SpeederBlueprint.PlacedModule(id("seat_pilot"), new SpeederBlueprint.Cell(2, 2, 1), 0));
     }
-    public static void register(IEventBus bus) { ITEMS.register(bus); BLOCKS.register(bus); COMPONENTS.register(bus); MENUS.register(bus); ENTITIES.register(bus); ATTACHMENTS.register(bus); }
+    public static void register(IEventBus bus) { SOUNDS.register(bus); ITEMS.register(bus); BLOCKS.register(bus); COMPONENTS.register(bus); MENUS.register(bus); ENTITIES.register(bus); ATTACHMENTS.register(bus); }
     public static void creative(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) event.accept(ENERGY_CELL.get());
         if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) event.accept(REPAIR_KIT.get());

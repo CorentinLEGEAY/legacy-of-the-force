@@ -29,6 +29,11 @@ public final class BossAltarEntity extends BlockEntity implements WorldlyContain
     public void publish(UUID event, boolean reward) {
         if (!supported() || !isEmpty() || pendingClaim!=null || event == null) throw new IllegalStateException("Altar cannot replace existing inventory");
         var planned = NonNullList.withSize(9, ItemStack.EMPTY);
+        if (!reward) {
+            // Commit the victory stamp without leaving inaccessible loot that blocks the next encounter.
+            items = planned; lootVictory = event; setChanged();
+            return;
+        }
         if (reward) {
             planned.set(0, new ItemStack(BossContent.RELIC.get()));
             var cells = net.minecraft.core.registries.BuiltInRegistries.ITEM.get(net.minecraft.resources.ResourceLocation.parse("legacyoftheforce:speeder_energy_cell"));

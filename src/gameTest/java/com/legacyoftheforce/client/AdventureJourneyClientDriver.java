@@ -22,6 +22,9 @@ import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 @EventBusSubscriber(modid="legacyoftheforce",value=Dist.CLIENT)
 public final class AdventureJourneyClientDriver {
     public static BlockPos entrance() {return entrance;}
+    private static final net.minecraft.nbt.CompoundTag peerBlade=new net.minecraft.nbt.CompoundTag();
+    public static net.minecraft.nbt.CompoundTag peerBlade(){return peerBlade.copy();}
+
     private static BlockPos source,entrance,workshop;private static boolean installed,ritualReady,ritualSaved;private static String stage="SITE";private static NativeWalkingDriver walking;private static int mining;private static long ready,miningAt;private static Vec3 pickupStart;
     @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event) {
         if(!Boolean.getBoolean("lotf.validation.adventureJourney"))return;String message=event.getMessage().getString();
@@ -42,7 +45,17 @@ public final class AdventureJourneyClientDriver {
             if(!walking.step(mc,tick))return false;mc.getConnection().sendCommand("lotf_adventure_journey cavern");
             capture(mc,"adventure-cavern.png");stage(role==0?"MINE":"ASSIST",tick,12);return false;
         }
-        if(stage.equals("ASSIST")) {NativeWalkingDriver.stop(mc);return installed;}
+        if(stage.equals("ASSIST")) {
+            NativeWalkingDriver.stop(mc);
+            for(var peer:mc.level.players())if(peer!=mc.player&&peer.getGameProfile().getName().equals("AdventureOne")) {
+                var blade=peer.getMainHandItem().get(SaberContent.ASSEMBLY.get());
+                if(blade!=null&&blade.active()&&blade.crystal().isPresent()&&peerBlade.isEmpty()) {
+                    peerBlade.putUUID("owner",peer.getUUID());peerBlade.put("saber",blade.tag());
+                    LegacyOfTheForce.LOGGER.info("ADVENTURE_JOURNEY_PEER_BLADE_OBSERVED owner={}",peer.getUUID());
+                }
+            }
+            return installed&&!peerBlade.isEmpty();
+        }
         if(stage.equals("MINE")) {
             equip(mc,Items.IRON_PICKAXE);var target=switch(mining) {case 0->source.north().above();case 1->source.north();default->source;};
             if(breakBlock(mc,target,tick)) {miningAt=0;mining++;if(mining==3)stage("PICKUP",tick,12);}return false;

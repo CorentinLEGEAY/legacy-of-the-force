@@ -4,6 +4,8 @@ from collections import Counter
 import importlib.util
 import json
 import math
+import hashlib
+import uuid
 from pathlib import Path
 from read_nbt import load
 
@@ -26,6 +28,26 @@ def verify(repo, run, preparation):
     assert {'SLASH', 'SHARDS', 'NOVA'} <= set(duel['attacks'])
     boss = duel['deadBoss']
     encounter = prep.ilum.uid(boss['UUID'])
+    loot_claim = load(world / f'data/legacyoftheforce/bosses/loot/{owners[0]}.nbt')
+    assert loot_claim['phase'] == 'DONE' and loot_claim['schemaVersion'] == 1
+    assert prep.ilum.uid(loot_claim['victory']) == encounter and prep.ilum.uid(loot_claim['owner']) == owners[0]
+    expected_loot = Counter({MOD + 'ilum_boss_relic': 1, MOD + 'speeder_energy_cell': 4,
+                             MOD + 'ilum_frost_alloy': 3, MOD + 'tatooine_coordinates': 1, MOD + 'holocron_precision': 1})
+    victory_bits = uuid.UUID(encounter).int
+    signed_hash = ((victory_bits >> 96) ^ (victory_bits >> 64) ^ (victory_bits >> 32) ^ victory_bits) & 0xffffffff
+    if signed_hash >= 2**31: signed_hash -= 2**32
+    if signed_hash % 100 < 25:
+        expected_loot[MOD + 'ilum_crystal'] = 1
+        expedition = next(stack for stack in loot_claim['loot'] if stack['id'] == MOD + 'ilum_crystal')['components'][MOD + 'kyber']
+        expected_id = str(uuid.UUID(bytes=hashlib.md5(('expedition-crystal/legacyoftheforce:ilum/' + encounter).encode()).digest(), version=3))
+        assert prep.ilum.uid(expedition['crystalId']) == expected_id
+        assert expedition['schemaVersion'] == 1 and expedition['originPlanet'] == MOD + 'ilum' and expedition['baseKind'] == 'blue'
+        assert expedition['bondLevel'] == expedition['bondProgress'] == 0 and expedition['state'] == 'natural'
+        assert .55 <= expedition['purity'] <= .90 and .60 <= expedition['stability'] <= .95
+        assert expedition['crystalId'] != crystal['drop']['stack']['components'][MOD + 'kyber']['crystalId']
+    assert prep.counts(loot_claim['loot']) == expected_loot, 'The victory must transfer exactly its configured Ilum loot'
+    assert prep.counts(loot_claim['after']['Inventory']) == prep.counts(loot_claim['before']['Inventory']) + expected_loot
+
     assert boss['Health'] == 0 and boss['lotfBoss']['phase'] == 3
     assert duel['lastLivingBoss']['Health'] > 0
     assert next(a for a in boss['attributes'] if a['id'] == 'minecraft:generic.max_health')['base'] == 297
@@ -55,7 +77,7 @@ def verify(repo, run, preparation):
         assert all(f['before'] - f['after'] == 1 for f in foods)
         if foods: prep.spend(ledger, 'minecraft:cooked_beef', len(foods))
         if index == 0:
-            ledger.update({MOD + 'ilum_boss_relic': 1, MOD + 'speeder_energy_cell': 4})
+            ledger.update(expected_loot)
         assert prep.counts(earned['Inventory']) == prep.counts(stages['duel_stage']['Inventory']) == ledger
         assert journey.travel.components(earned['Inventory']) == journey.travel.components(stages['duel_stage']['Inventory'])
         for native in [earned, actor['portable'], actor['returned'], paint['players'][index]]:
@@ -102,7 +124,8 @@ def verify(repo, run, preparation):
         assert next(v['vehicleState'] for v in paint['vehicles'] if v['UUID'] == vehicle['UUID']) == state
         original = next(v for v in source['vehicles'] if v['UUID'] == vehicle['UUID'])['vehicleState']
         assert state['blueprint']['primary'] == 0xB02E26
-        expected = dict(original, blueprint=dict(original['blueprint'], primary=0xB02E26))
+        receipt = actual['neoforge:attachments'][MOD + 'speeder_recharge_receipt']
+        expected = dict(original, blueprint=dict(original['blueprint'], primary=0xB02E26), lastMaintenance=receipt)
         assert state == expected, 'Paid painting may only change the selected color of the same parked instance'
         receipt = actual['neoforge:attachments'][MOD + 'speeder_recharge_receipt']
         assert receipt['revision'] == 1

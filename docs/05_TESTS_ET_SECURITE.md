@@ -34,6 +34,7 @@ Tester le gameplay **sur un serveur dédié**, même si le développement se dé
 - Une structure ne se génère pas dans une zone déjà construite par le joueur.
 - Boss non dupliqué par rechargement de chunk ; récompense une fois par victoire éligible.
 - Victoire partagée : seules les personnes ayant participé selon les règles obtiennent récompenses.
+- Victoire sans participant éligible : aucun objet, y compris holocron/matériaux sacrés, ne doit rester publié ; stamp conservé et autel vide réutilisable. Régression native des12autels et relecture régions dans validation/V1_CAMPAIGN_03_PARTY_JOURNEY.md.
 - Déconnexion pendant un combat, boss despawn, arène interrompue → récupération cohérente.
 - Deux sockets clientes réelles : deux duels d'Ilum, trois phases/décor/signature observés par chaque JVM, contribution récente de chacun, parades/impulsions payées et collecte par clics vanilla ; recouper inventaires des clients, fichiers joueurs, reçus et régions. Fixture d'équipement/niveau explicite, pas de soin/dégât/téléportation pendant combat. Preuves : validation/P4-03_NETWORK.md.
 - Mob résistant au sol avec gravité verticale négative : poussée autorisée et payée, mouvement horizontal réel, collision vanilla avec le sol intact ; permissions du volume complet conservées. Boss près d'une limite : aucun déplacement natif du corps hors arène ni reset malgré un participant présent. Autel avec entités cachées/non prêtes : aucune intention ni spawn ; publication possible dès readiness, sans suspendre le service.

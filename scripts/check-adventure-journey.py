@@ -84,6 +84,13 @@ def verify(repo, run, preparation, prefix_of_full_run=False):
         cp = load(profile / 'validation/adventure-journey-client.nbt')
         assert cp['scope'] == proof['scope'] and cp['schemaVersion'] == 1 and cp['pid'] == client['pid']
         assert prep.ilum.uid(cp['owner']) == owner
+        if index == 1 and 'peerBlade' in cp:
+            remote = cp['peerBlade']
+            assert prep.ilum.uid(remote['owner']) == owners[0]
+            leader_hilt = stacks(source['players'][0])[MOD + 'lightsaber']['components'][MOD + 'saber_assembly']
+            assert remote['saber']['saberId'] == leader_hilt['saberId'] and remote['saber']['parts'] == leader_hilt['parts']
+            assert remote['saber']['active'] and remote['saber']['crystal'] == awakened
+
         pids.append(cp['pid'])
         labels = ['resumed', 'packed', 'decoded', 'arrival', 'crystal_stage']
         if prefix_of_full_run: labels += ['duel_stage']

@@ -1,6 +1,6 @@
 # Legacy of the Force
 
-Mod unique Minecraft Java1.21.1 / NeoForge21.1.265 / Java21. **Version de développement ; V1.0 non validée.** Le code actuel comprend progression Force1–100, pouvoirs et vrais blocs mobiles, sabres modulaires/kyber, speeders, six planètes et douze boss. Les ajouts récents compilent ; la campagne globale solo/dédié/deux clients/crash reste à exécuter. Les preuves historiques concernent leurs anciens binaires.
+Mod unique Minecraft Java1.21.1 / NeoForge21.1.265 / Java21. **Version de développement ; V1.0 non validée.** Le code actuel comprend progression Force1–100, pouvoirs et vrais blocs mobiles, sabres modulaires/kyber, speeders, six planètes et douze boss. Les premières campagnes ont vérifié144GameTests standards,138tests unitaires, le JAR installé après redémarrage et une boucle guidée à deux clients vers Ilum avec boss/retour/personnalisation. Les douze combats dédiés, le solo, les pannes et la finition globale restent à vérifier ; les preuves sont rattachées à leurs binaires.
 
 - Force : arbre de17pouvoirs et pratiques historiques, groupes/rotation/projection, touches reconfigurables et maîtrise. Voir le journal pour les conditions serveur.
 - Sabres :25pièces/cinq types, double maniement/formes, six familles de cristaux, éveil/rituels, finitions/gravures et aperçu orbital. Atelier valide ressources et identités.
@@ -8,7 +8,7 @@ Mod unique Minecraft Java1.21.1 / NeoForge21.1.265 / Java21. **Version de dével
 - Exploration : Ilum, Tatooine, Endor, Mustafar, Dagobah et Jedha, chacune avec ressources/structures/cristal et deux boss codés. Journal d’expéditions et sept rôles de PNJ, dialogues/aide/réputation distincte de l’alignement.
 - Finition : profils graphiques, accessibilité, aperçus des ateliers, LOD speeder, sprites et audio originaux. Leur qualité visuelle/auditive et leur performance attendent observation en jeu.
 
-Statut précis : [journal](docs/03_ETAT_DU_PROJET.md), [audit des écarts](docs/10_AUDIT_COMPLETUDE_V1.md), [campagnes prévues](docs/09_LOTS_V1.md). Aucun JAR de développement ne constitue une release1.0 vérifiée.
+Statut précis : [journal](docs/03_ETAT_DU_PROJET.md), [audit des écarts](docs/10_AUDIT_COMPLETUDE_V1.md), [campagnes prévues](docs/09_LOTS_V1.md), [preuves d’intégration](docs/validation/V1_CAMPAIGN_02.md), [parcours et correction d’éligibilité](docs/validation/V1_CAMPAIGN_03_PARTY_JOURNEY.md). Aucun JAR de développement ne constitue une release1.0 vérifiée.
 
 ## Objectif
 Construire **un mod Minecraft Java unique**, organisé en modules internes, mêlant survie Minecraft, RPG Star Wars, combats, Force physique, sabres laser personnalisés et évolutifs, speeders construits sur mesure et exploration de six planètes. Direction artistique : **monde Minecraft + équipements et effets cinématographiques**.

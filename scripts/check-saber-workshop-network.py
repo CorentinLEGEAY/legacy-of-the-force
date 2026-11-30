@@ -24,7 +24,9 @@ def hilts(inventory):
             continue
         assert stack['count'] == 1
         assembly = stack['components'][MOD + 'saber_assembly']
-        assert assembly['schemaVersion'] == 1 and assembly['type'] == 'single' and 'crystal' not in assembly
+        assert assembly['schemaVersion'] == 2 and assembly['type'] == 'single' and 'crystal' not in assembly
+        assert 'appearance' not in assembly and 'secondaryEmitter' not in assembly
+        assert not assembly.get('active', False) and assembly.get('condition', 100) == 100
         key = uid(assembly['saberId'])
         assert key not in result
         result[key] = assembly
@@ -85,6 +87,7 @@ def verify(repo, run, source):
         native_parts = next(actor for actor in frames['parts_' + name]['players'] if uid(actor['UUID']) == owner)
         assert prep.counts(native_parts['Inventory']) == ledger
         assert local_frames['selected']['emitter'] == role and all(value == 1 for value in local_frames['selected']['owned'].values())
+        assert local_frames['selected']['emitterPart'] == part_names[0]
         for part in part_names:
             prep.spend(ledger, MOD + part)
         ledger[MOD + 'lightsaber'] += 1
@@ -111,6 +114,7 @@ def verify(repo, run, source):
             panel(folder, phase)
         log = (folder / 'logs/latest.log').read_text(encoding='utf-8')
         assert 'ADVENTURE_SABERWORKSHOP_CLIENT_PASS' in log and 'ADVENTURE_SABERWORKSHOP_CLIENT_FAILED' not in log
+        assert 'Development window display=3 monitor=' in log, 'Native workshop client must confirm display3'
     dead = next(actor for actor in frames['dead']['players'] if uid(actor['UUID']) == owners[0])
     alive = next(actor for actor in frames['respawned']['players'] if uid(actor['UUID']) == owners[0])
     assert dead['Health'] == 0 and alive['Health'] > 0 and dead['Inventory'] == alive['Inventory']
@@ -151,6 +155,7 @@ def verify_recovery(repo, run, source, preparation):
         for phase in ('reloaded', 'reloaded-refused'):
             panel(folder, phase)
         assert 'ADVENTURE_SABERRECOVER_CLIENT_PASS' in (folder / 'logs/latest.log').read_text(encoding='utf-8')
+        assert 'Development window display=3 monitor=' in (folder / 'logs/latest.log').read_text(encoding='utf-8')
     log = (world.parent / 'logs/latest.log').read_text(encoding='utf-8')
     assert 'ADVENTURE_SABERRECOVER_SERVER_PASS' in log and 'SERVER_FAILED' not in log and 'All dimensions are saved' in log
     previous.update(recovery=run, nativeProcesses=sorted(pids), nativeReloadCertified=True)

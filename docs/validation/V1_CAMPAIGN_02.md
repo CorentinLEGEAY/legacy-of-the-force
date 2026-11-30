@@ -65,3 +65,13 @@ Oracle historique attendait schema1 des sabres. Ma première adaptation à3 a é
 Captures natives atelier et garage examinées,854×480 : panneaux, inventaire et boutons visibles ; grandes info-bulles masquent une partie des objets. Ce n’est pas une validation des contrôles d’aperçu orbital/finissions ni des petites résolutions. Les screenshots restent dans `run-adventure-client-{one,two}-v1ap1/screenshots`, preuves monde `run-adventure-v1ap1/world/validation`, résultats/logs `.tools/adventure-preparation-v1ap1-*`.
 
 Prochaine campagne : atelier sabre réseau et cycle de vie à partir d’une copie arrêtée de cette préparation neuve, puis reprise après redémarrage. Conserver v1ap1 intact.
+
+## Atelier réseau et cycle de vie — v1sw2
+
+Première copie v1sw1 : échec du pilote client sur l’ancien bouton traduit Émetteur, désormais remplacé par six vrais sélecteurs dont les noms sont dessinés par renderLabels. NoSuchElement avant l’action, serveur+clients arrêtés normalement ; ce run n’est pas validé et reste conservé. Le pilote choisit maintenant les six widgets natifs actifs/visibles de pièces et presse celui de l’émetteur ; vérifie le vrai partName reçu du serveur, enregistré dans les frames, puis composants de l’assemblage. Il n’utilise plus l’index du vieux bouton1 comme représentation de toutes les variantes. Aucune mutation gameplay contournant le vrai widget ajoutée.
+
+`scripts/test-adventure-preparation.ps1 -Run v1sw2 -Mode SaberWorkshop -PreparationRun v1ap1` et `check-saber-workshop-network.py v1sw2 --source v1ap1` : sorties0. Trois PID19092/22336/23020 distincts, deux sockets non-OP, deux ateliers rendus et écran3 confirmé,14recettes natives et deux nouveaux assemblages payés (standard/griffe), quatre UUID distincts au total avec les deux originaux inchangés. Doubles requêtes refusées par cooldown, manques refusés sans consommation ; inventaires/recettes/frames/profils/régions relus.
+
+Un acteur subit réellement les dégâts fatals natifs, client affiche DeathScreen et presse le bouton de réapparition, serveur prouve joueur de remplacement vivant ; keepInventory=true de la fixture préserve les quatre identités et composants, aucune copie de sabre au sol. Déconnexion réelle ensuite avec pair connecté, fichier offline cohérent et RPG inchangé. Pas de crash de JVM dans ce run. Oracle actualisé explicitement au schema2/finition d’origine implicite, et contrôle du partName réel ; aucune acceptation générale de versions inconnues.
+
+Captures et preuves `run-adventure-*-v1sw2`, logs/résultat `.tools/adventure-saberworkshop-v1sw2-*`. Prochaine vérification : réouvrir après une nouvelle JVM depuis copie arrêtée de v1sw2, refuser de fabriquer sans nouvelles pièces et confirmer conservation native.

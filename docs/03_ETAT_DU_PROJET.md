@@ -1,5 +1,19 @@
 # 03 — Journal d'avancement
 
+## Campagne atelier réseau — v1sw2 et oracle réussis
+
+v1sw2 sur copie v1ap1 : launcher+oracle check-saber-workshop-network.py sortie0. Deux sockets non-OP/3PID19092,22336,23020 ; écran3,14recettes, deux nouveaux assemblages standard/griffe payés, quatre UUID distincts incluant originaux inchangés ; replay cooldown et manque sans consommation. Mort par vrais dégâts natifs, DeathScreen+vrai respawn, puis logout alors que pair reste connecté ; inventaires/composants/RPG/fichiers offline/régions concordants, aucun sabre au sol avec keepInventory=true. Pas de kill de JVM. Session17603 terminée ; v1sw1 échoué conservé et source v1ap1 intacte. Limites et commandes V1_CAMPAIGN_02.md.
+
+Prochaine tâche : test-adventure-preparation.ps1 -Run v1sr1 -Mode SaberRecover -PreparationRun v1sw2, puis oracle --recovery, pour vraie reprise dans nouvelle JVM/copies arrêtées. La revue a aussi confirmé un écart P7 : les six sélecteurs de pièce ont un texte visuel dessiné séparément mais un message de Button vide ; compléter leur narration accessible dans le lot de corrections graphiques et contrôler au clavier, sans déclarer P7 validée. P2–P7 et V1 NON VALIDÉS.
+
+## Campagne atelier réseau — échec v1sw1 et mini-plan pilote
+
+Session21634 terminée en erreur : le client2 cherche ancien bouton traduit « Émetteur », supprimé au profit des six vrais sélecteurs de pièces à libellés dessinés dans renderLabels. NoSuchElement dans button(), arrêt normal serveur+clients (aucun forçage), preuves de succès absentes ; v1sw1 conservé et NON VALIDÉ. Adapter SaberWorkshopNetworkClientDriver.button : identifier exactement les six boutons natifs actifs/visibles de pièces, cliquer le premier pour EMITTER ; vérifier menu.partName(EMITTER) reçu du serveur et composants de l’assemblage, plutôt que emitterIndex historique du bouton1. Ajouter partName à la frame pour oracle explicite. Aucun envoi direct remplaçant le vrai widget ni mutation runtime. Nouvelle copie v1sw2 depuis v1ap1 après compilation ; même conservation/mort/respawn/logout et régions.
+
+## Campagne atelier réseau — mini-plan du vérificateur
+
+v1sw1 lancé en session21634 depuis copie arrêtée de v1ap1, client écran3. Auditer check-saber-workshop-network.py : les poignées de base et griffe nouvellement fabriquées utilisent create(type) schema2 et finitions originales implicites ; attendre2 exactement, absence appearance/secondaryEmitter/cristal et inactif/non usé. Ajouter confirmation display3 des deux consoles ; garder intégralement conservation des recettes, UUID, replay/MISSING, mort native/respawn/logout et régions. Ne pas annoncer réussite avant oracle complet. Pas de modification runtime à partir d’une attente historique1.
+
 ## Campagne aventure — préfixe v1ap1 validé dans sa portée
 
 test-adventure-preparation.ps1 -Run v1ap1 -Mode Prep et oracle2 check-adventure-preparation.py sortie0. Deux sockets/3JVM PID18588/20988/23172, écran3 confirmé, sorties0,64crafts natifs, inventaires/armures/matériaux réconciliés,2poignées sans cristal et2véhicules uniques payés/sauvegardés, plans et journaux cohérents. Fixture matérielle initiale vanilla explicite, aucun grant RPG/cristal/véhicule. Ce test prouve preparation_only, pas P4-05 complet. Oracle1 fausse hypothèse3 conservée ci-dessous, corrigée à2 implicite d’après withAppearance no-op et les fichiers.

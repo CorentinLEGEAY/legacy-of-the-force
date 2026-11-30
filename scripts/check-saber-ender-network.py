@@ -62,6 +62,8 @@ def verify(repo, run, source, recovery):
             assert actor['Dimension'] == 'minecraft:overworld' and actor['Health'] > 0
             assert actor['neoforge:attachments'][MOD + 'player_progress'] == original['neoforge:attachments'][MOD + 'player_progress']
         assert before.get('neoforge:attachments', {}).get(MOD + 'saber_storage_receipt') == after.get('neoforge:attachments', {}).get(MOD + 'saber_storage_receipt'), 'Ender must not manufacture an external-container receipt'
+        death_key = MOD + 'rare_death_receipt'
+        assert before['neoforge:attachments'].get(death_key) == after['neoforge:attachments'].get(death_key) == saved['neoforge:attachments'].get(death_key) == original['neoforge:attachments'].get(death_key)
         frames = [frame for frame in proof['frames'] if prep.ilum.uid(frame['owner']) == owner]
         assert [frame['phase'] for frame in frames] == expected_phases
         for frame in frames:

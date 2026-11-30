@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Campagne réseau — six cas natifs réussis
+
+v1cp1 : test-core-protocol.ps1 et oracle check-core-protocol.py sortie0. Sept PID distincts (serveur+6JVMclientes), sorties0 non forcées ; Admin/Guest simultanés, révocation de permission, replay/rate/Long.MAX, reconnexion séquence0, mauvaise direction ignorée, VarLong malformé déconnecté et version999 refusée avant PLAY. Profils inventaire/RPG/gameMode natifs inchangés ; les six journaux confirment écran3. Capture Admin examinée : HUD et protocole3 visibles, pas de test du design item. Journal/proofs/limites dans V1_CAMPAIGN_02.md. Session57457 terminée, aucun serveur/client de ce run encore à attendre. Classes de développement+harnais, ce résultat n’est pas une certification JAR/client ni gameplay complet.
+
+Prochaine tâche : nouveau parcours Prep v1ap1 avec scripts/test-adventure-preparation.ps1, puis oracle indépendant et ateliers/trajectoire sur copies arrêtées de cette préparation. Tous clients héritent préférence écran3. P2–P7 et V1 NON VALIDÉS.
+
+## Campagne réseau — lancement (historique)
+
+scripts/test-core-protocol.ps1 -Run v1cp1 lancé sur répertoires neufs. Harnais corrigé : attente ModNetwork.PROTOCOL_VERSION(3) avant faute999, plus ancienne version1 codée en dur. scripts/check-core-protocol.py exigera aussi la confirmation GLFW display=3 dans chacune des6consoles, conformément à la consigne écran3. Admin/Guest/reconnexion ont atteint leurs étapes attendues ; attendre toute la session57457 puis l’oracle indépendant avant d’annoncer un résultat. NativeStorageGameTests et corrections précédentes déjà poussés dans2f074f6. Mise à jour du tableau courant docs/10_AUDIT_COMPLETUDE_V1.md pour distinguer code de preuves, historique conservé. Ne pas interrompre un client sur simple délai d’observation.
+
 ## Campagne — stockages natifs143/143 verts
 
 Six nouveaux GameTests réussis : vrais menus shulker/dispenser/dropper/hopper retrait+dépôt, deux reçus, même sabre/UUID/composants et stock commun relus dans régions/profils, replay immédiat refusé ; Ender aller-retour du même sabre entre coffre actif/curseur avec relecture du même fichier joueur, refus de doublon/menu étranger/bloc absent. Total143/143 requis, sortie0, log .tools/campaign-v1-gametest6.log, répertoire5 conservé. Pas de preuve d’automatisation hopper, kill JVM ni deux sockets dans ces tests.

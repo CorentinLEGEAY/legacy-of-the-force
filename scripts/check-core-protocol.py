@@ -58,6 +58,7 @@ def verify(repo, run):
         assert proof['versionInjected'] == (case == 'Mismatch')
         log = (profile / 'logs/latest.log').read_text(encoding='utf-8')
         assert 'CORE_PROTOCOL_CLIENT_PASS' in log and 'CORE_PROTOCOL_CLIENT_FAILED' not in log
+        assert 'Development window display=3 monitor=' in log, 'Native client did not confirm the requested Windows display3'
         from PIL import Image
         with Image.open(profile / f'screenshots/core-protocol-{case}.png') as capture:
             assert capture.width >= 800 and capture.height >= 450
@@ -83,7 +84,7 @@ def verify(repo, run):
     mismatch_log = (repo / f'run-core-protocol-client-Mismatch-{run}/logs/latest.log').read_text(encoding='utf-8')
     assert '999' in mismatch_log and ('version' in mismatch_log.lower() or 'incompatible' in mismatch_log.lower())
     assert log.count('ProtocolAdmin joined the game') == 2 and log.count('ProtocolGuest joined the game') == 3
-    return {'run': run, 'scope': 'native_loopback_versioned_diagnostic_protocol', 'clients': 6,
+    return {'run': run, 'scope': 'native_loopback_versioned_diagnostic_protocol', 'clients': 6, 'confirmedWindowsDisplay': 3,
             'acceptedSequences': [1, 66, 2**63-1, 0], 'unchangedProfiles': owners, 'gameplayOrLoadCertification': False}
 
 

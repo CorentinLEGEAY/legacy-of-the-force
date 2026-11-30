@@ -2,17 +2,21 @@
 
 Cet audit ne remplace ni les SPEC ni les gates P0–P7. Il recense des écarts constatés dans les sources, avant la campagne regroupée demandée par le concepteur. **Audit partiel, V1 non validée.** Une compilation ne prouve aucune ligne de gameplay ou de rendu.
 
-## Écarts confirmés et ordre de développement
+## État actuel des écarts confirmés
 
-| Exigence officielle | État observé | Travail restant / preuve attendue |
+| Exigence officielle | Implémentation actuelle | Preuve restante |
 |---|---|---|
-| SPEED-01 / CLIENT-04 : aperçu 3D tournant du véhicule complet | SpeederGarageScreen.render ne dessine que les icônes de la couche sélectionnée. LOD du véhicule en monde ajouté séparément ; cela ne constitue pas un aperçu du garage. | Ajouter vue du plan entier tournable/zoomable sans perdre l’éditeur, grille/propulsion/centre de masse et diagnostics projetés serveur. Captures/contrôles natifs sur grilles et formes excentrées. |
-| CLIENT-03 : sabre tournable/zoomable | SaberWorkshopScreen fait une rotation automatique à échelle fixe3,25. Le mode réduit la stoppe ; pas encore de commande de rotation/zoom. | Commandes de présentation locales accessibles, sans modifier l’assemblage/stock. Gros/petit écrans et cinq types/finissions à examiner en jeu. |
-| CLIENT-01 /06 : petites fenêtres | Atelier sabre fixe360×252 ; garage vise≥320×230. Le nouvel écran d’options pagine, mais cela ne corrige pas ces ateliers. | Adapter leurs panneaux/pages et contrôles à320×180/320×240, tester inventaire, facture, erreurs et focus clavier sans boutons hors écran. |
-| SPEED-08 / CLIENT-04 : nommer un plan | SpeederBlueprint.Plan et NBT possèdent déjà name, borné40 et sans caractères de contrôle. Pas de contrôle de renommage trouvé dans GarageMenu/Screen. | Ajouter vraie requête serveur bornée et sauvegarde native, conserver UUID/auteur/modules/unknowns/versions ; nom ne transfère aucun objet/énergie. Refus IO/spam/autre propriétaire à couvrir. |
-| CLIENT-08 /06 : son moteur modulé, parades/chocs, avertissements uniques | sounds.json contient uniquement saber_ignite et saber_extinguish originaux. Aucun producteur de son trouvé dans speeder/client pour moteur. Les sons vanilla d’autres modules ne constituent pas une banque originale complète. | Synthèse originale, sous-titres FR/EN, atténuation/volume/cycle de vie du moteur, événements de parade/choc/phase réels et contrôles d’écoute en jeu. |
-| CLIENT-01 /06 : profils/LOD/options | Lot b64e66a codé : profils réels, LOD speeder, halos, densité des deux nouvelles particules cosmétiques, contraste HUD/contour de chaleur, lien accessibilité vanilla. | Exécuter matrice09, injection/registries sur dédié+client, apprécier lisibilité et profiler ; ne pas classer P7 validée. |
-| Documentation de livraison cohérente | README et section État courant de09 conservent descriptions intermédiaires disant Jedha/boss non intégrés, onze pièces, etc. Les sources et03 indiquent des lots ultérieurs codés. | Réécrire la présentation autour de l’état présent en séparant implémenté et vérifié ; préserver les rapports historiques et leurs limites. Guide, changelog/installateur/crédits à contrôler. |
+| SPEED-01 / CLIENT-04 : aperçu du véhicule complet | Vue orbitale du plan entier dans le menu existant, couches, rotation/zoom, centre de masse et propulsion projetés serveur. | Captures/contrôles natifs sur grilles et formes excentrées ; performances et absence de fuite de clic vers l’inventaire. |
+| CLIENT-03 : sabre tournable/zoomable | Rotation, zoom et inclinaison locaux ; correction de conservation exacte du sabre tenu inchangé. Le GameTest d’insertion vérifie cet aperçu. | Contrôles en jeu, cinq types et finitions, qualité graphique et focus. |
+| CLIENT-01 /06 : petites fenêtres | Canevas adaptatif et entrées transposées, mixins client séparés du serveur ; mode aperçu reste dans le même écran/menu. | Matrice320×180/320×240, inventaire/facture/erreurs, clavier et fenêtres réelles. |
+| SPEED-08 / CLIENT-04 : nommer un plan | Champ borné40 et requête serveur avec menu/nonce/séquence, conservation des identités et sauvegarde native relue. Tests unitaires de nommage et de propriété passent dans138JUnit. | Parcours réseau/UI, refus de fichiers, spam et autre propriétaire. |
+| CLIENT-08 /06 : audio |29événements originaux au total, dont27nouveaux ; moteurs bornés/modulés, parades/impacts et douze paires avertissement/phase, sous-titres FR/EN. | Écoute, atténuation, rechargement/pause/déconnexion et visibilité des avertissements en jeu. Audit statique/Ogg ne remplace pas ces contrôles. |
+| CLIENT-01 /06 : profils/LOD/options | Trois profils réels, LOD speeder, halos, densité cosmétiques, contraste HUD/contour de chaleur, lien accessibilité vanilla. | Matrice09 native, lisibilité et profilage ; pas de validation P7 implicite. |
+| CONTENT-02 : stations et mécanisme | Analyseur tenu, chargeur réutilisant le journal, récepteur cinétique craftables. Dépôt réel Force/signal15/retrait signal0 passent en GameTest. | Chargeur/analyseur natifs, circuits/redémarrage/claims et deux clients. |
+| Persistance rare récente | Mort/réapparition, Ender et quatre menus natifs ajoutés aux GameTests ;143requis passent. JAR installé redémarré dans deux JVM, sorties0. | Interruptions de JVM, IO, annulation par mod tiers et reprise offline ; couverture réseau des nouveaux systèmes. Voir validation/V1_CAMPAIGN_02.md. |
+| Documentation de livraison | README présente l’état des lots ;03 conserve les preuves et limites, ce tableau distingue code et validation. | Guide joueur/installateur, changelog/crédits et cohérence finale de toutes les pages avant release. |
+
+Les sections suivantes conservent la chronologie de l’audit ; leurs « prochaine implémentation » historiques ne remplacent pas le tableau actuel ni le journal03.
 
 ## Suite de l’audit
 

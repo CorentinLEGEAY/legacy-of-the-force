@@ -43,3 +43,13 @@ Prochains gates : campagne JAR/solo/deux clients sur écran3, reprise native apr
 Quatre nouveaux tests effectuent des clics vanilla retrait/dépôt sur les vrais menus shulker/dispenser/dropper/hopper et leurs vrais BlockEntity. Source/cible, composants/UUID, sept lingots inchangés, deux reçus successifs et curseur sont comparés aux régions/profils natifs ; replay immédiat refusé. Le hopper est désactivé pour isoler les clics des transferts automatiques.
 
 Deux tests Ender supplémentaires : coffre natif actif, retrait vers curseur puis dépôt ; le même fichier joueur est relu pour EnderItems et menu, instance exacte conservée. Doublon préalable refusé sans effacement, autre conteneur Ender non reconnu comme propriété de l’acteur, bloc actif retiré ne permet plus de transfert. Les connexions sont embarquées et ne constituent pas deux clients réseau ; aucun kill/IO n’est revendiqué ici.
+
+## Six cas réseau natifs de diagnostic
+
+`scripts/test-core-protocol.ps1 -Run v1cp1`, puis `scripts/check-core-protocol.py v1cp1` : tous deux sortie0. Serveur dédié de développement et six JVM clientes séparées, sockets loopback réels ; les connexions embarquées des GameTests ne sont pas utilisées ici. Admin/Guest simultanés puis reconnexion du même admin, mauvaise direction, VarLong malformé et faute de version999. Le harnais vérifie la version effective3 avant de produire cette dernière faute.
+
+L’oracle relit preuves clients/serveur et profils natifs, recoupe les vrais événements décodés et erreurs réseau : seules séquences1,66,Long.MAX_VALUE puis0 après reconnexion autorisées ; duplications, ordre négatif/ancien, bursts et permission révoquée refusés. Mauvaise direction ignorée avant décodage du payload, VarLong trop long déconnecté avant handler, version999 refusée avant PLAY. Deux profils natifs inventaire/RPG/mode de jeu inchangés. Sept PID distincts, toutes sorties0 sans forçage, sauvegarde dimensions normale.
+
+Le vérificateur exige désormais `Development window display=3 monitor=` dans les six journaux clients ; confirmé. Capture Admin examinée : monde vanilla, HUD niveau1/XP0/énergie100/alignement0 et retour « protocole3 prêt » visibles ; ce contrôle n’apprécie pas le design des items/ateliers ni l’ensemble des réglages. Six PNG existent et sont lisibles, chaque capture au moins800×450.
+
+Résultats et logs `.tools/core-protocol-v1cp1-*`, mondes/profils `run-core-protocol-*-v1cp1` conservés. **Portée : protocole de diagnostic/version et sécurité réseau de ce scénario, pas certification gameplay/charge ni JAR installé avec clients.** La campagne utilise les classes de développement et harnais exclus de la distribution.

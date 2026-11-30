@@ -19,7 +19,16 @@ public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWo
         addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.style_toggle"),b->{styling=!styling;updateStyle();}).bounds(leftPos+251,topPos+7,100,18).build());
         zoneButton=styleButton(150,22);finishButton=styleButton(151,40);colorButton=styleButton(152,58);engravingButton=styleButton(153,76);
         refinishButton=styleButton(9,96);
-        for(var slot:SaberSlot.values()){int action=110+slot.ordinal();partWidgets.add(addRenderableWidget(Button.builder(Component.empty(),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+6,topPos+22+slot.ordinal()*14,138,13).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("workshop.legacyoftheforce.choose_part"))).build()));}
+        for (var slot : SaberSlot.values()) {
+            int action = 110 + slot.ordinal();
+            partWidgets.add(addRenderableWidget(Button.builder(Component.empty(), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action))
+                    .bounds(leftPos + 6, topPos + 22 + slot.ordinal() * 14, 138, 13)
+                    .createNarration(ignored -> net.minecraft.client.gui.components.AbstractWidget.wrapDefaultNarrationMessage(
+                            Component.translatable("slot.legacyoftheforce." + slot.key()).append(": ")
+                                    .append(new net.minecraft.world.item.ItemStack(SaberContent.partItem(menu.partName(slot))).getHoverName())
+                                    .append(" " + menu.owned(slot) + "/" + menu.required(slot))))
+                    .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("workshop.legacyoftheforce.choose_part"))).build()));
+        }
         addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.choose_type"), b ->
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId,100)).bounds(leftPos + 173, topPos + 54, 76, 20).build());
         secondaryButton=addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.secondary"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,120)).bounds(leftPos+8,topPos+102,156,12).build());

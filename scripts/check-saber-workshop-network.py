@@ -135,6 +135,8 @@ def verify_recovery(repo, run, source, preparation):
     assert result['observed'] and result['serverExitCode'] == 0 and not result['killed']
     assert proof['schemaVersion'] == 1 and proof['pid'] not in previous['nativeProcesses'] and proof['crafts'] == []
     pids = {proof['pid'], *previous['nativeProcesses']}
+    presentation_flags = []
+    narration_checks = []
     assert len(proof['before']) == len(proof['after']) == len(result['clients']) == 2
     for role, item in enumerate(result['clients']):
         owner = uid(prior['after'][role]['UUID'])
@@ -149,8 +151,32 @@ def verify_recovery(repo, run, source, preparation):
         saved = load(world / f'playerdata/{owner}.dat')
         assert proof['before'][role]['Inventory'] == proof['after'][role]['Inventory'] == client['Inventory'] == saved['Inventory'] == original
         assert progress(proof['before'][role]) == progress(proof['after'][role]) == progress(prior['after'][role]) == progress(saved)
-        assert [frame['phase'] for frame in client['frames']] == ['reloaded', 'reloaded-refused']
-        assert client['frames'][1]['status'] == 'MISSING'
+        presentation_flags.append(bool(client.get('presentationChecked')))
+        narration_checks.append(client.get('narrationChecks', 0))
+        phases = ['reloaded', 'reloaded-refused']
+        if client.get('presentationChecked'):
+            if 'narrationChecks' in client: assert client['narrationChecks'] >= 18
+            phases = ['reloaded', 'orbital-open', 'orbital-motion', 'orbital-back', 'reloaded-refused']
+            views = {frame['phase']: frame for frame in client['frames']}
+            assert views['orbital-open']['previewOpen'] and views['orbital-motion']['previewOpen'] and not views['orbital-back']['previewOpen']
+            assert len({frame['menuId'] for frame in client['frames']}) == 1
+            assert len({frame['layoutScale'] for frame in client['frames']}) == 1 and 0 < views['reloaded']['layoutScale'] <= 1
+            assert views['orbital-open']['viewYaw'] != views['orbital-motion']['viewYaw']
+            assert views['orbital-open']['viewPitch'] != views['orbital-motion']['viewPitch']
+            assert views['orbital-open']['viewZoom'] < views['orbital-motion']['viewZoom']
+            for phase in ('orbital-open','orbital-motion','orbital-back'):
+                with Image.open(folder / f'screenshots/saber-workshop-{phase}.png') as capture:
+                    capture.verify()
+            with Image.open(folder / 'screenshots/saber-workshop-orbital-open.png') as first, Image.open(folder / 'screenshots/saber-workshop-orbital-motion.png') as second:
+                assert first.size == second.size
+                a, b = first.convert('RGB'), second.convert('RGB')
+                # Central model region excludes the native login toasts and bottom toolbar.
+                roi = [(x,y) for y in range(int(a.height*.40),int(a.height*.75)) for x in range(int(a.width*.35),int(a.width*.65))]
+                assert sum(a.getpixel(point) != (23,44,60) for point in roi) > 200, 'Orbital model region is empty'
+                assert sum(b.getpixel(point) != (23,44,60) for point in roi) > 200, 'Moved orbital model region is empty'
+                assert sum(a.getpixel(point) != b.getpixel(point) for point in roi) > 100, 'Camera inputs produced no visible model change'
+        assert [frame['phase'] for frame in client['frames']] == phases
+        assert client['frames'][-1]['status'] == 'MISSING'
         assert all(frame['Inventory'] == original for frame in client['frames'])
         for phase in ('reloaded', 'reloaded-refused'):
             panel(folder, phase)
@@ -158,7 +184,7 @@ def verify_recovery(repo, run, source, preparation):
         assert 'Development window display=3 monitor=' in (folder / 'logs/latest.log').read_text(encoding='utf-8')
     log = (world.parent / 'logs/latest.log').read_text(encoding='utf-8')
     assert 'ADVENTURE_SABERRECOVER_SERVER_PASS' in log and 'SERVER_FAILED' not in log and 'All dimensions are saved' in log
-    previous.update(recovery=run, nativeProcesses=sorted(pids), nativeReloadCertified=True)
+    previous.update(recovery=run, nativeProcesses=sorted(pids), nativeReloadCertified=True, nativePreviewControlsCertified=all(presentation_flags), nativePartNarrationCollected=all(count >= 18 for count in narration_checks))
     return previous
 
 

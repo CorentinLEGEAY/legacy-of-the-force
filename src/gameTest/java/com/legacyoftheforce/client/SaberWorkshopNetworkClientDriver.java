@@ -26,6 +26,39 @@ public final class SaberWorkshopNetworkClientDriver {
     private static final boolean RECOVER=Boolean.getBoolean("lotf.validation.saberRecover"), CRASH=Boolean.getBoolean("lotf.validation.saberCrash");
     private static final long STARTED=System.nanoTime();private static final ListTag crafts=new ListTag(),frames=new ListTag();
     private static String stage="WAIT";private static int role=-1,index;private static long tick,ready,deathReady;private static boolean connected,failed,death,pressed,respawned;private static NativeCraftingDriver crafting;private static net.minecraft.network.Connection connection;private static CompoundTag prefix;private static UUID dropId;private static boolean armed;
+    private static int narrationChecks;
+    private static boolean presentationChecked;
+    private static net.minecraft.client.gui.screens.Screen presentationScreen;
+    private static net.minecraft.world.inventory.AbstractContainerMenu presentationMenu;
+    private static ListTag presentationInventory;
+    private static double presentationScale;
+    private static float presentationYaw,presentationPitch,presentationZoom;
+    private static void checkPartNarration(Minecraft mc) {
+        if(!(mc.screen instanceof SaberWorkshopScreen screen)||screen.previewOpen()||!(mc.player.containerMenu instanceof SaberWorkshopMenu menu))return;
+        var selectors=screen.children().stream().filter(child->child instanceof Button value&&value.active&&value.visible&&value.getMessage().getString().isEmpty()).map(child->(Button)child).toList();
+        require(selectors.size()==SaberSlot.values().length,"Six native part selectors must remain accessible");
+        for(var slot:SaberSlot.values()) {
+            var collector=new net.minecraft.client.gui.narration.ScreenNarrationCollector();collector.update(selectors.get(slot.ordinal())::updateNarration);
+            var text=collector.collectNarrationText(true);
+            var part=new net.minecraft.world.item.ItemStack(SaberContent.partItem(menu.partName(slot))).getHoverName().getString();
+            require(text.contains(part)&&text.contains(menu.owned(slot)+"/"+menu.required(slot)),"Actual button narration must expose current part and server-owned quantities");
+            narrationChecks++;
+        }
+    }
+    private static void previewButton(Minecraft mc,String key) {
+        var label=Component.translatable("preview.legacyoftheforce."+key).getString();
+        var button=mc.screen.children().stream().filter(child->child instanceof Button value&&value.visible&&value.active&&value.getMessage().getString().equals(label)).map(child->(Button)child).findFirst().orElseThrow();
+        button.onPress();
+    }
+    private static ResponsiveContainerScreen<?> presentation(Minecraft mc) {
+        require(mc.screen==presentationScreen&&mc.player.containerMenu==presentationMenu,"Preview must preserve the same native screen and menu");
+        require(mc.player.getInventory().save(new ListTag()).equals(presentationInventory),"Local preview input cannot change any inventory component");
+        var screen=(ResponsiveContainerScreen<?>)mc.screen;
+        require(screen.layoutScale()==presentationScale,"Preview return must not cumulatively rescale the canvas");
+        for(var child:screen.children())if(child instanceof net.minecraft.client.gui.components.AbstractWidget widget&&widget.visible)
+            require(widget.getX()>=0&&widget.getY()>=0&&widget.getX()+widget.getWidth()<=screen.layoutWidth()&&widget.getY()+widget.getHeight()<=screen.layoutHeight(),"Visible controls must fit the logical viewport");
+        return screen;
+    }
     private static void require(boolean value,String why) {if(!value)throw new IllegalStateException(why);}
     private static void stage(String next,int delay) {stage=next;ready=tick+delay;}
     @SubscribeEvent public static void message(ClientChatReceivedEvent.System event) {
@@ -40,8 +73,8 @@ public final class SaberWorkshopNetworkClientDriver {
         }
         String label=Component.translatable("workshop.legacyoftheforce."+key).getString();var b=mc.screen.children().stream().filter(child->child instanceof Button value&&value.getMessage().getString().equals(label)).map(child->(Button)child).findFirst().orElseThrow();require(b.active&&b.visible,"Real visible workshop button required");b.onPress();}
     private static void use(Minecraft mc,net.minecraft.core.BlockPos at) {NativeWalkingDriver.face(mc,Vec3.atCenterOf(at));mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(at),Direction.NORTH,at,false));}
-    private static void frame(Minecraft mc,String name) {var tag=new CompoundTag();tag.putString("phase",name);tag.putLong("tick",tick);tag.put("Inventory",mc.player.getInventory().save(new ListTag()));if(mc.player.containerMenu instanceof SaberWorkshopMenu menu) {tag.putString("status",menu.status().name());tag.putInt("emitter",menu.partName(SaberSlot.EMITTER).equals("emitter_claw")?1:0);tag.putString("emitterPart",menu.partName(SaberSlot.EMITTER));var counts=new CompoundTag();for(var slot:SaberSlot.values())counts.putInt(slot.key(),menu.owned(slot));tag.put("owned",counts);}frames.add(tag);Screenshot.grab(mc.gameDirectory,"saber-workshop-"+name+".png",mc.getMainRenderTarget(),message->{});}
-    private static void finish(Minecraft mc,String ending) throws java.io.IOException {var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putInt("role",role);proof.putUUID("owner",mc.player.getUUID());proof.put("crafts",crafts);proof.put("frames",frames);proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.putBoolean("realRespawn",pressed&&respawned);proof.putString("ending",ending);AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/adventure-saber"+(RECOVER?"recover":"workshop")+"-client.nbt"),proof,4194304);if(ending.equals("logout_after_respawn"))mc.getConnection().getConnection().disconnect(Component.literal("Isolated workshop lifecycle validation"));stage="DONE";LegacyOfTheForce.LOGGER.info("ADVENTURE_SABER"+(CRASH?"CRASH":RECOVER?"RECOVER":"WORKSHOP")+"_CLIENT_PASS");mc.stop();}
+    private static void frame(Minecraft mc,String name) {checkPartNarration(mc);var tag=new CompoundTag();tag.putString("phase",name);tag.putLong("tick",tick);tag.put("Inventory",mc.player.getInventory().save(new ListTag()));if(mc.player.containerMenu instanceof SaberWorkshopMenu menu) {tag.putString("status",menu.status().name());tag.putInt("emitter",menu.partName(SaberSlot.EMITTER).equals("emitter_claw")?1:0);tag.putString("emitterPart",menu.partName(SaberSlot.EMITTER));var counts=new CompoundTag();for(var slot:SaberSlot.values())counts.putInt(slot.key(),menu.owned(slot));tag.put("owned",counts);if(mc.screen instanceof ResponsiveContainerScreen<?> screen){tag.putBoolean("previewOpen",screen.previewOpen());tag.putDouble("layoutScale",screen.layoutScale());tag.putFloat("viewYaw",screen.viewYaw);tag.putFloat("viewPitch",screen.viewPitch);tag.putFloat("viewZoom",screen.viewZoom);tag.putInt("menuId",menu.containerId);}}frames.add(tag);Screenshot.grab(mc.gameDirectory,"saber-workshop-"+name+".png",mc.getMainRenderTarget(),message->{});}
+    private static void finish(Minecraft mc,String ending) throws java.io.IOException {var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putInt("role",role);proof.putUUID("owner",mc.player.getUUID());proof.put("crafts",crafts);proof.put("frames",frames);proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.putBoolean("realRespawn",pressed&&respawned);proof.putBoolean("presentationChecked",presentationChecked);proof.putInt("narrationChecks",narrationChecks);proof.putString("ending",ending);AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/adventure-saber"+(RECOVER?"recover":"workshop")+"-client.nbt"),proof,4194304);if(ending.equals("logout_after_respawn"))mc.getConnection().getConnection().disconnect(Component.literal("Isolated workshop lifecycle validation"));stage="DONE";LegacyOfTheForce.LOGGER.info("ADVENTURE_SABER"+(CRASH?"CRASH":RECOVER?"RECOVER":"WORKSHOP")+"_CLIENT_PASS");mc.stop();}
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         if(!Boolean.getBoolean("lotf.validation.adventureSaberWorkshop")||stage.equals("DONE"))return;var mc=Minecraft.getInstance();tick++;
         try {
@@ -65,7 +98,26 @@ public final class SaberWorkshopNetworkClientDriver {
                 if(index==SaberSlot.values().length+1) {mc.player.closeContainer();frame(mc,"parts");mc.getConnection().sendCommand("lotf_saber_workshop_test parts");stage("WAIT",0);return;}
                 var slot=index==0?null:SaberSlot.values()[index-1];String name=slot==SaberSlot.EMITTER&&role==1?"emitter_claw":slot==null?"":slot.key()+"_basic";if(crafting==null)crafting=new NativeCraftingDriver(slot==null?net.minecraft.resources.ResourceLocation.parse("minecraft:stone_button"):SaberContent.id(name));if(crafting.step(mc,tick)) {crafts.add(crafting.proof(mc));crafting=null;index++;ready=tick+4;}
             } else if(stage.equals("OPEN_WORKSHOP")) {use(mc,AdventureRoute.workshop(role));stage("SCREEN",20);}
-            else if(stage.equals("SCREEN")) {if(!(mc.screen instanceof SaberWorkshopScreen)||!(mc.player.containerMenu instanceof SaberWorkshopMenu))return;frame(mc,RECOVER?"reloaded":"before");if(!RECOVER&&role==1) {button(mc,"emitter");stage("SELECTED",16);}else stage(RECOVER?"MISSING":"SELECTED",16);}
+            else if(stage.equals("SCREEN")) {if(!(mc.screen instanceof SaberWorkshopScreen)||!(mc.player.containerMenu instanceof SaberWorkshopMenu))return;frame(mc,RECOVER?"reloaded":"before");if(RECOVER&&Boolean.getBoolean("lotf.validation.saberDesignGallery")) {
+                    var screen=(ResponsiveContainerScreen<?>)mc.screen;
+                    presentationScreen=mc.screen;presentationMenu=mc.player.containerMenu;presentationInventory=mc.player.getInventory().save(new ListTag());presentationScale=screen.layoutScale();
+                    presentationYaw=screen.viewYaw;presentationPitch=screen.viewPitch;presentationZoom=screen.viewZoom;
+                    previewButton(mc,"open");require(screen.previewOpen(),"Real preview opener must activate orbital mode");stage("PREVIEW_OPEN",12);
+                }else if(!RECOVER&&role==1) {button(mc,"emitter");stage("SELECTED",16);}else stage(RECOVER?"MISSING":"SELECTED",16);}
+            else if(stage.equals("PREVIEW_OPEN")) {
+                var screen=presentation(mc);require(screen.previewOpen(),"Orbital mode must remain open after rendering");frame(mc,"orbital-open");
+                double x=mc.getWindow().getGuiScaledWidth()/2.0,y=mc.getWindow().getGuiScaledHeight()/2.0;
+                require(screen.mouseClicked(x,y,0),"Orbital viewport must consume native mouse click");
+                screen.keyPressed(262,0,0);screen.mouseScrolled(x,y,0,1);screen.mouseDragged(x,y,0,14,9);screen.mouseReleased(x,y,0);
+                require(screen.viewYaw!=presentationYaw&&screen.viewPitch!=presentationPitch&&screen.viewZoom>presentationZoom,"Native keyboard, drag and wheel must change the local view");stage("PREVIEW_MOVED",12);
+            }
+            else if(stage.equals("PREVIEW_MOVED")) {
+                var screen=presentation(mc);require(screen.previewOpen(),"Camera controls cannot close the menu");frame(mc,"orbital-motion");
+                screen.keyPressed(256,0,0);require(!screen.previewOpen(),"Native Screen escape handler must return to the same workshop");stage("PREVIEW_BACK",12);
+            }
+            else if(stage.equals("PREVIEW_BACK")) {
+                var screen=presentation(mc);require(!screen.previewOpen(),"Workshop must remain usable after returning");frame(mc,"orbital-back");presentationChecked=true;stage("MISSING",12);
+            }
             else if(stage.equals("SELECTED")) {var menu=(SaberWorkshopMenu)mc.player.containerMenu;require(menu.partName(SaberSlot.EMITTER).equals(role==1?"emitter_claw":"emitter_basic"),"Server selected actual emitter part must agree");frame(mc,"selected");button(mc,"assemble");button(mc,"assemble");stage("ASSEMBLED",16);}
             else if(stage.equals("ASSEMBLED")) {var menu=(SaberWorkshopMenu)mc.player.containerMenu;require(mc.player.getInventory().countItem(SaberContent.SABER.get())==2&&menu.status()==SaberWorkshopMenu.Status.COOLDOWN,"One paid assembly and refused native replay required");frame(mc,"assembled-replay");stage("MISSING",12);}
             else if(stage.equals("MISSING")) {button(mc,"assemble");stage("REFUSED",16);}

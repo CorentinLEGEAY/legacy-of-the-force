@@ -1,5 +1,23 @@
 # 03 — Journal d'avancement
 
+## Matrice native des douze boss réussie — v1bm3
+
+Commande `./scripts/test-bosses.ps1 -Run v1bm3 -AllKinds -BattlesOnly` sortie0, serveur natif PID19492, compilation pilote puis douze combats dédiés en6m13, arrêt normal et sauvegarde des six dimensions. Chaque combat atteint phases1/2/3, un effet phase2 propre et de vrais dégâts de signature observés via LivingDamageEvent.Post ; aucun contrôleur de production modifié. Acteurs embarqués soignés/replacés/frappant par pilote : portée explicite contrôlée, pas aventure naturelle ni deux sockets.
+
+`check-boss-matrix.py v1bm3` sortie0 : douze structures/autels des bonnes dimensions et offsets,24profils natifs relus, XP800/1100/1200/1500/1400/1700 selon planète et alignement±250dixièmes, reçus personnels AWARDED/cooldowns, relique1+cellules4 collectées par groupe, autels vides/stampés, états COOLDOWN et aucun boss vaincu/objet temporaire orphelin dans régions d’entités. Aucun journal victoire restant. Build complet27s/138JUnit0échec/erreur/skip. JAR toujours12BD55D77D3ED5B25E052576E26F8955B0859553C5C613F2C6EE4C38F8B5C8FC, aucune modification main/ressources. Les144GameTests standards précédents ne sont pas annoncés rejoués dans ce lot.
+
+Rapport `docs/validation/V1_CAMPAIGN_04_BOSS_MATRIX.md`, logs `.tools/campaign-v1-bossmatrix{1,2,3}.log`, `.tools/boss-v1bm3-server.log`, `.tools/campaign-v1-bossmatrix-oracle.log`, `.tools/campaign-v1-bossmatrix-build.log`, monde `run-boss-v1bm3/world` conservés. Sessions62984/52558 terminées, aucun serveur/client de ce lot restant. Prochaine tranche : garage3D/nommage natifs à deux clients écran3 ; continuer pannes mort/Ender/IO et parcours planétaires/charge. P6 global et V1 NON VALIDÉS.
+
+## Matrice boss — premiers résultats et correction du pilote
+
+v1bm1 échoue à compilation pour import BuiltInRegistries manquant, corrigé sans lancer de serveur. v1bm2 compile et lance : Guardian/FrostLord/WanderingKnight réussis, DesertExile atteint timeout1400ticks ; session29027 terminée, monde/logs conservés. Cause du pilote : ses coups30 sur décor dès le windup interrompaient systématiquement SANDSTORM via ArenaIceEntity.hurt→arenaObjectDisrupted→desertCombat.interrupt avant stormTicks>0. Attendre la preuve phase2 avant toute destruction de décor en phase2, puis préserver la signature jusqu’aux dégâts réels. Ajout diagnostic ciblé toutes200ticks de test, aucune modification du contrôleur de production ni affaiblissement d’assertion. Nouvelle campagne v1bm3 depuis monde neuf.
+
+## Matrice boss — mini-plan douze dimensions/effets réels
+
+Dépôt propre a463ce1 ; précédent tour = progrès vérifié. Fichiers prévus : IlumBossGameTests.fixture/battle (dimension kind.dimension, autel BossContent.altar, structures propres et offset Ilum5/8 ou autres6/9, XP/relic par planète), BossBattleObservation.java (preuves natives phase2/signature, dégâts et états/entités/déplacement), scripts/test-bosses.ps1 options AllKinds/BattlesOnly, nouvel oracle check-boss-matrix.py, rapport/journal/audit10. Garder les anciennes commandes Ilum et scénarios auxiliaires.
+
+Les acteurs du banc restent contrôlés (positions/soin/dégâts imposés, connexions embarquées) : ce n’est pas douze aventures naturelles ni deux sockets. Mais aucune signature ne sera validée par une animation seule : attendre effet phase2 spécifique puis vrais dégâts de signature, et relire structures/régions/profils/reçus/loot. Créatures temporaires perturbées seulement après preuve de leur présence ; pas d’interruption artificielle d’une signature avant son effet. Exécuter nouveau monde v1bm1, préserver tout échec, corriger la cause réelle sans assouplir les protections du mod. Ce lot ne clôture pas à lui seul solo/réseau/équilibre P6.
+
 ## Point de reprise — P4-05 guidé réussi, éligibilité corrigée et144GameTests verts
 
 P4-05 v1jd1 validé dans sa portée serveur dédié/deux clients guidés : mine+liaison réellement payées, projection du même sabre actif vers le pair, sanctuaire Sith généré atteint à pied,53coups acceptés/3phases297PV/2consommations de nourriture,800XP/+25 chacun, butin recueilli/reçus uniques, retour puis deux peintures payées. Aucune vie/dégât/position/équipement mod accordé pendant cette aventure. Ce n’est ni la phaseP4 entière ni la V1. Détails et oracles : docs/validation/V1_CAMPAIGN_03_PARTY_JOURNEY.md.

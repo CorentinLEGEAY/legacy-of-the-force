@@ -9,6 +9,7 @@ import io.netty.channel.embedded.EmbeddedChannel;
 import java.util.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.network.Connection;
 import net.minecraft.network.protocol.PacketFlow;
@@ -40,25 +41,25 @@ public final class IlumBossGameTests {
     }
     private static Fixture fixture(GameTestHelper helper, BossKind kind, int count, List<UUID> identities, boolean natural) throws Exception {
         var server = helper.getLevel().getServer();
-        var level = server.getLevel(ResourceKey.create(Registries.DIMENSION, ResourceLocation.parse("legacyoftheforce:ilum")));
+        var level = server.getLevel(ResourceKey.create(Registries.DIMENSION, kind.dimension()));
         int coordinate = 50000 + (UUID.randomUUID().hashCode() & 16383) * 32;
         BlockPos center, altar; var generated = new net.minecraft.nbt.CompoundTag();
         if (natural) {
-            var id=ResourceLocation.parse("legacyoftheforce:"+(kind==BossKind.GUARDIAN ? "ilum_jedi_temple" : "ilum_sith_sanctum"));
+            var id=ResourceLocation.fromNamespaceAndPath("legacyoftheforce",kind.dimension().getPath()+(kind.dark()?"_sith_sanctum":"_jedi_temple"));
             var holder=level.registryAccess().registryOrThrow(Registries.STRUCTURE).getHolderOrThrow(ResourceKey.create(Registries.STRUCTURE,id));
             var located=level.getChunkSource().getGenerator().findNearestMapStructure(level,HolderSet.direct(holder),BlockPos.ZERO,64,false);
             helper.assertTrue(located!=null,"Real Ilum structure must be locatable");
             var chunk=level.getChunk(located.getFirst().getX()>>4,located.getFirst().getZ()>>4);var start=chunk.getAllStarts().get(holder.value());
             helper.assertTrue(start!=null && start.isValid() && start.getPieces().size()==1,"Natural arena must come from the persisted structure start");
-            var box=start.getBoundingBox();altar=new BlockPos(box.minX()+5,box.minY()+1,box.minZ()+8);center=altar.north(3);
+            var box=start.getBoundingBox();boolean ilum=kind.dimension().getPath().equals("ilum");altar=new BlockPos(box.minX()+(ilum?5:6),box.minY()+1,box.minZ()+(ilum?8:9));center=altar.north(3);
             generated.putString("id",id.toString());generated.putIntArray("startChunk",new int[]{chunk.getPos().x,chunk.getPos().z});generated.putIntArray("bounds",new int[]{box.minX(),box.minY(),box.minZ(),box.maxX(),box.maxY(),box.maxZ()});
             level.getChunkAt(altar);
-            helper.assertTrue(level.getBlockState(altar).is(kind==BossKind.GUARDIAN ? BossContent.JEDI_ALTAR.get() : BossContent.SITH_ALTAR.get()),"World generation must supply the real boss altar");
+            helper.assertTrue(level.getBlockState(altar).is(BossContent.altar(kind)),"World generation must supply the real boss altar");
         } else { center=new BlockPos(coordinate,240,coordinate);altar=center.south(3); }
         level.getChunkSource().addRegionTicket(TicketType.FORCED, new ChunkPos(center), 3, new ChunkPos(center));
         if (!natural) {
             for (int x = -5; x <= 5; x++) for (int z = -5; z <= 5; z++) level.setBlockAndUpdate(center.offset(x,-1,z), Blocks.STONE_BRICKS.defaultBlockState());
-            level.setBlockAndUpdate(altar, (kind == BossKind.GUARDIAN ? BossContent.JEDI_ALTAR.get() : BossContent.SITH_ALTAR.get()).defaultBlockState());
+            level.setBlockAndUpdate(altar, (BossContent.altar(kind)).defaultBlockState());
         }
         var players = new ArrayList<ServerPlayer>(); var channels = new ArrayList<EmbeddedChannel>();
         for (int i = 0; i < count; i++) {
@@ -85,7 +86,7 @@ public final class IlumBossGameTests {
     @GameTestGenerator
     public static Collection<TestFunction> dedicatedTests() {
         if (!Boolean.getBoolean("lotf.validation.bossDedicated")) return List.of();
-        var tests = new ArrayList<>(Arrays.stream(BossKind.values()).map(kind -> new TestFunction("boss_dedicated", "bosses." + kind.path, "legacyoftheforce:empty", 900, 0L, true, helper -> {
+        var tests = new ArrayList<>(Arrays.stream(BossKind.values()).map(kind -> new TestFunction("boss_dedicated", "bosses." + kind.path, "legacyoftheforce:empty", 1400, 0L, true, helper -> {
             try { battle(helper, kind); } catch (Exception failure) { throw new RuntimeException(failure); }
         })).toList());
         tests.add(new TestFunction("boss_dedicated","bosses.health","legacyoftheforce:empty",500,0L,true,helper -> { try { health(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));
@@ -486,7 +487,9 @@ public final class IlumBossGameTests {
         var first = fixture.players.get(0); var second = fixture.players.get(1);
         var service = BossArenaService.forServer(first.server); var progress = new ProgressService();
         var initial = fixture.players.stream().map(p -> progress.get(p.getUUID()).orElseThrow()).toList();
-        var initialRelics = fixture.players.stream().mapToInt(p -> p.getInventory().countItem(BossContent.RELIC.get())).toArray();
+        var relic=BuiltInRegistries.ITEM.get(ResourceLocation.fromNamespaceAndPath("legacyoftheforce",kind.dimension().getPath()+"_boss_relic"));
+        helper.assertFalse(relic==net.minecraft.world.item.Items.AIR,"A real planet-specific relic is required");
+        var initialRelics = fixture.players.stream().mapToInt(p -> p.getInventory().countItem(relic)).toArray();
         helper.assertTrue(service.challenge(first, fixture.altar, kind), "Actual altar challenge must publish a native boss");
         helper.assertTrue(service.challenge(second, fixture.altar, kind), "A second contributor must join without a duplicate spawn");
         var bosses = fixture.level.getEntitiesOfClass(IlumBossEntity.class, BossArenaService.bounds(fixture.altar));
@@ -494,7 +497,9 @@ public final class IlumBossGameTests {
         helper.assertFalse(new VanillaProtectedWorldService().mayModify(first, fixture.level, fixture.altar.north(2), ModificationKind.GRAB), "Active arena must protect real block operations");
         helper.assertFalse(boss.acceptsForceImpulse(), "Guarded boss must reject control before energy payment");
         final var phases = new HashSet<Integer>(); final boolean[] iceSeen = {false}, signature = {false}, released = {false}, damageSeen = {false};
+        var observation=new BossBattleObservation(boss,fixture.players);
         java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post> observedDamage = event -> {
+            observation.damage(event);
             if (fixture.players.contains(event.getEntity()) && event.getSource().getEntity()==boss && event.getNewDamage()>0) damageSeen[0]=true;
         };
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(observedDamage);
@@ -503,19 +508,22 @@ public final class IlumBossGameTests {
             try {
                 for (int i = 0; i < fixture.players.size(); i++) {
                     var actor = fixture.players.get(i);
-                    actor.setHealth(20); actor.tick(); actor.setPos(stable.get(i)); // Controlled target, not a claim of manual combat.
+                    actor.setHealth(20); actor.tick(); actor.setPos(stable.get(i)); actor.setOnGround(!fixture.level.getBlockState(BlockPos.containing(actor.position().add(0,-.05,0))).getCollisionShape(fixture.level,BlockPos.containing(actor.position().add(0,-.05,0))).isEmpty()); // Controlled target, not a claim of manual combat.
                 }
                 if (boss.isAlive()) {
-                    phases.add(boss.phase());
+                    phases.add(boss.phase());observation.tick();
+                    if(helper.getTick()%200==0)com.legacyoftheforce.LegacyOfTheForce.LOGGER.info("BOSS_MATRIX_PROGRESS kind={} phase={} health={} phase2={} signatureStarted={} signatureDamage={}",kind,boss.phase(),boss.getHealth(),observation.phaseTwoComplete(),observation.signatureStarted,observation.signatureComplete());
                     var ice = fixture.level.getEntitiesOfClass(ArenaIceEntity.class, BossArenaService.bounds(fixture.altar), e -> e.isAlive() && boss.getUUID().equals(e.owner()));
                     if (!ice.isEmpty()) {
                         iceSeen[0] = true;
-                        for (var object : ice) object.hurt(first.damageSources().playerAttack(first), 30);
+                        if(boss.phase()<2||observation.phaseTwoComplete()&&(boss.phase()<3||observation.signatureComplete()))for (var object : ice) object.hurt(first.damageSources().playerAttack(first), 30);
                     }
-                    var expected = kind == BossKind.GUARDIAN ? BossAttack.HEAVY : BossAttack.NOVA;
+                    if(observation.phaseTwoComplete()&&(boss.phase()<3||observation.signatureComplete()))
+                        for(var illusion:fixture.level.getEntitiesOfClass(ArenaIllusionEntity.class,BossArenaService.bounds(fixture.altar),e->boss.getUUID().equals(e.owner())))illusion.hurt(first.damageSources().playerAttack(first),30);
+                    var expected = BossBattleObservation.signature(kind);
                     if (boss.phase() == 3 && boss.attack() == expected && boss.windup() > 0) signature[0] = true;
-                    if (signature[0] && boss.attack() == BossAttack.NONE) released[0] = true;
-                    boolean mayHit = helper.getTick() > 80 && (boss.phase() < 2 || iceSeen[0] && boss.phase() < 3 || released[0]);
+                    if (observation.signatureComplete() && boss.attack() == BossAttack.NONE) released[0] = true;
+                    boolean mayHit = helper.getTick() > 80 && (boss.phase() < 2 || observation.phaseTwoComplete() && boss.phase() < 3 || released[0]);
                     if (mayHit && helper.getTick() % 12 == 0) {
                         var actor = fixture.players.get(hits[0]++ % 2); boss.hurt(actor.damageSources().playerAttack(actor), (float)BossConfig.HEALTH.get().doubleValue() / 4);
                     }
@@ -524,12 +532,12 @@ public final class IlumBossGameTests {
                 if (fixture.players.stream().anyMatch(p -> progress.bossRewardStatus(p.getUUID(),boss.getUUID()) == BossRewardStatus.PENDING)) return;
                 if (paidAt[0] < 0) {
                     paidAt[0] = helper.getTick();
-                    helper.assertTrue(phases.containsAll(Set.of(1,2,3)) && iceSeen[0] && released[0], "All three real AI phases and interactive ice/signature must execute: " + phases + "/" + iceSeen[0] + "/" + released[0]);
+                    helper.assertTrue(phases.containsAll(Set.of(1,2,3)) && observation.phaseTwoComplete() && released[0], "All three real AI phases, specific phase2 effect and damaging signature must execute: " + phases + "/" + iceSeen[0] + "/" + released[0]);
                     helper.assertTrue(damageSeen[0], "Boss must cause actual server player damage");
                     for (int i = 0; i < fixture.players.size(); i++) {
                         var actor = fixture.players.get(i);
                         var current = progress.get(actor.getUUID()).orElseThrow();
-                        helper.assertTrue(current.totalXpEarned() == initial.get(i).totalXpEarned() + (rewardExpected ? BossConfig.XP.get() : 0)
+                        helper.assertTrue(current.totalXpEarned() == initial.get(i).totalXpEarned() + (rewardExpected ? BossConfig.xp(kind) : 0)
                                 && current.alignmentTenths() == initial.get(i).alignmentTenths() + (rewardExpected ? kind.category.alignmentTenths() : 0), "Each contributor receives exactly the eligible configured reward");
                     }
                     helper.assertTrue(fixture.level.getEntitiesOfClass(ExperienceOrb.class, BossArenaService.bounds(fixture.altar)).isEmpty(), "No extra vanilla XP orbs");
@@ -537,25 +545,25 @@ public final class IlumBossGameTests {
                     helper.assertTrue(tile.lootVictory().equals(boss.getUUID()), "Native victory stamp must commit");
                     helper.assertTrue(tile.getSlotsForFace(Direction.DOWN).length == 0, "Hoppers must not export the reward");
                     if (rewardExpected) {
-                        helper.assertTrue(tile.getItem(0).is(BossContent.RELIC.get()) && tile.getItem(1).getCount() == 4,"Eligible shared loot must exist");
+                        helper.assertTrue(tile.getItem(0).is(relic) && tile.getItem(1).getCount() == 4,"Eligible shared loot must exist");
                         first.openMenu(tile);var inventory=first.getInventory().save(new net.minecraft.nbt.ListTag());var source=tile.lootItems();
                         for(var invalid:List.of(ClickType.SWAP,ClickType.THROW,ClickType.QUICK_CRAFT,ClickType.PICKUP_ALL,ClickType.CLONE)) first.containerMenu.clicked(0,0,invalid,first);
                         helper.assertTrue(source.equals(tile.lootItems()) && inventory.equals(first.getInventory().save(new net.minecraft.nbt.ListTag())),"Non-collection click modes cannot alter either inventory");
                         first.containerMenu.clicked(0,0,ClickType.QUICK_MOVE,first);first.containerMenu.clicked(1,0,ClickType.QUICK_MOVE,first);first.closeContainer();
                     } else helper.assertFalse(service.canOpen(first,fixture.altar),"Cooldown victory must not grant major loot access");
-                    helper.assertTrue(first.getInventory().countItem(BossContent.RELIC.get()) == initialRelics[0] + (rewardExpected ? 1 : 0) && tile.isEmpty(), "Only eligible shared reward may be transferred");
+                    helper.assertTrue(first.getInventory().countItem(relic) == initialRelics[0] + (rewardExpected ? 1 : 0) && tile.isEmpty(), "Only eligible shared reward may be transferred");
                     helper.assertFalse(service.challenge(first,fixture.altar,kind), "Arena cooldown must prevent an immediate duplicate boss");
                 } else if (helper.getTick() > paidAt[0] + 22) {
-                    for (int i = 0; i < fixture.players.size(); i++) helper.assertTrue(progress.get(fixture.players.get(i).getUUID()).orElseThrow().totalXpEarned() == initial.get(i).totalXpEarned() + (rewardExpected ? BossConfig.XP.get() : 0), "Reconciliation must not pay twice");
+                    for (int i = 0; i < fixture.players.size(); i++) helper.assertTrue(progress.get(fixture.players.get(i).getUUID()).orElseThrow().totalXpEarned() == initial.get(i).totalXpEarned() + (rewardExpected ? BossConfig.xp(kind) : 0), "Reconciliation must not pay twice");
                     helper.assertTrue(((BossAltarEntity)fixture.level.getBlockEntity(fixture.altar)).isEmpty(), "Taking loot must not regenerate a victory reward");
                     var proof = new net.minecraft.nbt.CompoundTag(); proof.putInt("schemaVersion",1); proof.putString("kind",kind.name()); proof.putUUID("encounter",boss.getUUID());
-                    proof.putLong("serverPid",ProcessHandle.current().pid()); proof.putLong("altar",fixture.altar.asLong()); proof.putBoolean("iceSeen",iceSeen[0]); proof.putBoolean("signatureReleased",released[0]); proof.putBoolean("actualDamage",damageSeen[0]);
+                    proof.putLong("serverPid",ProcessHandle.current().pid());proof.putString("dimension",fixture.level.dimension().location().toString());proof.putBoolean("controlledTargets",true);proof.putBoolean("controlledHealing",true);proof.putBoolean("controlledDamage",true);proof.put("phaseTwoEvidence",observation.phaseTwo);proof.put("signatureEvidence",observation.signature);proof.put("nativeDamage",observation.damage);proof.putString("signatureAttack",BossBattleObservation.signature(kind).name()); proof.putLong("altar",fixture.altar.asLong()); proof.putBoolean("iceSeen",iceSeen[0]); proof.putBoolean("signatureReleased",released[0]); proof.putBoolean("actualDamage",damageSeen[0]);
                     proof.putIntArray("phases",phases.stream().mapToInt(Integer::intValue).toArray()); var players = new net.minecraft.nbt.ListTag();
                     for (int i = 0; i < fixture.players.size(); i++) { var actor = fixture.players.get(i); var tag = new net.minecraft.nbt.CompoundTag(); tag.putUUID("owner",actor.getUUID()); tag.putLong("initialXp",initial.get(i).totalXpEarned()); tag.putInt("initialAlignment",initial.get(i).alignmentTenths()); tag.putString("status",progress.bossRewardStatus(actor.getUUID(),boss.getUUID()).name()); tag.put("native",new VerifiedPlayerSaveBarrier().persist(actor)); players.add(tag); }
                     proof.put("players",players); proof.put("arena",AtomicNbtFile.read(first.server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("data/legacyoftheforce/bosses/arenas/" + BossArenaService.arenaId(fixture.level,fixture.altar,kind) + ".nbt"),16384));
                     new VerifiedChunkSaveBarrier().persist(fixture.level,Set.of(fixture.altar));
                     proof.put("altarNative",((BossAltarEntity)fixture.level.getBlockEntity(fixture.altar)).saveWithFullMetadata(fixture.level.registryAccess()));
-                    proof.putInt("expectedXpDelta",rewardExpected ? BossConfig.XP.get() : 0);
+                    proof.putInt("expectedXpDelta",rewardExpected ? BossConfig.xp(kind) : 0);
                     if (!fixture.generatedSite.isEmpty()) proof.put("generatedSite",fixture.generatedSite.copy());
                     proof.putBoolean("passed",true); AtomicNbtFile.write(first.server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("validation/boss-" + (rewardExpected ? kind.name().toLowerCase(Locale.ROOT) : "cooldown") + ".nbt"),proof,262144);
                     net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observedDamage); cleanup(fixture); helper.succeed(); com.legacyoftheforce.LegacyOfTheForce.LOGGER.info("BOSS_GAME_TEST_PASS kind={}",rewardExpected ? kind.name() : "COOLDOWN");

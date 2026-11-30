@@ -1,5 +1,6 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run = 'boss1',[switch]$OnlyLoot,[switch]$OnlyBoundary,[switch]$OnlyLifecycle,[switch]$OnlyFluids,[switch]$OnlyHealth)
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run = 'boss1',[switch]$OnlyLoot,[switch]$OnlyBoundary,[switch]$OnlyLifecycle,[switch]$OnlyFluids,[switch]$OnlyHealth,[switch]$AllKinds,[switch]$BattlesOnly)
 $ErrorActionPreference = 'Stop'
+if(($AllKinds -or $BattlesOnly) -and ($OnlyLoot -or $OnlyBoundary -or $OnlyLifecycle -or $OnlyFluids -or $OnlyHealth)){throw 'Matrix battle flags cannot be combined with an auxiliary-only scenario.'}
 $repoPath = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot)); $runPath = Join-Path $repoPath "run-boss-$Run"
 if (Test-Path -LiteralPath (Join-Path $runPath 'world')) { throw 'Use a new isolated run; preserve previous worlds.' }
 $info = [Diagnostics.ProcessStartInfo]::new(); $info.FileName = (Get-Process -Id $PID).Path
@@ -21,12 +22,14 @@ function Wait-Marker([string]$Pattern,[int]$Seconds) {
 }
 try {
     Wait-Marker 'Done \([0-9.,]+s\)!' 120
-    foreach ($kind in $(if($OnlyLoot -or $OnlyBoundary -or $OnlyLifecycle -or $OnlyFluids -or $OnlyHealth) { @() } else { @('guardian','frost_lord') })) {
-        $runner.StandardInput.WriteLine("execute in minecraft:overworld positioned 100 100 100 run test run bosses.ilum_$kind");$runner.StandardInput.Flush()
-        Wait-Marker ("BOSS_GAME_TEST_PASS kind="+$kind.ToUpperInvariant()) 100
+    $battles=if($OnlyLoot -or $OnlyBoundary -or $OnlyLifecycle -or $OnlyFluids -or $OnlyHealth){@()}elseif($AllKinds){@('ilum_guardian','ilum_frost_lord','tatooine_wandering_knight','tatooine_desert_exile','endor_nature_keeper','endor_night_assassin','mustafar_ruins_protector','mustafar_flame_lord','dagobah_force_hermit','dagobah_illusion_master','jedha_temple_guardian','jedha_relic_lord')}else{@('ilum_guardian','ilum_frost_lord')}
+    foreach ($battle in $battles) {
+        $kind=$battle.Substring($battle.IndexOf('_')+1)
+        $runner.StandardInput.WriteLine("execute in minecraft:overworld positioned 100 100 100 run test run bosses.$battle");$runner.StandardInput.Flush()
+        Wait-Marker ("BOSS_GAME_TEST_PASS kind="+$kind.ToUpperInvariant()) 150
         Write-Output "PASS: actual dedicated $kind battle"
     }
-    foreach ($scenario in $(if($OnlyHealth) { @('health') } elseif($OnlyFluids) { @('fluids') } elseif($OnlyLifecycle) { @('lifecycle') } elseif($OnlyBoundary) { @('boundary','loading') } elseif($OnlyLoot) { @('loot') } else { @('safety','cooldown','loot','boundary','loading','lifecycle','fluids','health') })) {
+    foreach ($scenario in $(if($BattlesOnly) { @() } elseif($OnlyHealth) { @('health') } elseif($OnlyFluids) { @('fluids') } elseif($OnlyLifecycle) { @('lifecycle') } elseif($OnlyBoundary) { @('boundary','loading') } elseif($OnlyLoot) { @('loot') } else { @('safety','cooldown','loot','boundary','loading','lifecycle','fluids','health') })) {
         $runner.StandardInput.WriteLine("execute in minecraft:overworld positioned 100 100 100 run test run bosses.$scenario");$runner.StandardInput.Flush()
         Wait-Marker ("BOSS_GAME_TEST_PASS kind="+$scenario.ToUpperInvariant()) 100
         Write-Output "PASS: actual dedicated $scenario scenario"

@@ -90,7 +90,7 @@ public final class SpeederAssemblyGameTests {
         helper.assertTrue(savedPlayer.getList("Inventory", net.minecraft.nbt.Tag.TAG_COMPOUND).size() == 1, "Paid player inventory must be read back from native playerdata");
         service.recover(actor); service.recover(actor);
         helper.assertTrue(level.getEntity(vehicle.getUUID()) == vehicle, "Repeated recovery cannot replace or duplicate the paid vehicle");
-        actor.startRiding(vehicle); helper.assertTrue(vehicle.acceptInput(actor, 1, 0), "Paid vehicle is genuinely driveable"); var before = vehicle.position();
+        actor.setPos(vehicle.position().add(0, 0, -2)); helper.assertTrue(actor.startRiding(vehicle), "Owner must board the nearby paid vehicle"); helper.assertTrue(vehicle.acceptInput(actor, 1, 0), "Paid vehicle is genuinely driveable"); var before = vehicle.position();
         helper.runAfterDelay(4, () -> {
             helper.assertTrue(vehicle.distanceToSqr(before) > 0, "Published vehicle must continue ticking, not remain frozen by chunk visibility"); helper.succeed();
         });

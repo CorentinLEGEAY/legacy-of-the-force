@@ -96,11 +96,15 @@ public final class SaberTransferGameTests {
         var root=directory(helper);var service=new SaberItemTransfers.Service(actor.server,root,4);var entity=new ItemEntity(helper.getLevel(),actor.getX(),actor.getY(),actor.getZ(),stack.copy());entity.setNoPickUpDelay();service.drop(actor,entity);
         var saved=new VerifiedPlayerSaveBarrier().read(actor);helper.assertTrue(saved.getList("Inventory",Tag.TAG_COMPOUND).isEmpty()&&actor.getData(SaberContent.TRANSFER_RECEIPT.get()).stamp().orElseThrow().revision()==1,"Drop receipt and inventory must be durably saved together");
         helper.assertTrue(helper.getLevel().getEntity(entity.getUUID())==entity,"Native item publication must exist");new VerifiedEntitySaveBarrier().persist(entity);
+        helper.runAfterDelay(SaberConfig.TRANSFER_INTERVAL.get()+1, () -> {
+            try {
         service.pickup(actor,entity);helper.assertTrue(entity.isRemoved()&&helper.getLevel().getEntity(entity.getUUID())==null,"Committed pickup must remove entity");
-        saved=new VerifiedPlayerSaveBarrier().read(actor);helper.assertTrue(saved.getList("Inventory",Tag.TAG_COMPOUND).size()==1&&actor.getData(SaberContent.TRANSFER_RECEIPT.get()).stamp().orElseThrow().revision()==2,"Pickup receipt and one inventory item must be durable");
+        var pickupSaved=new VerifiedPlayerSaveBarrier().read(actor);helper.assertTrue(pickupSaved.getList("Inventory",Tag.TAG_COMPOUND).size()==1&&actor.getData(SaberContent.TRANSFER_RECEIPT.get()).stamp().orElseThrow().revision()==2,"Pickup receipt and one inventory item must be durable");
         helper.assertTrue(actor.getInventory().getItem(0).get(SaberContent.ASSEMBLY.get()).equals(stack.get(SaberContent.ASSEMBLY.get())),"Saber identity/components must survive transfer");
         service.pickup(actor,entity);helper.assertTrue(actor.getInventory().countItem(SaberContent.SABER.get())==1&&actor.getData(SaberContent.TRANSFER_RECEIPT.get()).stamp().orElseThrow().revision()==2,"Removed entity cannot pay a second pickup");
         new VerifiedEntitySaveBarrier().persistAbsence(helper.getLevel(),entity.chunkPosition(),entity.getUUID());helper.assertTrue(new DurableOperationStore(root,4).list().isEmpty(),"Only closed transfers may leave the pending journal");helper.succeed();
+            } catch(java.io.IOException failure) { throw new IllegalStateException(failure); }
+        });
     }
     @GameTest(template="empty",timeoutTicks=100) public static void malformedReceiptAndFullInventoryCannotConsumeTheWorldItem(GameTestHelper helper) throws Exception {
         var actor=actor(helper);var service=new SaberItemTransfers.Service(actor.server,directory(helper),4);var entity=new ItemEntity(helper.getLevel(),actor.getX(),actor.getY(),actor.getZ(),saber());helper.getLevel().addFreshEntity(entity);

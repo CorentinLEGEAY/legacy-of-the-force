@@ -84,7 +84,7 @@ public final class SaberCombatGameTests {
         for (int tick = 0; tick < 61; tick++) actor.tick();
         actor.setPos(helper.absolutePos(new BlockPos(1, 1, 1)).getCenter()); actor.setYRot(0); actor.setXRot(0);
         var stack = new ItemStack(SaberContent.SABER.get());
-        stack.set(SaberContent.ASSEMBLY.get(), SaberData.create(UUID.randomUUID(), SaberContent.plan(0)).withCrystal(KyberItem.freshBlue()).withActive(true));
+        stack.set(SaberContent.ASSEMBLY.get(), SaberData.create(UUID.randomUUID(), SaberContent.plan(0)).withCrystal(KyberBond.awaken(KyberItem.freshBlue(),actor.server.overworld().getGameTime())).withActive(true));
         actor.getInventory().setItem(0, stack);
         stack.getAttributeModifiers().forEach(EquipmentSlot.MAINHAND, (attribute, modifier) -> actor.getAttribute(attribute).addTransientModifier(modifier));
         return actor;

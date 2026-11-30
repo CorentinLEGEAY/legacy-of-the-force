@@ -76,11 +76,28 @@ public final class SaberWorkshopMenu extends AbstractContainerMenu implements co
     public String secondaryName(){int i=secondary.get();return i>=0&&i<SaberContent.PART_NAMES.size()?SaberContent.PART_NAMES.get(i):"emitter_twin";}
     private SaberData design(){var parts=new EnumMap<SaberSlot,net.minecraft.resources.ResourceLocation>(SaberSlot.class);for(var slot:SaberSlot.values())parts.put(slot,SaberContent.id(partName(slot)));return SaberData.create(new UUID(0,0),selectedType(),parts,selectedType()==SaberType.DOUBLE?SaberContent.id(secondaryName()):null).withAppearance(appearance());}
     private boolean selectDesign(SaberData design){if(!design.supported()||design.bill().keySet().stream().anyMatch(id->SaberContent.partIndex(id)<0))return false;selectAppearance(design.appearance().orElseThrow());type.set(design.type().ordinal());for(var slot:SaberSlot.values())chosen.get(slot.ordinal()).set(SaberContent.partIndex(design.parts().orElseThrow().get(slot)));secondary.set(design.secondaryEmitter().map(SaberContent::partIndex).orElse(SaberContent.PART_NAMES.indexOf("emitter_twin")));emitter.set(partName(SaberSlot.EMITTER).equals("emitter_claw")?1:0);return true;}
-    public boolean previewUsesHeldSaber() { return inventory.getSelected().is(SaberContent.SABER.get()); }
+    public boolean previewUsesHeldSaber() {
+        var stack = inventory.getSelected();
+        var held = stack.get(SaberContent.ASSEMBLY.get());
+        return stack.is(SaberContent.SABER.get()) && stack.getCount() == 1 && held != null && held.supported();
+    }
     public ItemStack preview() {
-        var stack=new ItemStack(SaberContent.SABER.get());var data=design();var held=inventory.getSelected().get(SaberContent.ASSEMBLY.get());
-        if(held!=null&&held.supported()&&held.crystal().isPresent())data=data.withCrystal(held.crystal().orElseThrow()).withCondition(held.condition()).withActive(held.active());
-        stack.set(SaberContent.ASSEMBLY.get(),data);return stack;
+        var stack = new ItemStack(SaberContent.SABER.get());
+        var requested = design();
+        var data = requested;
+        if (previewUsesHeldSaber()) {
+            var held = inventory.getSelected().get(SaberContent.ASSEMBLY.get());
+            // Preserve the complete owned envelope when no design or finish changed.
+            data = held;
+            if (held.type() != requested.type() || !held.parts().equals(requested.parts())
+                    || !held.secondaryEmitter().equals(requested.secondaryEmitter())) {
+                data = held.withDesign(requested.type(), requested.parts().orElseThrow(), requested.secondaryEmitter().orElse(null));
+            }
+            if (!data.appearance().equals(requested.appearance())) data = data.withAppearance(requested.appearance().orElseThrow());
+            if (held.active() && !data.active()) data = data.withActive(true);
+        }
+        stack.set(SaberContent.ASSEMBLY.get(), data);
+        return stack;
     }
     private int count(String name) {
         int total = 0;

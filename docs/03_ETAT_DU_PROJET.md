@@ -1,5 +1,27 @@
 # 03 — Journal d'avancement
 
+## Campagne2 — extension mort native137/137 verte
+
+GameTests répertoire4, log .tools/campaign-v1-gametest5.log :137/137 requis passent, sortie0. Deux nouveaux lots isolés : mort vanilla publie une fois le lot inventaire+curseur (3entités/9objets, UUID/composants relus dans région, source joueur native vide, reçu1 clôturé) ; keepInventory pris à la mort reste appliqué même si règle changée avant vrai PlayerList.respawn, exact sabre et cristal curseur rendus au joueur vivant de remplacement et relus dans son fichier, escrow libéré sans nouveau paiement. Pas de simulation de Service, pas de test désactivé. Limites : santé0 posée par fixture puis die vanilla, aucune revendication d’un kill combat, de sockets ou crash de JVM issue de ces tests. Reprise détaillée docs/validation/V1_CAMPAIGN_02.md. Prochaine tâche : élargir Ender/conteneurs natifs récents et pannes de mort, puis clients écran3/campagne globale. V1 NON VALIDÉE.
+
+## Campagne2 —135GameTests verts et JAR dédié redémarré
+
+Corrections groupées de26échecs : deuxième exécution132/134, troisième135/135 réussie incluant nouveau dépôt Force réel sur récepteur. Build3/build4 verts,138JUnit sans échec. Aucun test désactivé ni garde serveur assouplie. Défaut réel corrigé : aperçu atelier préserve intégralement le sabre tenu inchangé et modifie uniquement sa copie transitoire pour prévisualiser un autre design.
+
+JAR SHA ECE5C77C63122304FB73D3AF61C0C1509DADF9FC2A2E525B04218920B5486FA0 installé seul, deux JVM PID18184/18624 sorties0 sans forçage, Ilum chargé, récupération RPG et sauvegarde dimensions ; eau/pierre/coffre double/hopper relus indépendamment après redémarrage. Checker adapté explicitement25mixins communs+2client/12guides. Audit statique708JSON/6dimensions/29sons/0classe harnais. Portée et limites dans docs/validation/V1_CAMPAIGN_02.md : pas encore de preuve graphique, deux sockets ou parcours complet sur ce nouveau JAR. Extension tests mort native ensuite réussie137/137 ; P2–P7 et V1 restent NON VALIDÉS.
+
+## Campagne — mini-plan mort native
+
+Ajouter src/gameTest/java/com/legacyoftheforce/lightsaber/RareDeathGameTests.java : deux lots isolés pour règle keepInventory partagée, vrais ServerPlayer enregistrés, die vanilla et journaux réels. Vérifier lot inventaire+curseur publié une fois et reçus natifs, puis keepInventory avec curseur retenu rendu par vrai respawn. Échec ne doit pas être masqué par un appel direct au service ; conserver fichiers/objets pour diagnostic. Cela ne remplace ni kill de JVM aux frontières ni deux sockets. Nouvelle campagne dans répertoire4 après compilation.
+
+## Campagne corrections — deuxième exécution et extension
+
+Build3 réussi (138JUnit sans échec). GameTests répertoire2 :132/134 passent,2échecs restants dans fixtures : statistiques de combat désormais vides pour dormant (estimation atelier distincte) et injection cargo invalide dans méthode maintenance qui refuse l’état. Le test recyclage a été renforcé : refus d’injection et conservation au chargement natif. Adapter le test Force de la même façon ; ajouter une tranche native de récepteur (placement manuel inactif, dépôt Force véritable, signal15, retrait signal0), puis relancer dans répertoire3. Mini-plan vérificateur de serveur : scripts/check-packaged-server.py contrôlera explicitement25mixins communs+2client et12guides, avant deux JVM neuves. Ces derniers contrôles restent à exécuter.
+
+## Campagne corrections — mini-plan groupe1
+
+SaberWorkshopMenu.preview : préserver enveloppe tenue inchangée et copier seulement changements de design, sans muter inventaire. Fixtures SaberCombat/Kyber/Bond : dormant inactif, éveil avant activation ; conserver assertions de refus. SpeederEntity/Force GameTests : acteurs proches, embarquement à l’arrêt et tests négatifs sur la vraie cause ; Force.BlockMove fixtures sans supplément de distance pour isoler coût de base et obsidienne refusée au niveau15. Atelier outputs cherchés par identité, pas ancien index de slot ; tentatives répétées respectent cooldowns. Relancer134GameTests dans nouveau répertoire, classer les autres écarts sans désactiver les gardes.
+
 ## Campagne globale1 — build vert,26échecs GameTests à corriger
 
 Build1 :5échecs/137JUnit, corrigés par fixtures d’éveil explicites (refus dormant désormais testé), suppression de lecture config pour cargaison vide et surcharge pure de masse avec test chargé. Build2 complet réussi :138JUnit,0échec/erreur/skip ; main/tests/GameTests compilés. Audit statique du JAR réussi (708JSON,6dimensions,25mixins communs+2client déclarés,0harnais distribué,29sons), SHA c7807448f082e00107d9c6e91bfce35606739912a78778e7e3c72b007f53b7be. Aucune preuve de rendu/production issue de cet audit.

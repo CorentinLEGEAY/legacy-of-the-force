@@ -41,7 +41,8 @@ public final class KyberGameTests {
         var encoded = (CompoundTag) actor.getMainHandItem().save(helper.getLevel().registryAccess());
         var decoded = ItemStack.parseOptional(helper.getLevel().registryAccess(), encoded);
         helper.assertTrue(installed.equals(decoded.get(SaberContent.ASSEMBLY.get())), "Saved assembly must preserve the complete crystal");
-        var stats = SaberStats.calculate(installed, SaberCatalog.parts());
+        helper.assertTrue(SaberStats.calculate(installed, SaberCatalog.parts()).isEmpty(), "Dormant crystal must grant no combat stats");
+        var stats = SaberStats.estimate(installed, SaberCatalog.parts());
         helper.assertTrue(stats.isPresent() && stats.get().damage() > 0 && stats.get().stability() >= 0 && stats.get().stability() <= 1, "Server base stats must be finite and bounded");
         helper.assertFalse(menu.clickMenuButton(actor, 2), "Immediate insertion replay must be refused");
         helper.succeed();
@@ -49,7 +50,7 @@ public final class KyberGameTests {
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void fullInventoryReplacementReturnsTheOriginalInTheInputSlot(GameTestHelper helper) {
         var actor = actor(helper); var menu = menu(helper, actor);
-        var old = KyberItem.freshBlue(); var next = KyberItem.freshBlue();
+        var old = KyberBond.awaken(KyberItem.freshBlue(),helper.getLevel().getGameTime()); var next = KyberItem.freshBlue();
         var hilt = actor.getMainHandItem(); hilt.set(SaberContent.ASSEMBLY.get(), hilt.get(SaberContent.ASSEMBLY.get()).withCrystal(old).withActive(true));
         for (int slot = 1; slot < 36; slot++) actor.getInventory().setItem(slot, new ItemStack(Items.IRON_INGOT, 64));
         actor.getInventory().setItem(1, crystal(next));
@@ -67,6 +68,7 @@ public final class KyberGameTests {
         actor.getInventory().setItem(1, crystal(a)); actor.getInventory().setItem(40, crystal(a));
         helper.assertFalse(menu.clickMenuButton(actor, 2), "Two loose copies of the same identity must reject");
         helper.assertTrue(actor.getInventory().getItem(1).get(SaberContent.KYBER_DATA.get()).equals(a), "Refusal must not consume");
+        helper.runAfterDelay(SaberConfig.CRAFT_INTERVAL.get()+1, () -> {
         actor.getInventory().setItem(40, crystal(b));
         helper.assertTrue(menu.clickMenuButton(actor, 2), "Offhand crystal should be accepted");
         helper.assertTrue(actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).crystal().orElseThrow().equals(b)
@@ -77,6 +79,7 @@ public final class KyberGameTests {
         helper.assertFalse(otherMenu.clickMenuButton(other, 2), "Unknown crystal cannot be inserted");
         helper.assertTrue(other.getInventory().getItem(1).get(SaberContent.KYBER_DATA.get()).equals(unknown), "Future data must survive exactly");
         helper.succeed();
+        });
     }
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void identificationAndActivationAreServerOwnedAndRateLimited(GameTestHelper helper) {
@@ -90,6 +93,10 @@ public final class KyberGameTests {
         var item = SaberContent.SABER.get();
         item.use(helper.getLevel(), actor, InteractionHand.MAIN_HAND);
         helper.assertFalse(actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).active(), "Hilt without crystal cannot ignite");
+        actor.getMainHandItem().set(SaberContent.ASSEMBLY.get(), actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).withCrystal(a));
+        item.use(helper.getLevel(), actor, InteractionHand.MAIN_HAND);
+        helper.assertFalse(actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).active(), "Dormant crystal cannot ignite before its ritual");
+        a=KyberBond.awaken(a,helper.getLevel().getGameTime());
         actor.getMainHandItem().set(SaberContent.ASSEMBLY.get(), actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).withCrystal(a));
         item.use(helper.getLevel(), actor, InteractionHand.MAIN_HAND);
         helper.assertTrue(actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).active(), "Valid crystal must ignite");

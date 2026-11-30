@@ -37,7 +37,7 @@ public final class SpeederForceGameTests {
         var level = helper.getLevel(); var profile = new GameProfile(UUID.randomUUID(), "VehicleForce");
         var actor = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault()); actor.connection = new FakePlayer(level, profile).connection;
         var at = helper.absolutePos(new BlockPos(5, 4, 5)).getCenter();
-        actor.setPos(at.add(0, 0, -3)); actor.setYRot(0); actor.setXRot(20.5f);
+        actor.setPos(at.add(0, 0, -2)); actor.setYRot(0); actor.setXRot(20.5f);
         for (int x = 0; x < 12; x++) for (int z = 0; z < 12; z++) helper.setBlock(x, 0, z, Blocks.STONE);
         var blueprint = SpeederBlueprint.blank(UUID.randomUUID(), actor.getUUID()).withModules(SpeederContent.starterModules());
         var pose = new VehicleState.Pose(level.dimension().location(), at.x, at.y, at.z);
@@ -80,15 +80,20 @@ public final class SpeederForceGameTests {
         setup.progress().level = 24; helper.assertFalse(controller.castAt(actor, vehicle, ForceAction.STABILIZE).accepted(), "Level25 needed");
         setup.progress().level = 44; helper.assertFalse(controller.castAt(actor, vehicle, ForceAction.BRAKE).accepted(), "Level45 needed");
         setup.progress().level = 100; setup.progress().energy = 0; helper.assertFalse(controller.castAt(actor, vehicle, ForceAction.BRAKE).accepted(), "Energy required"); setup.progress().energy = 100;
-        actor.startRiding(vehicle);
+        var stationary = vehicle.savedState().snapshot().orElseThrow();
+        vehicle.applyRechargeState(vehicle.savedState().withMotion(stationary.pose(), new SpeederMotion.State(0, 0, 0, 375)));
+        vehicle.setDeltaMovement(Vec3.ZERO);
+        helper.assertTrue(actor.startRiding(vehicle), "Stationary nearby vehicle must actually contain the pilot");
         helper.assertTrue(vehicle.forceTarget(setup.protection()).effectiveMass() == 10 && !controller.castAt(actor, vehicle, ForceAction.BRAKE).accepted(), "Occupied mass includes pilot, but no occupied control"); actor.stopRiding();
+        vehicle.applyRechargeState(new VehicleState(raw)); vehicle.setDeltaMovement(0, -.3, .2);
         var foreignProfile = new GameProfile(UUID.randomUUID(), "ForeignForce"); var foreign = new ServerPlayer(actor.server, helper.getLevel(), foreignProfile, ClientInformation.createDefault()); foreign.connection = actor.connection; foreign.setPos(actor.position());
         helper.assertFalse(new VehicleForceController(new Account(foreign), setup.protection()).castAt(foreign, vehicle, ForceAction.BRAKE).accepted(), "Foreign owner cannot control");
         var denied = new VanillaProtectedWorldService(); denied.registerPolicy((a,l,p,k) -> true);
         helper.assertFalse(new VehicleForceController(setup.progress(), denied).castAt(actor, vehicle, ForceAction.BRAKE).accepted(), "Block-only policy must deny entity manipulation");
         var locked = raw.copy(); locked.putUUID("rechargeId", UUID.randomUUID()); vehicle.applyRechargeState(new VehicleState(locked));
         helper.assertFalse(controller.castAt(actor, vehicle, ForceAction.BRAKE).accepted(), "Maintenance lock cannot be bypassed");
-        vehicle.applyRechargeState(new VehicleState(raw)); var cargo = raw.copy(); cargo.put("cargo", new CompoundTag()); vehicle.applyRechargeState(new VehicleState(cargo));
+        vehicle.applyRechargeState(new VehicleState(raw)); var cargo = raw.copy(); cargo.put("cargo", new CompoundTag());
+        var nativeVehicle=new CompoundTag();vehicle.save(nativeVehicle);nativeVehicle.put("vehicleState",cargo);vehicle.load(nativeVehicle);
         helper.assertFalse(controller.castAt(actor, vehicle, ForceAction.BRAKE).accepted(), "Unknown cargo mass must fail closed");
         helper.assertTrue(setup.progress().energy == 100 && setup.progress().ready && vehicle.savedState().tag().equals(cargo), "Refusals cannot debit or mutate"); helper.succeed();
     }

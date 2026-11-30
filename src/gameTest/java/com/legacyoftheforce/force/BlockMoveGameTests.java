@@ -39,7 +39,7 @@ public final class BlockMoveGameTests {
         var profile = new GameProfile(UUID.randomUUID(), "BlockMoveTest");
         var player = new ServerPlayer(level.getServer(), level, profile, ClientInformation.createDefault());
         player.connection = new FakePlayer(level, profile).connection;
-        player.setPos(helper.absolutePos(new BlockPos(1, 3, 3)).getCenter());
+        player.setPos(helper.absolutePos(new BlockPos(1, 2, 2)).getCenter());
         return player;
     }
     private static Path journal(GameTestHelper helper) {
@@ -80,6 +80,7 @@ public final class BlockMoveGameTests {
         var player = actor(helper);
         var progress = new TestProgress();
         var coordinator = coordinator(helper, journal(helper), progress, new VanillaProtectedWorldService(), new VerifiedChunkSaveBarrier());
+        progress.level=15; // Obsidian is an unlocked extreme mass only at a later tier.
         for (var block : List.of(Blocks.CHEST, Blocks.BEDROCK, Blocks.OBSIDIAN)) {
             helper.getLevel().setBlockAndUpdate(source, block.defaultBlockState());
             helper.assertFalse(coordinator.grabAt(player, source).accepted(), "Unsafe block must be refused");
@@ -235,6 +236,33 @@ public final class BlockMoveGameTests {
         helper.assertTrue(level.getBlockState(source).isAir() && level.getBlockState(destination).is(Blocks.DIRT),
                 "Interrupted reverse transfer must restore exactly one dirt block");
         helper.succeed();
+    }
+
+    @GameTest(template = "empty", timeoutTicks = 200)
+    public static void realForceDepositArmsReceiverButManualPlacementDoesNot(GameTestHelper helper) throws IOException {
+        var level=helper.getLevel(); var source=helper.absolutePos(new BlockPos(1,1,1));
+        var destination=source.east();var receiver=destination.below();
+        var block=com.legacyoftheforce.content.KineticContent.RECEIVER.get();
+        var powered=net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED;
+        level.setBlockAndUpdate(receiver,block.defaultBlockState());
+        level.setBlockAndUpdate(destination,Blocks.STONE.defaultBlockState());
+        helper.assertFalse(level.getBlockState(receiver).getValue(powered), "Manual weight must never arm the Force receiver");
+        level.removeBlock(destination,false);level.setBlockAndUpdate(source,Blocks.STONE.defaultBlockState());
+        var player=helper.makeMockServerPlayerInLevel();
+        try {
+            player.setPos(helper.absolutePos(new BlockPos(1,2,2)).getCenter());
+            helper.assertTrue(player.server.getPlayerList().getPlayer(player.getUUID())==player && !player.isFakePlayer(), "Deposit listener needs a native registered player");
+            var progress=new TestProgress();var transfer=coordinator(helper,journal(helper),progress,new VanillaProtectedWorldService(),new VerifiedChunkSaveBarrier());
+            helper.assertTrue(transfer.grabAt(player,source).accepted(), "Real stone must leave its native source");
+            helper.assertFalse(level.getBlockState(receiver).getValue(powered), "Holding cannot arm the receiver");
+            helper.assertTrue(transfer.dropAt(player,destination).accepted(), "A real committed deposit must succeed");
+            helper.assertTrue(level.getBlockState(source).isAir() && level.getBlockState(destination).is(Blocks.STONE), "Receiver must retain exactly the deposited block");
+            helper.assertTrue(level.getBlockState(receiver).getValue(powered) && level.getSignal(receiver,net.minecraft.core.Direction.NORTH)==15, "Committed Force deposit must emit native redstone strength15");
+            helper.assertFalse(transfer.dropAt(player,destination).accepted(), "Deposit cannot be replayed");
+            level.removeBlock(destination,false);
+            helper.assertTrue(!level.getBlockState(receiver).getValue(powered) && level.getSignal(receiver,net.minecraft.core.Direction.NORTH)==0, "Removing the weight must stop the native signal");
+            helper.succeed();
+        } finally {player.server.getPlayerList().remove(player);}
     }
 
     private static final class TestProgress implements PlayerProgressService {

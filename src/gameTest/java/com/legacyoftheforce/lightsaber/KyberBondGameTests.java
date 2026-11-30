@@ -22,7 +22,7 @@ public final class KyberBondGameTests {
         for (int i = 0; i < 61; i++) actor.tick();
         actor.setPos(helper.absolutePos(new BlockPos(1, 1, 1)).getCenter()); actor.setYRot(0); actor.setXRot(0);
         var stack = new ItemStack(SaberContent.SABER.get()); stack.set(SaberContent.ASSEMBLY.get(),
-                SaberData.create(UUID.randomUUID(), SaberContent.plan(0)).withCrystal(crystal).withActive(true));
+                SaberData.create(UUID.randomUUID(), SaberContent.plan(0)).withCrystal(crystal).withActive(crystal.state().orElseThrow().bondLevel()>0));
         actor.getInventory().setItem(0, stack); return actor;
     }
     private static SaberWorkshopMenu menu(GameTestHelper helper, ServerPlayer actor) {
@@ -36,6 +36,7 @@ public final class KyberBondGameTests {
         actor.getInventory().setItem(1, new ItemStack(Items.AMETHYST_SHARD, 3)); actor.getInventory().setItem(2, new ItemStack(Items.LAPIS_LAZULI, 2));
         helper.assertFalse(menu.clickMenuButton(actor, 3), "Insufficient ritual materials must reject");
         helper.assertTrue(actor.getInventory().getItem(1).getCount() == 3 && before.equals(actor.getMainHandItem().get(SaberContent.ASSEMBLY.get())), "Refusal must preserve all inputs and data");
+        helper.runAfterDelay(SaberConfig.CRAFT_INTERVAL.get()+1, () -> {
         actor.getInventory().setItem(3, new ItemStack(Items.AMETHYST_SHARD, 2));
         helper.assertTrue(menu.clickMenuButton(actor, 3), "Valid ritual should awaken");
         var after = actor.getMainHandItem().get(SaberContent.ASSEMBLY.get());
@@ -46,6 +47,7 @@ public final class KyberBondGameTests {
                 && actor.getInventory().getItem(3).getCount() == 1, "Exactly four amethyst and two lapis must be consumed across slots");
         helper.assertFalse(menu.clickMenuButton(actor, 3), "Replay must reject without additional consumption");
         helper.assertTrue(menu.ritualAmethyst() == 4 && menu.ritualLapis() == 2, "Cost projection must come from server configuration"); helper.succeed();
+        });
     }
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void onlyResolvedParryAgainstADangerousMobEarnsPractice(GameTestHelper helper) {

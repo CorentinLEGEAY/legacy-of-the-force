@@ -103,8 +103,11 @@ public final class SpeederRecycleGameTests {
         actor.getInventory().load(inventory);
         actor.containerMenu.setCarried(new ItemStack(Items.STONE));
         helper.assertTrue(service.recycle(actor, setup.garage(), vehicle.getUUID()) == SpeederRechargeService.Result.CLEAR_CURSOR, "Cursor must remain safe"); actor.containerMenu.setCarried(ItemStack.EMPTY);
-        var opaque = state.copy(); opaque.put("cargo", new CompoundTag()); vehicle.applyRechargeState(new VehicleState(opaque));
-        helper.assertTrue(service.recycle(actor, setup.garage(), vehicle.getUUID()) == SpeederRechargeService.Result.UNSUPPORTED_STORAGE, "Unknown storage must not be destroyed");
+        var opaque = state.copy(); opaque.put("cargo", new CompoundTag());
+        boolean refused=false;try { vehicle.applyRechargeState(new VehicleState(opaque)); } catch(RuntimeException invalid) { refused=true; }
+        helper.assertTrue(refused && vehicle.savedState().tag().equals(state), "Maintenance cannot install malformed storage");
+        var nativeVehicle=new CompoundTag();vehicle.save(nativeVehicle);nativeVehicle.put("vehicleState",opaque);vehicle.load(nativeVehicle);
+        helper.assertTrue(service.recycle(actor, setup.garage(), vehicle.getUUID()) == SpeederRechargeService.Result.PERMISSION, "Loaded unknown storage must remain inaccessible and cannot be destroyed");
         helper.assertTrue(vehicle.savedState().tag().equals(opaque) && actor.getInventory().save(new ListTag()).equals(inventory) && !vehicle.isRemoved(), "Refusals must preserve instance and inventory");
         vehicle.applyRechargeState(new VehicleState(state));
         var foreign = setup(helper, List.of(0, 75, 100, 100));

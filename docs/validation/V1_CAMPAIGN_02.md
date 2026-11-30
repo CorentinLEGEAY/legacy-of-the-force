@@ -1,0 +1,37 @@
+# Campagne V1 — corrections et serveur installé
+
+Statut : EN COURS. Aucun jalon P2–P7 ni V1 complète validé par cette campagne seule.
+
+## Corrections groupées
+
+Le premier lancement avait 26 échecs sur134 GameTests. Corrections : éveiller les cristaux des fixtures de combat ; garder les assertions de refus du dormant ; respecter les intervalles après une tentative refusée et entre dépôt/ramassage ; placer les pilotes réellement à portée et embarquer à l’arrêt ; isoler le coût de base hors supplément de distance ; attendre le niveau d’obsidienne ; rechercher les sorties d’atelier par identité plutôt que par un emplacement libéré supposé.
+
+Un défaut réel de l’aperçu d’atelier est corrigé : un design tenu inchangé conserve désormais son enveloppe complète, son UUID et son cristal. Seules les différences de design/finition modifient une copie transitoire, jamais l’inventaire. Une enveloppe invalide ou un stack multiple ne sert pas de sabre tenu d’aperçu.
+
+Deuxième lancement, répertoire `.tools/campaign-v1-gametest-2`, log `.tools/campaign-v1-gametest3.log` :132/134 passent. Deux derniers écarts de fixtures corrigés : les stats de combat d’un dormant doivent être absentes (estimation atelier séparée) ; une cargaison inconnue se teste par chargement natif, pas par l’API de maintenance qui la refuse. Le test recyclage contrôle aussi le refus d’injection de cette donnée invalide avant son chargement natif.
+
+Troisième lancement : `./scripts/gradle.ps1 build runGameTestServer '-PlotfGameTestDirectory=.tools/campaign-v1-gametest-3' --console=plain`, log `.tools/campaign-v1-gametest4.log`. **135/135 GameTests requis passent, sortie0** ; ajout d’un dépôt Force réel sur récepteur cinétique : placement manuel inactif, source réellement retirée, destination unique, signal redstone15 après clôture, replay refusé, retrait de charge signal0. Le joueur du harnais est enregistré nativement ; cela ne prouve pas une connexion réseau réelle.
+
+Build3 puis build4 réussis ;138 tests JUnit,0échec/erreur/skip. Build4 refait après mise en forme lisible de la correction d’aperçu, sans changement de comportement. Avertissements de dépréciation non masqués.
+
+## JAR installé et deux JVM dédiées
+
+Commande `./scripts/test-packaged-server.ps1 -Run v1c2`, puis `check-packaged-server.py v1c2` et `audit-v1-artifact.py build/libs/legacyoftheforce-0.1.0-dev.jar`.
+
+- SHA256 `ECE5C77C63122304FB73D3AF61C0C1509DADF9FC2A2E525B04218920B5486FA0` ; même hash fichier source et JAR installé.
+- Serveur NeoForge21.1.265 séparé du développement, Java21 ; deux JVM PID18184 puis18624, sorties0, aucun arrêt forcé, dimensions sauvegardées. Monde neuf conservé `.tools/neoforge-prod-21.1.265/jar-smoke-v1c2`.
+- Marqueurs de vraie eau vanilla dans chaque JVM ; relecture indépendante de level.dat/régions confirme eau, pierre, coffre double et hopper après redémarrage. Ilum chargé, récupération RPG exécutée. Ne prouve pas encore morts, voyages, combats ni stockage interactif de ce JAR.
+- Vérificateur actualisé avec ensembles explicites des25mixins communs et2client,12guides de quêtes ; métadonnées requises et classes présentes. Les occurrences des neuf anciens mixins dans la console restent contrôlées. La déclaration des25 ne constitue pas une preuve d’exécution de toutes leurs méthodes.
+- Audit statique :708JSON lisibles,6dimensions,29événements sonores originaux,0classe du sourceSet gameTest distribuée. Pas de preuve d’écoute audio ou de qualité visuelle.
+- Logs `.tools/packaged-v1c2-phase{1,2}.log`, consoles correspondantes et `.tools/packaged-v1c2-result.json` conservés.
+
+## Mort et réapparition natives
+
+`./scripts/gradle.ps1 runGameTestServer '-PlotfGameTestDirectory=.tools/campaign-v1-gametest-4' --console=plain`, log `.tools/campaign-v1-gametest5.log` : **137/137 tests requis passent, sortie0**. Deux nouveaux tests dans des batches isolés pour la règle mondiale keepInventory :
+
+- Vrais ServerPlayer enregistrés, santé0 et appel du chemin vanilla die (pas une preuve d’attribution de dégâts) ; lot inventaire sabre+sept lingots et cristal sur curseur. Source joueur/curseur vidée, reçu1 clôturé sans verrou, trois entités et neuf objets, composants/UUID de chaque entité relus dans la région native ; fichier joueur vide. Pas de publication vanilla supplémentaire observée.
+- Mort avec keepInventory=true : inventaire conservé, curseur rare retenu hors menu et reçu clôturé ; règle changée ensuite à false. Vrai PlayerList.respawn crée le joueur vivant de remplacement, sabre et cristal exacts récupérés, reçu toujours1, escrow libéré ; fichier du joueur de remplacement relu et comparé à inventaire+menu courants.
+
+Les règles mondiales sont restaurées et joueurs retirés après chaque assertion finale. Ces tests ne remplacent ni interruptions de JVM aux frontières, annulation par un autre mod, reprise offline, ni deux sockets et les observations graphiques.
+
+Prochains gates : campagne JAR/solo/deux clients sur écran3, reprise native après interruptions, intégration complète six planètes/douze boss/progression, rendu/audio/performance et audit d’acceptation P0–P7.

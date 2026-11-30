@@ -32,7 +32,7 @@ public final class SpeederEntityGameTests {
         var state = VehicleState.create(UUID.randomUUID(), actor.getUUID(), blueprint,
                 new VehicleState.Pose(level.dimension().location(), at.getX() + .5, at.getY(), at.getZ() + .5), 1000);
         var vehicle = new SpeederEntity(SpeederContent.VEHICLE.get(), level, protection);
-        vehicle.initialize(state); helper.assertTrue(level.addFreshEntity(vehicle), "Instance must enter the real level"); return vehicle;
+        vehicle.initialize(state); actor.setPos(vehicle.position().add(0,0,-2)); helper.assertTrue(level.addFreshEntity(vehicle), "Instance must enter the real level"); return vehicle;
     }
     @GameTest(template = "empty_large", timeoutTicks = 100)
     public static void pilotPositionFollowsTheActualSeatAndVehicleRotation(GameTestHelper helper) {

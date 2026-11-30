@@ -52,6 +52,7 @@ public final class SaberWorkshopGameTests {
         var actor = actor(helper); var menu = menu(helper, actor);
         helper.assertFalse(menu.clickMenuButton(actor, -1), "Invalid button must be rejected");
         helper.assertFalse(menu.clickMenuButton(actor, 0), "Missing parts must reject");
+        helper.runAfterDelay(SaberConfig.CRAFT_INTERVAL.get()+1, () -> {
         for (int slot = 0; slot < 36; slot++) actor.getInventory().setItem(slot, new ItemStack(Items.IRON_INGOT, 64));
         parts(actor);
         helper.assertFalse(menu.clickMenuButton(actor, 0), "Full inventory must reject before consumption");
@@ -65,6 +66,7 @@ public final class SaberWorkshopGameTests {
         helper.assertFalse(menu.clickMenuButton(actor, 0), "Removed workshop must invalidate menu");
         for (int slot = 0; slot < 6; slot++) helper.assertTrue(actor.getInventory().getItem(slot).getCount() == 2, "Refusals must preserve every component");
         helper.succeed();
+        });
     }
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void previewAndClosingNeverRemoveOwnedParts(GameTestHelper helper) {
@@ -86,7 +88,8 @@ public final class SaberWorkshopGameTests {
         menu.clickMenuButton(actor, 1);
         helper.runAfterDelay(11, () -> {
             helper.assertTrue(menu.clickMenuButton(actor, 0), "Craft after cooldown with owned claw emitter must succeed");
-            var second = actor.getInventory().getItem(8).get(SaberContent.ASSEMBLY.get());
+            SaberData second=null;int outputs=0;for(int slot=0;slot<36;slot++){var data=actor.getInventory().getItem(slot).get(SaberContent.ASSEMBLY.get());if(data!=null){outputs++;if(!data.tag().getUUID("saberId").equals(first.tag().getUUID("saberId")))second=data;}}
+            helper.assertTrue(outputs==2,"Exactly two saber outputs must exist, wherever consumed inputs freed slots");
             helper.assertTrue(second != null && !second.tag().getUUID("saberId").equals(first.tag().getUUID("saberId")), "Assembly UUIDs must differ");
             helper.assertTrue(second.parts().get().get(SaberSlot.EMITTER).equals(SaberContent.id("emitter_claw")), "Actual output must use selected emitter");
             helper.assertTrue(actor.getInventory().getItem(0).getCount() == 1 && actor.getInventory().getItem(7).getCount() == 1,

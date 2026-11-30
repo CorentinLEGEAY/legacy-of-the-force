@@ -29,6 +29,7 @@ public final class SaberItem extends Item {
         return InteractionResultHolder.success(stack);
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
+        lines.add(Component.translatable("saber.legacyoftheforce.manual_tooltip").withStyle(net.minecraft.ChatFormatting.GRAY));
         var data = stack.get(SaberContent.ASSEMBLY.get());
         if (data == null || !data.supported()) { lines.add(Component.translatable("saber.legacyoftheforce.invalid")); return; }
         lines.add(Component.translatable("workshop.legacyoftheforce.condition",data.condition()));

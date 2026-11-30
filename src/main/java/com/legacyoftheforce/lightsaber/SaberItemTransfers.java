@@ -70,8 +70,8 @@ public final class SaberItemTransfers {
         if(RareEnderStorage.defer(event)||SaberStorageTransactions.defer(event)||SaberGuiDrops.defer(event)||event.isCanceled())return;
         if(RareDeaths.pending(actor)&&actor.isAlive()){event.setCanceled(true);refund(actor,event.getEntity().getItem());return;}
         if(!actor.isAlive()||!relevant(event.getEntity().getItem()))return;
-        // Foreign menus still need their own aggregate barrier; personal clicks are wrapped above.
-        if(!Service.inventoryReady(actor))return;
+        // A live Q key may arrive outside AbstractContainerMenu.clicked. Refuse unknown custody here too.
+        if(!Service.inventoryReady(actor)){event.setCanceled(true);refund(actor,event.getEntity().getItem());actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.manual_transfer"),true);return;}
         event.setCanceled(true);var service=SERVICES.get(actor.server);
         if(service==null||!service.ready(actor)||identity(event.getEntity().getItem()).isEmpty()) {refund(actor,event.getEntity().getItem());actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.transfer_unavailable"),true);return;}
         service.drop(actor,event.getEntity());

@@ -871,5 +871,7 @@
   "workshop.legacyoftheforce.engraving_help": "Gravure cosmétique ajoutée à la poignée. Les reliefs d’une pièce déjà gravée restent présents ; changer de pièce demande une modification distincte.",
   "saber.legacyoftheforce.death_pending": "Les objets du décès attendent leur sauvegarde. Reconnectez-vous dans quelques instants ; si cela persiste, faites vérifier le stockage du serveur.",
   "saber.legacyoftheforce.ender_pending": "Sauvegarde du coffre de l’Ender en attente. Reconnectez-vous pour recharger le profil natif.",
-  "saber.legacyoftheforce.ender_wait": "Transfert Ender refusé ou trop rapproché. Pour jeter une pile ordinaire, placez-la d’abord dans votre inventaire et fermez le coffre."
+  "saber.legacyoftheforce.ender_wait": "Transfert Ender refusé ou trop rapproché. Pour jeter une pile ordinaire, placez-la d’abord dans votre inventaire et fermez le coffre.",
+  "saber.legacyoftheforce.manual_transfer": "Utilisez l’atelier ou un stockage adapté : ce menu ne peut pas transférer cet objet rare.",
+  "saber.legacyoftheforce.manual_tooltip": "Transferts manuels ; automatismes non pris en charge."
 }

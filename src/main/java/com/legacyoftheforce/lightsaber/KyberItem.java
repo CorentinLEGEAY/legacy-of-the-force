@@ -18,6 +18,7 @@ public final class KyberItem extends Item {
         }
     }
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flags) {
+        lines.add(Component.translatable("saber.legacyoftheforce.manual_tooltip").withStyle(net.minecraft.ChatFormatting.GRAY));
         var data = stack.get(SaberContent.KYBER_DATA.get());
         if (data == null) { lines.add(Component.translatable("crystal.legacyoftheforce.unidentified")); return; }
         describe(data, lines);

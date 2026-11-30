@@ -25,6 +25,7 @@ public final class SaberGuiDrops {
     public static void clicked(AbstractContainerMenu menu,int slot,int button,ClickType type,Player player,Operation<Void> original) {
         if(player instanceof ServerPlayer pending&&RareDeaths.pending(pending)){menu.broadcastFullState();return;}
         if(player instanceof ServerPlayer actor&&menu!=actor.inventoryMenu&&!SaberMenuState.foreignReady(actor)) {actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.cursor_waiting"),true);menu.broadcastFullState();return;}
+        if(player instanceof ServerPlayer actor&&RareTransferBoundaries.rejectClick(actor,menu,slot,button,type))return;
         if(RareEnderStorage.clicked(menu,slot,button,type,player,original))return;
         if(SaberStorageTransactions.clicked(menu,slot,button,type,player,original))return;
         boolean potential=type==ClickType.PICKUP&&slot==-999&&RareItemIdentity.relevant(menu.getCarried())

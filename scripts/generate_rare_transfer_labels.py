@@ -8,5 +8,7 @@ for locale,fr in [('fr_fr',True),('en_us',False)]:
     entries['death_pending']='Les objets du décès attendent leur sauvegarde. Reconnectez-vous dans quelques instants ; si cela persiste, faites vérifier le stockage du serveur.' if fr else 'Death items are awaiting durable storage. Reconnect shortly; if this persists, have the server storage checked.'
     entries['ender_pending']='Sauvegarde du coffre de l’Ender en attente. Reconnectez-vous pour recharger le profil natif.' if fr else 'Ender chest save is pending. Reconnect to reload the native profile.'
     entries['ender_wait']='Transfert Ender refusé ou trop rapproché. Pour jeter une pile ordinaire, placez-la d’abord dans votre inventaire et fermez le coffre.' if fr else 'Ender transfer refused or too soon. To drop an ordinary stack, move it into your inventory and close the chest first.'
+    entries['manual_transfer']='Utilisez l’atelier ou un stockage adapté : ce menu ne peut pas transférer cet objet rare.' if fr else 'Use the workshop or supported storage: this menu cannot transfer this rare item.'
+    entries['manual_tooltip']='Transferts manuels ; automatismes non pris en charge.' if fr else 'Manual transfers; automation is not supported.'
     for key,value in entries.items():v['saber.legacyoftheforce.'+key]=value
     path.write_text(json.dumps(v,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

@@ -37,6 +37,8 @@ public final class SpeederContent {
     public static final Supplier<DataComponentType<SpeederBlueprint>> BLUEPRINT = COMPONENTS.register("speeder_blueprint", () ->
             DataComponentType.<SpeederBlueprint>builder().persistent(SpeederBlueprint.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(SpeederBlueprint.CODEC)).build());
     public static final Supplier<BlueprintItem> BLUEPRINT_ITEM = ITEMS.register("speeder_blueprint", () -> new BlueprintItem(new Item.Properties().stacksTo(1)));
+    public static final Supplier<SpeederChargerBlock> CHARGER=BLOCKS.register("speeder_charger",()->new SpeederChargerBlock(BlockBehaviour.Properties.of().strength(4).requiresCorrectToolForDrops().noOcclusion()));
+    public static final Supplier<BlockItem> CHARGER_ITEM=ITEMS.register("speeder_charger",()->new BlockItem(CHARGER.get(),new Item.Properties()));
     public static final Supplier<SpeederGarageBlock> GARAGE = BLOCKS.register("speeder_garage", () -> new SpeederGarageBlock(BlockBehaviour.Properties.of().strength(4).requiresCorrectToolForDrops()));
     public static final Supplier<BlockItem> GARAGE_ITEM = ITEMS.register("speeder_garage", () -> new BlockItem(GARAGE.get(), new Item.Properties()));
     public static final Supplier<MenuType<SpeederGarageMenu>> MENU = MENUS.register("speeder_garage", () -> new MenuType<>(SpeederGarageMenu::new, FeatureFlags.DEFAULT_FLAGS));
@@ -59,7 +61,7 @@ public final class SpeederContent {
         if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) event.accept(ENERGY_CELL.get());
         if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) event.accept(REPAIR_KIT.get());
         if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) for (int i = 0; i < PART_NAMES.size(); i++) event.accept(part(i));
-        if (event.getTabKey().equals(CreativeModeTabs.FUNCTIONAL_BLOCKS)) event.accept(GARAGE_ITEM.get());
+        if (event.getTabKey().equals(CreativeModeTabs.FUNCTIONAL_BLOCKS)) {event.accept(GARAGE_ITEM.get());event.accept(CHARGER_ITEM.get());}
         if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) event.accept(BLUEPRINT_ITEM.get());
     }
     private SpeederContent() {}

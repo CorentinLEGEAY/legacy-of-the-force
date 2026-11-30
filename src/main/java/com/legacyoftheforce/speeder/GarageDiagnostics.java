@@ -18,7 +18,7 @@ public final class GarageDiagnostics {
     public static Report inspect(ServerPlayer actor, BlockPos garage, UUID selected, ProtectedWorldService protection) {
         var level = actor.serverLevel();
         if (!actor.server.isSameThread() || !actor.isAlive() || actor.isSpectator() || actor.isFakePlayer()
-                || !level.hasChunkAt(garage) || !level.getBlockState(garage).is(SpeederContent.GARAGE.get())
+                || !level.hasChunkAt(garage) || !(level.getBlockState(garage).is(SpeederContent.GARAGE.get())||level.getBlockState(garage).is(SpeederContent.CHARGER.get()))
                 || !actor.canInteractWithBlock(garage, 4) || !protection.mayModify(actor, level, garage, ModificationKind.MOVE_THROUGH))
             return Report.unavailable(Status.DENIED);
         double radius = SpeederConfig.GARAGE_RADIUS.get();

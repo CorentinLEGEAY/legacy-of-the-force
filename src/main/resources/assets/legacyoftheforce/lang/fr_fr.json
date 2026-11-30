@@ -940,5 +940,10 @@
   "subtitles.legacyoftheforce.boss_jedha_temple_guardian_phase": "Gardien du Temple : nouvelle phase",
   "subtitles.legacyoftheforce.boss_jedha_relic_lord_warning": "Seigneur des Reliques : prépare une attaque",
   "subtitles.legacyoftheforce.boss_jedha_relic_lord_phase": "Seigneur des Reliques : nouvelle phase",
-  "visual.legacyoftheforce.engine_volume": "Volume moteur : %s %%"
+  "visual.legacyoftheforce.engine_volume": "Volume moteur : %s %%",
+  "block.legacyoftheforce.crystal_inspector": "Analyseur de cristal",
+  "block.legacyoftheforce.speeder_charger": "Borne de recharge",
+  "crystal.legacyoftheforce.inspector_heading": "Analyse du cristal tenu — il reste dans votre inventaire.",
+  "crystal.legacyoftheforce.inspector_hint": "Tenez un cristal ou un sabre contenant un cristal pour examiner ses propriétés.",
+  "crystal.legacyoftheforce.inspector_invalid": "Aucun cristal valide à examiner ; objet conservé."
 }

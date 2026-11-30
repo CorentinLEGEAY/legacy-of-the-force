@@ -1,5 +1,12 @@
 # 03 — Journal d'avancement
 
+## Lot stations — analyseur et borne de recharge codés
+
+- CONTENT-02 : CrystalInspectorBlock et SpeederChargerBlock, registres et onglet fonctionnel, recettes de survie/loot/pickaxe, géométries mécaniques originales et FR/EN générés par generate_service_stations.py (repris en fin de génération visuelle). Analyseur sans inventaire : inspecte véritable donnée du cristal/sabre tenu après portée/claims/état, messages de qualité/origine/lien ; l’item reste chez le joueur, aucune copie stockée dans le bloc. Temporisation d’information20ticks sans map d’acteurs.
+- Borne séparée du garage : choisit via GarageDiagnostics le véhicule proche chargé appartenant à l’acteur, exige vide/à l’arrêt/permissions et appelle la transaction de recharge existante. Pas de nouveau writer/énergie gratuite/stockage de cargaison, ni menu d’assemblage ouvert à la borne ; le menu du garage conserve sa vérification du vrai bloc garage. Diagnostics reconnaissent les deux blocs de service, reprise historique du journal inchangée. Anti-spam natif sur l’item borne et intervalle service conservé.
+- compileJava1/finale réussies (.tools/lot-stations-compile*.log). Ressources générées, pas de tests client/dédié/JUnit/GameTest exécutés. À tester : survie/recette/loot, Kyber brut/serti/futur/pile invalide/absence, droits/portée/spam, recharge pleine/manque/occupé/moteur détruit/autrui, IO Windows et kill du journal avec borne au lieu du garage ; UUID/cargaison/item de cristal intacts après nouvelle JVM. Inspection ne dépose rien : ce n’est pas un support de stockage physique.
+- Suite prioritaire : vérifier/compléter le mécanisme de puzzle réellement activé par Force, dernier audit des parcours puis campagne regroupée. Nommage a211c9f et audio644b204 sont enregistrés ; garder toute nouvelle preuve séparée des anciennes validations. V1 NON VALIDÉE.
+
 ## Lot audio — banque originale et moteur codés
 
 -27nouveaux Ogg originaux : parade/impact, moteur périodique et avertissement/phase pour chacun des12boss. Synthèse oscillateurs/bruit déterministe sans samples externes, generate_gameplay_audio.py repris par generate_saber_sounds.py. Sous-titres FR/EN nommant chaque boss, sons existants conservés, registres dans leurs modules. Génération et relecture Ogg mono22,05kHz/plage finie réussies,127549octets au total ; **aucune appréciation auditive/native** déduite.

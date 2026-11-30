@@ -16,3 +16,5 @@
 Particules cosmétiques force_arc/speeder_wake : sprites16×16 originaux générés mathématiquement par scripts/generate_visual_options.py (masque effilé/radial), aucun média externe. LOD distant référence la texture white_concrete fournie par Minecraft sans recopier son fichier. Ces ajouts et l’écran d’options restent à valider visuellement en jeu.
 
 Banque gameplay (lot audio) :27Ogg mono22,05kHz originaux synthétisés par generate_gameplay_audio.py (oscillateurs, harmoniques et bruit déterministe ; moteur à cycles entiers pour boucle), sans échantillon externe. Deux sons sabre, moteur et24cues des12boss. NumPy/SoundFile/libsndfile sont uniquement des outils de développement, non inclus dans le JAR. Relecture de format réalisée ; écoute et mixage à valider en jeu.
+
+Analyseur de cristal et borne : géométries originales dans generate_service_stations.py, matériaux gunmetal/cuivre originaux du projet et référence de lampe sea_lantern vanilla sans copie de texture. Aucun item stocké ou faux cristal décoratif présenté comme objet possédé. Recettes/loot/localisation créés dans le dépôt. Rendu natif à valider.

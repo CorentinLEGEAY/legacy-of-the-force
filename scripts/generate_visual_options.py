@@ -35,3 +35,6 @@ for locale,labels in [('fr_fr',NAME_FR),('en_us',NAME_EN)]:
     path=ROOT/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'))
     values.update({'speeder.legacyoftheforce.'+key:value for key,value in labels.items()})
     path.write_text(json.dumps(values,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+
+import runpy
+runpy.run_path(str(Path(__file__).with_name("generate_service_stations.py")))

@@ -34,6 +34,8 @@ public final class SaberContent {
     static {for(var form:SaberForm.values())if(form!=SaberForm.BASIC)HOLOCRONS.put(form,ITEMS.register("holocron_"+form.key(),()->new CombatHolocronItem(form,new Item.Properties().stacksTo(16).rarity(Rarity.RARE))));}
     public static Set<ResourceLocation> knownHolocrons(net.minecraft.server.level.ServerPlayer actor){var knowledge=actor.getData(DISCIPLINE);return java.util.Arrays.stream(SaberForm.values()).filter(form->form!=SaberForm.BASIC&&knowledge.knows(form)).map(form->id("holocron_"+form.key())).collect(java.util.stream.Collectors.toUnmodifiableSet());}
     public static ItemStack holocron(String key){return SaberForm.parse(key).filter(form->form!=SaberForm.BASIC).map(form->new ItemStack(HOLOCRONS.get(form).get())).orElse(ItemStack.EMPTY);}
+    public static final Supplier<CrystalInspectorBlock> INSPECTOR=BLOCKS.register("crystal_inspector",()->new CrystalInspectorBlock(BlockBehaviour.Properties.of().strength(3).requiresCorrectToolForDrops().noOcclusion()));
+    public static final Supplier<BlockItem> INSPECTOR_ITEM=ITEMS.register("crystal_inspector",()->new BlockItem(INSPECTOR.get(),new Item.Properties()));
     public static final Supplier<SoundEvent> PARRY=SOUNDS.register("saber_parry",()->SoundEvent.createVariableRangeEvent(id("saber_parry")));
     public static final Supplier<SoundEvent> IMPACT=SOUNDS.register("saber_impact",()->SoundEvent.createVariableRangeEvent(id("saber_impact")));
     public static final Supplier<SoundEvent> IGNITE = SOUNDS.register("saber_ignite", () -> SoundEvent.createVariableRangeEvent(id("saber_ignite")));
@@ -87,7 +89,7 @@ public final class SaberContent {
         if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.INGREDIENTS)) event.accept(KYBER.get());
         if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.INGREDIENTS)) event.accept(BLUEPRINT.get());
         if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES)) HOLOCRONS.values().forEach(item->event.accept(item.get()));
-        if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS)) event.accept(WORKSHOP_ITEM.get());
+        if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS)) {event.accept(WORKSHOP_ITEM.get());event.accept(INSPECTOR_ITEM.get());}
     }
     private SaberContent() {}
 }

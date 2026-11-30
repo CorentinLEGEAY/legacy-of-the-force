@@ -940,5 +940,10 @@
   "subtitles.legacyoftheforce.boss_jedha_temple_guardian_phase": "Temple Guardian enters a new phase",
   "subtitles.legacyoftheforce.boss_jedha_relic_lord_warning": "Relic Lord prepares an attack",
   "subtitles.legacyoftheforce.boss_jedha_relic_lord_phase": "Relic Lord enters a new phase",
-  "visual.legacyoftheforce.engine_volume": "Engine volume: %s %%"
+  "visual.legacyoftheforce.engine_volume": "Engine volume: %s %%",
+  "block.legacyoftheforce.crystal_inspector": "Crystal inspection stand",
+  "block.legacyoftheforce.speeder_charger": "Speeder charging station",
+  "crystal.legacyoftheforce.inspector_heading": "Held crystal analysis — it remains in your inventory.",
+  "crystal.legacyoftheforce.inspector_hint": "Hold a crystal or a saber containing one to inspect its properties.",
+  "crystal.legacyoftheforce.inspector_invalid": "No valid crystal to inspect; item retained."
 }

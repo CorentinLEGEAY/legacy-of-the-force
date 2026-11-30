@@ -945,5 +945,6 @@
   "block.legacyoftheforce.speeder_charger": "Speeder charging station",
   "crystal.legacyoftheforce.inspector_heading": "Held crystal analysis — it remains in your inventory.",
   "crystal.legacyoftheforce.inspector_hint": "Hold a crystal or a saber containing one to inspect its properties.",
-  "crystal.legacyoftheforce.inspector_invalid": "No valid crystal to inspect; item retained."
+  "crystal.legacyoftheforce.inspector_invalid": "No valid crystal to inspect; item retained.",
+  "block.legacyoftheforce.kinetic_receiver": "Kinetic receiver"
 }

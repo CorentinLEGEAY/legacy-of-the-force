@@ -132,6 +132,7 @@ public final class BlockMoveCoordinator {
             close(staged, OperationPhase.COMMITTED);
             release(actor.getUUID());
         } catch (IOException | RuntimeException failure) { return fail(actor.getUUID(), failure); }
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new com.legacyoftheforce.core.api.ForceBlocksDeposited(actor.getUUID(),record.id(),record.dimension(),java.util.List.of(destination)));
         PrimitivePractice.committed(progress, actor, POWER_ID, PrimitivePractice.location(record.dimension(), record.source()), session.paid);
         return ForceResult.yes("deposited");
     }

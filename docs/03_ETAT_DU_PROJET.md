@@ -1,5 +1,12 @@
 # 03 — Journal d'avancement
 
+## Lot mécanisme Force — récepteur cinétique codé
+
+- ForceBlocksDeposited core émis après clôture réelle du dépôt simple/groupe, positions immuables≤32 ; pas à sélection/annulation/reprise. KineticReceiverBlock/Content craftable et signal redstone15 après vrai dépôt d’une charge solide complète non-conteneur/non-fluide juste au-dessus, acteur présent autorisé même dimension. Placement manuel ne l’arme pas ; retirer la charge coupe le signal, tick de contrôle20ticks sans scan de dimension ni map d’acteurs. Source/dépôt/charge restent soumis aux protections du moteur Force, usage du récepteur aux claims de conteneur.
+- POWERED est une propriété BlockState native, aucun inventaire, XP/loot de victoire ni UUID de bloc possédé ajoutés. Signal persiste dans les sauvegardes vanilla ; crash avant sauvegarde de ce signal peut laisser inactif : refaire un vrai dépôt, jamais rejouer un ancien journal pour l’armer. Ce choix fail-closed conserve le bloc déposé et ne conditionne aucun voyage à ce signal. On ne promet pas exactly-once des circuits redstone externes.
+- Recette/loot/pickaxe et modèles off/on originaux via generate_service_stations.py, FR/EN et onglet redstone. compileJava1/finale réussies (.tools/lot-kinetic-receiver-compile*.log) ; pas encore de rendu/runtime. Procédure : placement manuel reste0 ; Force niveau15 dépôt simple puis35groupe donne15, retrait donne0 ; annulation/panne/acteur mort/hors dimension/claim refusé ne l’arment pas. Brancher lampe/porte, sauvegarder/recharger et kill aux frontières, comptage indépendant des vrais blocs/ancres. Solo+deux clients et profilage prévus, NON EXÉCUTÉS.
+- Les derniers écarts de développement confirmés (ateliers, nommage, audio, stations, mécanisme) ont désormais des implémentations. Passage à première campagne globale build/JUnit/GameTests, puis corrections groupées et poursuite de l’audit d’acceptation. Cela ne déclare ni audit complet ni phase validée. V1 NON VALIDÉE.
+
 ## Lot stations — analyseur et borne de recharge codés
 
 - CONTENT-02 : CrystalInspectorBlock et SpeederChargerBlock, registres et onglet fonctionnel, recettes de survie/loot/pickaxe, géométries mécaniques originales et FR/EN générés par generate_service_stations.py (repris en fin de génération visuelle). Analyseur sans inventaire : inspecte véritable donnée du cristal/sabre tenu après portée/claims/état, messages de qualité/origine/lien ; l’item reste chez le joueur, aucune copie stockée dans le bloc. Temporisation d’information20ticks sans map d’acteurs.

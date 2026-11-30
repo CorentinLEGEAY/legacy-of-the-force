@@ -29,3 +29,22 @@ for locale in ['fr_fr','en_us']:
     fr=locale=='fr_fr';path=ASSETS/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'))
     values.update({'block.legacyoftheforce.crystal_inspector':'Analyseur de cristal' if fr else 'Crystal inspection stand','block.legacyoftheforce.speeder_charger':'Borne de recharge' if fr else 'Speeder charging station','crystal.legacyoftheforce.inspector_heading':'Analyse du cristal tenu — il reste dans votre inventaire.' if fr else 'Held crystal analysis — it remains in your inventory.','crystal.legacyoftheforce.inspector_hint':'Tenez un cristal ou un sabre contenant un cristal pour examiner ses propriétés.' if fr else 'Hold a crystal or a saber containing one to inspect its properties.','crystal.legacyoftheforce.inspector_invalid':'Aucun cristal valide à examiner ; objet conservé.' if fr else 'No valid crystal to inspect; item retained.'})
     save(path,values)
+
+# Full-height mechanical receiver supports the real block in the cell directly above.
+name='kinetic_receiver'
+base=[box([0,0,0],[16,3,16],'metal'),box([2,3,2],[14,13,14],'metal'),box([0,13,0],[16,16,16],'metal')]
+for x,z in [(0,0),(13,0),(0,13),(13,13)]:base.append(box([x,3,z],[x+3,13,z+3],'copper'))
+for powered in [False,True]:
+    parts=list(base)
+    parts.append(box([5,6,1.8],[11,10,2.1],'light' if powered else 'dark'))
+    if powered:parts +=[box([7,10,1.5],[9,12,2.2],'light')]
+    save(ASSETS/'models/block'/f'{name}{"_on" if powered else ""}.json',{'parent':'minecraft:block/block','textures':{'metal':'legacyoftheforce:item/saber/gunmetal','dark':'legacyoftheforce:item/saber/gunmetal','copper':'legacyoftheforce:item/saber/copper','light':'minecraft:block/sea_lantern','particle':'legacyoftheforce:item/saber/gunmetal'},'elements':parts})
+save(ASSETS/'models/item'/f'{name}.json',{'parent':'legacyoftheforce:block/'+name})
+save(ASSETS/'blockstates'/f'{name}.json',{'variants':{'powered=false':{'model':'legacyoftheforce:block/'+name},'powered=true':{'model':'legacyoftheforce:block/'+name+'_on'}}})
+save(ROOT/'data/legacyoftheforce/recipe'/f'{name}.json',{'type':'minecraft:crafting_shaped','pattern':['CQC','IRI','III'],'key':{'C':{'item':'minecraft:copper_ingot'},'Q':{'item':'minecraft:quartz'},'I':{'item':'minecraft:iron_ingot'},'R':{'item':'minecraft:redstone'}},'result':{'id':'legacyoftheforce:'+name,'count':1}})
+save(ROOT/'data/legacyoftheforce/loot_table/blocks'/f'{name}.json',{'type':'minecraft:block','pools':[{'rolls':1,'entries':[{'type':'minecraft:item','name':'legacyoftheforce:'+name}],'conditions':[{'condition':'minecraft:survives_explosion'}]}]})
+path=ROOT/'data/minecraft/tags/block/mineable/pickaxe.json';tag=json.loads(path.read_text(encoding='utf-8'))
+if 'legacyoftheforce:'+name not in tag['values']:tag['values'].append('legacyoftheforce:'+name)
+save(path,tag)
+for locale in ['fr_fr','en_us']:
+    path=ASSETS/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'));values['block.legacyoftheforce.kinetic_receiver']='Récepteur cinétique' if locale=='fr_fr' else 'Kinetic receiver';save(path,values)

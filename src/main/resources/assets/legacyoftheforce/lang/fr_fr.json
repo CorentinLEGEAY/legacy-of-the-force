@@ -945,5 +945,6 @@
   "block.legacyoftheforce.speeder_charger": "Borne de recharge",
   "crystal.legacyoftheforce.inspector_heading": "Analyse du cristal tenu — il reste dans votre inventaire.",
   "crystal.legacyoftheforce.inspector_hint": "Tenez un cristal ou un sabre contenant un cristal pour examiner ses propriétés.",
-  "crystal.legacyoftheforce.inspector_invalid": "Aucun cristal valide à examiner ; objet conservé."
+  "crystal.legacyoftheforce.inspector_invalid": "Aucun cristal valide à examiner ; objet conservé.",
+  "block.legacyoftheforce.kinetic_receiver": "Récepteur cinétique"
 }

@@ -145,6 +145,7 @@ final class BlockGroupCoordinator {
             barrier.persist(world, record.positions()); store.transition(record.id(), OperationPhase.DESTINATION_STAGED, OperationPhase.COMMITTED, record.payload());
             finish(record, true); close(record, OperationPhase.COMMITTED); release(actor.getUUID());
         } catch (IOException | RuntimeException failure) { return fail(actor.getUUID(), failure); }
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.post(new com.legacyoftheforce.core.api.ForceBlocksDeposited(actor.getUUID(),record.id(),record.dimension(),record.members().stream().map(member->destination.offset(record.offset(member))).toList()));
         PrimitivePractice.committed(progress, actor, POWER_ID, PrimitivePractice.location(record.dimension(), record.pivot()), session.paid);
         return ForceResult.yes("group_deposited");
     }

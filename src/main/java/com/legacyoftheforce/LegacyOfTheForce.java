@@ -37,6 +37,7 @@ public final class LegacyOfTheForce {
         container.registerConfig(ModConfig.Type.SERVER, ServerConfig.SPEC);
         container.registerConfig(ModConfig.Type.SERVER, ForceConfig.SPEC, "legacyoftheforce-force.toml");
         TransactionContent.register(modBus);
+        com.legacyoftheforce.content.KineticContent.register(modBus);
         com.legacyoftheforce.core.operation.PlayerSaveCheckpoint.register(modBus);
         com.legacyoftheforce.core.api.AdventureMilestones.register(modBus);
         SaberContent.register(modBus);

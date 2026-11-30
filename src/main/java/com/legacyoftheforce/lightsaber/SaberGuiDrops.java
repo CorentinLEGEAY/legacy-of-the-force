@@ -25,10 +25,11 @@ public final class SaberGuiDrops {
     public static void clicked(AbstractContainerMenu menu,int slot,int button,ClickType type,Player player,Operation<Void> original) {
         if(player instanceof ServerPlayer pending&&RareDeaths.pending(pending)){menu.broadcastFullState();return;}
         if(player instanceof ServerPlayer actor&&menu!=actor.inventoryMenu&&!SaberMenuState.foreignReady(actor)) {actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.cursor_waiting"),true);menu.broadcastFullState();return;}
+        if(RareEnderStorage.clicked(menu,slot,button,type,player,original))return;
         if(SaberStorageTransactions.clicked(menu,slot,button,type,player,original))return;
         boolean potential=type==ClickType.PICKUP&&slot==-999&&RareItemIdentity.relevant(menu.getCarried())
                 ||type==ClickType.THROW&&slot>=0&&(slot>0||menu!=player.inventoryMenu)&&slot<menu.slots.size()&&RareItemIdentity.relevant(menu.getSlot(slot).getItem());
-        if(!(player instanceof ServerPlayer actor)||!SaberMenuState.playerOnlyMenu(actor,menu)||!potential||FRAMES.containsKey(actor)) {original.call(slot,button,type,player);return;}
+        if(!(player instanceof ServerPlayer actor)||!(SaberMenuState.playerOnlyMenu(actor,menu)||RareEnderStorage.owned(actor,menu))||!potential||FRAMES.containsKey(actor)) {original.call(slot,button,type,player);return;}
         if(!SaberItemTransfers.canMenuDrop(actor)) {actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.transfer_unavailable"),true);menu.broadcastFullState();return;}
         Frame frame;
         try {frame=new Frame(actor);}catch(RuntimeException invalid) {LegacyOfTheForce.LOGGER.error("Personal saber drop refused: current menu image cannot be saved",invalid);actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.transfer_unavailable"),true);menu.broadcastFullState();return;}
@@ -80,22 +81,22 @@ public final class SaberGuiDrops {
         }
     }
     private static final class Frame {
-        final ServerPlayer actor;final ListTag inventory;final CompoundTag menu;ItemEntity entity;boolean refused,closing;
-        Frame(ServerPlayer actor) {this.actor=actor;inventory=actor.getInventory().save(new ListTag());menu=SaberMenuState.capture(actor);}
-        void restore() {actor.getInventory().load(inventory);SaberMenuState.apply(actor,menu);actor.getInventory().setChanged();actor.inventoryMenu.broadcastFullState();if(actor.containerMenu!=actor.inventoryMenu)actor.containerMenu.broadcastFullState();}
+        final ServerPlayer actor;final ListTag inventory,ender;final CompoundTag menu;ItemEntity entity;boolean refused,closing;
+        Frame(ServerPlayer actor) {this.actor=actor;inventory=actor.getInventory().save(new ListTag());menu=SaberMenuState.capture(actor);ender=RareEnderStorage.items(actor);}
+        void restore() {actor.getInventory().load(inventory);SaberMenuState.apply(actor,menu);RareEnderStorage.apply(actor,ender);actor.getInventory().setChanged();actor.inventoryMenu.broadcastFullState();if(actor.containerMenu!=actor.inventoryMenu)actor.containerMenu.broadcastFullState();}
         void finish() {
             if(entity==null&&!refused)return;
             if(refused||!SaberItemTransfers.validMenuItem(entity)) {restore();return;}
-            var post=actor.getInventory().save(new ListTag());CompoundTag postMenu;
+            var post=actor.getInventory().save(new ListTag());var postEnder=RareEnderStorage.items(actor);CompoundTag postMenu;
             try {postMenu=SaberMenuState.capture(actor);}catch(RuntimeException invalid) {restore();LegacyOfTheForce.LOGGER.error("Personal saber drop refused: final menu image cannot be saved",invalid);return;}
             try {
                 // Only the in-scope before-image is restored temporarily; recovery never rewinds an inventory.
                 restore();var nativeBefore=new VerifiedPlayerSaveBarrier().persist(actor);
-                if(!nativeBefore.getList("Inventory",Tag.TAG_COMPOUND).equals(inventory)||!nativeBefore.getCompound(SaberMenuState.KEY).equals(menu))throw new java.io.IOException("Personal drop before-image differs");
+                if(!nativeBefore.getList("Inventory",Tag.TAG_COMPOUND).equals(inventory)||!nativeBefore.getCompound(SaberMenuState.KEY).equals(menu)||!RareEnderStorage.fromPlayer(nativeBefore).equals(ender))throw new java.io.IOException("Personal drop before-image differs");
             }catch(java.io.IOException|RuntimeException failure) {
                 restore();LegacyOfTheForce.LOGGER.error("Personal saber drop refused before intent; original menu retained",failure);actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.transfer_unavailable"),true);return;
             }
-            actor.getInventory().load(post);SaberMenuState.apply(actor,postMenu);actor.getInventory().setChanged();
+            actor.getInventory().load(post);SaberMenuState.apply(actor,postMenu);RareEnderStorage.apply(actor,postEnder);actor.getInventory().setChanged();
             var outcome=SaberItemTransfers.commitMenuDrop(actor,entity);
             if(outcome==SaberItemTransfers.DropOutcome.REFUSED)restore();
             else if(outcome==SaberItemTransfers.DropOutcome.COMMITTED){actor.inventoryMenu.broadcastFullState();if(actor.containerMenu!=actor.inventoryMenu)actor.containerMenu.broadcastFullState();}

@@ -98,6 +98,7 @@ public final class LegacyOfTheForce {
         NeoForge.EVENT_BUS.register(new com.legacyoftheforce.lightsaber.SaberCombat());
         NeoForge.EVENT_BUS.register(new com.legacyoftheforce.lightsaber.SaberItemTransfers());
         NeoForge.EVENT_BUS.register(new com.legacyoftheforce.lightsaber.RareDeaths());
+        NeoForge.EVENT_BUS.register(new com.legacyoftheforce.lightsaber.RareEnderStorage());
         com.legacyoftheforce.core.api.EntityMotionHooks.register(com.legacyoftheforce.lightsaber.SaberItemTransfers::movementReady);
         com.legacyoftheforce.core.api.PlayerInventoryHooks.register(new com.legacyoftheforce.lightsaber.SaberInventoryPolicy());
         NeoForge.EVENT_BUS.register(com.legacyoftheforce.lightsaber.SaberMenuState.listener());

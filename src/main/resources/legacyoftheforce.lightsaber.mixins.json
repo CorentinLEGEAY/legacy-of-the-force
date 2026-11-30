@@ -9,6 +9,7 @@
     "PersonalMenuCloseMixin",
     "ExternalMenuCloseMixin",
     "CompoundStorageAccessor",
+    "EnderStorageAccessor",
     "StorageInventoryLockMixin",
     "HopperStorageLockMixin",
     "RareItemPickupMixin",

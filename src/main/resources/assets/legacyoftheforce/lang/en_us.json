@@ -869,5 +869,7 @@
   "workshop.legacyoftheforce.finish_materials": "Missing ordinary finishing materials.",
   "workshop.legacyoftheforce.finish_unavailable": "Finish catalog unavailable or selection unsupported.",
   "workshop.legacyoftheforce.engraving_help": "Additional cosmetic grip engraving. Relief on an already engraved part remains; changing the part is a separate modification.",
-  "saber.legacyoftheforce.death_pending": "Death items are awaiting durable storage. Reconnect shortly; if this persists, have the server storage checked."
+  "saber.legacyoftheforce.death_pending": "Death items are awaiting durable storage. Reconnect shortly; if this persists, have the server storage checked.",
+  "saber.legacyoftheforce.ender_pending": "Ender chest save is pending. Reconnect to reload the native profile.",
+  "saber.legacyoftheforce.ender_wait": "Ender transfer refused or too soon. To drop an ordinary stack, move it into your inventory and close the chest first."
 }

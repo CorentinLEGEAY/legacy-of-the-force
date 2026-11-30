@@ -67,7 +67,7 @@ public final class SaberItemTransfers {
     @SubscribeEvent public void stopping(ServerStoppingEvent event) {var service=SERVICES.get(event.getServer());if(service!=null)service.releaseLease();}
     @SubscribeEvent(priority=EventPriority.LOWEST,receiveCanceled=true) public void toss(ItemTossEvent event) {
         if(!(event.getPlayer() instanceof ServerPlayer actor))return;
-        if(SaberStorageTransactions.defer(event)||SaberGuiDrops.defer(event)||event.isCanceled())return;
+        if(RareEnderStorage.defer(event)||SaberStorageTransactions.defer(event)||SaberGuiDrops.defer(event)||event.isCanceled())return;
         if(RareDeaths.pending(actor)&&actor.isAlive()){event.setCanceled(true);refund(actor,event.getEntity().getItem());return;}
         if(!actor.isAlive()||!relevant(event.getEntity().getItem()))return;
         // Foreign menus still need their own aggregate barrier; personal clicks are wrapped above.
@@ -119,7 +119,7 @@ public final class SaberItemTransfers {
         }
         private boolean locked(ItemEntity item){if(pending.isEmpty())return false;return locked(item.getUUID())||RareItemIdentity.inspect(item.getItem()).map(value->value.keys().stream().anyMatch(identityLocks::containsKey)).orElse(false);}
         private boolean noCopies(ServerPlayer actor,ItemStack item){
-            var expected=RareItemIdentity.inspect(item).orElseThrow().keys();var items=actor.getInventory().save(new ListTag());items.addAll(SaberMenuState.capture(actor).getList("items",Tag.TAG_COMPOUND));
+            var expected=RareItemIdentity.inspect(item).orElseThrow().keys();var items=actor.getInventory().save(new ListTag());items.addAll(SaberMenuState.capture(actor).getList("items",Tag.TAG_COMPOUND));items.addAll(RareEnderStorage.items(actor));
             var counts=RareItemIdentity.counts(items,server.registryAccess());if(counts.values().stream().anyMatch(count->count!=1))throw new IllegalArgumentException("Duplicate rare identity in player aggregate");return expected.stream().allMatch(key->counts.getOrDefault(key,0)==0);
         }
         private boolean canAttempt(ServerPlayer actor){return (nextAction.containsKey(actor.getUUID())||nextAction.size()<1024)&&server.overworld().getGameTime()>=nextAction.getOrDefault(actor.getUUID(),0L);}
@@ -128,9 +128,9 @@ public final class SaberItemTransfers {
         private boolean pendingActor(UUID owner) {return pending.values().stream().anyMatch(entry->entry.payload().getUUID("actor").equals(owner));}
         private boolean locked(UUID entity) {return pending.values().stream().anyMatch(entry->entry.payload().getUUID("entityId").equals(entity));}
         private static boolean inventoryReady(ServerPlayer actor) {
-            return (SaberMenuState.playerOnlyMenu(actor,actor.containerMenu)||SaberStorageTransactions.supportedMenu(actor))&&SaberMenuState.ready(actor);
+            return (SaberMenuState.playerOnlyMenu(actor,actor.containerMenu)||RareEnderStorage.accessible(actor,actor.containerMenu)||SaberStorageTransactions.supportedMenu(actor))&&SaberMenuState.ready(actor);
         }
-        private boolean ready(ServerPlayer actor) {return healthy&&!RareDeaths.pending(actor)&&server.isSameThread()&&actor.server==server&&actor.isAlive()&&!actor.hasDisconnected()&&!actor.isFakePlayer()&&!actor.isSpectator()&&inventoryReady(actor)&&!pendingActor(actor.getUUID())&&!SaberStorageTransactions.busy(actor)&&actor.getData(SaberContent.TRANSFER_RECEIPT.get()).stamp().isPresent();}
+        private boolean ready(ServerPlayer actor) {return healthy&&!RareEnderStorage.busy(actor)&&!RareDeaths.pending(actor)&&server.isSameThread()&&actor.server==server&&actor.isAlive()&&!actor.hasDisconnected()&&!actor.isFakePlayer()&&!actor.isSpectator()&&inventoryReady(actor)&&!pendingActor(actor.getUUID())&&!SaberStorageTransactions.busy(actor)&&actor.getData(SaberContent.TRANSFER_RECEIPT.get()).stamp().isPresent();}
         private CompoundTag payload(ServerPlayer actor,ItemEntity entity,UUID operation,String direction) {
             var next=actor.getData(SaberContent.TRANSFER_RECEIPT.get()).next(operation);boolean kyber=entity.getItem().is(SaberContent.KYBER.get());var tag=new CompoundTag();tag.putInt("schemaVersion",kyber?2:1);if(kyber)tag.putString("kind","kyber");tag.putString("direction",direction);tag.putUUID("actor",actor.getUUID());tag.putUUID("entityId",entity.getUUID());tag.putUUID(kyber?"itemId":"saberId",identity(entity.getItem()).orElseThrow());tag.putString("dimension",actor.serverLevel().dimension().location().toString());tag.put("entity",entity.saveWithoutId(new CompoundTag()));tag.put("receipt",next.tag());return tag;
         }
@@ -158,8 +158,8 @@ public final class SaberItemTransfers {
         }
         private void pay(ServerPlayer actor,StoredOperation entry) throws IOException {
             actor.setData(SaberContent.TRANSFER_RECEIPT.get(),new SaberTransferReceipt(entry.payload().getCompound("receipt")));
-            var expected=actor.getInventory().save(new ListTag());var expectedMenu=SaberMenuState.capture(actor);NativeInventoryImage.validate(expected);var saved=players.persist(actor);
-            if(!saved.getList("Inventory",Tag.TAG_COMPOUND).equals(expected)||!actor.getInventory().save(new ListTag()).equals(expected)||!saved.getCompound(SaberMenuState.KEY).equals(expectedMenu)||!SaberMenuState.capture(actor).equals(expectedMenu)||!actor.getData(SaberContent.TRANSFER_RECEIPT.get()).tag().equals(entry.payload().getCompound("receipt"))||!saved.getCompound("neoforge:attachments").getCompound(RECEIPT).equals(entry.payload().getCompound("receipt")))throw new IOException("Native transfer payment read-back mismatch");
+            var expected=actor.getInventory().save(new ListTag());var expectedMenu=SaberMenuState.capture(actor);var expectedEnder=RareEnderStorage.items(actor);NativeInventoryImage.validate(expected);var saved=players.persist(actor);
+            if(!RareEnderStorage.fromPlayer(saved).equals(expectedEnder)||!RareEnderStorage.items(actor).equals(expectedEnder)||!saved.getList("Inventory",Tag.TAG_COMPOUND).equals(expected)||!actor.getInventory().save(new ListTag()).equals(expected)||!saved.getCompound(SaberMenuState.KEY).equals(expectedMenu)||!SaberMenuState.capture(actor).equals(expectedMenu)||!actor.getData(SaberContent.TRANSFER_RECEIPT.get()).tag().equals(entry.payload().getCompound("receipt"))||!saved.getCompound("neoforge:attachments").getCompound(RECEIPT).equals(entry.payload().getCompound("receipt")))throw new IOException("Native transfer payment read-back mismatch");
             checkpoint(entry,SaberTransferCheckpoint.Stage.PAYMENT_DURABLE);
             var paid=store.transition(entry.id(),OperationPhase.PREPARED,OperationPhase.HELD,entry.payload());pending.put(entry.id(),paid);
             checkpoint(paid,SaberTransferCheckpoint.Stage.HELD);
@@ -181,8 +181,8 @@ public final class SaberItemTransfers {
             // an unpaid intent could be recovered against an older acquisition snapshot.
             actor.getInventory().setItem(slot,entity.getItem().copy());actor.getInventory().setChanged();
             try {
-                var expected=actor.getInventory().save(new ListTag());var expectedMenu=SaberMenuState.capture(actor);NativeInventoryImage.validate(expected);var saved=players.persist(actor);
-                if(!saved.getList("Inventory",Tag.TAG_COMPOUND).equals(expected)||!saved.getCompound(SaberMenuState.KEY).equals(expectedMenu))throw new IOException("Native drop before-image read-back mismatch");
+                var expected=actor.getInventory().save(new ListTag());var expectedMenu=SaberMenuState.capture(actor);var expectedEnder=RareEnderStorage.items(actor);NativeInventoryImage.validate(expected);var saved=players.persist(actor);
+                if(!RareEnderStorage.fromPlayer(saved).equals(expectedEnder)||!RareEnderStorage.items(actor).equals(expectedEnder)||!saved.getList("Inventory",Tag.TAG_COMPOUND).equals(expected)||!actor.getInventory().save(new ListTag()).equals(expected)||!saved.getCompound(SaberMenuState.KEY).equals(expectedMenu)||!SaberMenuState.capture(actor).equals(expectedMenu))throw new IOException("Native drop before-image read-back mismatch");
             }catch(IOException|RuntimeException failure) {
                 actor.containerMenu.broadcastFullState();actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.transfer_unavailable"),true);warn(failure);return false;
             }
@@ -245,7 +245,7 @@ public final class SaberItemTransfers {
                 var attachments=player.getCompound("neoforge:attachments");var actual=attachments.contains(RECEIPT)?new SaberTransferReceipt(attachments.getCompound(RECEIPT)):SaberTransferReceipt.empty();
                 var expected=new SaberTransferReceipt(entry.payload().getCompound("receipt")).stamp().orElseThrow();
                 if(actual.stamp().isEmpty()||actual.stamp().get().revision()!=expected.revision()-1)throw new IOException("Missing prepared intent has an uncertain player receipt");
-                var items=player.getList("Inventory",Tag.TAG_COMPOUND);NativeInventoryImage.validate(items);items=items.copy();items.addAll(SaberMenuState.fromPlayer(player));
+                var items=player.getList("Inventory",Tag.TAG_COMPOUND);NativeInventoryImage.validate(items);items=items.copy();items.addAll(SaberMenuState.fromPlayer(player));items.addAll(RareEnderStorage.fromPlayer(player));
                 var stock=RareItemIdentity.counts(items,server.registryAccess());int count=entry.payload().getString("direction").equals("DROP")?1:0;
                 for(var key:keys(entry))if(stock.getOrDefault(key,0)!=count)throw new IOException("Missing prepared intent source was not restored");
                 forget(entry);return;
@@ -265,7 +265,7 @@ public final class SaberItemTransfers {
             boolean paid=actual.revision()==expected.revision()&&entry.id().equals(actual.operation())&&raw.equals(tag.getCompound("receipt"));
             if(!paid&&actual.revision()!=expected.revision()-1)throw new IOException("Conflicting player transfer revision; no replay allowed");
             var inventory=nativePlayer.getList("Inventory",Tag.TAG_COMPOUND);NativeInventoryImage.validate(inventory);
-            var allItems=new ListTag();allItems.addAll(inventory);allItems.addAll(SaberMenuState.fromPlayer(nativePlayer));
+            var allItems=new ListTag();allItems.addAll(inventory);allItems.addAll(SaberMenuState.fromPlayer(nativePlayer));allItems.addAll(RareEnderStorage.fromPlayer(nativePlayer));
             var copies=RareItemIdentity.counts(allItems,server.registryAccess());boolean drop=tag.getString("direction").equals("DROP");int required=paid?(drop?0:1):(drop?1:0);
             for(var key:keys(entry))if(copies.getOrDefault(key,0)!=required)throw new IOException("Native inventory disagrees with rare identity/receipt; journal retained");
             if(!paid) {if(entry.phase().equals("HELD"))throw new IOException("Paid journal has an older native player receipt");if(drop) {close(entry);return;}}

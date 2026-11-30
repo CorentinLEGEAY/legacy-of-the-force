@@ -48,7 +48,7 @@ public final class RareDeaths {
             if(!receipt(actor).admitted()&&!hasRare(actor)){actor.setData(SaberContent.DEATH_RECEIPT,receipt(actor).forgetDeath());return;}
             boolean keep=receipt(actor).admitted()?receipt(actor).keep():actor.level().getGameRules().getBoolean(GameRules.RULE_KEEPINVENTORY);
             actor.setData(SaberContent.DEATH_RECEIPT,receipt(actor).admit(keep));
-            if(service.owners.containsKey(actor.getUUID())||SaberItemTransfers.pending(actor)||SaberStorageTransactions.busy(actor)||!SaberMenuState.ready(actor))throw new IOException("Earlier item ownership operation unresolved");
+            if(service.owners.containsKey(actor.getUUID())||RareEnderStorage.busy(actor)||SaberItemTransfers.pending(actor)||SaberStorageTransactions.busy(actor)||!SaberMenuState.ready(actor))throw new IOException("Earlier item ownership operation unresolved");
             service.begin(actor);
         }catch(IOException|RuntimeException failure){service.fail(actor,failure);}
     }
@@ -170,7 +170,7 @@ public final class RareDeaths {
         void releaseMenu(ServerPlayer actor)throws IOException{
             var value=receipt(actor);if(!value.supported())throw new IOException("Unsupported retained death menu");if(!value.hasRetained())return;if(value.admitted()||owners.containsKey(actor.getUUID()))throw new IOException("Death ownership unresolved");
             var menu=SaberMenuState.capture(actor);var target=value.retained();boolean empty=SaberMenuState.validate(menu).isEmpty();if(!empty&&!menu.equals(target))throw new IOException("Respawn menu is occupied; retained source preserved");
-            var inventory=actor.getInventory().save(new ListTag());var held=RareItemIdentity.counts(inventory,server.registryAccess());var retained=RareItemIdentity.counts(SaberMenuState.validate(target),server.registryAccess());if(held.values().stream().anyMatch(n->n!=1)||retained.values().stream().anyMatch(n->n!=1))throw new IOException("Duplicate retained death identities");for(var key:retained.keySet())if(held.containsKey(key))throw new IOException("Retained crystal already exists in inventory");
+            var inventory=actor.getInventory().save(new ListTag());inventory.addAll(RareEnderStorage.items(actor));var held=RareItemIdentity.counts(inventory,server.registryAccess());var retained=RareItemIdentity.counts(SaberMenuState.validate(target),server.registryAccess());if(held.values().stream().anyMatch(n->n!=1)||retained.values().stream().anyMatch(n->n!=1))throw new IOException("Duplicate retained death identities");for(var key:retained.keySet())if(held.containsKey(key))throw new IOException("Retained crystal already exists in inventory");
             if(empty)SaberMenuState.apply(actor,target);
             actor.setData(SaberContent.DEATH_RECEIPT,value.release());var expected=image(actor);var saved=players.persist(actor);if(!image(saved).equals(expected)||!image(actor).equals(expected))throw new IOException("Retained menu release differs");NeoForge.EVENT_BUS.post(new RareDeathCheckpoint(RareDeathCheckpoint.Stage.MENU_RELEASED,actor.getUUID(),value.tag().getUUID("operation")));
             actor.inventoryMenu.broadcastFullState();

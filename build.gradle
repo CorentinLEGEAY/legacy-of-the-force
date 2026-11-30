@@ -38,7 +38,7 @@ neoForge {
         }
         gameTestServer {
             type = 'gameTestServer'
-            gameDirectory = project.file('run-gametest')
+            gameDirectory = project.file(project.findProperty('lotfGameTestDirectory') ?: 'run-gametest')
         }
         configureEach {
             systemProperty 'neoforge.enabledGameTestNamespaces', project.mod_id

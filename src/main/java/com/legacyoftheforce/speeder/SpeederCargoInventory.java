@@ -19,7 +19,8 @@ final class SpeederCargoInventory {
             if(definition.family()==SpeederModule.Family.CARGO&&(!working||state.health().get(i)>0))slots+=definition.cargoSlots();}
         return Math.min(SpeederConfig.CARGO_MAX_SLOTS.get(),slots);
     }
-    static double mass(SpeederCargoData cargo){int count=0;for(var raw:cargo.items())count+=((CompoundTag)raw).getInt("count");return count*SpeederConfig.CARGO_MASS_PER_ITEM.get();}
+    static double mass(SpeederCargoData cargo){return cargo.items().isEmpty()?0:mass(cargo,SpeederConfig.CARGO_MASS_PER_ITEM.get());}
+    static double mass(SpeederCargoData cargo,double perItem){if(!Double.isFinite(perItem)||perItem<.001||perItem>10)throw new IllegalArgumentException("Invalid cargo mass setting");int count=0;for(var raw:cargo.items())count=Math.addExact(count,((CompoundTag)raw).getInt("count"));return count*perItem;}
     static SimpleContainer decode(SpeederCargoData cargo,HolderLookup.Provider provider){
         var container=new SimpleContainer(SpeederCargoData.MAX_SLOTS);
         for(var raw:cargo.items()){

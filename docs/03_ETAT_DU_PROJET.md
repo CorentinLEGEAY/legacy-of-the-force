@@ -1,5 +1,11 @@
 # 03 — Journal d'avancement
 
+## Campagne globale1 — build vert,26échecs GameTests à corriger
+
+Build1 :5échecs/137JUnit, corrigés par fixtures d’éveil explicites (refus dormant désormais testé), suppression de lecture config pour cargaison vide et surcharge pure de masse avec test chargé. Build2 complet réussi :138JUnit,0échec/erreur/skip ; main/tests/GameTests compilés. Audit statique du JAR réussi (708JSON,6dimensions,25mixins communs+2client déclarés,0harnais distribué,29sons), SHA c7807448f082e00107d9c6e91bfce35606739912a78778e7e3c72b007f53b7be. Aucune preuve de rendu/production issue de cet audit.
+
+GameTests : répertoire neuf .tools/campaign-v1-gametest-1,134terminés/26requis échoués, JVM26. Invocation1 -P non citée échoue avant launch, corrigée à invocation2. Les deux sessions15325/build1 et52754/build2 sont terminées,81407/GameTests terminée ; aucun processus à attendre connu. Logs et liste détaillée dans docs/validation/V1_CAMPAIGN_01.md. Prochaine tâche : analyse/correction groupée des26échecs (cristaux/atelier, masses/coûts Force, montage/pilotage et sauvegardes), ne pas supposer que tous sont des fixtures. Puis nouveau répertoire de tests, JAR dédié sans harnais, solo/deux clients sur écran3 et campagnes de crash/performance. V1 et P2–P7 NON VALIDÉS ; goal actif.
+
 ## Lot mécanisme Force — récepteur cinétique codé
 
 - ForceBlocksDeposited core émis après clôture réelle du dépôt simple/groupe, positions immuables≤32 ; pas à sélection/annulation/reprise. KineticReceiverBlock/Content craftable et signal redstone15 après vrai dépôt d’une charge solide complète non-conteneur/non-fluide juste au-dessus, acteur présent autorisé même dimension. Placement manuel ne l’arme pas ; retirer la charge coupe le signal, tick de contrôle20ticks sans scan de dimension ni map d’acteurs. Source/dépôt/charge restent soumis aux protections du moteur Force, usage du récepteur aux claims de conteneur.

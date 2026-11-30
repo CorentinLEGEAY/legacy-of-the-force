@@ -56,8 +56,9 @@ class KyberBondTest {
         assertTrue(new KyberData(tag).state().isEmpty());
     }
     @Test void practiceUpdatesTheSameCrystalWithoutExtinguishingTheBladeAndBonusIsCapped() {
-        var crystal = crystal(); var saber = SaberData.create(UUID.randomUUID(), SaberContent.plan(0)).withCrystal(crystal).withActive(true);
-        var updated = saber.updateCrystal(KyberBond.awaken(crystal, 100));
+        var crystal = KyberBond.awaken(crystal(),100); var saber = SaberData.create(UUID.randomUUID(), SaberContent.plan(0)).withCrystal(crystal).withActive(true);
+        var practiced=KyberBond.practice(crystal,KyberBond.Activity.PARRY,UUID.randomUUID(),101,new KyberBond.Rules(2,4,6,20,4,1));
+        assertNotEquals(crystal,practiced);var updated = saber.updateCrystal(practiced);
         assertTrue(updated.active()); assertEquals(saber.tag().getUUID("saberId"), updated.tag().getUUID("saberId"));
         assertThrows(IllegalArgumentException.class, () -> saber.updateCrystal(crystal()));
         assertEquals(0, KyberBond.bonus(1, .05)); assertEquals(.05, KyberBond.bonus(2, .05), 1e-8);

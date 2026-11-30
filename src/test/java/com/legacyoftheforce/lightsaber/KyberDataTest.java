@@ -30,6 +30,8 @@ class KyberDataTest {
     @Test void insertionAndReplacementKeepIdentitiesAndTurnBladeOff() {
         var empty = hilt(); var first = KyberData.blue(UUID.randomUUID(), 0.5, 0.6); var second = KyberData.blue(UUID.randomUUID(), 0.8, 0.9);
         assertThrows(IllegalArgumentException.class, () -> empty.withActive(true));
+        var dormant=first;assertThrows(IllegalArgumentException.class,()->empty.withCrystal(dormant).withActive(true));
+        first=KyberBond.awaken(first,100);
         var installed = empty.withCrystal(first); assertFalse(installed.active());
         var active = installed.withActive(true); assertTrue(active.active()); assertEquals(first, active.crystal().orElseThrow());
         var replaced = active.withCrystal(second); assertFalse(replaced.active());

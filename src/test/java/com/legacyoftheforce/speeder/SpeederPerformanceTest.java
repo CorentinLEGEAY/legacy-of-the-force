@@ -47,6 +47,12 @@ class SpeederPerformanceTest {
         assertTrue(Math.abs(SpeederMotion.tick(healthy, command, healthyStats.stats(), ground, reducedSettings, 1).state().speed()) <= .01);
         assertThrows(IllegalArgumentException.class, () -> SpeederMotion.tick(new SpeederMotion.State(0, 0, 0, 0), command, healthyStats.stats(), ground, settings, Double.NaN));
     }
+    @Test void loadedCargoUsesExplicitMassWithoutReadingWorldConfig(){
+        var nativeItem=new net.minecraft.nbt.CompoundTag();nativeItem.putByte("Slot",(byte)0);nativeItem.putString("id","minecraft:stone");nativeItem.putInt("count",64);var items=new net.minecraft.nbt.ListTag();items.add(nativeItem);
+        var loaded=state(List.of(100,100,100,100)).withCargo(SpeederCargoData.empty().withItems(items));
+        assertEquals(9.28,SpeederPerformance.inspect(loaded.snapshot().orElseThrow(),catalog(),.02).orElseThrow().stats().mass(),1e-8);
+        assertThrows(IllegalArgumentException.class,()->SpeederPerformance.inspect(loaded.snapshot().orElseThrow(),catalog(),Double.NaN));
+    }
     @Test void healthMutationsAreBoundedPreserveOpaqueFieldsAndCannotCreateEnergy() {
         var state = state(List.of(100, 100, 100, 100)); var raw = state.tag(); raw.putString("extension", "keep"); var opaque = new VehicleState(raw);
         assertEquals("keep", opaque.withHealth(List.of(100, 70, 100, 100), 0).tag().getString("extension"));

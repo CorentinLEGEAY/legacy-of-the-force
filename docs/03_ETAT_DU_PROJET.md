@@ -1,5 +1,9 @@
 # 03 — Journal d'avancement
 
+## Audit de complétude — premiers écarts P7 confirmés
+
+Revue statique confrontée à modules/client, speeder et content : garage possède un éditeur de couche à icônes, pas encore aperçu3D du plan entier/centre de masse/flèches ; aperçu sabre tourne automatiquement mais n’a pas zoom/rotation manuels. Ateliers fixes360×252 et≥320×230 ne prouvent pas usage320×180. Plan possède déjà nom40caractères validé, mais contrôle de renommage non trouvé dans menu/écran. sounds.json contient seulement les deux événements originaux allumage/extinction, pas de moteur modulé ni banque complète de chocs/avertissements. README/09 décrivent encore des étapes intermédiaires dépassées. Constatations et acceptations dans docs/10_AUDIT_COMPLETUDE_V1.md, audit **partiel**, pas de clôture de développement ni validation de phase. Prochain lot : aperçus3D/contrôles/petites fenêtres des ateliers, puis nommage/audio et suite de l’audit, avant campagne groupée. Lot profils enregistré dans b64e66a, arborescence propre avant ce relevé, aucun test natif lancé.
+
 ## Lot P7 — profils graphiques, LOD et accessibilité codés
 
 - Plan exécuté : ClientConfig/VisualQuality/GraphicsOptionsScreen, SpeederRenderer/Lod, CosmeticParticles/core VisualEffects, root/Bootstrap, halos de lame/HUD/contour de chaleur, sprites originaux et FR/EN. Options accessibles via Mods → Legacy of the Force → Configuration, widgets vanilla paginés (Tab/Entrée/narration, petites fenêtres), retour sauvegardant le TOML client. Lien vers l’accessibilité Minecraft pour sous-titres/narration/secousse native, aucun nouveau mouvement de caméra ajouté.

@@ -1,0 +1,21 @@
+# Audit de complétude V1 — revue en cours
+
+Cet audit ne remplace ni les SPEC ni les gates P0–P7. Il recense des écarts constatés dans les sources, avant la campagne regroupée demandée par le concepteur. **Audit partiel, V1 non validée.** Une compilation ne prouve aucune ligne de gameplay ou de rendu.
+
+## Écarts confirmés et ordre de développement
+
+| Exigence officielle | État observé | Travail restant / preuve attendue |
+|---|---|---|
+| SPEED-01 / CLIENT-04 : aperçu 3D tournant du véhicule complet | SpeederGarageScreen.render ne dessine que les icônes de la couche sélectionnée. LOD du véhicule en monde ajouté séparément ; cela ne constitue pas un aperçu du garage. | Ajouter vue du plan entier tournable/zoomable sans perdre l’éditeur, grille/propulsion/centre de masse et diagnostics projetés serveur. Captures/contrôles natifs sur grilles et formes excentrées. |
+| CLIENT-03 : sabre tournable/zoomable | SaberWorkshopScreen fait une rotation automatique à échelle fixe3,25. Le mode réduit la stoppe ; pas encore de commande de rotation/zoom. | Commandes de présentation locales accessibles, sans modifier l’assemblage/stock. Gros/petit écrans et cinq types/finissions à examiner en jeu. |
+| CLIENT-01 /06 : petites fenêtres | Atelier sabre fixe360×252 ; garage vise≥320×230. Le nouvel écran d’options pagine, mais cela ne corrige pas ces ateliers. | Adapter leurs panneaux/pages et contrôles à320×180/320×240, tester inventaire, facture, erreurs et focus clavier sans boutons hors écran. |
+| SPEED-08 / CLIENT-04 : nommer un plan | SpeederBlueprint.Plan et NBT possèdent déjà name, borné40 et sans caractères de contrôle. Pas de contrôle de renommage trouvé dans GarageMenu/Screen. | Ajouter vraie requête serveur bornée et sauvegarde native, conserver UUID/auteur/modules/unknowns/versions ; nom ne transfère aucun objet/énergie. Refus IO/spam/autre propriétaire à couvrir. |
+| CLIENT-08 /06 : son moteur modulé, parades/chocs, avertissements uniques | sounds.json contient uniquement saber_ignite et saber_extinguish originaux. Aucun producteur de son trouvé dans speeder/client pour moteur. Les sons vanilla d’autres modules ne constituent pas une banque originale complète. | Synthèse originale, sous-titres FR/EN, atténuation/volume/cycle de vie du moteur, événements de parade/choc/phase réels et contrôles d’écoute en jeu. |
+| CLIENT-01 /06 : profils/LOD/options | Lot b64e66a codé : profils réels, LOD speeder, halos, densité des deux nouvelles particules cosmétiques, contraste HUD/contour de chaleur, lien accessibilité vanilla. | Exécuter matrice09, injection/registries sur dédié+client, apprécier lisibilité et profiler ; ne pas classer P7 validée. |
+| Documentation de livraison cohérente | README et section État courant de09 conservent descriptions intermédiaires disant Jedha/boss non intégrés, onze pièces, etc. Les sources et03 indiquent des lots ultérieurs codés. | Réécrire la présentation autour de l’état présent en séparant implémenté et vérifié ; préserver les rapports historiques et leurs limites. Guide, changelog/installateur/crédits à contrôler. |
+
+## Suite de l’audit
+
+Continuer la lecture de tous les modules, décisions/équilibrage/catalogue et contrats persistants avant d’affirmer que le développement est achevé. Inventorier les chemins de survie/solo, boucles de dépendances, six planètes/douze boss, progression1–100, rétablissement des sauvegardes et claims ; les anciennes preuves natives concernent d’anciens binaires. Documenter chaque écart avec source et test d’acceptation, sans transformer un contrôle partiel en garantie globale.
+
+Prochain lot concret : aperçu/contrôles et petites fenêtres des ateliers, avec projection serveur du centre de masse/propulsion et conservation des protocoles natifs. Ensuite nom du plan/audio et manques confirmés restants, puis campagnes regroupées. La restriction des transferts rares non adaptés reste explicite dans03/README ; elle n’autorise pas à omettre les parcours manuels prescrits.

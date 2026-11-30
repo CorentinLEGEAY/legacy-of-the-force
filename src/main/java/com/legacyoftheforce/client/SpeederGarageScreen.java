@@ -34,18 +34,19 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
     }
     private void click(int button) { minecraft.gameMode.handleInventoryButtonClick(menu.containerId, button); }
     @Override protected void init() {
-        paintWidth = Math.clamp(width - 268, 52, PAINT_WIDTH);
+        // A preview return rebuilds widgets with logical width already scaled by the parent.
+        paintWidth = Math.clamp(minecraft.getWindow().getGuiScaledWidth() - 268, 52, PAINT_WIDTH);
         imageWidth = 268 + paintWidth;
         super.init();
-        layerButton = addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.layer", layer + 1), b -> {
-            layer = (layer + 1) % menu.gridHeight(); b.setMessage(Component.translatable("speeder.legacyoftheforce.layer", layer + 1));
+        layerButton = addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.layer", layer + 1, menu.gridHeight()), b -> {
+            layer = (layer + 1) % menu.gridHeight(); b.setMessage(Component.translatable("speeder.legacyoftheforce.layer", layer + 1, menu.gridHeight()));
         }).bounds(leftPos + 8, topPos + 20, 65, 14).build());
         addRenderableWidget(Button.builder(Component.literal("↗"),b->click(menu.gridWidth()<=5?2001:menu.gridWidth()<=9?2002:2000))
                 .bounds(leftPos+76,topPos+20,32,14).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.grid_help"))).build());
         addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.rotate"), b -> click(55)).bounds(leftPos + 111, topPos + 20, 38, 14)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.rotation_help"))).build());
         addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.example"), b -> {
-            layer = 1; layerButton.setMessage(Component.translatable("speeder.legacyoftheforce.layer", layer + 1)); click(57);
+            layer = 1; layerButton.setMessage(Component.translatable("speeder.legacyoftheforce.layer", layer + 1, menu.gridHeight())); click(57);
         }).bounds(leftPos + 121, topPos + 38, 28, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.example_help"))).build());
         gridButtons.clear();
@@ -95,7 +96,7 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
     private void updateMode() {
         if(nameBox!=null){nameApply.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.name_help").append("\n").append(Component.translatable("speeder.legacyoftheforce.name_current",menu.draftName()))));nameBox.visible=!menu.diagnostic();nameApply.visible=nameBox.visible;nameApply.active=nameBox.visible&&SpeederBlueprint.validName(nameBox.getValue())&&!menu.nameSession().equals(new UUID(0,0))&&menu.status()!=SpeederGarageMenu.Status.READ_ONLY&&menu.status()!=SpeederGarageMenu.Status.HOLD_BLUEPRINT;if(nameBox.getValue().isEmpty()&&!nameBox.isFocused()&&!menu.draftName().isEmpty())nameBox.setValue(menu.draftName());}
         for (var widget : editorWidgets) { widget.visible = !menu.diagnostic(); widget.active = !menu.diagnostic(); }
-        layer=Math.min(layer,menu.gridHeight()-1);layerButton.setMessage(Component.translatable("speeder.legacyoftheforce.layer",layer+1));
+        layer=Math.min(layer,menu.gridHeight()-1);layerButton.setMessage(Component.translatable("speeder.legacyoftheforce.layer",layer+1,menu.gridHeight()));
         int step=cellStep();
         for(var cell:gridButtons){var widget=cell.widget();widget.visible=!menu.diagnostic()&&cell.x()<menu.gridWidth()&&cell.z()<menu.gridDepth();widget.active=widget.visible;
             widget.setX(leftPos+8+cell.x()*step);widget.setY(topPos+38+cell.z()*step);widget.setWidth(step-1);widget.setHeight(step-1);}

@@ -110,7 +110,7 @@
   "item.legacyoftheforce.engine_standard": "Standard engine",
   "item.legacyoftheforce.battery_small": "Small battery",
   "item.legacyoftheforce.seat_pilot": "Pilot seat",
-  "speeder.legacyoftheforce.layer": "Layer %s/3",
+  "speeder.legacyoftheforce.layer": "Layer %s/%s",
   "speeder.legacyoftheforce.rotate": "Rotate",
   "speeder.legacyoftheforce.rotation_help": "Rotation: 0 north, 1 east, 2 south, 3 west. Place modules on adjacent cells; pilot seat attaches below.",
   "speeder.legacyoftheforce.example": "Base",

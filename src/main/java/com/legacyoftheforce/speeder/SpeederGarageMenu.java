@@ -12,6 +12,10 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     private final Inventory inventory;
     private final ContainerLevelAccess access;
     private SpeederBlueprint draft,savedBlueprint;
+    private SpeederBlueprint spatialDraft;
+    private Map<net.minecraft.resources.ResourceLocation,SpeederModule> spatialCatalog;
+    private Map<SpeederBlueprint.Cell,Integer> spatialIssues=Map.of();
+    private boolean spatialReady;
     private final UUID nameSession;
     private final DataSlot[] nameSessionWords=new DataSlot[8],nameCharacters=new DataSlot[40];
     private final DataSlot nameLength=DataSlot.standalone();
@@ -104,6 +108,9 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     public float previewCenterZ(){return finite(centerZ.get(),5);}
     private static float finite(float value,int max){return Float.isFinite(value)?Math.clamp(value,0,max):0;}
     public boolean gridHasThrust(int x,int y,int z){return x>=0&&x<12&&y>=0&&y<7&&z>=0&&z<5&&(cells[x+12*(z+5*y)].get()&1024)!=0;}
+    /** Bits11–14 are hints and bit15 marks availability. Masking also handles signed-short transport. */
+    public int gridIssuesAt(int x,int y,int z){return x>=0&&x<12&&y>=0&&y<7&&z>=0&&z<5?cells[x+12*(z+5*y)].get()>>>11&15:0;}
+    public boolean gridDiagnosticsReadyAt(int x,int y,int z){return x>=0&&x<12&&y>=0&&y<7&&z>=0&&z<5&&(cells[x+12*(z+5*y)].get()&0x8000)!=0;}
     public int rotationAt(int cell) { return cell>=0&&cell<45 ? gridRotationAt(cell%5,cell/15,cell/5%3) : 0; }
     public int gridModuleAt(int x,int y,int z) { return x>=0&&x<12&&y>=0&&y<7&&z>=0&&z<5 ? (cells[x+12*(z+5*y)].get()&255)-1 : -1; }
     public int gridRotationAt(int x,int y,int z) { return x>=0&&x<12&&y>=0&&y<7&&z>=0&&z<5 ? cells[x+12*(z+5*y)].get()>>>8&3 : 0; }
@@ -168,12 +175,14 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
                 for (int i = 0; i < 4; i++) { vehicleId[i].set((short)(id.getMostSignificantBits() >>> (48 - i * 16))); vehicleId[i + 4].set((short)(id.getLeastSignificantBits() >>> (48 - i * 16))); }
                 nextInspection = actor.server.overworld().getGameTime() + 10;
             }
+            var catalog=SpeederCatalog.definitions();
+            if(spatialDraft!=draft||spatialCatalog!=catalog){spatialDraft=draft;spatialCatalog=catalog;spatialReady=draft.plan().map(plan->BlueprintDiagnostics.available(plan,catalog)).orElse(false);spatialIssues=draft.plan().map(plan->BlueprintDiagnostics.inspect(plan,catalog)).orElse(Map.of());}
             for (var cell : cells) cell.set(0);
             draft.plan().ifPresent(plan->{gridWidth.set(plan.width());gridHeight.set(plan.height());gridDepth.set(plan.depth());});
             draft.plan().ifPresent(plan -> plan.modules().forEach(module -> {
                 var at = module.at(); int index = at.x() + 12 * (at.z() + 5 * at.y()); int kind = SpeederContent.index(module.kind());
                 if (at.x() >= 0 && at.x() < 12 && at.y() >= 0 && at.y() < 7 && at.z() >= 0 && at.z() < 5 && kind >= 0)
-                    cells[index].set(kind + 1 | module.rotation() << 8 | (SpeederCatalog.definitions().containsKey(module.kind())&&SpeederCatalog.definitions().get(module.kind()).thrust()>0?1024:0));
+                    cells[index].set(kind + 1 | module.rotation() << 8 | (SpeederCatalog.definitions().containsKey(module.kind())&&SpeederCatalog.definitions().get(module.kind()).thrust()>0?1024:0) | (spatialIssues.getOrDefault(at,0)&15)<<11 | (spatialReady?0x8000:0));
             }));
             for (int part = 0; part < owned.length; part++) { int count = 0; for (int slot = 0; slot < inventory.getContainerSize(); slot++) if (inventory.getItem(slot).is(SpeederContent.part(part))) count += inventory.getItem(slot).getCount(); owned[part].set(count); }
             var result = BlueprintValidator.inspect(draft, SpeederCatalog.definitions(), SpeederConfig.limits()); error.set(result.error().ordinal());

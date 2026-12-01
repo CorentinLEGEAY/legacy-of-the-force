@@ -29,6 +29,12 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
     private Button repairButton;
     private Button dyeButton, zoneButton, paintButton;
     private Button recycleButton;
+    private GarageStats referenceStats,candidateStats;
+    private int stableStatsTicks;
+    private record GarageStats(float mass,float thrust,float lift,float capacity,float stability){
+        static GarageStats projected(SpeederGarageMenu menu){return new GarageStats(menu.mass(),menu.thrust(),menu.lift(),menu.capacity(),menu.stability());}
+        boolean usable(){return Float.isFinite(mass)&&Float.isFinite(thrust)&&Float.isFinite(lift)&&Float.isFinite(capacity)&&Float.isFinite(stability)&&mass>0&&capacity>0;}
+    }
     public SpeederGarageScreen(SpeederGarageMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title); imageWidth = 260 + PAINT_WIDTH + 8; imageHeight = 252; inventoryLabelX = 47; inventoryLabelY = 130;
     }
@@ -119,7 +125,13 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         paintButton.active = menu.diagnostic() ? rechargeButton.active : menu.status() != SpeederGarageMenu.Status.READ_ONLY && menu.status() != SpeederGarageMenu.Status.HOLD_BLUEPRINT;
         paintButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce." + (menu.diagnostic() ? "paint_vehicle_help" : "paint_plan_help"), menu.dyeCost())));
     }
-    @Override protected void containerTick() { super.containerTick(); updateMode(); }
+    @Override protected void containerTick() {
+        super.containerTick();updateMode();
+        if(referenceStats==null&&!menu.diagnostic()&&menu.previewCenterReady()&&menu.error()==BlueprintValidator.Error.NONE){
+            var current=GarageStats.projected(menu);
+            if(current.usable()){if(current.equals(candidateStats))stableStatsTicks++;else{candidateStats=current;stableStatsTicks=1;}if(stableStatsTicks>=2)referenceStats=current;}
+        }
+    }
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
         graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xff142332);
         graphics.fill(leftPos + 253, topPos + 4, leftPos + 254, topPos + imageHeight - 4, 0xff52687a);
@@ -175,6 +187,12 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
                 graphics.pose().pushPose();graphics.pose().translate(leftPos+9+x*step,topPos+39+z*step,0);float scale=Math.min(1,(step-3)/16f);graphics.pose().scale(scale,scale,1);
                 graphics.renderItem(SpeederColors.module(part, menu.primaryColor(), menu.secondaryColor(),menu.accentColor(),menu.lightingColor(),menu.pattern(),true),0,0);graphics.pose().popPose();
                 if(step>=18)graphics.drawString(font,Integer.toString(menu.gridRotationAt(x,layer,z)),leftPos+23+x*step,topPos+50+z*step,0xffffff,true);
+                if(menu.gridIssuesAt(x,layer,z)!=0){
+                    int bx=leftPos+8+x*step,by=topPos+38+z*step,color=ClientConfig.HIGH_CONTRAST.get()?0xffffffff:0xffffbf63;
+                    graphics.fill(bx,by,bx+step-1,by+1,color);graphics.fill(bx,by+step-2,bx+step-1,by+step-1,color);
+                    graphics.fill(bx,by,bx+1,by+step-1,color);graphics.fill(bx+step-2,by,bx+step-1,by+step-1,color);
+                    graphics.drawString(font,"!",bx+2,by+1,color,true);
+                }
             }
         }
         int selectedRow = menu.selected() == SpeederContent.PART_NAMES.size() ? 4 : menu.selected() - partPage * 4;
@@ -182,9 +200,12 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         renderTooltip(graphics, mouseX, mouseY);
         handlingTooltip(graphics,mouseX,mouseY);
         if (mouseX >= leftPos + 8 && mouseX < leftPos + 168 && mouseY >= topPos + 104 && mouseY < topPos + 116)
-            graphics.renderTooltip(font, List.of(Component.translatable("speeder.legacyoftheforce.power", String.format(Locale.ROOT, "%.1f", menu.lift()), String.format(Locale.ROOT, "%.0f", menu.capacity())),
-                    Component.translatable("speeder.legacyoftheforce.stability", String.format(Locale.ROOT, "%.0f%%", menu.stability() * 100)),
-                    Component.translatable("speeder.legacyoftheforce.class_"+menu.vehicleClass().name().toLowerCase(Locale.ROOT)),Component.translatable("speeder.legacyoftheforce.seats",menu.seats())), Optional.empty(), mouseX, mouseY);
+            graphics.renderTooltip(font, comparisonTooltip(), Optional.empty(), mouseX, mouseY);
+        if(mouseX>=leftPos+8&&mouseX<leftPos+148&&mouseY>=topPos+117&&mouseY<topPos+129){
+            String key=menu.status()!=SpeederGarageMenu.Status.EDITING?menu.status().name().toLowerCase(Locale.ROOT):"error_"+menu.error().name().toLowerCase(Locale.ROOT);
+            graphics.renderTooltip(font,Component.translatable("speeder.legacyoftheforce."+key),mouseX,mouseY);
+        }
+        moduleTooltip(graphics,mouseX,mouseY);
         if (mouseX >= leftPos + 154 && mouseX < leftPos + 232 && mouseY >= topPos + 20 && mouseY < topPos + 92) {
             int part = partPage * 4 + Math.clamp((mouseY - topPos - 20) / 18, 0, 3);
             if (part >= SpeederContent.PART_NAMES.size()) return;
@@ -192,5 +213,37 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
                     Component.translatable("speeder.legacyoftheforce.bill", menu.owned(part), menu.required(part)),
                     Component.translatable("speeder.legacyoftheforce.no_materials")), Optional.empty(), mouseX, mouseY);
         }
+    }
+    private List<Component> comparisonTooltip(){
+        var text=new ArrayList<Component>();
+        text.add(Component.translatable("speeder.legacyoftheforce.power",String.format(Locale.ROOT,"%.1f",menu.lift()),String.format(Locale.ROOT,"%.0f",menu.capacity())));
+        text.add(Component.translatable("speeder.legacyoftheforce.stability",String.format(Locale.ROOT,"%.0f%%",menu.stability()*100)));
+        text.add(Component.translatable("speeder.legacyoftheforce.class_"+menu.vehicleClass().name().toLowerCase(Locale.ROOT)));
+        text.add(Component.translatable("speeder.legacyoftheforce.seats",menu.seats()));
+        var current=GarageStats.projected(menu);
+        if(menu.error()!=BlueprintValidator.Error.NONE||!current.usable())text.add(Component.translatable("speeder.legacyoftheforce.compare_invalid"));
+        else if(referenceStats==null)text.add(Component.translatable("speeder.legacyoftheforce.compare_pending"));
+        else{
+            text.add(Component.translatable("speeder.legacyoftheforce.compare_reference"));
+            text.add(delta("mass",current.mass(),referenceStats.mass()));text.add(delta("thrust",current.thrust(),referenceStats.thrust()));
+            text.add(delta("lift",current.lift(),referenceStats.lift()));text.add(delta("capacity",current.capacity(),referenceStats.capacity()));
+            text.add(delta("stability",current.stability()*100,referenceStats.stability()*100));
+        }
+        return text;
+    }
+    private Component delta(String key,float current,float reference){return Component.translatable("speeder.legacyoftheforce.compare_"+key,String.format(Locale.ROOT,"%.1f",current),String.format(Locale.ROOT,"%+.1f",current-reference));}
+    private void moduleTooltip(GuiGraphics graphics,int mouseX,int mouseY){
+        int step=cellStep(),dx=mouseX-leftPos-8,dz=mouseY-topPos-38;
+        if(dx<0||dz<0||dx>=menu.gridWidth()*step||dz>=menu.gridDepth()*step)return;
+        int x=dx/step,z=dz/step,part=menu.gridModuleAt(x,layer,z);if(part<0||part>=SpeederContent.PART_NAMES.size())return;
+        int flags=menu.gridIssuesAt(x,layer,z);var text=new ArrayList<Component>();text.add(new ItemStack(SpeederContent.part(part)).getHoverName());
+        text.add(Component.translatable("speeder.legacyoftheforce.grid_position",x+1,layer+1,z+1,menu.gridRotationAt(x,layer,z)*90));
+        if(!menu.gridDiagnosticsReadyAt(x,layer,z))text.add(Component.translatable("speeder.legacyoftheforce.module_pending"));
+        else if(flags==0)text.add(Component.translatable("speeder.legacyoftheforce.module_clear"));
+        if((flags&BlueprintDiagnostics.DETACHED)!=0)text.add(Component.translatable("speeder.legacyoftheforce.module_detached"));
+        if((flags&BlueprintDiagnostics.SEAT_BLOCKED)!=0)text.add(Component.translatable("speeder.legacyoftheforce.module_seat_blocked"));
+        if((flags&BlueprintDiagnostics.PROPULSION)!=0)text.add(Component.translatable("speeder.legacyoftheforce.module_propulsion"));
+        if((flags&BlueprintDiagnostics.OVERLAP)!=0)text.add(Component.translatable("speeder.legacyoftheforce.module_overlap"));
+        graphics.renderTooltip(font,text,Optional.empty(),mouseX,mouseY);
     }
 }

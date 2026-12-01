@@ -22,6 +22,8 @@ final class WorkshopPreviewRenderer {
         }finally{pose.popPose();}
         if(marker!=null){marker.mulPosition(outerInverse);int mx=Math.round(marker.x),my=Math.round(marker.y);pose.pushPose();pose.translate(0,0,350);graphics.fill(mx-6,my-2,mx+7,my+3,0xff101010);graphics.fill(mx-2,my-6,mx+3,my+7,0xff101010);graphics.fill(mx-5,my,mx+6,my+1,0xffffffff);graphics.fill(mx,my-5,mx+1,my+6,0xffffffff);graphics.drawString(mc.font,"CM",mx+7,my-4,0xffffffff,true);pose.popPose();}
         if(menu instanceof SpeederGarageMenu garage){
+            int warnings=0;for(int gy=0;gy<garage.gridHeight();gy++)for(int gz=0;gz<garage.gridDepth();gz++)for(int gx=0;gx<garage.gridWidth();gx++)if(garage.gridIssuesAt(gx,gy,gz)!=0)warnings++;
+            if(warnings>0)graphics.drawCenteredString(mc.font,Component.translatable("preview.legacyoftheforce.module_warnings",warnings),(int)x,(int)(y+extent/2-23),ClientConfig.HIGH_CONTRAST.get()?0xffffffff:0xffffbf63);
             var text=garage.previewCenterReady()?Component.translatable("preview.legacyoftheforce.mass",String.format(java.util.Locale.ROOT,"%.2f",garage.previewCenterX()),String.format(java.util.Locale.ROOT,"%.2f",garage.previewCenterY()),String.format(java.util.Locale.ROOT,"%.2f",garage.previewCenterZ())):Component.translatable("preview.legacyoftheforce.invalid");
             graphics.drawCenteredString(mc.font,text,(int)x,(int)(y+extent/2-10),0xffffffff);
         }
@@ -37,6 +39,7 @@ final class WorkshopPreviewRenderer {
             int part=menu.gridModuleAt(x,y,z);if(part<0||part>=SpeederContent.PART_NAMES.size())continue;
             pose.pushPose();pose.translate(x,y,z);pose.mulPose(Axis.YP.rotationDegrees(-90*menu.gridRotationAt(x,y,z)));
             mc.getItemRenderer().renderStatic(SpeederColors.module(part,menu.primaryColor(),menu.secondaryColor(),menu.accentColor(),menu.lightingColor(),menu.pattern(),true),ItemDisplayContext.NONE,LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,pose,graphics.bufferSource(),mc.level,0);
+            if(menu.gridIssuesAt(x,y,z)!=0)warningBox(graphics,ClientConfig.HIGH_CONTRAST.get()?0xffffffff:0xffffbf63);
             if(menu.gridHasThrust(x,y,z)){
                 line(graphics,0,.6f,0,0,.6f,-.8f,0xffffd66b);line(graphics,0,.6f,-.8f,-.15f,.6f,-.6f,0xffffd66b);line(graphics,0,.6f,-.8f,.15f,.6f,-.6f,0xffffd66b);
             }
@@ -55,6 +58,12 @@ final class WorkshopPreviewRenderer {
         var target=graphics.bufferSource().getBuffer(RenderType.lines());var pose=graphics.pose().last();float dx=x1-x0,dy=y1-y0,dz=z1-z0;float length=(float)Math.sqrt(dx*dx+dy*dy+dz*dz);if(length<=0)return;
         target.addVertex(pose,x0,y0,z0).setColor(color).setNormal(pose,dx/length,dy/length,dz/length);
         target.addVertex(pose,x1,y1,z1).setColor(color).setNormal(pose,dx/length,dy/length,dz/length);
+    }
+    private static void warningBox(GuiGraphics graphics,int color){
+        float a=-.53f,b=.53f;
+        for(float y:new float[]{a,b}){line(graphics,a,y,a,b,y,a,color);line(graphics,b,y,a,b,y,b,color);line(graphics,b,y,b,a,y,b,color);line(graphics,a,y,b,a,y,a,color);}
+        for(float x:new float[]{a,b})for(float z:new float[]{a,b})line(graphics,x,a,z,x,b,z,color);
+        line(graphics,-.35f,-.35f,b,.35f,.35f,b,color);line(graphics,-.35f,.35f,b,.35f,-.35f,b,color);
     }
     private WorkshopPreviewRenderer(){}
 }

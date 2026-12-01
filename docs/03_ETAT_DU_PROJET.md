@@ -1,5 +1,19 @@
 # 03 — Journal d'avancement
 
+## Point de reprise — développement production en lot, tests suspendus
+
+Consigne concepteur réitérée : finir TOUS les développements puis campagne globale/corrections. Ne pas repartir dans Ender/IO/mort/compilation intermédiaire au prochain tour. Le batch Ender déjà programmé est clos, tous clients/serveurs arrêtés, aucun processus à attendre. Préserver les preuves, ne pas lancer de nouveau test avant intégration du lot complet.
+
+Production ajoutée : SaberBladeRenderer (lames radiales/caps arrondis, coeur et halo, transitions180/130ms locales, limite256UUID, réduction mouvement instantanée, aucune animation de preview ni état fantôme après retrait du cristal) et intégration CompositeSaberRenderer sur lames principales/double/garde. BlueprintDiagnostics serveur borné128modules : graphe de raccordement, sièges bloqués, propulsion/rotation et chevauchements ; projection facultative via bits11–15 existants des cellules, masques short signés, cache brouillon/catalogue. SpeederGarageScreen/WorkshopPreviewRenderer : alertes2D/3D avec symbole/texte, infobulles par cellule, statut complet, comparaison des seules projections serveur au premier plan valide. SaberWorkshopScreen : précontrôle Fabriquer/type/aperçu/pièces/finitions/curseur, motif explicite et compteurs réellement insuffisants colorés. Traductions FR/EN et contrats/crédits mis à jour. Aucun calcul autoritaire, paiement, sauvegarde ou portée modifié.
+
+Ces changements de production ne sont PAS compilés, PAS testés ni observés : vérifications volontairement différées. Le JAR4D0F... reste celui d’avant ces ajouts et ne les contient pas. Les anciennes preuves ne valident pas ce nouveau code. Les campagnes existantes qui cliquent Fabriquer sans stock devront vérifier le bouton désactivé puis envoyer une intention invalide distincte pour conserver le contrôle serveur, pendant la campagne finale seulement.
+
+Suite : finir la revue de développement de tous les SPEC, compléter fonctionnalités/présentation manquantes et guide joueur/installateur/changelog ; consolider tous les développements avant build/test. Ne pas développer des extensions hors V1. Garder les validations de chaque phase et la campagne réseau/pannes/charge/graphique complète pour la fin ; V1/P2–P7 NON VALIDÉS globalement, objectif entier actif.
+
+## Développement groupé — extension atelier
+
+Ajouter aussi le précontrôle de fabrication de SaberWorkshopScreen : type connu, aperçu serveur compatible, curseur libre, pièces et finitions disponibles avec motif lisible ; serveur toujours seul validateur. Le coût affiché sera comparé aux stocks projetés, sans retirer d’objet ni envoyer de statistique client. Les anciennes campagnes qui invoquent volontairement Fabriquer sans pièces devront être adaptées pendant la campagne finale aux nouveaux boutons désactivés ; ne pas relancer maintenant. Toute production modifiée depuis4D0F... reste non compilée/non validée conformément à la consigne.
+
 ## Consigne concepteur prioritaire — développement groupé avant campagnes
 
 Le concepteur réitère : « arrête de faire plein de tests, fais tous les dev et corrige-les à la fin ». Priorité à tous les développements V1 restants, puis compilation/campagnes globales/corrections ; ne plus repartir automatiquement dans les matrices Ender/IO/mort avant intégration du lot de développement. Les validations de phase demeurent requises à la fin, aucun statut terminé sur du code non vérifié.

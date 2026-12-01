@@ -9,6 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 
 public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWorkshopMenu> {
     private Button secondaryButton,zoneButton,finishButton,colorButton,engravingButton,refinishButton;
+    private Button assembleButton;
     private boolean styling;
     private final java.util.List<Button> partWidgets=new java.util.ArrayList<>(),styleWidgets=new java.util.ArrayList<>();
     public SaberWorkshopScreen(SaberWorkshopMenu menu, Inventory inventory, Component title) {
@@ -32,7 +33,7 @@ public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWo
         addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.choose_type"), b ->
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId,100)).bounds(leftPos + 173, topPos + 54, 76, 20).build());
         secondaryButton=addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.secondary"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,120)).bounds(leftPos+8,topPos+102,156,12).build());
-        addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.assemble"), b ->
+        assembleButton=addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.assemble"), b ->
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0)).bounds(leftPos + 173, topPos + 76, 76, 20).build());
         addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.crystal"), b ->
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 2)).bounds(leftPos + 173, topPos + 98, 76, 20)
@@ -63,6 +64,22 @@ public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWo
         engravingButton.setMessage(Component.translatable("engraving.legacyoftheforce."+style.engraving()));engravingButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("workshop.legacyoftheforce.engraving_help")));
         refinishButton.setMessage(Component.translatable("workshop.legacyoftheforce.finish_apply"));refinishButton.active=styling&&menu.previewUsesHeldSaber()&&menu.finishPricesAvailable();refinishButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(quote(false)));
         finishButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(quote(true)));zoneButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("workshop.legacyoftheforce.finish_zone_help")));
+        if(assembleButton!=null){var reason=assemblyUnavailable();assembleButton.active=reason==null;assembleButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(reason==null?quote(true):reason));}
+    }
+    private Component assemblyUnavailable(){
+        if(!menu.getCarried().isEmpty())return Component.translatable("workshop.legacyoftheforce.assembly_clear_cursor");
+        if(!menu.typeKnown())return Component.translatable("workshop.legacyoftheforce.type_locked");
+        if(menu.damage()<=0||menu.reach()<=0)return Component.translatable("workshop.legacyoftheforce.assembly_preview_pending");
+        if(!menu.craftFinishPricesAvailable())return Component.translatable("workshop.legacyoftheforce.finish_unavailable");
+        var needed=new java.util.LinkedHashMap<net.minecraft.world.item.Item,Integer>();
+        for(var slot:SaberSlot.values())needed.merge(SaberContent.partItem(menu.partName(slot)),menu.required(slot),Math::max);
+        if(menu.selectedType()==SaberType.DOUBLE)needed.merge(SaberContent.partItem(menu.secondaryName()),1,Math::max);
+        for(var price:menu.craftFinishPrices())needed.merge(price.getItem(),price.getCount(),Integer::sum);
+        for(var entry:needed.entrySet()){
+            int owned=minecraft.player.getInventory().countItem(entry.getKey());
+            if(owned<entry.getValue())return Component.translatable("workshop.legacyoftheforce.assembly_missing",new net.minecraft.world.item.ItemStack(entry.getKey()).getHoverName(),owned,entry.getValue());
+        }
+        return null;
     }
     @Override protected void containerTick(){super.containerTick();updateStyle();}
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
@@ -79,7 +96,7 @@ public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWo
         int y = 24;
         if(!styling)for (var slot : SaberSlot.values()) {
             var name = new net.minecraft.world.item.ItemStack(SaberContent.partItem(menu.partName(slot))).getHoverName();
-            graphics.drawString(font, font.plainSubstrByWidth(name.getString(), 136), 8, y, menu.owned(slot) > 0 ? 0xd5e9e9 : 0xffb0a0, false);
+            graphics.drawString(font, font.plainSubstrByWidth(name.getString(), 136), 8, y, menu.owned(slot) >= menu.required(slot) ? 0xd5e9e9 : 0xffb0a0, false);
             graphics.drawString(font, menu.owned(slot) + "/"+menu.required(slot), 147, y, 0xd5e9e9, false); y += 14;
         }
         graphics.drawString(font,font.plainSubstrByWidth(Component.translatable("workshop.legacyoftheforce."+menu.status().name().toLowerCase(java.util.Locale.ROOT)).getString(),156),8,114,0xffd085,false);

@@ -18,3 +18,6 @@ Particules cosmétiques force_arc/speeder_wake : sprites16×16 originaux génér
 Banque gameplay (lot audio) :27Ogg mono22,05kHz originaux synthétisés par generate_gameplay_audio.py (oscillateurs, harmoniques et bruit déterministe ; moteur à cycles entiers pour boucle), sans échantillon externe. Deux sons sabre, moteur et24cues des12boss. NumPy/SoundFile/libsndfile sont uniquement des outils de développement, non inclus dans le JAR. Relecture de format réalisée ; écoute et mixage à valider en jeu.
 
 Analyseur de cristal et borne : géométries originales dans generate_service_stations.py, matériaux gunmetal/cuivre originaux du projet et référence de lampe sea_lantern vanilla sans copie de texture. Aucun item stocké ou faux cristal décoratif présenté comme objet possédé. Recettes/loot/localisation créés dans le dépôt. Rendu natif à valider.
+
+
+Lot visuel intégré : maillage radial/caps arrondis des lames, halo et transitions d’allumage/extinction originaux dans SaberBladeRenderer ; aucune image, modèle ou capture de film/jeu utilisée. Repères de grille, cadres de diagnostics et textes FR/EN créés dans le dépôt. Ces nouveaux rendus sont codés, non encore compilés ni observés ; appréciation et performances reportées à la campagne globale demandée par le concepteur.

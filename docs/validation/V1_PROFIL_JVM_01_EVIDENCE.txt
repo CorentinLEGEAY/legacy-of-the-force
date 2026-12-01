@@ -1,0 +1,35 @@
+Contexte limité, pas de certification P7.
+JFR SHA256 7fbb9e071c290dcd62432706c31e29b75116394d872b492281af0d4f04085d25
+
+{
+  "scope": "120-second JVM baseline while two socket clients awaited a Sand Ring damage probe; not a successful-adventure or multiplayer-load certification",
+  "serverPid": 12304,
+  "recordingSeconds": 120,
+  "recordingBytes": 957591,
+  "cpuSamples": 118,
+  "averageJvmReportedCpuFraction": 0.013883811261864406,
+  "maximumJvmReportedCpuFraction": 0.17564982499999998,
+  "averageMachineReportedCpuFraction": 0.09646094870338984,
+  "garbageCollections": 3,
+  "gcPauseCount": 4,
+  "maximumGcPauseMs": 14.3963,
+  "sumGcPauseMs": 24.012900000000002,
+  "maxObservedHeapAtGcBytes": 642918408,
+  "javaExecutionSamples": 262,
+  "sampledThreads": {
+    "Server thread": 262
+  },
+  "firstProjectFrameSampleCounts": {
+    "com.legacyoftheforce.lightsaber.SaberData.parts": 6,
+    "com.legacyoftheforce.lightsaber.KyberBond.read": 5,
+    "com.legacyoftheforce.lightsaber.KyberData.state": 4,
+    "com.legacyoftheforce.lightsaber.SaberData.type": 2,
+    "com.legacyoftheforce.lightsaber.SaberSlot.key": 2,
+    "com.legacyoftheforce.lightsaber.SaberCombatProjection.tick": 1,
+    "com.legacyoftheforce.lightsaber.KyberKind.fromPlanet": 1,
+    "com.legacyoftheforce.lightsaber.SaberCombatProjection.active": 1,
+    "com.legacyoftheforce.lightsaber.SaberData.condition": 1
+  },
+  "nativeTickLatencyMeasured": false,
+  "highPlayerLoadCertified": false
+}

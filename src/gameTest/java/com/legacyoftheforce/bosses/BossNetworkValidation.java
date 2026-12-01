@@ -88,7 +88,7 @@ public final class BossNetworkValidation {
                 }
                 require(!s.boss.isRemoved() || s.victory!=null,"Boss must not reset/despawn instead of a victory");
                 s.phases.add(s.boss.phase());s.ice|=!level(server).getEntitiesOfClass(ArenaIceEntity.class,BossArenaService.bounds(s.site.altar),i->i.isAlive() && s.boss.getUUID().equals(i.owner())).isEmpty();
-                if(s.loggedPhase!=s.boss.phase() || now%200==0) { s.loggedPhase=s.boss.phase();LegacyOfTheForce.LOGGER.info("BOSS_NETWORK_OBSERVE phase={} hp={} pose={} parries={} counters={} damage={}",s.boss.phase(),s.boss.getHealth(),s.boss.position(),s.parries,s.counters,s.damage); }
+                if(s.loggedPhase!=s.boss.phase() || now%200==0) { s.loggedPhase=s.boss.phase();LegacyOfTheForce.LOGGER.info("BOSS_NETWORK_OBSERVE phase={} hp={} pose={} parries={} counters={} damage={} attack={} windup={} phase2Observed={} signatureDamageObserved={}",s.boss.phase(),s.boss.getHealth(),s.boss.position(),s.parries,s.counters,s.damage,s.boss.attack(),s.boss.windup(),s.observation.phaseTwoComplete(),s.observation.signatureComplete()); }
                 s.observation.tick();
                 if(CAMPAIGN&&s.observation.phaseTwoComplete()&&!s.phaseSignal){s.phaseSignal=true;for(var actor:s.players)actor.sendSystemMessage(net.minecraft.network.chat.Component.literal("LOTF_BOSS_PHASE2 "+s.boss.getUUID()));}
                 if(CAMPAIGN&&s.observation.signatureComplete()&&!s.signatureSignal){s.signatureSignal=true;for(var actor:s.players)actor.sendSystemMessage(net.minecraft.network.chat.Component.literal("LOTF_BOSS_SIGNATURE "+s.boss.getUUID()));}

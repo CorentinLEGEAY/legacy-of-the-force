@@ -35,6 +35,7 @@ def verify(repo,run,planet):
     launch=json.loads(Path(str(prefix)+'-result.json').read_text(encoding='utf-8-sig'))
     assert launch['observed'] and launch['serverExitCode']==0 and launch['planet']==planet and launch['campaign']
     assert len(launch['clients'])==2 and all(c['exitCode']==0 and not c.get('forced',True) for c in launch['clients'])
+    assert json.loads((world.parent/'ops.json').read_text(encoding='utf-8-sig'))==[],'Fixture privileges must be removed'
     proof=load(world/'validation/boss-network-server.nbt')
     assert proof['schemaVersion']==1 and proof['planet']==planet and proof['campaign'] and not proof['solo']
     assert proof['fixtureScope']=='initial_loadout_and_between_fight_placement_only'
@@ -47,7 +48,7 @@ def verify(repo,run,planet):
     cases=[case for case in matrix.CASES if case[0]==planet]
     assert len(cases)==len(proof['battles'])==2
     assert [b['kind'] for b in proof['battles']]==[case[1].upper() for case in cases]
-    clients={};pids={proof['serverPid']};pngs=0
+    clients={};pids={proof['serverPid']};pngs=0;rare_ids=set()
     for item in launch['clients']:
         profile=Path(item['profile']);client=load(profile/'validation/boss-network-client.nbt')
         assert client['schemaVersion']==1 and client['planet']==planet and client['campaign'] and client['pid']==item['pid']
@@ -57,6 +58,19 @@ def verify(repo,run,planet):
         assert saved['Inventory']==native['Inventory']==client['lastPlayer']['Inventory']
         assert saved['Dimension']==native['Dimension']==client['lastPlayer']['dimension']==MOD+planet
         assert saved['playerGameType']==native['playerGameType']==0 and saved['Health']>0
+        for item in saved['Inventory']:
+            identities=[]
+            if item['id']==MOD+'lightsaber':
+                assembly=item['components'][MOD+'saber_assembly']
+                identities=[assembly['saberId'],assembly['crystal']['crystalId']]
+            elif item['id']==MOD+'ilum_crystal':
+                identities=[item['components'][MOD+'kyber']['crystalId']]
+            if identities:
+                assert item['count']==1
+                for identity in identities:
+                    key=matrix.regions.uid(identity)
+                    assert key not in rare_ids,'Duplicate native rare identity'
+                    rare_ids.add(key)
         start=network.profile(initial[owner]);end=network.profile(saved)
         assert start['level']==15 and start['totalXpEarned']==proof['initialXp'] and start['alignmentTenths']==0
         assert end['totalXpEarned']==proof['initialXp']+2*cases[0][3] and end['alignmentTenths']==0
@@ -102,7 +116,7 @@ def verify(repo,run,planet):
             assert progress['alignmentTenths']==(-250 if index==0 else 0)
             reward=matrix.named(f'boss/{encounter}/{owner}')
             receipt=load(world/f'data/legacyoftheforce/rewards/receipts/{reward[:3]}/{reward}.nbt')
-            assert receipt['accepted']==1 and matrix.regions.uid(receipt['owner'])==owner
+            assert receipt['accepted']==1 and matrix.regions.uid(receipt['owner'])==owner and matrix.regions.uid(receipt['event'])==reward
             seen=next(b for b in clients[owner]['battles'] if b['encounter']==battle['encounter'])
             assert seen['kind']==kind.upper() and {1,2,3}<=set(seen['phases'])
             assert seen['signature'] and seen['defeated'] and seen['phaseTwoAcknowledged'] and seen['damagingSignatureAcknowledged']
@@ -130,6 +144,9 @@ def verify(repo,run,planet):
     assert not list((world/'data/legacyoftheforce/bosses/victories').glob('*.nbt'))
     for entity in matrix.entities(world/f'dimensions/legacyoftheforce/{planet}/entities'):
         assert 'UUID' not in entity or matrix.regions.uid(entity['UUID']) not in encounters
+        assert entity['id'] not in {MOD+planet+'_'+case[1] for case in cases},'A second boss of the tested pair remains'
+        if entity['id']=='minecraft:item':
+            assert entity['Item']['id'] not in {MOD+'lightsaber',MOD+'ilum_crystal'},'Rare loot must not also remain as a world item'
     log=Path(str(prefix)+'-server.log').read_text(encoding='utf-8-sig')
     assert 'BOSS_NETWORK_SERVER_PASS clients=2 battles=2' in log and 'All dimensions are saved' in log
     assert not any(token in log for token in ['BOSS_NETWORK_SERVER_FAILED','Boss arenas paused'])

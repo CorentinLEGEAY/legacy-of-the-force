@@ -51,3 +51,18 @@ L’ancienne session69109 est désormais TERMINÉE. Parents et propriétaire du 
 Correction : le détecteur utilise les deux blocs BossContent.altar des types de la planète sélectionnée. Compilation du harnais exit0/2s. Un fichier stop.requested propre à la campagne est maintenant transmis au wrapper ; il permet à une prochaine annulation de déclencher directement son finally (stop natif et nettoyage) sans tuer le parent. Aucun changement de production.
 
 Reprise lancée : `test-boss-six-planets.ps1 -Run fv1pn2 -Planets tatooine,endor,mustafar,dagobah,jedha` (tableau PowerShell explicite dans l’exécution). Session exec55498, global .tools/boss-six-fv1pn2-session.log, premier casfv1pn202. Ilum n’est pas rejoué ; sa preuve indépendante reste acquise. Pour un bilan des six planètes, combiner le cas Ilum fv1pn101 avec les cinq cas de cette reprise seulement après leurs sorties et oracles réels. Le result.json d’une sélection de cinq conserve volontairement complete=false pour la couverture totale de six. Aucun succès nouveau anticipé.
+
+
+## Deuxième tentative Tatooine — zone sûre, arrêt propre et reprise
+
+fv1pn202 a réellement vaincu le Chevalier Errant (trois phases et saut constaté), puis amené l’Exilé en phase3. Le pilote attendait un dégât de SAND_RING en restant à1,45–2,15blocs du boss, alors que le code épargne le rayon intérieur6×0,42=2,52blocs. Aucun échec de l’attaque n’est déduit de cette absence de dommage ; la zone sûre faisait son travail. Le critère de signature réellement dommageable est conservé.
+
+Arrêt par `.tools/boss-six-fv1pn2/stop.requested` : session55498 TERMINÉE/exit1, manifeste stopped=true et cas non validé, serveur et deux clients sortis0 sans forçage, sauvegarde native conservée. Le mécanisme de cancellation évite désormais de tuer le parent. Aucun autre monde touché.
+
+Correction de banc : l’Exilé en phase3 et signature encore attendue amène le client par marche/recul normaux à3,2–3,8blocs ; les garde-fous d’arène et nourriture restent actifs. Aucun setter de position/santé, aucune portée/dégât/config de production changé. Attente d’un effet bornée à90secondes par phase pour collecter une vraie erreur au lieu de laisser un cas attendre22minutes. Logs d’observation enrichis en attaque/windup/effet/signature. Harnais compilé exit0/2s.
+
+Reprise effective des cinq planètes sous fv1pn3, session exec5542, global .tools/boss-six-fv1pn3-session.log. Premier cas fv1pn302 : serveur1772, clients18236/12652, Chevalier Errant en phase2 avec déplacement observé. **Anciennes sessions69109/55498 terminées** ; ne pas les attendre ni rejouer Ilum. Pour une annulation propre du lot courant, créer seulement .tools/boss-six-fv1pn3/stop.requested et attendre son nettoyage.
+
+Le nouvel agrégateur check-boss-six-planets.py recoupe à nouveau les fichiers natifs de six cas planétaires réussis, rejette doublons/manques et n’accorde aucune gate voyage/solo/qualité visuelle. À exécuter seulement quand les résultats sont disponibles : --campaign fv1pn1 --campaign fv1pn2 --campaign fv1pn3 (la tentative échouée reste dans l’historique, jamais comptée comme réussite). L’oracle individuel exige désormais aussi ops.json vide, identités rares uniques et absence de rares en plus au sol ; Ilumfv1pn101 a été relu avec ces exigences, exit0, sans relancer Minecraft.
+
+Un profil JVM de120s a été extrait pendant l’attente de fv1pn202 ; contexte et limites explicites dans V1_PROFIL_JVM_01.md. Il ne valide ni ce combat interrompu ni P7/forte charge. Aucun résultat des cinq paires actuelles anticipé.

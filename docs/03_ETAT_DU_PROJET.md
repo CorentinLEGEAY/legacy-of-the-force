@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Point courant — campagne fv1pn3 active, sessions précédentes terminées
+
+Le tour apporte des observations et corrections réelles de banc : fv1pn202 a vaincu le Chevalier Errant, puis le pilote est resté dans la zone sûre de l’anneau de l’Exilé (contact<2,52blocs), empêchant volontairement le dommage exigé. Pas un échec démontré du boss. Arrêt via stop.requested : session55498 terminée/exit1, serveur+deux clients sortis0 sans forçage, sauvegardes conservées. Ilumfv1pn101 demeure la paire réellement vérifiée ; ses oracles renforcés sur privilèges retirés/identités/sol passent aussi, sans nouveau lancement.
+
+Pilote corrigé : marche/recul3,2–3,8blocs dans l’anneau avant le dégât, même condition stricte de signature. Logs attaque/windup/effet enrichis, attente d’effet bornée90s. Compilation harnais2s/exit0 ; aucune production/JAR72523... changée. Nouvelle campagne des cinq planètes EN COURS : fv1pn3, session exec5542, premier casfv1pn302/Tatooine (serveur1772, clients18236/12652, phase2 et saut observés). Les anciennes sessions69109 ET55498 sont TERMINÉES. Reprise : sonder5542, .tools/boss-six-fv1pn3-session.log/result.json et processus/port25588, jamais relancer sur un timeout seul. Annulation sûre par .tools/boss-six-fv1pn3/stop.requested seulement si nécessaire.
+
+Agrégateur check-boss-six-planets.py ajouté (non encore exécuté faute de six succès), relit chacun des six oracles natifs sans se fier aux cases vertes. Entrées prévues fv1pn1/fv1pn2/fv1pn3, échecs conservés dans l’historique sans les compter. Aucun voyage terminal/aventure continue/solo certifié par ces arènes de fixture.
+
+Profil JVM réellement enregistré/extrait :120s sur serveur12304 de l’ancienne attente Tatooine,118échantillons CPU, moyenne JVM1,39%,3GC, pause maximale14,3963ms et heap observé au GC642918408octets. Rapport V1_PROFIL_JVM_01.md +preuve ; pas de mesures de ticks/GPU ni certification forte charge. Goal/P0–P7/V1 encore non validés globalement. Poursuivre les cinq cas et collecter les défauts indépendants avant corrections, sans rouvrir des fonctionnalités facultatives.
+
 ## Point courant — reprise des cinq planètes après correction de pilote
 
 Ilum/fv1pn101 est terminé et vérifié (deux sockets,2boss/3phases/signatures dommageables/loot/reçus, oracle0). Tatooine/fv1pn102 n’a démarré aucun combat : détecteur client resté limité aux seuls blocs d’autels Ilum. Ancienne session69109 TERMINÉE ; arrêt vérifié du parent14864/client18832, puis serveur arrêté/sauvé normalement par le wrapper, second client2344 sorti0. Testclient18832 exit−1 extérieur au wrapper, annotation conservée, aucune validation de ce cas. Mondes/logs/proof Ilum préservés.

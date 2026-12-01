@@ -108,6 +108,8 @@ public final class BossNetworkClientDriver {
             previous=boss;var seen=SEEN.computeIfAbsent(boss.getUUID(),ignored->new Seen(previous));seen.phases.add(boss.phase());seen.ice|=ice!=null;if(ice!=null && ice.hurtTime>0) seen.iceInteracted=true;
             if(CAMPAIGN){
                 if(seen.observedPhase!=boss.phase()){seen.observedPhase=boss.phase();seen.phaseAt=ticks;}
+                if(boss.phase()==2&&!PHASE_TWO.contains(boss.getUUID())||boss.phase()==3&&!SIGNATURES.contains(boss.getUUID()))
+                    require(ticks-seen.phaseAt<1800,"Specific phase effect not observed within ninety native seconds: "+boss.kind()+"/"+boss.attack());
                 if(boss.phase()>0&&seen.capturedPhase!=boss.phase()&&ticks-seen.phaseAt>=10){
                     seen.capturedPhase=boss.phase();net.minecraft.client.Screenshot.grab(mc.gameDirectory,"boss-"+boss.kind().name().toLowerCase(java.util.Locale.ROOT)+"-phase"+boss.phase()+".png",mc.getMainRenderTarget(),ignored->{});
                 }
@@ -147,6 +149,12 @@ public final class BossNetworkClientDriver {
             mc.options.keyUse.setDown(false);mc.player.getInventory().selected=0;
             var center=Vec3.atBottomCenterOf(altar.north(3));double edge=mc.player.position().subtract(center).multiply(1,0,1).length();
             if(edge>3.4) { face(mc,center.add(0,1,0));controls(mc,true,false,false);return; }
+            if(CAMPAIGN&&boss.kind()==BossKind.DESERT_EXILE&&boss.phase()==3&&!SIGNATURES.contains(boss.getUUID())){
+                // Stock fixture: Sand Ring reaches six blocks but deliberately spares the inner 42%.
+                // Walk into its visible ring for this damage probe; never alter position or health.
+                face(mc,boss.getEyePosition());double gap=mc.player.position().subtract(boss.position()).multiply(1,0,1).length();
+                controls(mc,gap>3.8,gap<3.2,false);return;
+            }
             Entity target=ice!=null && seen.ice && mc.player.hasLineOfSight(ice) ? ice : boss;
             face(mc,target.getEyePosition());double distance=mc.player.position().subtract(target.position()).multiply(1,0,1).length();
             controls(mc,distance>2.15,distance<1.45,false);

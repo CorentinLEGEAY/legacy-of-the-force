@@ -54,3 +54,13 @@ Logs conservés sous `.tools/campaign-final-v1-2721d81-01/` : build.log (échec 
 Les erreurs IO visibles du GameTest correspondent aux injections de panne prévues (notamment IOException « TEST: interruption after saving two different chunks » et vrais handles Windows empêchant les remplacements playerdata) ; les cas et reprises se terminent verts. Le premier message de propriétés absentes vient du répertoire GameTest neuf avec valeurs par défaut ; aucune erreur de chargement des nouvelles ressources n’est annoncée ici. Ces messages ne sont pas effacés des preuves.
 
 Suite actuellement lancée : test-bosses.ps1 -Run fv1bm1 -AllKinds -BattlesOnly, log boss-matrix.log. Résultat complet et oracle non encore prononcés à cette écriture. Ensuite parcours intégrés à deux clients/solo, UI et graphisme des lots récents, pannes/protections/charge ; goal et gates complets restent actifs.
+
+
+## Reprise après intégration du dernier lot9730e82
+
+Les trois derniers lots de développement (matériaux/cristaux/lecture) sont intégrés et gelés. Campagne globale regroupée reprise sous .tools/campaign-final-v1-9730e82-01/, sans nouvelle validation anticipée ni réouverture de fonctionnalités optionnelles. Les anciennes affirmations de binaire2ABB ne couvrent pas ce lot. Les résultats sont à ajouter après observation réelle.
+
+
+## Résultats du lot9730e82
+
+Build22s,147JUnit et147GameTests verts ; JAR installé fv102 en deux JVM sorties0 et parcours fv1ui2 avec deux vrais clients/oracle indépendant vert. Rapport V1_CAMPAGNE_FINALE_02.md : stocks, lectures, PNG, scopes et limites. Correction du libellé de voyage après observation et faux refus CRLF de l’auditeur. JAR courant72523F52DF01DAB913556A830BCC244462C665C8938BF06B6E6B1D97D8E4541E ; seuls les deux fichiers de langue diffèrent du11BE... exercé en runtime, preuve zip conservée. Six expéditions/douze combats à deux sockets, solo, nouveaux assets observés et sécurité/charge restent à poursuivre dans cette campagne, pas de validation globale des phases.

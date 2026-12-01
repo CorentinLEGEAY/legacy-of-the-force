@@ -47,7 +47,7 @@ write(ASSETS + "models/item/ilum_coordinates.json", {"parent": "minecraft:item/g
 texts = {
     "en_us": {
         "block.legacyoftheforce.galactic_terminal": "Galactic navigation terminal", "item.legacyoftheforce.ilum_coordinates": "Ilum star chart",
-        "decode": "Read chart", "depart": "Go to Ilum", "return": "Return to base", "ilum": "Ilum · rare blue crystals", "locked": "Ilum · chart required",
+        "decode": "Read chart", "depart": "Travel", "return": "Return to base", "ilum": "Ilum · rare blue crystals", "locked": "Ilum · chart required",
         "cost": "Cells: %s · departure + return", "ready": "Take a second terminal for the return.", "discovered": "Ilum discovered. Chart consumed.",
         "return_reserved": "Return already paid · no cell needed", "ready_return": "Ready to return to your saved base.",
         "arrived": "Journey completed.", "known": "Ilum is already known.", "coordinates_required": "Read an Ilum chart first.", "chart_required": "An Ilum star chart is required.",
@@ -59,7 +59,7 @@ texts = {
     },
     "fr_fr": {
         "block.legacyoftheforce.galactic_terminal": "Terminal de navigation galactique", "item.legacyoftheforce.ilum_coordinates": "Carte stellaire d’Ilum",
-        "decode": "Lire la carte", "depart": "Vers Ilum", "return": "Retour à la base", "ilum": "Ilum · cristaux bleus rares", "locked": "Ilum · carte requise",
+        "decode": "Lire la carte", "depart": "Voyager", "return": "Retour à la base", "ilum": "Ilum · cristaux bleus rares", "locked": "Ilum · carte requise",
         "cost": "Cellules : %s · aller + retour", "ready": "Emportez un terminal pour le retour.", "discovered": "Ilum découverte. Carte consommée.",
         "return_reserved": "Retour déjà payé · aucune cellule", "ready_return": "Prêt à revenir à votre base enregistrée.",
         "arrived": "Voyage effectué.", "known": "Ilum est déjà connue.", "coordinates_required": "Lisez d’abord une carte d’Ilum.", "chart_required": "Une carte stellaire d’Ilum est requise.",

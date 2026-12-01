@@ -1,5 +1,25 @@
 # 03 — Journal d'avancement
 
+## Campagne regroupée9730e82 —147JUnit/147GameTests/JAR et deux clients
+
+Progrès réel de la continuation : build22s/exit0 ;147JUnit/38suites sans échec/erreur/skip ;147GameTests requis réussis (24s global,9,712s natifs), sauvegarde/arrêt normaux. Audit714JSON/six dimensions/29sons/25mixins communs+2client/huit OBJ/zéro classe de harnais. Correction d’un faux refus de l’auditeur sur CRLF de la bibliothèque MTL, puis exit0. Aucune erreur de compilation à corriger. Rapport complet V1_CAMPAGNE_FINALE_02.md et preuves compactes associées.
+
+JAR11BE... installé : fv102, deux JVM13360/12160 sorties0 sans forçage, oracle natif boot/save/restart vert. Parcours fv1ui2 sur la source payéev1jd1 : serveur7468, clients3912/11208, deux sockets non-OP/FR-EN/écran3/640×480-GUI320×240, sorties0. Oracle indépendant vert :22clics natifs,34PNG, rares/UUID/composants/slots et stocks exacts, deux vitrines vides finalement, positions/progression/reçus métier/véhicules inchangés, mine vide/loot non réémis. Fixtures uniquement pour deux stations vides, pas de preuve de craft survie. Quatre passages de lecture sur vrais widgets (End/Home/PageDown/molette), journal déborde effectivement20lignes, aucun item changé. Profil/journal FR relus sans toasts, HUD Force et carte EN observés. Pas de certification audio/narrateur/dialogues ou de toutes les nouvelles géométries.
+
+Défaut graphique collecté puis corrigé : bouton de voyage resté « Go to Ilum » malgré autre destination. FR/EN et générateur corrigés en « Voyager »/« Travel ». Réassemblage3s et audit verts. Nouveau JAR courant72523F52DF01DAB913556A830BCC244462C665C8938BF06B6E6B1D97D8E4541E ; comparaison zip prouve que seuls les deux fichiers de langue diffèrent de11BE... (classes/toutes autres ressources identiques). Pas de revendication d’un nouveau boot ou screenshot pour ce seul libellé. L’ancien2ABB est dépassé ; ne pas confondre les hashes des preuves.
+
+Sessions85810/7405/18262/14081 toutes terminées, aucune attente client/serveur à reprendre pour ce lot. fv1ui1 antérieur analysé aussi, sans relance ; ses toasts masquaient le profil, pas utilisé comme preuve de lisibilité. Sky initialisé/listé seulement : les clients ont terminé sans entrée d’OS supplémentaire. Conserver les mondes/logs/oracles sous .tools/campaign-final-v1-9730e82-01 et les profils fv1ui2.
+
+Prochaine étape de cette même campagne globale : parcours solo et six expéditions/douze combats à deux sockets, observation des huit cristaux/six matériaux/dialogues, sécurité/reprises pertinentes/charge/équilibre. Ne pas rouvrir des développements facultatifs ni des micro-matrices sans lien. P0–P7/V1 encore NON VALIDÉS globalement ; objectif complet actif.
+
+## Gel du dernier lot — campagne globale regroupée
+
+État réel : main9730e82, dépôt propre au départ ; aucun harnais graphique en cours à relancer. Le tour précédent a produit une intégration réelle du panneau de lecture, progression conservée. Les lots cb1ba47/d244685/9730e82 sont désormais intégrés : matériaux planétaires distincts, cristaux facettés OBJ, journal/profil/dialogues accessibles. La consolidation des chemins Force/RPG/speeders/planètes/boss/quête et des écarts connus est reprise depuis les SPEC ; aucun périmètre P0–P7 n’est retiré.
+
+La consigne concepteur est appliquée : fin des développements confirmés du lot, puis campagne d’ensemble et corrections. Ne pas rouvrir des fonctionnalités optionnelles pour différer cette campagne. Mini-plan : build et JUnit/compilation de tous les harnais, suite GameTest complète, audit du JAR et boot/restart installé, analyse indépendante des preuves fv1ui1 déjà présentes, parcours solo/deux sockets/graphique et protections/charge. Collecter les erreurs indépendantes et corriger ensemble ; ne relancer que ce que les corrections nécessitent. Logs .tools/campaign-final-v1-9730e82-01/. Sources de développement gelées9730e82 ; nouveau binaire à identifier après build.
+
+Aucun résultat anticipé. Les preuves anciennes (dont2ABB/fv1ui1) ne valident pas les trois nouveaux lots. Les phrases de suspension précédentes sont satisfaites pour ce gel ; elles ne doivent pas empêcher la campagne globale finale demandée. Tous les critères originaux et limites humaines restent requis, V1 non terminée.
+
 ## Lot fonctionnel — lecture défilante et accessible
 
 Tour précédent = progrès réel : d244685 poussé (cristaux facettés), état Git propre relu au départ. Aucun test, compilation, serveur ou client lancé ici ; consigne de développement groupé maintenue.

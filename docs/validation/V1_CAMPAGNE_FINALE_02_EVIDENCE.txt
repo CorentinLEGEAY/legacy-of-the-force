@@ -1,0 +1,132 @@
+Campagne9730e82 : résultats réellement observés, sans certification globale V1.
+
+unit-summary.json
+{
+  "tests": 147,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suiteFiles": 38
+}
+
+artifact-audit.json
+{
+  "scope": "static artifact only; no runtime claim",
+  "jarSha256": "11be94043507f478512aabf66f3d989d3383ee7b3179f442e2e23de280185512",
+  "jsonDocuments": 714,
+  "declaredCommonMixinClasses": 25,
+  "declaredClientMixinClasses": 2,
+  "harnessClassesDistributed": 0,
+  "planetDimensionResources": [
+    "dagobah",
+    "endor",
+    "ilum",
+    "jedha",
+    "mustafar",
+    "tatooine"
+  ],
+  "originalSoundEvents": 29,
+  "audioBytes": 139167,
+  "facetedCrystalMeshes": 8
+}
+
+
+packaged-oracle.json
+{
+  "jarSha256": "11BE94043507F478512AABF66F3D989D3383EE7B3179F442E2E23DE280185512",
+  "standaloneServerPids": [
+    13360,
+    12160
+  ],
+  "distributedHarnessClasses": 0,
+  "declaredRequiredCommonMixins": 25,
+  "declaredClientOnlyMixins": 2,
+  "questGuides": 12,
+  "nativeFlowSavedAcrossRestart": true,
+  "ilumLoaded": true
+}
+
+
+ui-oracle.json
+{
+  "pids": [
+    7468,
+    3912,
+    11208
+  ],
+  "ownersReloaded": 2,
+  "sameInventoriesAndReceipts": true,
+  "samePaintedVehicles": 2,
+  "mineStillEmpty": true,
+  "lootNotReissued": true,
+  "scope": "named run binary only; empty display station fixtures",
+  "displayNativeRoundTrips": 2,
+  "nativeClientClicks": 22,
+  "framebufferPngs": 34,
+  "physicalResolution": [
+    640,
+    480
+  ],
+  "guiResolution": [
+    320,
+    240
+  ],
+  "languages": [
+    "fr_fr",
+    "en_us"
+  ],
+  "displayPrivateSlotVerifiedServerSide": 26,
+  "sameRareComponentsAndFinalSlots": true,
+  "nativeReaderChecks": 4,
+  "visualQualityOrNarratorCertification": false,
+  "newerSourcesCertified": false
+}
+
+
+artifact-after-label-fix.json
+{
+  "scope": "static artifact only; no runtime claim",
+  "jarSha256": "72523f52df01dab913556a830bcc244462c665c8938bf06b6e6b1d97d8e4541e",
+  "jsonDocuments": 714,
+  "declaredCommonMixinClasses": 25,
+  "declaredClientMixinClasses": 2,
+  "harnessClassesDistributed": 0,
+  "planetDimensionResources": [
+    "dagobah",
+    "endor",
+    "ilum",
+    "jedha",
+    "mustafar",
+    "tatooine"
+  ],
+  "originalSoundEvents": 29,
+  "audioBytes": 139167,
+  "facetedCrystalMeshes": 8
+}
+
+
+label-fix-artifact-diff.json
+{
+  "beforeSha256": "11be94043507f478512aabf66f3d989d3383ee7b3179f442e2e23de280185512",
+  "afterSha256": "72523f52df01dab913556a830bcc244462c665c8938bf06b6e6b1d97d8e4541e",
+  "changedEntries": [
+    "assets/legacyoftheforce/lang/en_us.json",
+    "assets/legacyoftheforce/lang/fr_fr.json"
+  ],
+  "productionClassBytesUnchanged": true,
+  "installedServerRun": "fv102",
+  "uiRun": "fv1ui2"
+}
+
+build.log
+BUILD SUCCESSFUL in 22s
+
+gametest.log
+[19:43:39] [Server thread/INFO] [minecraft/GameTestServer]: ========= 147 GAME TESTS COMPLETE IN 9.712 s ======================
+[19:43:39] [Server thread/INFO] [minecraft/GameTestServer]: All 147 required tests passed :)
+[19:43:40] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 24s
+
+jar-after-label-fix.log
+BUILD SUCCESSFUL in 3s
+

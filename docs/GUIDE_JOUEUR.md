@@ -103,9 +103,9 @@ Dans **Mods → Legacy of the Force → Configuration**, choisissez Vanilla, Am�
 
 ## Reconnaître les matériaux planétaires
 
-Le lot graphique prévu distingue l’alliage d’Ilum sous forme de lingot, la silice en capsule, la résine en fragments irréguliers, la scorie sombre, l’essence en flacon et la poussière de relique dans un coffret. Les noms traduits restent la référence pour reconnaître les ressources ; les contenants dessinés ne sont pas des objets de recette supplémentaires. Ces modèles attendent encore leur validation en jeu et le prochain JAR.
+Le lot graphique prévu distingue l’alliage d’Ilum sous forme de lingot, la silice en capsule, la résine en fragments irréguliers, la scorie sombre, l’essence en flacon et la poussière de relique dans un coffret. Les noms traduits restent la référence pour reconnaître les ressources ; les contenants dessinés ne sont pas des objets de recette supplémentaires. Ces modèles sont inclus dans le JAR de développement courant ; leur appréciation visuelle détaillée reste à effectuer en jeu.
 
 
 ## Lire les journaux et dialogues
 
-Dans le prochain lot d’interface, la molette fait défiler le texte du journal, du profil et des dialogues. Sélectionnez le panneau avec Tab ou un clic pour utiliser les flèches haut/bas, Page précédente/suivante, Début et Fin. Tab permet ensuite de rejoindre les filtres ou les choix ; lire le texte ne confirme jamais un achat ou une aide. Les boutons de page restent disponibles dans le journal et le profil. Le narrateur annonce la plage de lignes et le contenu visible. Ces contrôles attendent leur vérification avec le prochain binaire.
+Dans le prochain lot d’interface, la molette fait défiler le texte du journal, du profil et des dialogues. Sélectionnez le panneau avec Tab ou un clic pour utiliser les flèches haut/bas, Page précédente/suivante, Début et Fin. Tab permet ensuite de rejoindre les filtres ou les choix ; lire le texte ne confirme jamais un achat ou une aide. Les boutons de page restent disponibles dans le journal et le profil. Le narrateur annonce la plage de lignes et le contenu visible. Les commandes de lecture du profil et du journal ont été exercées à640×480 sur deux clients ; dialogues, autres résolutions et écoute du narrateur restent à vérifier.

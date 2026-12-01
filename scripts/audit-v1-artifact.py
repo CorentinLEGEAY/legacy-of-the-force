@@ -45,16 +45,17 @@ def audit(path):
         facets='assets/legacyoftheforce/models/item/kyber/kyber_facets.mtl'
         assert facets in names,'Missing original kyber material library'
         material=archive.read(facets).decode('utf-8')
+        material_lines={line.strip() for line in material.splitlines()}
         for tone in ['clear','natural','shadow']:
-            assert f'newmtl {tone}\n' in material,f'Missing facet tone: {tone}'
-        assert 'map_Kd #body' in material,'Kyber materials must resolve the item texture'
+            assert f'newmtl {tone}' in material_lines,f'Missing facet tone: {tone}'
+        assert 'map_Kd #body' in material_lines,'Kyber materials must resolve the item texture'
         for color in ['blue','yellow','green','orange','cyan','purple','red','white']:
             model=parsed[f'assets/legacyoftheforce/models/item/crystal_{color}.json']
             assert model.get('loader')=='neoforge:obj',f'Missing faceted mesh loader: {color}'
             assert model.get('emissive_ambient') is False,'Facets must not depend on unlit ambient emission'
             namespace,resource=model['model'].split(':',1)
             mesh=archive.read(f'assets/{namespace}/{resource}').decode('utf-8')
-            assert 'mtllib kyber_facets.mtl\n' in mesh,f'Missing mesh material reference: {color}'
+            assert 'mtllib kyber_facets.mtl' in {line.strip() for line in mesh.splitlines()},f'Missing mesh material reference: {color}'
             assert any(line.startswith('f ') for line in mesh.splitlines()),f'Empty crystal mesh: {color}'
             for key in ['body','particle']:
                 namespace,texture=model['textures'][key].split(':',1)

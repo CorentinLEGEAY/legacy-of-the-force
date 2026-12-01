@@ -26,7 +26,7 @@ import net.neoforged.neoforge.client.event.ClientChatReceivedEvent;
 /** Test-only native UI itinerary over the actual paid recovery inventory; screenshots are real framebuffers. */
 @EventBusSubscriber(modid="legacyoftheforce",value=Dist.CLIENT)
 public final class V1UiGalleryClientDriver {
-    private static String stage="INIT";private static long tick,ready;private static int role,sourceSlot,selected,glass;
+    private static String stage="START";private static long tick,ready;private static int role,sourceSlot,selected,glass;
     private static ListTag before,readOnly;private static UUID saberId;private static boolean stands,finished,failed;
     private static final ListTag frames=new ListTag();private static int clicks;private static net.minecraft.client.KeyMapping inspectKey;
     @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event){
@@ -40,6 +40,19 @@ public final class V1UiGalleryClientDriver {
         var text=label(key);return mc.screen.children().stream().filter(child->child instanceof Button b&&b.visible&&b.getMessage().getString().equals(text)).map(child->(Button)child).findFirst().orElseThrow(()->new IllegalStateException("Missing native button "+text));
     }
     private static void press(Minecraft mc,String key){var b=button(mc,key);require(b.active,"Button must really be enabled: "+key);b.onPress();}
+    private static void exerciseReader(Minecraft mc){
+        var pane=mc.screen.children().stream().filter(child->child instanceof ReadOnlyTextPane).map(child->(ReadOnlyTextPane)child).findFirst().orElseThrow(()->new IllegalStateException("Missing actual read-only text pane"));
+        var inventory=mc.player.getInventory().save(new ListTag());mc.screen.setFocused(pane);
+        require(mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_END,0,0),"Focused reader must consume End");
+        int last=pane.offset();require(mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_HOME,0,0)&&pane.offset()==0,"Home must restore the first line");
+        require(pane.mouseScrolled(pane.getX()+2,pane.getY()+2,0,-1),"Mouse wheel must reach the native pane");
+        if(last>0)require(pane.offset()>0,"Long text must really scroll");
+        require(mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_PAGE_DOWN,0,0),"Focused reader must consume Page Down");
+        require(pane.offset()>=0&&pane.offset()<=last,"Reading cannot exceed the actual final line");
+        mc.screen.keyPressed(org.lwjgl.glfw.GLFW.GLFW_KEY_HOME,0,0);
+        require(mc.player.getInventory().save(new ListTag()).equals(inventory),"Reading keys cannot move inventory items");
+        LegacyOfTheForce.LOGGER.info("V1_UI_READER role={} screen={} lastLine={} inventoryUnchanged=true",role,mc.screen.getClass().getSimpleName(),last);
+    }
     private static int playerSlot(AbstractContainerMenu menu,Minecraft mc,int slot){
         for(int i=0;i<menu.slots.size();i++){var value=menu.getSlot(i);if(value.container==mc.player.getInventory()&&value.getContainerSlot()==slot)return i;}
         throw new IllegalStateException("Player slot not in current native menu");
@@ -59,6 +72,7 @@ public final class V1UiGalleryClientDriver {
     private static EquipmentDisplayEntity display(Minecraft mc,int at){var entity=mc.level.getBlockEntity(V1UiValidation.stand(at));return entity instanceof EquipmentDisplayEntity value?value:null;}
     public static boolean step(Minecraft mc)throws Exception{
         tick++;require(!failed,"Server rejected the UI evidence");if(tick<ready)return false;
+        if(stage.equals("START")){next("INIT",600);return false;}
         if(stage.equals("INIT")){
             role=AdventureRoute.NAMES.indexOf(mc.player.getGameProfile().getName());require(role>=0,"Original actor required");
             before=mc.player.getInventory().save(new ListTag());selected=mc.player.getInventory().selected;sourceSlot=-1;glass=-1;
@@ -73,8 +87,8 @@ public final class V1UiGalleryClientDriver {
         }else if(stage.equals("GUARD_LATE")){frame(mc,"saber-guard-late");mc.getConnection().sendCommand("lotf profile menu");next("PROFILE",16);
         }else if(stage.equals("PROFILE")){
             if(!(mc.screen instanceof SkillScreen)||!(mc.player.containerMenu instanceof SkillMenu menu)||!menu.openProfile())return false;
-            button(mc,"profile.legacyoftheforce.journal");frame(mc,"profile");press(mc,"profile.legacyoftheforce.journal");next("JOURNAL",16);
-        }else if(stage.equals("JOURNAL")){if(!(mc.screen instanceof QuestJournalScreen))return false;frame(mc,"journal");mc.player.closeContainer();mc.getConnection().sendCommand("lotf skill menu");next("TREE",16);
+            button(mc,"profile.legacyoftheforce.journal");exerciseReader(mc);frame(mc,"profile");press(mc,"profile.legacyoftheforce.journal");next("JOURNAL",16);
+        }else if(stage.equals("JOURNAL")){if(!(mc.screen instanceof QuestJournalScreen))return false;exerciseReader(mc);frame(mc,"journal");mc.player.closeContainer();mc.getConnection().sendCommand("lotf skill menu");next("TREE",16);
         }else if(stage.equals("TREE")){if(!(mc.screen instanceof SkillScreen))return false;frame(mc,"tree");press(mc,"power.legacyoftheforce.show_practice");next("PRACTICE",12);
         }else if(stage.equals("PRACTICE")){frame(mc,"practice");mc.player.closeContainer();use(mc,AdventureRoute.workshop(role));next("WORKSHOP",16);
         }else if(stage.equals("WORKSHOP")){

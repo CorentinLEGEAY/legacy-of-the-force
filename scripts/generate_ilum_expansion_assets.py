@@ -70,4 +70,6 @@ def generate():
 
 if __name__ == '__main__':
     generate()
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name('generate_ilum_boss_materials.py')), run_name='__main__')
     print('Ilum material and cryogenic resources generated; native gameplay and visual validation remain pending.')

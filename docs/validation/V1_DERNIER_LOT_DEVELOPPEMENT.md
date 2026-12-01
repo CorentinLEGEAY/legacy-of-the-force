@@ -4,6 +4,8 @@ Consigne : développements avant nouvelles campagnes, collecte des défauts puis
 
 ## Contenu codé
 
+- BOSS-04/CLIENT-08 : deux boss d'Ilum à modèles et atlas64 originaux, finitions textiles/armures et poignée ; couche de lame neutre distincte du vêtement pour les douze boss. Voir V1_DESIGN_BOSS_ILUM.md. Généré seulement, ni compilation ni observation de jeu.
+
 - BOSS-07/P4-03 : seuils de phase configurables ensemble, validation d'ordre et de nombres finis ; calcul double identique aux défauts historiques, progression de phase monotone conservée dans l'entité.
 - Réserve d'arène initiale/plafond configurables1–100, régénération existante ; lecture des anciennes réserves0–100 toujours acceptée, plafond appliqué au tick, aucune remise à plein au reload. Pas de changement de schéma ni de reçus/récompenses.
 - LIGHT-04/08/09 : refus de lame pour circuit usé avec motif maintenance distinct, message aussi dans le tooltip FR/EN ; mêmes validations, aucune mutation ou dépense lors du refus. Générateur de langues synchronisé.

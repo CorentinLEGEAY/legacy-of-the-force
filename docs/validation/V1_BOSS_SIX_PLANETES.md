@@ -1,5 +1,15 @@
 # Campagne des douze boss à deux sockets — lancée, non validée
 
+## État courant — collecte terminée, aucun nouveau lancement
+
+Session5542 TERMINÉE avec exit1, manifeste final conservé : Endor/Mustafar/Dagobah/Jedha scénario0+oracle0 ; Tatooine scénario0 mais ancien oracle1, corrigé puis relu vert sans rejouer le duel. Ilumfv1pn101 est déjà vérifié dans la première campagne. Les six paires possèdent donc leurs preuves individuelles, avec les préparations et limites ci-dessous. L'agrégateur final n'a pas encore été exécuté : ne pas transformer complete=false en certification ni réécrire les anciennes erreurs. Aucun nouveau test engagé à cette collecte, conformément à la reprise des développements groupés.
+
+Dagobah/fv1pn305 : serveur8164, clients24124/18680, sorties0 sans forçage, oracle0. Ermite : perception_trial et MIRE_WAVE dommageable ; Maître des Illusions : mental_spike_damage et SHADOW_CHORUS dommageable. Deux contributeurs chacun, XP+2800 personnelle, −25 puis+25, loot exact, cinq identités rares, deux circuits normalement usés, douze PNG, aucun boss/victoire/objet temporaire restant. Preuve V1_BOSS_SIX_PLANETES_DAGOBAH_EVIDENCE.txt.
+
+Jedha/fv1pn306 : serveur23408, clients15496/24268, sorties0 sans forçage, oracle0. Gardien : temple_ward et TEMPLE_WAVE dommageable ; Seigneur des Reliques : relic_drain_damage et RELIC_STORM dommageable. Deux contributeurs chacun, XP+3400 personnelle, −25 puis+25, loot exact, quatre identités rares, deux circuits normalement usés, douze PNG, aucun boss/victoire/objet temporaire restant. Preuve V1_BOSS_SIX_PLANETES_JEDHA_EVIDENCE.txt. Six PID Dagobah/Jedha absents au contrôle après terminaison.
+
+Les nouveaux développements877358d et la finition Ilum sont postérieurs au code/binaire72523... de ces combats. Aucun résultat de cette campagne ne les certifie. Voyages payés/survie continue/solo, charge, protections et qualité graphique/audio demeurent des gates distinctes. Les anciennes indications de sessions actives plus bas sont conservées comme historique, pas des instructions de relance.
+
 ## Écart de couverture traité
 
 Les anciennes preuves réseau et solo du banc BossNetwork couvraient seulement Ilum. La matrice native des douze boss utilisait des acteurs internes, des soins et des dégâts contrôlés. Elle ne pouvait donc pas valider les douze combats avec deux vrais clients.

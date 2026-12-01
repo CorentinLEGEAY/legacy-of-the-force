@@ -1,5 +1,7 @@
 # Provenance des ressources
 
+- Finition Ilum : IlumBossModel et generate_ilum_boss_materials.py créent les silhouettes/atlas64 des deux boss, avec textile tissé, coutures, rivets, plastrons, gantelets, bottes et visages dessinés par le code. Aucune image source ni média externe ; Pillow reste un outil de génération. Le pixel blanc boss_blade est original et neutre, destiné à séparer les douze lames de leurs vêtements. Hook dans generate_ilum_expansion_assets.py. Assets générés, rendu natif et appréciation à vérifier dans la campagne finale ; aucune qualité définitive annoncée.
+
 - Refonte mécanique du23novembre2026 : sept modèles de pièces et quatre modèles de sabres originaux à colliers chanfreinés, nervures, grip, contacts cuivre et commandes distinctes. Sept textures32×32 originales dessinées par `scripts/generate_saber_design.py` (Pillow outil de développement uniquement). Aucun fichier externe/IA/photo/asset officiel en entrée. La lame garde ses références vanilla et ses données lumineuses ; la direction artistique globale demeure en cours. Cette entrée remplace la provenance des premiers matériaux vanilla pour ces onze modèles.
 
 - `transaction_anchor.png` : texture originale 16×16 du projet, fond bleu sombre, bordure et diagonales cyan, générée par dessin de pixels. Modèle et blockstate JSON originaux.

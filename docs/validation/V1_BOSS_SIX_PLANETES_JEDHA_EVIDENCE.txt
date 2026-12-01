@@ -1,0 +1,58 @@
+Existing scenario manifest, followed by existing independent oracle output. No rerun.
+{
+  "clients": [
+    {
+      "forced": false,
+      "name": "ForceTesterOne",
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-network-client-one-fv1pn306",
+      "pid": 15496,
+      "exitCode": 0
+    },
+    {
+      "forced": false,
+      "name": "ForceTesterTwo",
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-network-client-two-fv1pn306",
+      "pid": 24268,
+      "exitCode": 0
+    }
+  ],
+  "observed": true,
+  "planet": "jedha",
+  "serverExitCode": 0,
+  "run": "fv1pn306",
+  "finishedUtc": "2026-12-01T20:07:37.2416076Z",
+  "campaign": true
+}
+
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "jedha",
+  "nativePids": [
+    15496,
+    23408,
+    24268
+  ],
+  "bosses": [
+    {
+      "kind": "temple_guardian",
+      "phaseTwoEffect": "temple_ward",
+      "damagingSignature": "TEMPLE_WAVE",
+      "contributors": 2
+    },
+    {
+      "kind": "relic_lord",
+      "phaseTwoEffect": "relic_drain_damage",
+      "damagingSignature": "RELIC_STORM",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 3400,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0,
+  "normallyWornOutSabers": 2,
+  "rareIdentitiesPreserved": 4,
+  "temporaryEncounterEntitiesCleared": true
+}
+

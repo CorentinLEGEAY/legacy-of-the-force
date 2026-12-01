@@ -1,0 +1,58 @@
+Existing scenario manifest, followed by existing independent oracle output. No rerun.
+{
+  "campaign": true,
+  "serverExitCode": 0,
+  "observed": true,
+  "clients": [
+    {
+      "name": "ForceTesterOne",
+      "pid": 24124,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-network-client-one-fv1pn305",
+      "exitCode": 0,
+      "forced": false
+    },
+    {
+      "name": "ForceTesterTwo",
+      "pid": 18680,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-network-client-two-fv1pn305",
+      "exitCode": 0,
+      "forced": false
+    }
+  ],
+  "finishedUtc": "2026-12-01T19:57:05.1655490Z",
+  "planet": "dagobah",
+  "run": "fv1pn305"
+}
+
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "dagobah",
+  "nativePids": [
+    8164,
+    18680,
+    24124
+  ],
+  "bosses": [
+    {
+      "kind": "force_hermit",
+      "phaseTwoEffect": "perception_trial",
+      "damagingSignature": "MIRE_WAVE",
+      "contributors": 2
+    },
+    {
+      "kind": "illusion_master",
+      "phaseTwoEffect": "mental_spike_damage",
+      "damagingSignature": "SHADOW_CHORUS",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 2800,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0,
+  "normallyWornOutSabers": 2,
+  "rareIdentitiesPreserved": 5,
+  "temporaryEncounterEntitiesCleared": true
+}
+

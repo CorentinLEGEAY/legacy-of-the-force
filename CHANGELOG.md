@@ -6,6 +6,8 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Gameplay intégré au développement
 
+- Finition codée, non compilée/non observée : deux silhouettes d'Ilum à atlas64 originaux (capuche et armure, couronne et manteau), accessoires de poignée et matériau lumineux séparé des vêtements pour les douze lames de boss.
+
 - Dernier lot non compilé/non validé : seuils de phase des boss configurables ensemble et réserve d'énergie1–100, défauts historiques conservés ; motif/tooltip de maintenance du sabre usé distincts de l'assemblage incompatible, en FR/EN.
 
 - Progression Force1–100, énergie, points, alignement, attribution des récompenses et maîtrise des pouvoirs ; arbre commun/lumière/obscur et pratiques primitives.
@@ -30,7 +32,7 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Compatibilité
 
-Le protocole obligatoire des sources passe de3à4 pour l’extension des projections des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats existants sont conservés ; la vitrine ajoute son propre format versionné1 et un type d’endpoint explicite. Le JAR courant2ABB99F8… contient les lots récents et passe le build,147JUnit,147GameTests requis et deux boots autonomes. Parcours réseau/graphique/pannes et gates P0–P7 restent ouverts ; ce résultat n’est pas une release1.0.
+Le protocole obligatoire des sources passe de3à4 pour l’extension des projections des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats existants sont conservés ; la vitrine ajoute son propre format versionné1 et un type d’endpoint explicite. Les résultats147JUnit/147GameTests, boots installés et campagnes réseau restent rattachés à leurs binaires dans le journal ; le dernier JAR72523F52… est antérieur aux développements courants de configuration/maintenance/finition Ilum, non compilés à cette écriture. Parcours réseau/graphique/pannes et gates P0–P7 restent ouverts ; aucune release1.0 annoncée.
 
 ### Validation avant release
 

@@ -2,6 +2,8 @@
 
 ## Consigne courante — aucun nouveau test avant fin des développements
 
+Extension du même lot : finition des deux boss d'Ilum (atlas64 originaux, capuche/plastron et couronne/manteau, détails mécaniques de poignée) et couche de lame indépendante pour les douze boss. Voir validation/V1_DESIGN_BOSS_ILUM.md. Génération seulement, non compilé/non observé ; pas de nouvelle campagne ou nouvelle preuve de qualité.
+
 Dernier lot codé sans build/lancement : seuils de phase et réserve d'énergie des boss configurables, motif de maintenance/tooltip FR/EN du circuit usé, finitions du banc. Voir validation/V1_DERNIER_LOT_DEVELOPPEMENT.md. Les tests ajoutés sont préparés seulement, les preuves72523... ne couvrent pas ce code. La campagne déjà engagée termine son dernier cas Jedha en arrière-plan ; aucune nouvelle campagne n'est ouverte à cette étape. Les anciennes ouvertures de campagne ci-dessous sont historiques, pas une autorisation de relances intermédiaires. Regrouper les travaux et conserver les gates P0–P7 entières.
 
 ## Campagne regroupée9730e82 —147JUnit/147GameTests/JAR et deux clients

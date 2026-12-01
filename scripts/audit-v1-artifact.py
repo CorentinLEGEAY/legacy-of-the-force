@@ -25,6 +25,13 @@ def audit(path):
         assert required<=dimensions,'Missing planet dimension resources'
         boss_source=(ROOT/'src/main/java/com/legacyoftheforce/bosses/BossKind.java').read_text(encoding='utf-8')
         bosses=re.findall(r'\("([a-z]+_[a-z_]+)", RewardCategory\.',boss_source);assert len(bosses)==12
+        for boss in bosses:
+            texture=f'assets/legacyoftheforce/textures/entity/{boss}.png'
+            data=archive.read(texture)
+            assert data.startswith(b'\x89PNG\r\n\x1a\n'),f'Invalid boss atlas: {texture}'
+            if boss in {'ilum_guardian','ilum_frost_lord'}:
+                assert int.from_bytes(data[16:20],'big')==64 and int.from_bytes(data[20:24],'big')==64,f'Wrong Ilum atlas size: {texture}'
+        assert 'assets/legacyoftheforce/textures/entity/boss_blade.png' in names,'Missing neutral boss blade material'
         sounds=parsed['assets/legacyoftheforce/sounds.json'];expected_sounds={'saber_ignite','saber_extinguish','saber_parry','saber_impact','speeder_engine'}|{'boss_'+boss+'_'+phase for boss in bosses for phase in ['warning','phase']}
         assert expected_sounds<=sounds.keys()
         audio_bytes=0

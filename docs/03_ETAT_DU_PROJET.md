@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Développement groupé — finition des deux silhouettes d'Ilum
+
+Tour précédent = progrès réel :877358d poussé, configuration boss/retour de maintenance codés mais non compilés. Aucun nouveau test/serveur/client lancé ce tour. Campagne5542 préexistante TERMINÉE/exit1 : dernier cas Jedha/fv1pn306 scénario0/oracle0, le1 global conserve seulement l'ancien refus d'oracle Tatooine (relecture corrigée déjà verte, manifeste original préservé). Dagobah/Jedha terminés avec trois sorties0 par cas, sans client forcé. Copies des preuves existantes archivées, aucune relance d'oracle ; agrégateur six planètes non encore exécuté. Les preuves72523... ne couvrent pas les nouveaux développements. Six PID Dagobah/Jedha vérifiés absents après fin du wrapper ; aucune instance à reprendre.
+
+Écart confirmé dans IlumBossRenderer : les deux boss d'Ilum utilisent encore white_concrete teinté alors que les dix autres ont leurs textures originales. Mini-plan BOSS-04/CLIENT-08/direction06 : nouveau IlumBossModel à atlas64, silhouettes capuche/plastron contre couronne/manteau, générateur generate_ilum_boss_materials.py et trois textures originales ; BossBladeLayer sépare le matériau lumineux du vêtement pour les douze modèles, même couleur/géométrie/animation de lame. Branchement des textures et retrait des anciennes branches Ilum dans le renderer, hook de régénération dans generate_ilum_expansion_assets.py, crédits/procédure/documents. Aucune modification de hitbox, attaque, inventaire ou serveur.
+
+Réalisation : modèles articulés, gantelets, bottes, pommeau/émetteur visibles, textile tissé/coutures/attaches/plastrons et visages originaux. Atlas générés depuis le code sans image source ; API RenderLayer relue directement dans sources/classes21.1.265, pas inventée depuis Forge ancien. Matériau de lame neutre indépendant pour éviter que les étoffes impriment des motifs sur les lames. Masquage de l'invisibilité et restauration de la pile de poses conservés. **NON COMPILÉ/NON OBSERVÉ EN JEU**, aucune qualité finale ou gate prétendue ; génération de ressources seulement et revue de code/diff. Rapport validation/V1_DESIGN_BOSS_ILUM.md.
+
+Suite : intégrer les derniers écarts de code confirmés puis vérification finale regroupée sur tout le lot (877358d et ces visuels), au lieu de campagnes intermédiaires. Ne pas relancer douze combats pour apprécier deux textures ; employer la galerie native existante dans le futur lot graphique sur écran3. Conserver tous les mondes/preuves et le périmètre P0–P7 ; V1 non validée.
+
 ## Priorité renouvelée — dernier développement groupé, aucune nouvelle campagne
 
 Consigne concepteur : arrêter la succession de tests et regrouper les développements avant corrections finales. Aucun nouveau client, serveur, build ou test lancé pour ce lot. La campagne déjà engagée5542 continue uniquement jusqu'à sa dernière paire Jedha ; Dagobah/fv1pn305 est maintenant collecté scénario0/oracle0 (Ermite/perception/MIRE_WAVE et Maître/mental_spike/SHADOW_CHORUS). Cela porte à dix les combats vérifiés sur le binaire antérieur72523..., sans valider le nouveau code.

@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Écart de finition codé — boss d'Ilum
+
+BOSS-04/CLIENT-08/direction06 : le premier duo restait en béton blanc teinté malgré les matériaux originaux des autres planètes. Nouveau modèle articulé à atlas64 avec textiles, coutures, plaques, gantelets, bottes et poignée ; deux textures originales et silhouettes distinctes, générateur intégré. Couche de lame séparée pour les douze boss, afin que le vêtement ne texture pas leur lumière. **NON COMPILÉ/NON OBSERVÉ**, pas de gameplay modifié ni de qualité déclarée. Procédure V1_DESIGN_BOSS_ILUM.md ; toutes les gates demeurent.
+
 ## Dernier développement groupé — paramètres de boss et maintenance
 
 Les seuils70%/30% et la réserve100 étaient encore constants dans IlumBossEntity malgré le contrat de configuration. Paire de seuils validée ensemble et plafond1–100 codés, sauvegardes0–100 conservées et défauts doubles identiques. Retour de circuit usé rendu distinct de l'assemblage incompatible avec tooltip FR/EN. Voir validation/V1_DERNIER_LOT_DEVELOPPEMENT.md. **Non compilé/non testé** : aucune nouvelle campagne avant clôture du lot de développement demandée par le concepteur ; les preuves natives précédentes restent rattachées au binaire72523... . Géométrie et certaines durées historiques ne sont pas déclarées configurables par cet ajout.

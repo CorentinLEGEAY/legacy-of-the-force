@@ -55,6 +55,14 @@ Le HUD de sabre montre l’état des lames, l’endurance, la posture et la form
 
 En combat, utilisez les attaques vanilla avec une lame active et une recharge suffisante. Parade, postures, riposte et esquives partagent des contraintes d’endurance et de délai. Une parade n’est pas une protection universelle : angle, type de dommage et fenêtre comptent. Les tooltips et messages de refus explicitent les conditions.
 
+## Présenter un cristal ou un sabre
+
+La **Vitrine d’équipement** complète l’analyseur : six lingots de fer, une vitre, un quartz et une redstone donnent le support. Son menu natif comporte27emplacements ; le premier présente dans le monde un cristal identifié ou une poignée de sabre. Les autres emplacements servent au rangement et ne sont pas projetés publiquement. Déposez et reprenez manuellement vos objets dans ce menu, avec les mêmes droits et contrôles de stockage que les coffres adaptés.
+
+Accroupissez-vous et interagissez avec la vitrine, main vide, pour examiner les propriétés du cristal présenté, y compris lorsqu’il est serti dans le sabre. L’analyseur reste utile pour consulter le cristal tenu sans le déposer. La vitrine montre la poignée du sabre ; elle ne commande pas son activation.
+
+Videz la vitrine avant de la retirer. Son contenu bloque le démontage, les explosions et la destruction par créatures ; les pistons ne la déplacent pas. Une transaction en attente ou un format inconnu conserve le contenu et refuse l’accès ; ne supprimez pas les journaux pour forcer une ouverture. Les transferts rares automatisés restent interdits. Ce nouveau support, son rendu et son parcours de sauvegarde sont codés mais attendent la campagne finale.
+
 ## Speeders
 
 Fabriquez un garage et un plan papier. Tenez le plan, ouvrez le garage, chargez **Base** ou composez les couches de la grille. Un châssis, un moteur, une batterie et un pilote reliés sont nécessaires. Ajoutez stabilisateurs, sièges et autres modules compatibles avec les tailles, masses et capacités autorisées. Les diagnostics signalent notamment les modules détachés, sièges bloqués et obstacles à la propulsion.

@@ -37,6 +37,7 @@ public final class SaberStorageTransactions implements ProtectionPolicy {
     private static final ThreadLocal<Integer> INTERNAL=ThreadLocal.withInitial(()->0);
     static <T>T internal(Supplier<T> action) {int old=INTERNAL.get();INTERNAL.set(old+1);try {return action.get();}finally {INTERNAL.set(old);}}
     public static boolean blocked(BlockEntity entity) {
+        if(entity instanceof EquipmentDisplayEntity display&&!display.known())return true;
         if(INTERNAL.get()>0||!SaberStorageImages.supported(entity)||!(entity.getLevel() instanceof ServerLevel level))return false;
         var service=SERVICES.get(level.getServer());return !SaberStorageImages.knownIdentity(entity)||service!=null&&(!service.healthy||service.locked(level,entity.getBlockPos()));
     }

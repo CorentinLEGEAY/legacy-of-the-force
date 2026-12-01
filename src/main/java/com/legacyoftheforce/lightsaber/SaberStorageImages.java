@@ -43,7 +43,7 @@ final class SaberStorageImages {
         return List.copyOf(result);
     }
     private static boolean covered(Container container,List<BlockEntity> endpoints){var found=new ArrayList<BlockEntity>();return collect(container,found)&&endpoints.containsAll(found);}
-    static int size(String type){return switch(type){case "minecraft:chest","minecraft:trapped_chest","minecraft:barrel","minecraft:shulker_box"->27;case "minecraft:dispenser","minecraft:dropper"->9;case "minecraft:hopper"->5;default->throw new IllegalArgumentException("Unsupported storage type");};}
+    static int size(String type){return switch(type){case "minecraft:chest","minecraft:trapped_chest","minecraft:barrel","minecraft:shulker_box","legacyoftheforce:equipment_display"->27;case "minecraft:dispenser","minecraft:dropper"->9;case "minecraft:hopper"->5;default->throw new IllegalArgumentException("Unsupported storage type");};}
     static ListTag items(BlockEntity entity) {
         var container=(Container)entity;var result=new ListTag();
         for(int slot=0;slot<container.getContainerSize();slot++) {var stack=container.getItem(slot);if(!stack.isEmpty()) {var image=(CompoundTag)stack.save(entity.getLevel().registryAccess());image.putByte("Slot",(byte)slot);result.add(image);}}

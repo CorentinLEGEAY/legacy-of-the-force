@@ -25,6 +25,10 @@ public final class SaberContent {
     public static final Supplier<net.neoforged.neoforge.attachment.AttachmentType<SaberDiscipline>> DISCIPLINE=ATTACHMENTS.register("saber_discipline",()->net.neoforged.neoforge.attachment.AttachmentType.serializable(SaberDiscipline::new).copyOnDeath().build());
     private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LegacyOfTheForce.MOD_ID);
+    private static final DeferredRegister<net.minecraft.world.level.block.entity.BlockEntityType<?>> DISPLAY_ENTITIES=DeferredRegister.create(Registries.BLOCK_ENTITY_TYPE,LegacyOfTheForce.MOD_ID);
+    public static final Supplier<EquipmentDisplayBlock> DISPLAY=BLOCKS.register("equipment_display",()->new EquipmentDisplayBlock(BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops().noOcclusion().pushReaction(net.minecraft.world.level.material.PushReaction.BLOCK)));
+    public static final Supplier<BlockItem> DISPLAY_ITEM=ITEMS.register("equipment_display",()->new BlockItem(DISPLAY.get(),new Item.Properties()));
+    public static final Supplier<net.minecraft.world.level.block.entity.BlockEntityType<EquipmentDisplayEntity>> DISPLAY_ENTITY=DISPLAY_ENTITIES.register("equipment_display",()->net.minecraft.world.level.block.entity.BlockEntityType.Builder.of(EquipmentDisplayEntity::new,DISPLAY.get()).build(null));
     private static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister<SoundEvent> SOUNDS = DeferredRegister.create(Registries.SOUND_EVENT, LegacyOfTheForce.MOD_ID);
@@ -83,13 +87,15 @@ public final class SaberContent {
             else if (stack.is(SABER.get())) {var data=stack.get(ASSEMBLY.get());if(data!=null&&data.supported())crystal=data.crystal().orElse(null);}
             if(crystal==null||crystal.state().isEmpty())return java.util.Optional.empty();
             return java.util.Optional.of(new com.legacyoftheforce.core.api.CrystalIdentityAccess.Observation(crystal.state().orElseThrow().id(),ResourceLocation.parse(crystal.kind().orElseThrow().planet())));
-        }); ITEMS.register(bus); BLOCKS.register(bus); COMPONENTS.register(bus); MENUS.register(bus); SOUNDS.register(bus); ATTACHMENTS.register(bus); LOOT_FUNCTIONS.register(bus); }
+        }); ITEMS.register(bus); BLOCKS.register(bus); DISPLAY_ENTITIES.register(bus);
+            var displays=new EquipmentDisplayProtection();net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(displays);com.legacyoftheforce.core.api.WorldProtectionHooks.register(displays);
+            COMPONENTS.register(bus); MENUS.register(bus); SOUNDS.register(bus); ATTACHMENTS.register(bus); LOOT_FUNCTIONS.register(bus); }
     public static void creative(net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) {
         if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.INGREDIENTS)) PART_NAMES.forEach(name -> event.accept(partItem(name)));
         if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.INGREDIENTS)) event.accept(KYBER.get());
         if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.INGREDIENTS)) event.accept(BLUEPRINT.get());
         if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.TOOLS_AND_UTILITIES)) HOLOCRONS.values().forEach(item->event.accept(item.get()));
-        if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS)) {event.accept(WORKSHOP_ITEM.get());event.accept(INSPECTOR_ITEM.get());}
+        if (event.getTabKey().equals(net.minecraft.world.item.CreativeModeTabs.FUNCTIONAL_BLOCKS)) {event.accept(WORKSHOP_ITEM.get());event.accept(INSPECTOR_ITEM.get());event.accept(DISPLAY_ITEM.get());}
     }
     private SaberContent() {}
 }

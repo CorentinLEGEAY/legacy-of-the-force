@@ -16,7 +16,7 @@ Statut précis : [journal](docs/03_ETAT_DU_PROJET.md), [audit des écarts](docs/
 - [Installation et sauvegardes](docs/INSTALLATION.md) : versions épinglées, solo, serveur, lancement sur écran3 et mise à jour cohérente.
 - [Changements](CHANGELOG.md) et [crédits des ressources](docs/CREDITS.md).
 
-**Lot courant non compilé/non testé** : lames arrondies, diagnostics/précontrôle des ateliers, nouvelle carte, profil RPG et HUD de télékinésie/combat sont en développement groupé. Les sources utilisent désormais le protocole4. Le JAR déjà présent peut être antérieur ; aucune release1.0 ni validation des nouvelles sources n’est annoncée. Les paragraphes historiques ci-dessous décrivent leurs lots respectifs ; le [journal courant](docs/03_ETAT_DU_PROJET.md) fait foi sur les preuves et limites.
+**Lot courant non compilé/non testé** : lames arrondies, diagnostics/précontrôle des ateliers, nouvelle carte, profil RPG, HUD de télékinésie/combat et vitrine d’équipement sont en développement groupé. Les sources utilisent désormais le protocole4. Le JAR déjà présent peut être antérieur ; aucune release1.0 ni validation des nouvelles sources n’est annoncée. Les paragraphes historiques ci-dessous décrivent leurs lots respectifs ; le [journal courant](docs/03_ETAT_DU_PROJET.md) fait foi sur les preuves et limites.
 
 ## Objectif
 Construire **un mod Minecraft Java unique**, organisé en modules internes, mêlant survie Minecraft, RPG Star Wars, combats, Force physique, sabres laser personnalisés et évolutifs, speeders construits sur mesure et exploration de six planètes. Direction artistique : **monde Minecraft + équipements et effets cinématographiques**.

@@ -1,5 +1,10 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Support d’exposition ajouté au lot groupé
+
+CONTENT-02 : l’analyseur tenu n’assurait pas la présentation persistante. EquipmentDisplayBlock/Entity complète ce manque avec stockage27slots natif explicitement adapté au journal et projection publique du premier objet seulement. Recette/modèle/loot/localisation générés, protections de retrait et format versionné opaque. NON COMPILÉ/NON TESTÉ. Consolider les derniers manques de développement confirmés puis figer le lot et ouvrir la campagne globale ; ne pas relancer des micro-campagnes Ender/IO entre développements.
+
+
 ## Lot HUD combat intégré aux développements groupés
 
 CLIENT-02 : projections serveur du sabre/endurance/parade/riposte/recharge et contexte de boss depuis les champs vanilla existants ; nouveaux SaberHud/BossHud, ordre de rendu commun et textes FR/EN. Tout est NON COMPILÉ/NON TESTÉ. Suite : dernière consolidation des exigences d’implémentation P0–P7, terminer les manques confirmés, puis figer le lot et ouvrir une campagne globale/corrections. Ne pas retomber dans une succession de tests isolés avant ce gel.

@@ -1026,5 +1026,9 @@
   "bosshud.legacyoftheforce.phase": "%s · phase %s/3",
   "bosshud.legacyoftheforce.preparing": "Observed arena · preparing",
   "bosshud.legacyoftheforce.observing": "Observed arena · encounter in progress",
-  "bosshud.legacyoftheforce.windup": "Warning: %s s until resolution"
+  "bosshud.legacyoftheforce.windup": "Warning: %s s until resolution",
+  "block.legacyoftheforce.equipment_display": "Equipment display stand",
+  "display.legacyoftheforce.hint": "The first slot displays a crystal or a saber. Crouch with an empty hand to examine it. Empty the stand before removing it.",
+  "display.legacyoftheforce.unavailable": "Display unavailable: check access, cursor and stored data.",
+  "display.legacyoftheforce.empty_first": "Empty the display before removing it; its contents are retained."
 }

@@ -1026,5 +1026,9 @@
   "bosshud.legacyoftheforce.phase": "%s · phase %s/3",
   "bosshud.legacyoftheforce.preparing": "Arène observée · préparation",
   "bosshud.legacyoftheforce.observing": "Arène observée · combat en cours",
-  "bosshud.legacyoftheforce.windup": "Avertissement : %s s avant résolution"
+  "bosshud.legacyoftheforce.windup": "Avertissement : %s s avant résolution",
+  "block.legacyoftheforce.equipment_display": "Vitrine d’équipement",
+  "display.legacyoftheforce.hint": "Le premier emplacement présente un cristal ou un sabre. Accroupi, main vide : examiner. Videz la vitrine avant de la retirer.",
+  "display.legacyoftheforce.unavailable": "Vitrine inaccessible : vérifiez droits, curseur et disponibilité des données.",
+  "display.legacyoftheforce.empty_first": "Videz la vitrine avant de la retirer ; son contenu est conservé."
 }

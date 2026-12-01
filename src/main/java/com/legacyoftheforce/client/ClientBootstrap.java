@@ -42,6 +42,7 @@ public final class ClientBootstrap {
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event)->event.enqueueWork(SaberFinishColors::properties));
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event)->event.enqueueWork(SpeederColors::registerProperties));
         modBus.addListener(CompositeSaberRenderer::register);
+        modBus.addListener(EquipmentDisplayRenderer::register);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event)->event.enqueueWork(()->net.minecraft.client.renderer.item.ItemProperties.register(com.legacyoftheforce.lightsaber.SaberContent.KYBER.get(),com.legacyoftheforce.lightsaber.SaberContent.id("crystal_color"),(stack,level,entity,seed)->{
             var crystal=stack.get(com.legacyoftheforce.lightsaber.SaberContent.KYBER_DATA.get());if(crystal==null||crystal.state().isEmpty())return 0;
             return switch(crystal.visibleColor()){case "yellow"->1;case "green"->2;case "orange"->3;case "cyan"->4;case "purple"->5;case "red"->6;case "white"->7;default->0;};

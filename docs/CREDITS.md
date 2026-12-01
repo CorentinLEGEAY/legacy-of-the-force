@@ -21,3 +21,6 @@ Analyseur de cristal et borne : géométries originales dans generate_service_st
 
 
 Lot visuel intégré : maillage radial/caps arrondis des lames, halo et transitions d’allumage/extinction originaux dans SaberBladeRenderer ; aucune image, modèle ou capture de film/jeu utilisée. Repères de grille, cadres de diagnostics et textes FR/EN créés dans le dépôt. Ces nouveaux rendus sont codés, non encore compilés ni observés ; appréciation et performances reportées à la campagne globale demandée par le concepteur.
+
+
+Vitrine d’équipement : géométrie originale à socle biseauté et pinces mécaniques générée par scripts/generate_equipment_display.py. Références aux matériaux originaux du projet (alliage, gunmetal, arêtes et cuivre) et à sea_lantern vanilla sans recopier son image. Le modèle d’équipement présenté est celui de l’item réellement stocké, projeté au client en lecture seule ; aucun asset officiel extrait ni ItemEntity décorative. Appréciation/rendu et proportions restent à valider dans la campagne finale.

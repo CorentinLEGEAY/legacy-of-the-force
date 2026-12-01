@@ -43,6 +43,31 @@ public final class BlockMoveCoordinator {
     }
 
     public boolean holding(UUID actor) { return sessions.containsKey(actor); }
+    com.legacyoftheforce.core.api.ForceViewSnapshot heldView(ServerPlayer actor){
+        var session=sessions.get(actor.getUUID());if(session==null)return null;
+        double cost=session.record.mass()*ForceConfig.HOLD_COST.get()*ForceRules.distanceCost(actor,session.position)
+                *CrystalAffinityAccess.get(actor).telekinesisCost()*PrimitivePractice.multiplier(progress,actor,POWER_ID);
+        return ForceInspection.view(com.legacyoftheforce.core.api.ForceViewSnapshot.BLOCK,true,1,session.record.mass(),ForceRules.range(progress,actor),cost,true,"grabbed");
+    }
+    com.legacyoftheforce.core.api.ForceViewSnapshot inspect(ServerPlayer actor,int otherBlocks){
+        var hit=trace(actor);if(hit==null||hit.getType()!=HitResult.Type.BLOCK)return ForceInspection.empty("no_target");
+        var source=hit.getBlockPos();var world=actor.serverLevel();var original=world.getBlockState(source);
+        var category=ForceRules.mass(original);double mass=category.map(ForceRules.BlockMass::mass).orElse(0d);
+        double cost=(ForceConfig.BASE_COST.get()+mass*ForceConfig.MASS_COST.get())*ForceRules.distanceCost(actor,source.getCenter())
+                *CrystalAffinityAccess.get(actor).telekinesisCost()*PrimitivePractice.multiplier(progress,actor,POWER_ID);
+        var snapshot=progress.get(actor.getUUID());String reason="inspection_ready";
+        if(recoveryPending)reason="recovery_pending";
+        else if(!protection.mayModify(actor,world,source,ModificationKind.GRAB))reason="protected_area";
+        else if(!inRange(actor,source.getCenter())||!visible(actor,source))reason="out_of_range";
+        else if(anchors.isAnchor(world,source))reason="target_locked";
+        else if(category.isEmpty()||!Float.isFinite(original.getDestroySpeed(world,source))||original.getDestroySpeed(world,source)<0)reason="invalid_target";
+        else if(snapshot.isEmpty()||snapshot.get().unavailable())reason="progress_unavailable";
+        else if(snapshot.get().level()<category.get().required())reason="level_required";
+        else if(blockCount(world.dimension())+otherBlocks>=ServerConfig.MAX_BLOCKS_PER_DIMENSION.get())reason="budget";
+        else if(mass>ForceRules.massBudget(snapshot.get().level()))reason="group_budget";
+        else if(snapshot.get().forceEnergy()<cost)reason="not_enough_force";
+        return ForceInspection.view(com.legacyoftheforce.core.api.ForceViewSnapshot.BLOCK,false,1,mass,ForceRules.range(progress,actor),cost,false,reason);
+    }
     public boolean ownsDisplay(UUID operation) { return sessions.values().stream().anyMatch(s -> s.record.id().equals(operation)); }
     public int activeCount() { return sessions.size(); }
     public int blockCount(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension) {

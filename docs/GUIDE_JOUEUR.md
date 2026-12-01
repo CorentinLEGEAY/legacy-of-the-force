@@ -22,6 +22,10 @@ La progression va du niveau1 au niveau100. L’XP et les points viennent du serv
 
 **Profil** ouvre une page paginée : niveau, points, alignement, XP du niveau et totale gagnée, énergie actuelle/maximale, orientation et capacités. La commande `/lotf profile menu` ouvre directement cette page ; `/lotf profile` conserve le résumé dans le chat. Le raccourci de profil est à assigner dans les contrôles. Le bouton **Journal : cristaux et holocrons** ouvre le journal serveur, également accessible par `/lotf journal`.
 
+Le HUD général indique le pouvoir sélectionné et les touches de sélection/lancement. Assignez **Inspecter avec la Force** dans les contrôles, puis maintenez cette touche pour demander un aperçu serveur de la cible visée ; accroupissez-vous en même temps pour inspecter un groupe de blocs connectés. L’inspection ne saisit rien et ne dépense aucune énergie. Elle présente la prise d’objet/bloc/groupe, la poussée pour un mob et la stabilisation pour un véhicule : ce n’est pas un devis de chaque pouvoir offensif. Le maintien réel affiche automatiquement son contexte, sans garder la touche d’inspection enfoncée.
+
+Le réticule et le panneau distinguent [+] et [!], quantité, masse, portée et coût initial ou débit par seconde. Un maintien déjà prépayé n’annonce pas un nouveau paiement. Le prix reste indicatif : cible, énergie et droits sont revérifiés lors de l’action. Un groupe refusé peut montrer seulement la portion inspectée avant la limite. Sans projection récente, l’interface attend le serveur au lieu d’affirmer que la cible est autorisée. Avec peu de place sous les barres de boss, les détails secondaires du panneau cèdent la place aux éléments essentiels et au HUD vanilla. Ce nouveau HUD attend la campagne finale.
+
 Pour la télékinésie, visez sans obstacle puis utilisez **V** pour prendre/déposer ; **G** annule et restitue. Les objets lâchés peuvent être attirés dès le début. Les classes de blocs, portées, groupes, coûts et masses dépendent de la progression et de la configuration. Les conteneurs et blocs interdits ne deviennent pas transportables avec un niveau plus élevé. Une prise conserve les règles de protection et ne donne pas un nouvel exemplaire du bloc.
 
 | Action | Raccourci initial |
@@ -33,7 +37,7 @@ Pour la télékinésie, visez sans obstacle puis utilisez **V** pour prendre/dé
 | Parade / posture / riposte | B / Y / M |
 | Esquive arrière | Alt gauche |
 | Stabiliser / freiner un speeder vide | J / N |
-| Groupe, rotation, projection de blocs, autres esquives | À assigner |
+| Inspection, groupe, rotation, projection de blocs, autres esquives | À assigner |
 
 Les contrôles Minecraft sont reconfigurables, notamment en cas de conflit avec un autre mod. Les actions de Force sur véhicule exigent les niveaux, permissions, portée et masse autorisés ; une monture occupée n’est pas une cible libre.
 

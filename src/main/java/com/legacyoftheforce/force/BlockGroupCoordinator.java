@@ -34,6 +34,40 @@ final class BlockGroupCoordinator {
         this.progress = progress; this.protection = protection; this.anchors = anchors; this.barrier = barrier;
     }
     boolean holding(UUID actor) { return sessions.containsKey(actor); }
+    ForceViewSnapshot heldView(ServerPlayer actor){
+        var session=sessions.get(actor.getUUID());if(session==null)return null;
+        double cost=session.record.mass()*ForceConfig.HOLD_COST.get()*ForceRules.distanceCost(actor,session.position)
+                *CrystalAffinityAccess.get(actor).telekinesisCost()*PrimitivePractice.multiplier(progress,actor,POWER_ID);
+        return ForceInspection.view(ForceViewSnapshot.GROUP,true,session.record.members().size(),session.record.mass(),range(actor),session.velocity==null?cost:0,session.velocity==null,session.velocity==null?"group_grabbed":"group_thrown");
+    }
+    ForceViewSnapshot inspect(ServerPlayer actor,int otherBlocks){
+        double reach=range(actor),mass=0;int count=0,tier=level(actor),limit=capacity(tier);String reason="inspection_ready";
+        if(recoveryPending)return ForceInspection.empty("recovery_pending");
+        if(tier<ForceConfig.BLOCK_LEVEL.get()||limit==0)return ForceInspection.empty("level_required");
+        var world=actor.serverLevel();var start=actor.getEyePosition();var end=start.add(actor.getLookAngle().scale(reach));
+        if(!MobForceController.loadedRay(actor,start,end))return ForceInspection.empty("out_of_range");
+        var hit=world.clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,actor));
+        if(hit.getType()!=HitResult.Type.BLOCK)return ForceInspection.empty("no_target");
+        var pivot=hit.getBlockPos();var queue=new ArrayDeque<BlockPos>();var visited=new HashSet<BlockPos>();queue.add(pivot);
+        while(!queue.isEmpty()){
+            var pos=queue.removeFirst();if(!visited.add(pos))continue;
+            if(!world.hasChunkAt(pos)){reason="out_of_range";break;}
+            var state=world.getBlockState(pos);var category=ForceRules.mass(state);
+            if(category.isEmpty()||!Float.isFinite(state.getDestroySpeed(world,pos))||state.getDestroySpeed(world,pos)<0){if(pos.equals(pivot)){reason="invalid_target";break;}continue;}
+            if(count>=limit||pos.distManhattan(pivot)>ForceConfig.GROUP_RADIUS.get()){reason="group_budget";break;}
+            if(!inRange(actor,pos.getCenter())){reason="out_of_range";break;}
+            if(tier<category.get().required()){reason="level_required";break;}
+            if(!protection.mayModify(actor,world,pos,ModificationKind.GRAB)){reason="protected_area";break;}
+            mass+=category.get().mass();count++;
+            if(mass>ForceRules.massBudget(tier)){reason="group_budget";break;}
+            for(var direction:Direction.values())queue.add(pos.relative(direction));
+        }
+        double cost=(ForceConfig.BASE_COST.get()+mass*ForceConfig.MASS_COST.get())*ForceRules.distanceCost(actor,pivot.getCenter())
+                *CrystalAffinityAccess.get(actor).telekinesisCost()*PrimitivePractice.multiplier(progress,actor,POWER_ID);
+        if(reason.equals("inspection_ready")&&count+otherBlocks+blockCount(world.dimension())>ServerConfig.MAX_BLOCKS_PER_DIMENSION.get())reason="budget";
+        if(reason.equals("inspection_ready")&&progress.get(actor.getUUID()).map(p->p.forceEnergy()<cost).orElse(true))reason="not_enough_force";
+        return ForceInspection.view(ForceViewSnapshot.GROUP,false,count,mass,reach,cost,false,reason);
+    }
     int blockCount(net.minecraft.resources.ResourceKey<net.minecraft.world.level.Level> dimension) {
         return sessions.values().stream().filter(s -> s.record.dimension().equals(dimension)).mapToInt(s -> s.record.members().size()).sum();
     }

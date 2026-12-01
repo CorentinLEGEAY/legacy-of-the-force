@@ -1,5 +1,24 @@
 # 03 — Journal d'avancement
 
+## Lot de développement — HUD de télékinésie et inspection serveur
+
+La continuation précédente a fait progresser les sources et poussé eaf6645 (carte/profil/guides). État réel relu : worktree propre au départ. Consigne maintenue : TOUS les développements puis une campagne globale/corrections. Aucun test, aucune compilation, aucun lancement de client/serveur dans ce lot ; la lecture de sources et des API épinglées ne prouve pas son fonctionnement.
+
+Manque confirmé CLIENT-02/FORCE-09 : portée/budget surtout en commande et retours actionbar, sans projection dédiée pour masse/nombre/coût/permission au réticule. Mini-plan exécuté : types/API/réseau ForceView*, ForceInspection et lectures des sessions dans les coordinateurs/contrôleurs, raccordement ForceModule et ClientBootstrap, ForceHud/ForceKeys/HudLayout/ProgressHud, traductions et guides. Aucun nouvel élément hors V1.
+
+Développé : abonnement d’inspection temporaire0/1/2, séquence et rate gate indépendant, budget global et priorité aux projections les plus anciennes. Sélection sur serveur, rayons limités/chunks chargés, prévisions de blocs/groupes jusqu’à32 et raisons de refus. Aperçus objet/mob(poussée)/véhicule(stabilisation), vrais contrôles de droits, masse, énergie, niveau, cooldown, parcours et budget relus ; ces aperçus sont indicatifs et ne contournent pas les revalidations de l’action. Aucun appel de mutation de monde, paiement, journal, récompense ou maîtrise ajouté au chemin d’inspection.
+
+Maintien réel : vues des blocs/groupes journalisés, attraction d’items, suspension de mobs, levée de véhicules et canalisations ; masse/nombre et coût par seconde pour les débits périodiques. Les contrôles prépayés et le groupe en vol n’annoncent pas un nouveau débit. Dernier résultat du chemin de commande Force conservé brièvement sans remplacer l’actionbar. Configuration Force dédiée (défauts10ticks/snapshot,5/requête, bail60ticks,16snapshots/tick, feedback60ticks). Arrêt/logout vide l’état de suivi.
+
+Client : touche Inspection à assigner, maintenir pour cible simple et accroupissement pour groupe. Heartbeat borné, arrêt sur relâchement/menu/perte de focus. Snapshot en lecture seule avec dimension, cache invalidé sur connexion/monde/logout et péremption4secondes. HUD automatique en maintien, symboles [+]/[!], masse/nombre/portée/coût, fond contraste, refus lisible et attente serveur ; espace du bas vanilla réservé, détails secondaires omis si peu de place sous les bossbars. HUD général affiche le pouvoir sélectionné et ses touches réelles. En cas de groupe invalide, nombre/masse peuvent être partiels et ne promettent pas une sélection acceptée.
+
+Fichiers réseau communs sans import client, API NeoForge de la version21.1.265 lue localement pour hasChannel/hasData. Protocole courant4, même binaire requis ; aucun format persistant modifié. JAR existant4D0F... toujours antérieur aux lots lames/ateliers/carte/profil/HUD : NE PAS LE PRÉSENTER comme binaire courant ou preuve de ces développements.
+
+Acceptation à inclure dans la campagne finale, NON EXÉCUTÉE : inspection sans variation d’énergie/XP/inventaire/bloc/entité ; refus des séquences rejouées et modes/valeurs malformés, bail expiré et budget équitable sous charge ; rayons/chunks/bordure/claims et sièges occupés. Recouper quantités/masses et coût réel pour les cinq familles, paliers de niveau, niveaux1/15/35/60/85/100, groupe>32 et masses lourdes, fonds/couleurs/symboles FR/EN. Inspecter une cible puis changer droits/stock/position : action doit être revérifiée. Maintien bloc/groupe, projection en vol sans nouveau débit, attraction prépayée, suspension/canalisation avec vrai débit et levée de speeder. Mort, dimension, déconnexion/reconnexion/autre serveur, paquet ancien/autre dimension, focus/menu/pause et absence de HUD fantôme. Deux clients et solo, petits écrans/bossbars/HUD vanilla, paramètres graphiques, démarrage dédié sans client chargé. Ajouter les tests automatisés pertinents dans cette campagne, pas un harnais ou run intermédiaire maintenant.
+
+Suite : finir la consolidation des exigences et les derniers manques de développement confirmés ; ensuite ouvrir une campagne globale sur les sources réunies, corriger ses résultats et valider P0–P7 avec preuves. Ne pas repartir automatiquement dans des matrices Ender/IO/mort isolées. Objectif V1 entier actif, NON TERMINÉ/NON VALIDÉ.
+
+
 ## Lot de développement — carte galactique, profil RPG et livraison
 
 Consigne maintenue : TOUS les développements avant campagne globale/corrections. Aucune compilation, aucun test unitaire/GameTest, aucun serveur/client lancé pour ce lot. Les lectures de sources et le diff ne constituent pas une preuve de fonctionnement. Ne pas reprendre les matrices Ender/IO/mort au prochain tour.

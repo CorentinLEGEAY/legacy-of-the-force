@@ -27,6 +27,7 @@ public final class ForceModule {
     private final ProtectedWorldService protection;
     private final TransactionAnchorAccess anchors;
     private final ChunkDurabilityBarrier barrier;
+    private final ForceInspection inspection=new ForceInspection();
     private final Map<UUID, Long> nextAction = new HashMap<>();
     private BlockMoveCoordinator coordinator;
     private BlockGroupCoordinator groups;
@@ -36,6 +37,7 @@ public final class ForceModule {
     private final AdvancedPowers advanced;
     private long nextGlobalAction;
     public ForceModule(PlayerProgressService progress, ProtectedWorldService protection, TransactionAnchorAccess anchors, ChunkDurabilityBarrier barrier) {
+        ForceInspectionAccess.install(inspection::request);
         this.progress = progress; this.protection = protection; this.anchors = anchors; this.barrier = barrier;
         this.items = new ItemForceController(progress, protection);
         this.mobs = new MobForceController(progress, protection);
@@ -58,7 +60,7 @@ public final class ForceModule {
         }
     }
     @SubscribeEvent public void stopping(ServerStoppingEvent event) { if (coordinator != null) coordinator.cancelAll(); if (groups != null) groups.cancelAll(); mobs.stopAll(); items.stopAll(); vehicles.stopAll(); advanced.stop(); }
-    @SubscribeEvent public void stopped(ServerStoppedEvent event) { coordinator = null; groups = null; nextAction.clear(); nextGlobalAction = 0; }
+    @SubscribeEvent public void stopped(ServerStoppedEvent event) { coordinator = null; groups = null; inspection.clear(); nextAction.clear(); nextGlobalAction = 0; }
     @SubscribeEvent public void tick(PlayerTickEvent.Post event) {
         if (coordinator != null && event.getEntity() instanceof ServerPlayer player) coordinator.tick(player);
         if (groups != null && event.getEntity() instanceof ServerPlayer player) groups.tick(player);
@@ -67,6 +69,7 @@ public final class ForceModule {
         if (coordinator != null) coordinator.cancel(event.getEntity().getUUID());
         if (groups != null) groups.cancel(event.getEntity().getUUID());
         nextAction.remove(event.getEntity().getUUID());
+        inspection.remove(event.getEntity().getUUID());
         items.cancel(event.getEntity().getUUID()); mobs.cancelActor(event.getEntity().getUUID()); vehicles.cancel(event.getEntity().getUUID());
         advanced.cancel(event.getEntity().getUUID());
     }
@@ -86,7 +89,16 @@ public final class ForceModule {
         if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity item) items.beforeTick(item);
         if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof Mob mob) { advanced.beforeTick(mob); mobs.beforeTick(mob); }
     }
-    @SubscribeEvent public void serverTick(ServerTickEvent.Post event) { mobs.cleanup(event.getServer()); items.cleanup(); vehicles.cleanup(); advanced.tick(event.getServer()); }
+    @SubscribeEvent public void serverTick(ServerTickEvent.Post event) {
+        mobs.cleanup(event.getServer());items.cleanup();vehicles.cleanup();advanced.tick(event.getServer());
+        event.getServer().getPlayerList().getPlayers().stream().filter(actor->!actor.isFakePlayer())
+                .sorted(java.util.Comparator.comparingLong((ServerPlayer actor)->inspection.due(actor.getUUID())))
+                .forEach(actor->{
+                    boolean held=actor.isAlive()&&(items.holding(actor.getUUID())||vehicles.holding(actor.getUUID())||advanced.channeling(actor.getUUID())
+                            ||coordinator!=null&&coordinator.holding(actor.getUUID())||groups!=null&&groups.holding(actor.getUUID()));
+                    inspection.tick(actor,held,()->heldView(actor),this::inspect);
+                });
+    }
     @SubscribeEvent public void entityJoin(EntityJoinLevelEvent event) {
         if (!event.getLevel().isClientSide() && event.loadedFromDisk() && event.getEntity() instanceof Mob mob) mobs.onReload(mob);
         if (!event.getLevel().isClientSide() && event.loadedFromDisk() && event.getEntity() instanceof Display.BlockDisplay display
@@ -144,6 +156,36 @@ public final class ForceModule {
         }
         event.getDispatcher().register(Commands.literal("lotf").then(force));
     }
+    private ForceViewSnapshot heldView(ServerPlayer actor){
+        var view=groups==null?null:groups.heldView(actor);if(view!=null)return view;
+        view=coordinator==null?null:coordinator.heldView(actor);if(view!=null)return view;
+        view=items.heldView(actor);if(view!=null)return view;
+        view=vehicles.heldView(actor);if(view!=null)return view;
+        return advanced.heldView(actor);
+    }
+    private ForceViewSnapshot inspect(ServerPlayer actor,int mode){
+        if(!actor.isAlive()||actor.isFakePlayer()||actor.isSpectator()||!PlayerInventoryHooks.ready(actor)||actor.containerMenu!=actor.inventoryMenu)return ForceInspection.empty("invalid_target");
+        double reach=ForceRules.range(progress,actor);if(reach<=0)return ForceInspection.empty("progress_unavailable");
+        ForceViewSnapshot result;
+        if(mode==2) result=groups==null?ForceInspection.empty("recovery_pending"):groups.inspect(actor,coordinator==null?0:coordinator.blockCount(actor.level().dimension()));
+        else {
+            var start=actor.getEyePosition();var delta=actor.getLookAngle().scale(reach);var end=start.add(delta);
+            if(!MobForceController.loadedRay(actor,start,end))return ForceInspection.empty("out_of_range");
+            var block=actor.level().clip(new net.minecraft.world.level.ClipContext(start,end,net.minecraft.world.level.ClipContext.Block.COLLIDER,net.minecraft.world.level.ClipContext.Fluid.NONE,actor));
+            var limit=block.getType()==net.minecraft.world.phys.HitResult.Type.MISS?end:block.getLocation();
+            var hit=net.minecraft.world.entity.projectile.ProjectileUtil.getEntityHitResult(actor,start,limit,actor.getBoundingBox().expandTowards(delta).inflate(1),
+                    entity->entity.isAlive()&&!entity.isSpectator()&&(entity instanceof net.minecraft.world.entity.item.ItemEntity||entity.isPickable()),start.distanceToSqr(limit));
+            if(hit!=null&&hit.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity item)result=items.inspect(actor,item);
+            else if(hit!=null&&hit.getEntity() instanceof VehicleForceTargetProvider)result=vehicles.inspect(actor,hit.getEntity());
+            else if(hit!=null&&hit.getEntity() instanceof Mob mob)result=mobs.inspect(actor,mob);
+            else if(hit!=null)result=ForceInspection.empty("invalid_target");
+            else result=coordinator==null?ForceInspection.empty("recovery_pending"):coordinator.inspect(actor,groups==null?0:groups.blockCount(actor.level().dimension()));
+        }
+        long now=actor.server.overworld().getGameTime();
+        if(result.reason().equals("inspection_ready")&&(now<nextAction.getOrDefault(actor.getUUID(),0L)||now<nextGlobalAction))
+            return new ForceViewSnapshot(result.kind(),result.held(),result.count(),result.mass(),result.range(),result.cost(),result.maintenance(),"cooldown",result.feedback());
+        return result;
+    }
     private ForceResult releasePower(ServerPlayer actor){advanced.cancel(actor.getUUID());return ForceResult.yes("power_released");}
     private ForceResult grabItemOrBlock(ServerPlayer actor) {
         var result=items.grab(actor);return result.reason().equals("no_item_target")?grabBlock(actor):result;
@@ -155,6 +197,7 @@ public final class ForceModule {
         return coordinator.grab(actor);
     }
     private int respond(ServerPlayer player, ForceResult result) {
+        inspection.feedback(player,result);
         player.displayClientMessage(Component.translatable("force.legacyoftheforce." + result.reason()), true);
         return result.accepted() ? 1 : 0;
     }

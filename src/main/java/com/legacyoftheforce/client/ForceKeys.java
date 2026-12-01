@@ -8,6 +8,12 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.lwjgl.glfw.GLFW;
 
 public final class ForceKeys {
+    private static final KeyMapping INSPECT = new KeyMapping("key.legacyoftheforce.force_inspect",InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"key.categories.legacyoftheforce");
+    static int inspectionMode(){return !INSPECT.isDown()?0:Minecraft.getInstance().options.keyShift.isDown()?2:1;}
+    static net.minecraft.network.chat.Component selectedPowerHint(){
+        return net.minecraft.network.chat.Component.translatable("forcehud.legacyoftheforce.shortcut",
+                net.minecraft.network.chat.Component.translatable("power.legacyoftheforce."+POWERS[selectedPower]),POWER_NEXT.getTranslatedKeyMessage(),POWER_CAST.getTranslatedKeyMessage());
+    }
     private static final KeyMapping PROFILE = new KeyMapping("key.legacyoftheforce.profile", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.legacyoftheforce");
     private static final KeyMapping SABER_FORM = new KeyMapping("key.legacyoftheforce.saber_form", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.legacyoftheforce");
     private static final KeyMapping SABER_OFFHAND = new KeyMapping("key.legacyoftheforce.saber_offhand", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.legacyoftheforce");
@@ -33,7 +39,7 @@ public final class ForceKeys {
     private static final KeyMapping STABILIZE = new KeyMapping("key.legacyoftheforce.force_stabilize", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, "key.categories.legacyoftheforce");
     private static final KeyMapping VEHICLE_LIFT = new KeyMapping("key.legacyoftheforce.vehicle_lift", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.legacyoftheforce");
     private static final KeyMapping BRAKE = new KeyMapping("key.legacyoftheforce.force_brake", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_N, "key.categories.legacyoftheforce");
-    public void register(RegisterKeyMappingsEvent event) { event.register(SABER_STYLE);event.register(PROFILE);event.register(SABER_FORM);event.register(SABER_OFFHAND);event.register(SABER_COUNTER);event.register(DODGE_BACK);event.register(DODGE_LEFT);event.register(DODGE_RIGHT);event.register(GROUP); event.register(ROTATE); event.register(THROW_BLOCKS); event.register(TOGGLE); event.register(CANCEL); event.register(PUSH); event.register(ITEM_PULL); event.register(PULL); event.register(GUARD); event.register(STABILIZE); event.register(BRAKE); event.register(VEHICLE_LIFT); event.register(POWER_NEXT);event.register(POWER_CAST);event.register(SKILLS); }
+    public void register(RegisterKeyMappingsEvent event) { event.register(SABER_STYLE);event.register(INSPECT);event.register(PROFILE);event.register(SABER_FORM);event.register(SABER_OFFHAND);event.register(SABER_COUNTER);event.register(DODGE_BACK);event.register(DODGE_LEFT);event.register(DODGE_RIGHT);event.register(GROUP); event.register(ROTATE); event.register(THROW_BLOCKS); event.register(TOGGLE); event.register(CANCEL); event.register(PUSH); event.register(ITEM_PULL); event.register(PULL); event.register(GUARD); event.register(STABILIZE); event.register(BRAKE); event.register(VEHICLE_LIFT); event.register(POWER_NEXT);event.register(POWER_CAST);event.register(SKILLS); }
     public void tick(ClientTickEvent.Post event) {
         var minecraft = Minecraft.getInstance();
         while(SABER_FORM.consumeClick())sendSaber(minecraft,"form");

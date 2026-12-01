@@ -23,6 +23,31 @@ final class ItemForceController {
     }
     ItemForceController(PlayerProgressService progress,ProtectedWorldService protection){this.progress=progress;this.protection=protection;}
     boolean holding(UUID actor){var session=actors.get(actor);return session!=null&&session.target.isAlive()&&!session.target.isRemoved();}
+    ForceViewSnapshot heldView(ServerPlayer actor){
+        var session=actors.get(actor.getUUID());if(session==null||!holding(actor.getUUID()))return null;
+        return ForceInspection.view(ForceViewSnapshot.ITEM,true,1,session.mass,ForceRules.range(progress,actor),0,false,"item_attracted");
+    }
+    ForceViewSnapshot inspect(ServerPlayer actor,ItemEntity item){
+        var adapter=new ItemForceTarget(item,protection);double mass=adapter.effectiveMass();
+        if(!Double.isFinite(mass)||mass<=0||mass>8)return ForceInspection.empty("invalid_target");
+        double cost=(ForceConfig.ITEM_BASE_COST.get()+mass*(ForceConfig.MASS_COST.get()+ForceConfig.ITEM_TICKS.get()/20d*ForceConfig.ITEM_HOLD_COST.get()))
+                *ForceRules.distanceCost(actor,item.position())*CrystalAffinityAccess.get(actor).telekinesisCost()*PrimitivePractice.multiplier(progress,actor,POWER_ID);
+        String reason="inspection_ready";
+        if(!adapter.canManipulate(actor,ForceAction.PULL))reason="protected_area";
+        else if(ForceRules.level(progress,actor)<ForceConfig.ITEM_LEVEL.get())reason="level_required";
+        else if(targets.containsKey(item.getUUID()))reason="target_locked";
+        else if(actors.size()>=ForceConfig.ITEM_BUDGET.get())reason="budget";
+        else if(!inReach(actor,item))reason="out_of_range";
+        else if(!progress.powerReady(actor.getUUID(),POWER_ID))reason="cooldown";
+        else if(item.position().distanceToSqr(actor.position().add(0,.5,0))<.01)reason="item_nearby";
+        else {
+            var delta=actor.position().add(0,.5,0).subtract(item.position());
+            double step=Math.min(delta.length(),ForceConfig.ITEM_SPEED.get()/Math.max(1,mass));
+            if(!adapter.mayMove(actor,delta.normalize().scale(step)))reason="blocked_path";
+            else if(progress.get(actor.getUUID()).filter(p->!p.unavailable()).map(p->p.forceEnergy()<cost).orElse(true))reason="not_enough_force";
+        }
+        return ForceInspection.view(ForceViewSnapshot.ITEM,false,1,mass,ForceRules.range(progress,actor),cost,false,reason);
+    }
     ForceResult cancel(UUID actor){var session=actors.get(actor);if(session==null)return ForceResult.no("not_holding");stop(session);return ForceResult.yes("item_released");}
     void stopAll(){for(var session:List.copyOf(actors.values()))stop(session);}
     private void stop(Session session){actors.remove(session.actor.getUUID(),session);targets.remove(session.target.getUUID(),session);}

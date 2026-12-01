@@ -30,6 +30,15 @@ final class AdvancedPowers {
                 (actor,mob)->progress.power("legacyoftheforce:levitate").map(def->valid(actor,mob,def)).orElse(false),
                 (actor,mob)->progress.power("legacyoftheforce:levitate").ifPresent(def->credit(actor,mob,def)));}
     boolean channeling(UUID actor){return channels.containsKey(actor)||suspensions.holding(actor);}
+    ForceViewSnapshot heldView(ServerPlayer actor){
+        var suspended=suspensions.heldView(actor);if(suspended!=null)return suspended;
+        var channel=channels.get(actor.getUUID());if(channel==null)return null;
+        var definition=progress.power(channel.power());var target=actor.serverLevel().getEntity(channel.target());
+        if(definition.isEmpty()||!(target instanceof Mob mob))return ForceInspection.empty("invalid_target");
+        var def=definition.get();double cost=def.energy()*ForceRules.distanceCost(actor,target.position())*ForceConfig.CHANNEL_COST_FRACTION.get()
+                *progress.mastery(actor.getUUID(),def.id()).energyMultiplier()*CrystalAffinityAccess.get(actor).advancedCost()*20d/ForceConfig.CHANNEL_INTERVAL.get();
+        return ForceInspection.view(ForceViewSnapshot.CHANNEL,true,1,new MobForceTarget(mob).effectiveMass(),ForceRules.range(progress,actor),cost,true,"inspection_channeling");
+    }
     void beforeTick(Mob mob){suspensions.beforeTick(mob);}
     void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("lotf").then(Commands.literal("skill")

@@ -27,6 +27,29 @@ public final class VehicleForceController {
     private final PlayerProgressService progress;
     private final ProtectedWorldService protection;
     public VehicleForceController(PlayerProgressService progress, ProtectedWorldService protection) { this.progress = progress; this.protection = protection; }
+    ForceViewSnapshot heldView(ServerPlayer actor){
+        var target=lifts.get(actor.getUUID());if(!(target instanceof VehicleForceTargetProvider provider)||!holding(actor.getUUID()))return null;
+        return ForceInspection.view(ForceViewSnapshot.VEHICLE,true,1,provider.forceTarget(protection).effectiveMass(),ForceRules.range(progress,actor),0,false,"vehicle_lifted");
+    }
+    ForceViewSnapshot inspect(ServerPlayer actor,Entity target){
+        if(!(target instanceof VehicleForceTargetProvider provider))return ForceInspection.empty("no_vehicle_target");
+        var adapter=provider.forceTarget(protection);double mass=adapter.effectiveMass(),resistance=adapter.resistance();
+        if(!Double.isFinite(mass)||mass<=0||mass>1_000_000||!Double.isFinite(resistance)||resistance<0||resistance>=1)return ForceInspection.empty("resistant_target");
+        double reach=ForceRules.range(progress,actor);var start=actor.getEyePosition();var end=target.getBoundingBox().getCenter();
+        double cost=(ForceConfig.VEHICLE_BASE_COST.get()+mass*ForceConfig.VEHICLE_MASS_COST.get())*ForceRules.distanceCost(actor,target.position())
+                *PrimitivePractice.multiplier(progress,actor,POWER_ID)*CrystalAffinityAccess.get(actor).telekinesisCost();
+        String reason="inspection_ready";var state=progress.get(actor.getUUID());
+        if(actor.isPassenger()||target.isRemoved()||actor.level()!=target.level())reason="invalid_target";
+        else if(start.distanceToSqr(end)>reach*reach||!loaded(actor,start,end)||actor.level().clip(new ClipContext(start,end,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,actor)).getType()!=HitResult.Type.MISS)reason="out_of_range";
+        else if(mass>ForceConfig.VEHICLE_MAX_MASS.get())reason="resistant_target";
+        else if(!adapter.canManipulate(actor,ForceAction.STABILIZE))reason="vehicle_unavailable";
+        else if(state.isEmpty()||state.get().unavailable())reason="progress_unavailable";
+        else if(state.get().level()<ForceConfig.VEHICLE_STABILIZE_LEVEL.get())reason="level_required";
+        else if(!progress.powerReady(actor.getUUID(),POWER_ID))reason="cooldown";
+        else if((1-ForceConfig.VEHICLE_RETENTION.get())*(1-resistance)<=.000001)reason="resistant_target";
+        else if(state.get().forceEnergy()<cost)reason="not_enough_force";
+        return ForceInspection.view(ForceViewSnapshot.VEHICLE,false,1,mass,reach,cost,false,reason);
+    }
     public ForceResult cast(ServerPlayer actor, ForceAction action) {
         double range = ForceRules.range(progress,actor); var start = actor.getEyePosition(); var delta = actor.getLookAngle().scale(range); var end = start.add(delta);
         if (!loaded(actor, start, end)) return ForceResult.no("out_of_range");

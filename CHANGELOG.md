@@ -20,6 +20,7 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 - Diagnostics spatiaux des plans serveur, repères2D/3D, infobulles par cellule et comparaison de statistiques dans le garage.
 - Précontrôle du bouton de fabrication des sabres, motif d’indisponibilité et compteurs de pièces manquantes.
 - Carte galactique avec les six destinations, détails masqués avant découverte, victoires projetées depuis les preuves serveur et double action de confirmation du voyage. Le retour réservé utilise la planète courante, même après sélection d’une autre destination.
+- HUD de télékinésie : inspection serveur sur abonnement limité, réticule avec symboles, quantité/masse/portée/coût et maintien réel ; aperçu de groupes et raccourcis du pouvoir sélectionné.
 - Page de profil RPG paginée : XP, énergie, orientation serveur, capacités acquises/inactives et accès au journal ; `/lotf profile menu` et raccourci assignable.
 - Guide joueur, installation/exploitation et notes de changements.
 

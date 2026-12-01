@@ -3,6 +3,7 @@ package com.legacyoftheforce.force;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ForceConfig {
+    public static final ModConfigSpec.IntValue HUD_INTERVAL, HUD_REQUEST_INTERVAL, HUD_LEASE_TICKS, HUD_PER_TICK, HUD_FEEDBACK_TICKS;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends Integer>> GROUP_LEVELS, GROUP_COUNTS, GROUP_RANGES;
     public static final ModConfigSpec.IntValue GROUP_RADIUS, GROUP_PATH_CELLS, GROUP_THROW_LEVEL, GROUP_FLIGHT_TICKS;
     public static final ModConfigSpec.DoubleValue GROUP_THROW_BASE, GROUP_THROW_MASS, GROUP_THROW_SPEED, GROUP_GRAVITY, GROUP_DAMAGE_CAP, GROUP_DAMAGE_SCALE;
@@ -25,6 +26,11 @@ public final class ForceConfig {
             MOB_COST_PER_MASS, MOB_VOLUME_UNIT, MOB_MIN_MASS, MOB_MAX_MASS, MOB_RESISTANCE_LIMIT;
     static {
         var builder = new ModConfigSpec.Builder();
+        HUD_INTERVAL=builder.defineInRange("inspection.snapshotIntervalTicks",10,5,40);
+        HUD_REQUEST_INTERVAL=builder.defineInRange("inspection.requestIntervalTicks",5,1,20);
+        HUD_LEASE_TICKS=builder.defineInRange("inspection.subscriptionTicks",60,40,200);
+        HUD_PER_TICK=builder.defineInRange("inspection.maximumSnapshotsPerTick",16,1,128);
+        HUD_FEEDBACK_TICKS=builder.defineInRange("inspection.feedbackTicks",60,10,200);
         GROUP_LEVELS = builder.defineList("group.levels", java.util.List.of(15,35,60,85,100), v -> v instanceof Integer i && i >= 1 && i <= 100);
         GROUP_COUNTS = builder.defineList("group.maximumBlocks", java.util.List.of(1,3,8,16,32), v -> v instanceof Integer i && i >= 1 && i <= 32);
         GROUP_RANGES = builder.defineList("group.ranges", java.util.List.of(6,10,15,20,24), v -> v instanceof Integer i && i >= 2 && i <= 24);

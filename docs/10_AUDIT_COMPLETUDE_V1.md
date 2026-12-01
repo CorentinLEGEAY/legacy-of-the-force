@@ -6,6 +6,7 @@ Cet audit ne remplace ni les SPEC ni les gates P0–P7. Il recense des écarts c
 
 | Exigence officielle | Implémentation actuelle | Preuve restante |
 |---|---|---|
+| CLIENT-02 / FORCE-09 : HUD télékinésie | Inspection serveur sur bail/rate gate/budget, projections des vraies sessions, quantité/masse/portée/coût et motifs, réticule avec symboles, raccourcis et invalidation des caches. | NON COMPILÉ/NON VALIDÉ : absence de mutation par inspection, cohérence des devis/débits, budgets réseau/charge, claims/chunks, deux clients, lifecycle et lisibilité. |
 | CLIENT-05 : carte galactique | Six destinations, détails masqués avant découverte, preuves de victoires serveur12bits, confirmation séparée du devis/retour et sélection bornée. Retour depuis la planète réelle. | NON COMPILÉ/NON VALIDÉ : six voyages, statut inconnu, invalidation de confirmation, slots, persistance des preuves et deux clients FR/EN. |
 | CLIENT-06/07 : profil RPG | Page paginée, XP/énergie projetées, orientation calculée serveur, capacités acquises/inactives, journal, commande et touche assignable. | NON COMPILÉ/NON VALIDÉ : seuils personnalisés, réception des projections, reconnexion/cache, pagination, arbre et journal. |
 | P7 : guide/livraison | GUIDE_JOUEUR.md, INSTALLATION.md et CHANGELOG.md ajoutés, README actualisé ; versions, restrictions, backup et écran3 explicites. | Relecture sur parcours réel et JAR final, aucune annonce de release1.0. |

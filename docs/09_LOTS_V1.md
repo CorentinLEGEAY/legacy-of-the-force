@@ -1,5 +1,10 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Dernier lot de développement ajouté — HUD Force
+
+CLIENT-02/FORCE-09 : inspection serveur sur bail/rate gate/budget global, vues des sessions réelles, réticule et panneau lisibles, prise simple/groupe et coût projeté ; touche assignable avec accroupissement pour groupe. Aucun paiement/reward/saisie exécuté par inspection. Tout le lot est NON COMPILÉ/NON TESTÉ, avec acceptation différée dans03. Il rejoint lames/ateliers/carte/profil/guides du même développement groupé. Conserver la cadence : consolidation de tous les dev, puis une campagne globale et corrections, aucun retour automatique dans des tests isolés.
+
+
 ## Cadence prioritaire — développement groupé en cours
 
 Ne lancer ni compilation ni test intermédiaire : finir les développements puis une campagne globale avec corrections, selon la consigne concepteur réitérée. Le lot précédent lames/diagnostics/précontrôle d’atelier est rejoint par carte galactique et profil RPG (CLIENT-05/06/07), nouvelles traductions et documentation joueur/installateur/changelog. Tout ce nouveau code reste NON COMPILÉ/NON VALIDÉ. Protocole4 pour les projections étendues des menus ; binaire existant antérieur, aucune migration de sauvegarde. Les procédures d’acceptation sont dans03 ; ne pas repartir automatiquement dans Ender/IO/mort. Terminer l’intégration des manques de développement confirmés avant ouverture de la campagne finale.

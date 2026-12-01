@@ -38,6 +38,13 @@ public final class MobSuspensionController {
         mob.setDeltaMovement(Vec3.ZERO);mob.hasImpulse=true;mob.hurtMarked=true;return false;
     }
     boolean holding(UUID actor){return actors.containsKey(actor);}
+    ForceViewSnapshot heldView(ServerPlayer actor){
+        var lease=actors.get(actor.getUUID());if(lease==null)return null;
+        var definition=progress.power(lease.power);if(definition.isEmpty())return ForceInspection.empty("progress_unavailable");
+        var def=definition.get();double cost=def.energy()*ForceConfig.CHANNEL_COST_FRACTION.get()*ForceRules.distanceCost(actor,lease.target.position())
+                *progress.mastery(actor.getUUID(),def.id()).energyMultiplier()*CrystalAffinityAccess.get(actor).advancedCost()*20d/ForceConfig.CHANNEL_INTERVAL.get();
+        return ForceInspection.view(ForceViewSnapshot.MOB,true,1,new MobForceTarget(lease.target).effectiveMass(),ForceRules.range(progress,actor),cost,true,"mob_lifted");
+    }
     boolean canBegin(ServerPlayer actor,Mob target,PowerDefinition definition) {
         if(actor==null||target==null||!actor.server.isSameThread()||actors.containsKey(actor.getUUID())||!PlayerInventoryHooks.ready(actor)
                 ||!valid.test(actor,target)||target.noPhysics||target instanceof EncounterBoss||definition.duration()<1||definition.magnitude()<=0

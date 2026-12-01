@@ -31,6 +31,32 @@ public final class MobForceController {
     public MobForceController(PlayerProgressService progress, ProtectedWorldService protection) { this.progress = progress; this.protection = protection; }
     private static TagKey<EntityType<?>> tag(String id) { return TagKey.create(Registries.ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath(LegacyOfTheForce.MOD_ID, id)); }
 
+    ForceViewSnapshot inspect(ServerPlayer actor,Mob target){
+        ForceTargetAdapter adapter=new MobForceTarget(target);double mass=adapter.effectiveMass(),resistance=adapter.resistance();
+        if(!Double.isFinite(mass)||mass<=0||mass>1_000_000||!Double.isFinite(resistance)||resistance<0||resistance>1)return ForceInspection.empty("invalid_target");
+        double cost=(ForceConfig.PUSH_COST.get()+mass*ForceConfig.MOB_COST_PER_MASS.get())*ForceRules.distanceCost(actor,target.position())
+                *CrystalAffinityAccess.get(actor).telekinesisCost()*PrimitivePractice.multiplier(progress,actor,POWER_ID);
+        String reason="inspection_ready";var snapshot=progress.get(actor.getUUID());
+        if(target.getType().is(IMMUNE)||target.getType().is(BOSSES)&&!(target instanceof ForceImpulseResistance)
+                ||target instanceof ForceImpulseResistance posture&&!posture.acceptsForceImpulse()||resistance>=ForceConfig.MOB_RESISTANCE_LIMIT.get())reason="resistant_target";
+        else if(!protection.mayMoveEntity(actor,target,target.blockPosition()))reason="protected_area";
+        else if(actor.getEyePosition().distanceToSqr(target.getEyePosition())>ForceRules.range(progress,actor)*ForceRules.range(progress,actor)||!visible(actor,target))reason="out_of_range";
+        else if(snapshot.isEmpty()||snapshot.get().unavailable())reason="progress_unavailable";
+        else if(snapshot.get().level()<ForceConfig.PUSH_LEVEL.get())reason="level_required";
+        else if(target.hasData(ForceAttachments.MOB_IMPULSE)&&!target.getData(ForceAttachments.MOB_IMPULSE).supported())reason="incompatible_target";
+        else if(target.hasData(ForceAttachments.MOB_IMPULSE)&&!target.getData(ForceAttachments.MOB_IMPULSE).available(actor.server.overworld().getGameTime())||!progress.powerReady(actor.getUUID(),POWER_ID))reason="cooldown";
+        else if(sessions.size()>=ForceConfig.MOB_BUDGET.get())reason="budget";
+        else if(!adapter.canManipulate(actor,ForceAction.PUSH))reason="invalid_target";
+        else {
+            var velocity=ForceImpulseMath.velocity(target.getDeltaMovement(),target.position().subtract(actor.position()),ForceAction.PUSH,mass,resistance,ForceConfig.PUSH_SPEED.get(),ForceConfig.MOB_MAX_SPEED.get(),ForceConfig.MOB_LIFT.get());
+            if(velocity.subtract(target.getDeltaMovement()).lengthSqr()<.0001)reason="resistant_target";
+            else if(!inspectionPathLoaded(actor,target,velocity))reason="out_of_range";
+            else if(!pathAllowed(actor,target,velocity))reason="blocked_path";
+            else if(snapshot.get().forceEnergy()<cost)reason="not_enough_force";
+        }
+        return ForceInspection.view(ForceViewSnapshot.MOB,false,1,mass,ForceRules.range(progress,actor),cost,false,reason);
+    }
+
     public ForceResult cast(ServerPlayer actor, ForceAction action) {
         double range = ForceRules.range(progress,actor);
         var start = actor.getEyePosition(); var direction = actor.getLookAngle().scale(range); var end = start.add(direction);
@@ -138,6 +164,14 @@ public final class MobForceController {
     static boolean loadedRay(ServerPlayer actor, Vec3 start, Vec3 end) {
         int steps = Math.max(1, (int) Math.ceil(start.distanceTo(end) * 2));
         for (int index = 0; index <= steps; index++) if (!actor.serverLevel().hasChunkAt(BlockPos.containing(start.lerp(end, (double) index / steps)))) return false;
+        return true;
+    }
+    private boolean inspectionPathLoaded(ServerPlayer actor,Mob target,Vec3 velocity){
+        var sweep=target.getBoundingBox().expandTowards(velocity).deflate(.001);
+        double cells=(Math.ceil(sweep.getXsize())+1)*(Math.ceil(sweep.getYsize())+1)*(Math.ceil(sweep.getZsize())+1);
+        if(!Double.isFinite(cells)||cells>ForceConfig.MOB_PATH_CELLS.get())return false;
+        var positions=BlockPos.betweenClosedStream(sweep).iterator();
+        while(positions.hasNext())if(!actor.serverLevel().hasChunkAt(positions.next()))return false;
         return true;
     }
     private boolean pathAllowed(ServerPlayer actor, Mob target, Vec3 velocity) {

@@ -20,6 +20,10 @@ public final class ModNetwork {
     private final Map<UUID, RequestGate> gates = new HashMap<>();
 
     public void register(RegisterPayloadHandlersEvent event) {
+        event.registrar(PROTOCOL_VERSION).playToServer(ForceViewRequest.TYPE,ForceViewRequest.CODEC,(payload,context)->{
+            if(context.player() instanceof ServerPlayer actor)com.legacyoftheforce.core.api.ForceInspectionAccess.request(actor,payload.sequence(),payload.mode());
+        });
+        event.registrar(PROTOCOL_VERSION).playToClient(ForceViewPayload.TYPE,ForceViewPayload.CODEC,(payload,context)->ForceViewProjection.accept(payload.dimension(),payload.snapshot()));
         event.registrar(PROTOCOL_VERSION).playToServer(DiagnosticRequest.TYPE, DiagnosticRequest.CODEC, this::handle);
         event.registrar(PROTOCOL_VERSION).playToClient(ProgressSnapshotPayload.TYPE,
                 ProgressSnapshotPayload.CODEC, (payload, context) -> ClientProjection.accept(payload.snapshot()));

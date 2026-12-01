@@ -25,7 +25,8 @@ public final class ProgressHud {
         int availableWidth = Math.max(1, graphics.guiWidth() - 12);
         var lines = minecraft.font.split(label, availableWidth);
         int textHeight = lines.size() * minecraft.font.lineHeight;
-        if(ClientConfig.HIGH_CONTRAST.get())graphics.fill(3,top-3,graphics.guiWidth()-3,top+textHeight+9,0xee10141c);
+        int extra=value.unavailable()?0:12+minecraft.font.split(ForceKeys.selectedPowerHint(),availableWidth).size()*minecraft.font.lineHeight;
+        if(ClientConfig.HIGH_CONTRAST.get())graphics.fill(3,top-3,graphics.guiWidth()-3,top+textHeight+9+extra,0xee10141c);
         graphics.drawWordWrap(minecraft.font, label, 6, top, availableWidth, 0xFFFFFFFF);
         int barY = top + textHeight + 3;
         HudLayout.progressBottom(value.unavailable() ? top + textHeight : barY + 4);
@@ -34,6 +35,9 @@ public final class ProgressHud {
             graphics.fill(6, barY, 6 + barWidth, barY + 4, 0xA0000000);
             int width = (int) Math.round(barWidth * value.forceEnergy() / value.maxForceEnergy());
             graphics.fill(6, barY, 6 + width, barY + 4, 0xFF5599FF);
+            var shortcut=ForceKeys.selectedPowerHint();
+            graphics.drawWordWrap(minecraft.font,shortcut,6,barY+8,availableWidth,0xffd5e9e9);
+            HudLayout.progressBottom(barY+8+minecraft.font.split(shortcut,availableWidth).size()*minecraft.font.lineHeight);
         }
     }
 }

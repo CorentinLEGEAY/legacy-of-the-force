@@ -1030,5 +1030,9 @@
   "block.legacyoftheforce.equipment_display": "Equipment display stand",
   "display.legacyoftheforce.hint": "The first slot displays a crystal or a saber. Crouch with an empty hand to examine it. Empty the stand before removing it.",
   "display.legacyoftheforce.unavailable": "Display unavailable: check access, cursor and stored data.",
-  "display.legacyoftheforce.empty_first": "Empty the display before removing it; its contents are retained."
+  "display.legacyoftheforce.empty_first": "Empty the display before removing it; its contents are retained.",
+  "reading.legacyoftheforce.previous": "Previous page",
+  "reading.legacyoftheforce.next": "Next page",
+  "reading.legacyoftheforce.controls": "Scroll with the mouse wheel. Tab to focus the text; use Up/Down, Page Up/Down, Home and End to read.",
+  "reading.legacyoftheforce.position": "Lines %s to %s of %s"
 }

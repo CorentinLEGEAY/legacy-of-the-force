@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Lot fonctionnel — lecture défilante et accessible
+
+Tour précédent = progrès réel : d244685 poussé (cristaux facettés), état Git propre relu au départ. Aucun test, compilation, serveur ou client lancé ici ; consigne de développement groupé maintenue.
+
+Relecture des SPEC RPG/Force/speeder/planets/bosses/quests et sources de journal/profil/dialogue : écart confirmé CLIENT-01/06/07 et QUEST-07, défilement journal/profil uniquement par boutons et dialogues non bornés verticalement. Mini-plan exécuté : nouveau ReadOnlyTextPane, intégration QuestJournalScreen/SkillScreen/ConversationScreen, traductions FR/EN, guide et procédure V1_LECTURE_ACCESSIBLE.md. Signatures de widgets/narration/scissor relues dans le JAR fusionné21.1.265, pas inventées depuis une ancienne API.
+
+Panneau local à lignes mises en cache, molette/clavier (focus Tab, flèches, pages, début/fin), découpage dans la zone, position et focus visibles, narration de la page. Journal conserve filtres/statuts et défilement au resize ; profil conserve position/onglets et valeurs serveur ; dialogues placent tous les paragraphes et prix au-dessus de boutons indépendants, nouveaux choix remettent en tête. Boutons de page avec nom narré/infobulle. Aucun paquet, slot, paiement, récompense ou schéma nouveau. Aucun gain de progression possible depuis le panneau.
+
+Lot codé NON COMPILÉ/NON VALIDÉ, comme les ressources matérielles/cristaux des deux derniers commits. Procédure reproductible ajoutée, pas de résultat annoncé pour petit écran/clavier/narrateur. Prochaine étape : achever la consolidation des écarts de développement confirmés, puis campagne d’ensemble et corrections groupées ; analyser les preuves fv1ui1 existantes avant d’en relancer une. V1/P0–P7 NON VALIDÉS globalement ; goal entier actif.
+
 ## Lot de finition — véritables facettes des cristaux
 
 Le tour précédent a produit cb1ba47 (six matériaux distincts) et7fc9b7f (pilotes UI conservés), poussés sur main ; progrès de développement réel. Dépôt propre relu au départ. La consigne de développement groupé avant nouveaux tests demeure active.

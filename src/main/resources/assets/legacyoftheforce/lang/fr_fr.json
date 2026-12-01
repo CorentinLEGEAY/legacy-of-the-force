@@ -1030,5 +1030,9 @@
   "block.legacyoftheforce.equipment_display": "Vitrine d’équipement",
   "display.legacyoftheforce.hint": "Le premier emplacement présente un cristal ou un sabre. Accroupi, main vide : examiner. Videz la vitrine avant de la retirer.",
   "display.legacyoftheforce.unavailable": "Vitrine inaccessible : vérifiez droits, curseur et disponibilité des données.",
-  "display.legacyoftheforce.empty_first": "Videz la vitrine avant de la retirer ; son contenu est conservé."
+  "display.legacyoftheforce.empty_first": "Videz la vitrine avant de la retirer ; son contenu est conservé.",
+  "reading.legacyoftheforce.previous": "Page précédente",
+  "reading.legacyoftheforce.next": "Page suivante",
+  "reading.legacyoftheforce.controls": "Molette pour défiler. Tab pour sélectionner le texte ; flèches haut/bas, Page précédente/suivante, Début et Fin pour lire.",
+  "reading.legacyoftheforce.position": "Lignes %s à %s sur %s"
 }

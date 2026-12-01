@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Écart fonctionnel codé — lecture accessible
+
+CLIENT-01/06/07, QUEST-07 : journal/profil à boutons seuls et paragraphes de dialogue sans limite verticale. Panneau partagé avec molette, clavier, focus, narration et zone découpée, intégré aux trois écrans ; choix de dialogue et autorité serveur conservés. Procédure V1_LECTURE_ACCESSIBLE.md. NON COMPILÉ/NON TESTÉ : petit écran, navigation, écoute, redimensionnement, stocks et deux clients restent à vérifier globalement.
+
 ## Écart de finition codé — cristaux à vraies facettes
 
 LIGHT-05/09, CLIENT-08, direction06 : les pointes des huit variantes étaient en marches cuboïdes. Géométries OBJ à prismes et pointes hexagonales, fragments inclinés et normales par face désormais générées ; loader natif21.1.265, textures originales et identités/prédicats conservés. Références de ressources et régénération intégrées. NON COMPILÉ/NON OBSERVÉ : chargement natif, silhouette, lumière, vitrine/cadres/deux mains, ressources reload et performances à vérifier globalement. Voir validation/V1_DESIGN_CRISTAUX.md.

@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Lecture intégrée aux derniers développements
+
+Journal/profil/dialogues utilisent un panneau de texte local avec scissor, défilement clavier/molette, focus visible et narration de la page. Les dialogues longs ne partagent plus la zone des choix ; identifiants d’actions serveur conservés. Traductions/guide/procédure V1_LECTURE_ACCESSIBLE.md. Code uniquement, NON COMPILÉ/NON OBSERVÉ. Campagne globale différée jusqu’à consolidation du lot, pas de test intermédiaire ajouté.
+
 ## Finition intégrée — cristaux facettés
 
 Huit meshes OBJ originaux à vraies pointes remplacent les cuboïdes étagés, via le loader NeoForge21.1.265 fourni. Bibliothèque partagée, modèles de variantes et régénération intégrés ; audit JAR préparé. Génération seulement, sans build/tests/lancement. Voir validation/V1_DESIGN_CRISTAUX.md. Regroupement des développements maintenu avant campagne finale ; aucune validation V1 déduite.

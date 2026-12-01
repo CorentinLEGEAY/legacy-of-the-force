@@ -24,3 +24,6 @@ Lot visuel intégré : maillage radial/caps arrondis des lames, halo et transiti
 
 
 Vitrine d’équipement : géométrie originale à socle biseauté et pinces mécaniques générée par scripts/generate_equipment_display.py. Références aux matériaux originaux du projet (alliage, gunmetal, arêtes et cuivre) et à sea_lantern vanilla sans recopier son image. Le modèle d’équipement présenté est celui de l’item réellement stocké, projeté au client en lecture seule ; aucun asset officiel extrait ni ItemEntity décorative. Appréciation/rendu et proportions restent à valider dans la campagne finale.
+
+
+Matériaux planétaires : six géométries originales dans generate_planet_material_models.py (lingot, capsule, résine, scorie, flacon et coffret), utilisant les textures originales du projet déjà présentes. Aucun bitmap ni asset externe ajouté. Ces formes remplacent les six copies de fragment du premier générateur kyber ; elles ne changent pas les cristaux rares. Validation visuelle reportée à la campagne globale.

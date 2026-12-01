@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Écart de finition confirmé et codé — matériaux planétaires
+
+CONTENT-04/06 et direction06 : les six ressources avaient la même silhouette de cristal. Nouveau lot : lingot, capsule, résine, scorie, flacon et coffret distincts, matériaux originaux existants et transformations explicites. Script intégré au pipeline de génération kyber. Génération uniquement ; chargement, rendu, deux mains, qualité/éclairage/performances et conservation après craft à vérifier dans la campagne finale. Voir validation/V1_DESIGN_MATERIAUX.md. Ne pas présenter l’ancien audit des écarts confirmés comme une certification de complétude exhaustive.
+
 Cet audit ne remplace ni les SPEC ni les gates P0–P7. Il recense des écarts constatés dans les sources, avant la campagne regroupée demandée par le concepteur. **Audit partiel, V1 non validée.** Une compilation ne prouve aucune ligne de gameplay ou de rendu.
 
 ## État actuel des écarts confirmés

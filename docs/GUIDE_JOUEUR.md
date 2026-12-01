@@ -99,3 +99,8 @@ Les sabres et cristaux identifiés utilisent les transferts manuels pris en char
 En présence d’un refus de stockage, gardez les journaux et la sauvegarde entière. Ne supprimez pas les reçus, fichiers de reprise ou UUID. Une sauvegarde coordonnée inclut monde, profils, dimensions et données du mod ; voir le guide d’installation.
 
 Dans **Mods → Legacy of the Force → Configuration**, choisissez Vanilla, Amélioré ou Cinématographique et ajustez halo, particules, détails des speeders, HUD, atmosphère, contraste et mouvement réduit. Le bouton d’accessibilité Minecraft donne accès aux sous-titres et réglages natifs. Les effets ne créent pas de lumière dynamique dans le terrain. Le placement automatique sur écran3 concerne les lancements de développement configurés, pas les installations ordinaires.
+
+
+## Reconnaître les matériaux planétaires
+
+Le lot graphique prévu distingue l’alliage d’Ilum sous forme de lingot, la silice en capsule, la résine en fragments irréguliers, la scorie sombre, l’essence en flacon et la poussière de relique dans un coffret. Les noms traduits restent la référence pour reconnaître les ressources ; les contenants dessinés ne sont pas des objets de recette supplémentaires. Ces modèles attendent encore leur validation en jeu et le prochain JAR.

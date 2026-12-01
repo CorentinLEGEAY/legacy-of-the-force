@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Reprise développement groupé — finition des matériaux planétaires
+
+Consigne concepteur renouvelée : arrêter les tests intermédiaires, regrouper les développements puis corriger après une campagne globale. Aucun nouveau test/compilation/serveur/client lancé dans cette continuation. Les validations de la campagne précédente sont conservées ; elles ne certifient pas les ressources ajoutées ici.
+
+État réel repris : fv1bm1 est terminé (exit0, oracle conservé boss-matrix-oracle.json) : douze combats natifs/six dimensions, acteurs contrôlés, pas une certification de jouabilité naturelle ou de deux sockets. fv1ui1 était déjà lancé avant la reprise ; le manifeste indique serveur et deux clients sortis0, sans kill forcé, preuves présentes. Aucun oracle indépendant ni appréciation des images de ce parcours ne sont annoncés effectués ici. Ne pas relancer ce parcours avant analyse des fichiers existants lors de la campagne finale.
+
+Mini-plan du lot CONTENT-04/06 : distinguer les six matériaux, jusque-là copies de la silhouette cristal, via generate_planet_material_models.py ; intégrer sa régénération dans generate_kyber_assets.py ; écrire les six models/item existants, crédits, guide et procédure V1_DESIGN_MATERIAUX.md. Exécuté : lingot usiné, capsule de silice, résine, scorie, flacon scellé, coffret de relique. Géométrie et matières originales du projet, UV proportionnels, transformations pour les deux mains/sol/cadre, sans changement de gameplay ou sauvegarde. Génération des ressources réussie après correction d’une syntaxe du script ; cela ne constitue PAS un test du mod. Compilation et vérification visuelle différées, ressources non validées et absentes du JAR2ABB courant.
+
+Les quatre fichiers de pilote UI et deux scripts hérités de la continuation précédente sont conservés sans les présenter comme validation produit ; leur compilation antérieure n’est pas rejouée. Prochaine étape de développement : consolider les finitions restantes à partir des sources, puis figer le lot avant une campagne d’ensemble. Pas de nouvelle matrice Ender/IO/mort intermédiaire. P0–P7/V1 restent NON VALIDÉS globalement ; objectif actif.
+
 ## Campagne globale — build,147JUnit/147GameTests et JAR installé réussis
 
 La base2721d81 est entrée dans la campagne finale regroupée après les lots de développement. Deux erreurs de compilation initiales corrigées ensemble : sélection de pouvoir client partagée et surcharge d’infobulle de carte (API21.1.265 lue). Build complet suivant exit0/28s ;147JUnit en38suites, zéro échec/erreur/skip.9cas nouveaux sur codecs/contraintes, fenêtres serveur et diagnostics. Compilation de tous les harnais natifs réussie, avertissements dépréciés conservés.

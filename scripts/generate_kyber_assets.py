@@ -83,3 +83,7 @@ for locale,french in [('fr_fr',True),('en_us',False)]:
     for key,value in messages.items():strings['workshop.legacyoftheforce.'+key]=value
     strings['saber.legacyoftheforce.needs_awakening']='Éveillez le cristal à l’atelier avant d’activer la lame.' if french else 'Awaken the crystal at a workshop before igniting the blade.'
     write(path,strings)
+
+# Keep the differentiated material silhouettes when regenerating crystal assets.
+import runpy
+runpy.run_path(str(Path(__file__).with_name('generate_planet_material_models.py')), run_name='__main__')

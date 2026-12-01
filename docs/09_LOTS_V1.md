@@ -1,5 +1,11 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Consigne renouvelée — développements avant nouveaux tests
+
+La nouvelle instruction du concepteur suspend les nouvelles campagnes intermédiaires. Le parcours fv1ui1 déjà lancé est terminé selon son manifeste ; conserver les preuves pour analyse groupée, sans relance ni validation anticipée. La matrice fv1bm1 est terminée, oracle conservé, acteurs de fixture uniquement.
+
+Lot de finition ajouté : six silhouettes matérielles distinctes, générateur et intégration à la régénération kyber. Voir validation/V1_DESIGN_MATERIAUX.md. Ressources générées, non compilées/non observées en jeu ; JAR courant antérieur à ce lot. Regrouper les derniers développements, puis reprendre les vérifications/corrections en campagne globale. Les paragraphes historiques d’ouverture de campagne ci-dessous ne remplacent pas cette consigne plus récente.
+
 ## Campagne globale ouverte après gel2721d81
 
 Les développements confirmés sont regroupés et gelés ; voir validation/V1_CAMPAGNE_FINALE.md. La consigne « développer puis tester/corriger à la fin » passe maintenant à la campagne globale. Les anciennes mentions « ne lancer aucun test avant intégration » ci-dessous sont satisfaites pour ce lot et ne doivent pas empêcher cette campagne. Build/suites complets, JAR installé, parcours solo/dédié deux clients/graphique/reprises/charge, corrections groupées et gates P0–P7 toujours requises ; aucune validation à l’ouverture.

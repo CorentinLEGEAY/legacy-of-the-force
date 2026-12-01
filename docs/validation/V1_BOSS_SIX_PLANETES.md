@@ -31,3 +31,12 @@ Compilation `compileGameTestJava` : succès2s. Production non modifiée, JAR7252
 Commande lancée : `scripts/test-boss-six-planets.ps1 -Run fv1pn1`. Session exec69109. Premier cas fv1pn101 (Ilum), clients14772/4740 observés connectés et premier boss en phase1. Pas de réussite annoncée. Le lanceur enchaîne les cas02..06 sans chevaucher les ports, conserve erreurs et oracles séparés, puis produit `.tools/boss-six-fv1pn1/result.json`. Il continue les mondes indépendants après un échec pour collecter les défauts avant corrections groupées ; un serveur encore à l’écoute interrompt l’enchaînement sans le relancer.
 
 Lors d’une reprise, sonder la même session69109 ou vérifier les processus/port25588 et le journal global `.tools/boss-six-fv1pn1-session.log` avant tout nouveau lancement. Un fichier de statut seul ne prouve pas qu’un processus soit vivant ou arrêté. Ne jamais effacer les mondes pour réutiliser un identifiant. Les résultats seront ajoutés seulement après terminaison et vérification indépendantes.
+
+
+## Premier résultat observé — Ilum terminé
+
+fv1pn101 : scénario exit0, oracle planétaire exit0. Serveur4252, clients14772/4740, deux sockets ; sorties0 sans forçage, sauvegarde native. Deux boss, phases1/2/3, objets d’arène, signatures HEAVY/NOVA ayant infligé de vrais dégâts, deux contributeurs chacun. Gardien :4parades/3contres ; Givre :4parades/3contres. XP personnelle+1600, alignement net0 avec −25 puis+25 observés séparément ; même sabre/cristal et qualités, butin partagé exact, reçus/cooldowns natifs,12PNG présents, zéro victoire en attente. Oracle compact archivé dans V1_BOSS_SIX_PLANETES_ILUM_EVIDENCE.txt.
+
+La capture phase2 du second client sur le Gardien a été lue : boss, lame et HUD présents. Un toast de tutoriel reste visible dans ce profil neuf ; ne pas en déduire une validation globale de lisibilité ou une absence de notifications gênantes. Les autres captures restent à examiner, PNG valide ne valant pas appréciation.
+
+La même session69109 poursuit automatiquement fv1pn102/Tatooine. Clients18832/2344 observés connectés, Chevalier Errant préparé dans son temple généré. Les cinq paires suivantes ne sont pas déclarées réussies. Reprendre en sondant69109 et le statut natif avant toute relance, conserver le global et tous les mondes.

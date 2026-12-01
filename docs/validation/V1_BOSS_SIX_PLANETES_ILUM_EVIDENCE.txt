@@ -1,0 +1,30 @@
+Premier cas de campagne, pas validation des six planètes.
+
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "ilum",
+  "nativePids": [
+    4252,
+    4740,
+    14772
+  ],
+  "bosses": [
+    {
+      "kind": "guardian",
+      "phaseTwoEffect": "arena_objects",
+      "damagingSignature": "HEAVY",
+      "contributors": 2
+    },
+    {
+      "kind": "frost_lord",
+      "phaseTwoEffect": "arena_objects",
+      "damagingSignature": "NOVA",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 1600,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0
+}

@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Gel du lot de développement — passage à la campagne finale regroupée
+
+Tour précédent = progrès réel :42e1ca3 poussé, archive personnelle/plafond de plans intégrés et tests de données préparés. Dépôt propre à la reprise. Consolidation CORE-02/BOSS-08/FORCE-07 : cinq paramètres encore constants de l'IA commune exposés dans BossConfig/IlumBossEntity (engagement7/36 au carré, attente énergie20ticks, recul0,7, Nova40ticks), puis amplificateur de contrôle Force configurable et multiplié par magnitude. Défauts exacts conservés, formats/caps d'état sauvegardé inchangés. Fichiers et chiffres dans04 ; compilation/runtime non encore lancés à cette écriture.
+
+Les écarts confirmés de cette revue sont désormais intégrés : configuration/maintenance877358d, finition Ilum b331daf, bouclier/arbre9da78f7, diagnosticsf7ed273, archive42e1ca3 et cette consolidation. Le lot candidat est figé pour lancer la campagne globale demandée : ne pas ajouter d'extensions facultatives entre ses vérifications. Le gel est une étape de développement, **pas** une validation exhaustive des fonctionnalités ni des phases. Rapport V1_GEL_DEVELOPPEMENTS_03.md décrit périmètre, preuves antérieures et gates restantes.
+
+Prochaine action autorisée par la cadence concepteur : une compilation/suite regroupée `scripts/gradle.ps1 build compileGameTestJava --console=plain`, puis GameTests/audit/JAR installé/parcours réseau/solo/graphique/charge et corrections groupées selon résultats. Les anciennes phrases « aucun nouveau test avant fin des développements » ci-dessous sont satisfaites pour ce gel ; elles ne doivent pas différer la campagne finale. Ne pas répéter des matrices historiques sans changement/échec pertinent. Préserver tous les mondes, relire les anciens oracles pour leur seule portée, aucune réussite anticipée.
+
+Protocole courant6 ; JAR72523... antérieur à tous ces lots, aucune preuve de ce JAR ne valide leur code. V1/P0–P7 NON VALIDÉS globalement, objectif entier actif. Identifier le commit de gel et chaque nouveau binaire dans les logs avant de lui attribuer une preuve.
+
 ## Développement groupé — archive personnelle des plans de speeders
 
 Tour précédent = progrès réel :f7ed273 poussé, diagnostics codés sans compilation. Ce tour clôt l'écart de code confirmé SPEED-08 : les items de plan et leur sauvegarde existaient, mais aucun plafond configurable de modèles sauvegardés par joueur n'était appliqué. Décision technique : archive personnelle de données de conception, alimentée aussi par Enregistrer du garage ; ne pas confondre ce plafond avec le nombre d'objets physiques partagés dans les coffres du monde.

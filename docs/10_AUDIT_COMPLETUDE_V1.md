@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Lot candidat figé pour validation finale
+
+Tous les écarts de code confirmés pendant cette revue sont intégrés, y compris les derniers paramètres communs d'IA et l'intensité de contrôle Force. Gel des développements décrit dans V1_GEL_DEVELOPPEMENTS_03.md ; passer à la campagne globale regroupée et collecter les erreurs avant corrections. Cela ne transforme pas cet audit partiel en certification exhaustive : les exigences/gates restent à éprouver, un défaut de comportement découvert reste à corriger. Aucune compilation ou validation nouvelle à cette écriture, aucun ancien JAR ne couvre les derniers lots.
+
 ## Écart fonctionnel codé — plafond personnel des modèles de speeders
 
 SPEED-08 : les plans physiques étaient réutilisables, nommés et partagés mais sans limite de modèles sauvegardés par joueur. Archive personnelle versionnée et plafonnée, Enregistrer du garage couplé au même playerdata, chargement sur un plan physique existant et oubli confirmé ; pas de catalogue de véhicules vivants ni de matériaux. Protocole6, bouton Plans et commandes/liens natifs FR/EN. Configuration abaissée sans effacement, futurs/corrompus conservés et refus d'écriture. **NON COMPILÉ/NON EXÉCUTÉ**,3JUnit préparés ; acceptation V1_ARCHIVE_PLANS_SPEEDER.md dans le lot final regroupé.

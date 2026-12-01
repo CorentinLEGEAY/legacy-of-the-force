@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Gel du lot consolidé — campagne globale à exécuter
+
+Les écarts de code confirmés de la revue courante sont intégrés (877358d/b331daf/9da78f7/f7ed273/42e1ca3 et consolidation des paramètres d'IA/Force). Le lot est figé conformément à « développer puis tester/corriger à la fin ». Ouvrir désormais une campagne regroupée, pas de nouveaux développements facultatifs ni de micro-tests isolés. V1_GEL_DEVELOPPEMENTS_03.md précise les scopes ; aucun résultat n'est anticipé, toutes les gates originales demeurent. Les interdictions historiques de tests avant ce gel sont satisfaites pour le lot courant.
+
 ## Consigne courante — aucun nouveau test avant fin des développements
 
 SPEED-08 : plafond des modèles personnels réalisé par archive de conception native, sauvegarde conjointe avec le plan du garage, liste/chargement/oubli confirmé et accès Plans. Configuration16/64, données opaques conservées, protocole6 ; traductions générées et3tests préparés seulement, aucune compilation/exécution. Rapport V1_ARCHIVE_PLANS_SPEEDER.md. Cet ajout termine l'écart de code recensé sur la limite des plans sans créer de matériaux gratuits.

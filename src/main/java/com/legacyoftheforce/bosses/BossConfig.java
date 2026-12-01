@@ -7,6 +7,8 @@ public final class BossConfig {
     public static final ModConfigSpec.DoubleValue HEALTH, DAMAGE, MIN_DAMAGE;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends Number>> PHASE_THRESHOLDS;
     public static final ModConfigSpec.IntValue MAX_ENERGY;
+    public static final ModConfigSpec.IntValue ENERGY_RETRY, NOVA_SLOW_TICKS;
+    public static final ModConfigSpec.DoubleValue CLOSE_APPROACH_SQUARED, RANGED_APPROACH_SQUARED, KNOCKBACK_RESISTANCE;
     public static final ModConfigSpec.IntValue CRYO_MATERIALS, CRYO_CRYSTAL_CHANCE;
     public static final ModConfigSpec.IntValue XP, REWARD_COOLDOWN, ARENA_COOLDOWN, RESET_DELAY, WINDUP, MAX_PLAYERS;
     public static final ModConfigSpec.DoubleValue SPEED, ENERGY_REGEN, GROUP_HEALTH, ICE_SPEED, ICE_HEALTH, PULL_SPEED, AIM_RADIUS, GUARD_FACTOR;
@@ -36,6 +38,12 @@ public final class BossConfig {
                 .define("combat.phaseHealthFractions", java.util.List.<Number>of(.7d, .3d), BossPhaseRules::validThresholds);
         MAX_ENERGY = b.comment("Initial and maximum arena energy. The schema safety limit remains 100; lowering this does not refill a saved boss.")
                 .defineInRange("combat.maximumEnergy", 100, 1, 100);
+        ENERGY_RETRY = b.defineInRange("combat.insufficientEnergyRetryTicks", 20, 1, 200);
+        NOVA_SLOW_TICKS = b.defineInRange("ilum.novaSlownessTicks", 40, 0, 200);
+        CLOSE_APPROACH_SQUARED = b.comment("Squared approach distances preserve the original comparisons exactly. 7 is about 2.65 blocks, 36 is 6 blocks.")
+                .defineInRange("combat.closeApproachDistanceSquared", 7d, 1, 144);
+        RANGED_APPROACH_SQUARED = b.defineInRange("combat.rangedApproachDistanceSquared", 36d, 1, 144);
+        KNOCKBACK_RESISTANCE = b.defineInRange("combat.knockbackResistance", .7d, 0, 1);
         HEALTH = b.defineInRange("ilum.health", 220d, BossHealthRules.MIN_HEALTH, BossHealthRules.MAX_HEALTH); DAMAGE = b.defineInRange("ilum.baseDamage", 5d, 1, 40);
         MIN_DAMAGE = b.defineInRange("rewards.minimumContributionDamage", 2d, .1, 100);
         CRYO_CRYSTAL_CHANCE = b.defineInRange("ilum.expeditionCrystalChancePercent", 25, 0, 100);

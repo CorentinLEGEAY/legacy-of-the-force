@@ -6,6 +6,8 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Gameplay intégré au développement
 
+- Consolidation du lot final : distances d'engagement/attente énergie/recul/Nova des boss configurables ; contrôle Force réglé par base serveur et magnitude de définition. Défauts historiques conservés. Sources figées pour campagne regroupée, aucune validation anticipée.
+
 - Archive personnelle plafonnée des modèles de speeders : sauvegarde conjointe avec le plan du garage, liste paginée/chargement/oubli confirmé, accès Plans et FR/EN ; conservation des modèles lors d'une baisse de limite et des données inconnues. Chargement exige un plan physique existant, aucun matériau accordé. Non compilé/non exécuté, protocole6.
 
 - /lotf diagnostics [log] codé pour les administrateurs : temps de tick/collecte et compteurs modulaires Force/speeders/arènes, lecture seule et délai configurable, sans tâche périodique ni nouveau paquet. Non compilé/non exécuté.

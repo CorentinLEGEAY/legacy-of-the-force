@@ -8,6 +8,7 @@ public final class ForceConfig {
     public static final ModConfigSpec.IntValue GROUP_RADIUS, GROUP_PATH_CELLS, GROUP_THROW_LEVEL, GROUP_FLIGHT_TICKS;
     public static final ModConfigSpec.DoubleValue GROUP_THROW_BASE, GROUP_THROW_MASS, GROUP_THROW_SPEED, GROUP_GRAVITY, GROUP_DAMAGE_CAP, GROUP_DAMAGE_SCALE;
     public static final ModConfigSpec.IntValue CHANNEL_INTERVAL, AREA_TARGETS, CHAIN_TARGETS;
+    public static final ModConfigSpec.IntValue CONTROL_SLOWNESS;
     public static final ModConfigSpec.DoubleValue CHANNEL_COST_FRACTION, CHAIN_RADIUS;
     public static final ModConfigSpec.IntValue DEBRIS_SHIELDS, DEBRIS_RAY_BUDGET;
     public static final ModConfigSpec.DoubleValue DEBRIS_HIT_COST;
@@ -85,6 +86,7 @@ public final class ForceConfig {
         MOB_MAX_MASS = builder.defineInRange("mob.maxMass", 32.0, 4.0, 64.0);
         MOB_RESISTANCE_LIMIT = builder.defineInRange("mob.immuneResistance", 0.95, 0.5, 1.0);
         CHANNEL_INTERVAL = builder.defineInRange("advanced.channelIntervalTicks",5,1,20);
+        CONTROL_SLOWNESS = builder.defineInRange("advanced.controlSlownessBaseAmplifier", 4, 0, 4);
         DEBRIS_SHIELDS = builder.defineInRange("debris.maximumActiveShields",32,1,128);
         DEBRIS_RAY_BUDGET = builder.defineInRange("debris.maximumArrowSweepsPerTick",128,1,1024);
         DEBRIS_HIT_COST = builder.defineInRange("debris.energyPerBlockedArrow",2d,.1,50);

@@ -64,7 +64,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         }
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) { super.defineSynchedData(builder); builder.define(HEAT, new CompoundTag()); builder.define(BEAM, new CompoundTag()); builder.define(PHASE, 0); builder.define(ATTACK, 0); builder.define(WINDUP, 0); }
-    void bind(BlockPos pos) { altar = pos.immutable(); energy = BossConfig.MAX_ENERGY.get(); cooldown = BossConfig.INTRO.get(); getAttribute(Attributes.MAX_HEALTH).setBaseValue(BossConfig.health(kind, 1)); getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(BossConfig.SPEED.get()); setHealth(getMaxHealth()); }
+    void bind(BlockPos pos) { altar = pos.immutable(); energy = BossConfig.MAX_ENERGY.get(); cooldown = BossConfig.INTRO.get(); getAttribute(Attributes.MAX_HEALTH).setBaseValue(BossConfig.health(kind, 1)); getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(BossConfig.SPEED.get()); getAttribute(Attributes.KNOCKBACK_RESISTANCE).setBaseValue(BossConfig.KNOCKBACK_RESISTANCE.get()); setHealth(getMaxHealth()); }
     boolean join(ServerPlayer actor) {
         if (!valid(actor) || altar == null || !BossArenaService.bounds(altar).contains(actor.position())) return false;
         if (!contributors.containsKey(actor.getUUID()) && contributors.size() >= BossConfig.MAX_PLAYERS.get()) return false;
@@ -135,8 +135,8 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
             entityData.set(WINDUP, windup() - 1); if (windup() == 0) release(); return;
         }
         var target = actors.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElseThrow(); setTarget(target);
-        if (distanceToSqr(target) > (kind == BossKind.DESERT_EXILE || kind == BossKind.NIGHT_ASSASSIN || kind == BossKind.FLAME_LORD || kind.swamp() || kind == BossKind.RELIC_LORD ? 36 : 7) || !hasLineOfSight(target)) { getNavigation().moveTo(target, 1); return; }
-        var chosen = choose(); if (energy < BossConfig.energy(chosen)) { cooldown = 20; return; }
+        if (distanceToSqr(target) > (kind == BossKind.DESERT_EXILE || kind == BossKind.NIGHT_ASSASSIN || kind == BossKind.FLAME_LORD || kind.swamp() || kind == BossKind.RELIC_LORD ? BossConfig.RANGED_APPROACH_SQUARED.get() : BossConfig.CLOSE_APPROACH_SQUARED.get()) || !hasLineOfSight(target)) { getNavigation().moveTo(target, 1); return; }
+        var chosen = choose(); if (energy < BossConfig.energy(chosen)) { cooldown = BossConfig.ENERGY_RETRY.get(); return; }
         energy -= BossConfig.energy(chosen); aim = target.position(); aimedPlayer = target.getUUID();
         if (kind.desert()) desertCombat.begin(this, chosen, aim);
         if (kind.forest()) forestCombat.begin(this, chosen);
@@ -186,7 +186,8 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         } else if (action == BossAttack.NOVA) {
             for (var actor : serverLevel().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(BossConfig.range(action)))) {
                 if (participant(actor) && actor.distanceToSqr(this) <= Math.pow(BossConfig.range(action), 2) && hasLineOfSight(actor)
-                        && actor.hurt(damageSources().mobAttack(this), BossConfig.damage(kind, action))) actor.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 40, 0));
+                        && actor.hurt(damageSources().mobAttack(this), BossConfig.damage(kind, action)) && BossConfig.NOVA_SLOW_TICKS.get() > 0)
+                    actor.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, BossConfig.NOVA_SLOW_TICKS.get(), 0));
             }
         } else if (participant(target) && hasLineOfSight(target) && target.distanceToSqr(this) <= Math.pow(BossConfig.range(action), 2)
                 && target.position().distanceToSqr(aim) <= Math.pow(BossConfig.AIM_RADIUS.get(), 2)) {

@@ -162,6 +162,9 @@ def verify(repo,run,planet):
     for entity in matrix.entities(world/f'dimensions/legacyoftheforce/{planet}/entities'):
         assert 'UUID' not in entity or matrix.regions.uid(entity['UUID']) not in encounters
         assert entity['id'] not in {MOD+planet+'_'+case[1] for case in cases},'A second boss of the tested pair remains'
+        for field in ('lotfArenaIce','lotfIllusion'):
+            if field in entity:
+                assert matrix.regions.uid(entity[field]['owner']) not in encounters,'Temporary encounter entity remains after cleanup'
         if entity['id']=='minecraft:item':
             assert entity['Item']['id'] not in {MOD+'lightsaber',MOD+'ilum_crystal'},'Rare loot must not also remain as a world item'
     log=Path(str(prefix)+'-server.log').read_text(encoding='utf-8-sig')
@@ -170,7 +173,7 @@ def verify(repo,run,planet):
     return {'scope':'real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim',
             'planet':planet,'nativePids':sorted(pids),'bosses':reports,'personalXpDelta':2*cases[0][3],
             'netAlignment':0,'exactSharedLoot':True,'nativeFramebuffers':pngs,'pendingVictories':0,
-            'normallyWornOutSabers':broken,'rareIdentitiesPreserved':len(rare_ids)}
+            'normallyWornOutSabers':broken,'rareIdentitiesPreserved':len(rare_ids),'temporaryEncounterEntitiesCleared':True}
 
 
 if __name__=='__main__':

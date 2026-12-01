@@ -1,0 +1,33 @@
+fv1pn303 : scénario et oracle natifs verts, puis contrôle de nettoyage renforcé sans relance.
+
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "endor",
+  "nativePids": [
+    5160,
+    8724,
+    17896
+  ],
+  "bosses": [
+    {
+      "kind": "nature_keeper",
+      "phaseTwoEffect": "root_snare",
+      "damagingSignature": "CANOPY_WAVE",
+      "contributors": 2
+    },
+    {
+      "kind": "night_assassin",
+      "phaseTwoEffect": "shadow_double",
+      "damagingSignature": "AMBUSH",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 2400,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0,
+  "normallyWornOutSabers": 1,
+  "rareIdentitiesPreserved": 5,
+  "temporaryEncounterEntitiesCleared": true
+}

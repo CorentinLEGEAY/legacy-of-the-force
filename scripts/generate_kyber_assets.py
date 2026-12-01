@@ -87,3 +87,4 @@ for locale,french in [('fr_fr',True),('en_us',False)]:
 # Keep the differentiated material silhouettes when regenerating crystal assets.
 import runpy
 runpy.run_path(str(Path(__file__).with_name('generate_planet_material_models.py')), run_name='__main__')
+runpy.run_path(str(Path(__file__).with_name('generate_faceted_kyber_models.py')), run_name='__main__')

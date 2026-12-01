@@ -1,0 +1,18 @@
+# Original facet tones; texture supplied by the item JSON.
+newmtl clear
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #body
+d 1
+
+newmtl natural
+Kd 0.91 0.91 0.91
+Ka 0 0 0
+map_Kd #body
+d 1
+
+newmtl shadow
+Kd 0.78 0.78 0.78
+Ka 0 0 0
+map_Kd #body
+d 1

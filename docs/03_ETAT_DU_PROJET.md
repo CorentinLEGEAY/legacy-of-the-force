@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Lot de finition — véritables facettes des cristaux
+
+Le tour précédent a produit cb1ba47 (six matériaux distincts) et7fc9b7f (pilotes UI conservés), poussés sur main ; progrès de développement réel. Dépôt propre relu au départ. La consigne de développement groupé avant nouveaux tests demeure active.
+
+Références relues : direction06, LIGHT-05/09/CLIENT-08 et chemins Kyber/render/registre. Écart : fragments des huit couleurs encore composés de cuboïdes étagés, avec pointes en marches. Mini-plan : nouveau generate_faceted_kyber_models.py pour huit OBJ et MTL original partagé ; huit modèles crystal_*.json utilisent le loader NeoForge fourni ; intégrer la régénération dans generate_kyber_assets.py ; préparer l’audit JAR et documenter crédits/acceptation. Le source21.1.265 du loader, de son registre, du parseur OBJ/MTL et de la résolution #body a été lu avant implémentation.
+
+Modèles codés : prismes hexagonaux/pointes réelles, normales plates, section elliptique, agrégats propres aux familles et angles des satellites. Matériaux opaques à facettes, éclairage natif actif ; pas de nouvelle transparence physique promise. Transformations deux mains/inventaire/sol/cadre. Même item, mêmes prédicats et UUID ; aucun bonus, donnée sauvegardée ou paiement changé. Les textures originales existantes sont réutilisées. Procédure : validation/V1_DESIGN_CRISTAUX.md.
+
+Génération des ressources seulement ; aucun test, compilation, instance ou audit lancé ici. Rendu/chargement/performance NON VALIDÉS ; JAR2ABB antérieur aux deux lots de design. Les exigences P0–P7 restent entières. Prochaine étape : consolider les derniers écarts de finition confirmés, figer le lot, puis campagne globale avec corrections groupées et analyse des preuves fv1ui1 déjà présentes avant toute relance.
+
 ## Reprise développement groupé — finition des matériaux planétaires
 
 Consigne concepteur renouvelée : arrêter les tests intermédiaires, regrouper les développements puis corriger après une campagne globale. Aucun nouveau test/compilation/serveur/client lancé dans cette continuation. Les validations de la campagne précédente sont conservées ; elles ne certifient pas les ressources ajoutées ici.

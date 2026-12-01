@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Écart de finition codé — cristaux à vraies facettes
+
+LIGHT-05/09, CLIENT-08, direction06 : les pointes des huit variantes étaient en marches cuboïdes. Géométries OBJ à prismes et pointes hexagonales, fragments inclinés et normales par face désormais générées ; loader natif21.1.265, textures originales et identités/prédicats conservés. Références de ressources et régénération intégrées. NON COMPILÉ/NON OBSERVÉ : chargement natif, silhouette, lumière, vitrine/cadres/deux mains, ressources reload et performances à vérifier globalement. Voir validation/V1_DESIGN_CRISTAUX.md.
+
 ## Écart de finition confirmé et codé — matériaux planétaires
 
 CONTENT-04/06 et direction06 : les six ressources avaient la même silhouette de cristal. Nouveau lot : lingot, capsule, résine, scorie, flacon et coffret distincts, matériaux originaux existants et transformations explicites. Script intégré au pipeline de génération kyber. Génération uniquement ; chargement, rendu, deux mains, qualité/éclairage/performances et conservation après craft à vérifier dans la campagne finale. Voir validation/V1_DESIGN_MATERIAUX.md. Ne pas présenter l’ancien audit des écarts confirmés comme une certification de complétude exhaustive.

@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Finition intégrée — cristaux facettés
+
+Huit meshes OBJ originaux à vraies pointes remplacent les cuboïdes étagés, via le loader NeoForge21.1.265 fourni. Bibliothèque partagée, modèles de variantes et régénération intégrés ; audit JAR préparé. Génération seulement, sans build/tests/lancement. Voir validation/V1_DESIGN_CRISTAUX.md. Regroupement des développements maintenu avant campagne finale ; aucune validation V1 déduite.
+
 ## Consigne renouvelée — développements avant nouveaux tests
 
 La nouvelle instruction du concepteur suspend les nouvelles campagnes intermédiaires. Le parcours fv1ui1 déjà lancé est terminé selon son manifeste ; conserver les preuves pour analyse groupée, sans relance ni validation anticipée. La matrice fv1bm1 est terminée, oracle conservé, acteurs de fixture uniquement.

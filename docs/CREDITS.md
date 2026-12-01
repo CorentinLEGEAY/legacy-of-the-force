@@ -27,3 +27,6 @@ Vitrine d’équipement : géométrie originale à socle biseauté et pinces mé
 
 
 Matériaux planétaires : six géométries originales dans generate_planet_material_models.py (lingot, capsule, résine, scorie, flacon et coffret), utilisant les textures originales du projet déjà présentes. Aucun bitmap ni asset externe ajouté. Ces formes remplacent les six copies de fragment du premier générateur kyber ; elles ne changent pas les cristaux rares. Validation visuelle reportée à la campagne globale.
+
+
+Cristaux facettés : huit meshes OBJ et bibliothèque MTL originaux créés par generate_faceted_kyber_models.py. Prismes/terminaisons/satellites et normales calculés par le projet, textures originales kyber existantes réutilisées. Loader OBJ fourni par NeoForge21.1.265, aucune bibliothèque ajoutée au mod. Aucun asset officiel ou tiers extrait ; rendu/performance encore à valider.

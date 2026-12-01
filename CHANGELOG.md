@@ -1,0 +1,32 @@
+# Changements
+
+## Non publié — sources de développement0.1.0-dev
+
+Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est pas une annonce de release1.0, et les anciens JAR/preuves ne valident pas les développements ajoutés ensuite. Les validations précises et leurs limites figurent dans [le journal](docs/03_ETAT_DU_PROJET.md) et [l’audit](docs/10_AUDIT_COMPLETUDE_V1.md).
+
+### Gameplay intégré au développement
+
+- Progression Force1–100, énergie, points, alignement, attribution des récompenses et maîtrise des pouvoirs ; arbre commun/lumière/obscur et pratiques primitives.
+- Télékinésie d’objets, blocs et groupes, projection, interactions de mobs et de speeders, contrôles et permissions serveur.
+- Sabres composés, cristaux identifiés, cinq types, postures, parade/riposte, lien et rituels ; finitions par zone et aperçus3D.
+- Construction de speeders par plans, trois grilles, sièges/modules, comportement selon disposition, entretien, peintures, motifs et recyclage d’épaves.
+- Six dimensions avec ressources, structures et voyages ; douze boss à phases, arènes, contributions et butin ; guides, holocrons et PNJ facultatifs.
+- Journaux et reçus durables pour les opérations sensibles, restrictions des transferts rares non adaptés, reprise et protections. La couverture globale des pannes reste à démontrer.
+- Profils graphiques, réglages d’accessibilité, modèles/matériaux et sons originaux, localisation française et anglaise.
+
+### Lot courant — pas encore compilé ni testé
+
+- Lames à maillage radial, pointe arrondie, coeur blanc/halo et transitions locales d’allumage/extinction respectant le mouvement réduit.
+- Diagnostics spatiaux des plans serveur, repères2D/3D, infobulles par cellule et comparaison de statistiques dans le garage.
+- Précontrôle du bouton de fabrication des sabres, motif d’indisponibilité et compteurs de pièces manquantes.
+- Carte galactique avec les six destinations, détails masqués avant découverte, victoires projetées depuis les preuves serveur et double action de confirmation du voyage. Le retour réservé utilise la planète courante, même après sélection d’une autre destination.
+- Page de profil RPG paginée : XP, énergie, orientation serveur, capacités acquises/inactives et accès au journal ; `/lotf profile menu` et raccourci assignable.
+- Guide joueur, installation/exploitation et notes de changements.
+
+### Compatibilité
+
+Le protocole obligatoire des sources passe de3à4 pour l’extension des projections des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats persistants du lot courant ne sont pas modifiés. Le binaire de développement déjà présent sous build/libs peut encore appartenir au lot précédent : reconstruire pendant la campagne finale avant toute distribution de ce code.
+
+### Validation avant release
+
+Les phases P0–P7 restent soumises à leurs gates. Il reste à exécuter la campagne finale sur toutes les sources intégrées, corriger les résultats puis produire et identifier le JAR installable validé. Les tests de réseau, stockage, progression, charge et rendu ne sont pas remplacés par ces notes. Les observations humaines nécessaires sont documentées explicitement.

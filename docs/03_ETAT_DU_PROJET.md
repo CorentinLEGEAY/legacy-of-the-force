@@ -1,5 +1,24 @@
 # 03 — Journal d'avancement
 
+## Lot de développement — carte galactique, profil RPG et livraison
+
+Consigne maintenue : TOUS les développements avant campagne globale/corrections. Aucune compilation, aucun test unitaire/GameTest, aucun serveur/client lancé pour ce lot. Les lectures de sources et le diff ne constituent pas une preuve de fonctionnement. Ne pas reprendre les matrices Ender/IO/mort au prochain tour.
+
+Mini-plan exécuté : compléter CLIENT-05 dans GalacticTerminalMenu/GalacticTerminalScreen/PlanetId ; compléter CLIENT-06/07 dans SkillMenu/SkillScreen/ProgressCommands/ForceKeys/ProgressHud ; adapter le protocole et les traductions ; écrire GUIDE_JOUEUR.md, INSTALLATION.md et CHANGELOG.md, corriger README et documenter les gates.
+
+Carte : six boutons de sélection explicite, détails inconnus cachés jusque dans les tooltips, biomes/ressources/danger et deux adversaires nommés après découverte. Un masque12bits issu de core.api.AdventureHooks projette les seules victoires éligibles conservées par le serveur ; aucune récompense n’est accordée et aucun cooldown n’est transformé en preuve. Sélections110–115 bornées et toujours limitées en fréquence, boutons100/101 conservés. Départ/retour demandent une deuxième action locale sous10secondes, annulée à changement de sélection/devis ou indisponibilité ; l’intention finale passe par TravelService inchangé. Le retour réservé utilise la planète réelle du joueur et ne dépend plus de celle survolée/sélectionnée dans la carte. Nouveaux emplacements graphiques des36slots, indices et transferts inchangés.
+
+Profil : page paginée dans le menu des compétences, XP du niveau/totale et énergie depuis la projection RPG existante, niveau/points/alignement/états depuis le menu serveur, orientation calculée avec les seuils serveur. Capacités apprises/pratiques et pouvoirs temporairement inactifs distingués avec symbole/texte. Lien vers le journal serveur sans importer ses internes dans rpg, commande /lotf profile menu et raccourci assignable ; résumé chat et arbre existants conservés. Le cache de projection se vide au logout. Les contrôles de fabrication, apprentissage et sauvegarde ne sont pas déplacés côté client.
+
+Compatibilité : ModNetwork protocole obligatoire4, car ajout d’un DataSlot victoires au terminal et de deux DataSlots (page initiale/orientation) à la fin de SkillMenu. Installer ensemble serveur et clients issus du même build. Aucun schéma de sauvegarde modifié. Le JAR4D0F... reste antérieur à ces ajouts ainsi qu’aux lames/diagnostics du lot précédent ; il n’est pas une livraison de cette branche.
+
+Documentation : guide survie/contrôles/progression/ateliers/expéditions/restrictions, installation Java21/MC1.21.1/NeoForge21.1.265, lancement écran3, sauvegarde cohérente et procédure de mise à jour ; changelog non publié, README débarrassé de plusieurs annonces devenues obsolètes. Les statuts historiques ne valident pas le code courant.
+
+Acceptation différée, procédure reproductible pour la campagne finale : démarrer le même nouveau JAR en solo puis dédié avec deux vrais clients ; carte vierge sans détails/tooltip révélateur, décodage avec paiement réel, six sélections sans téléportation, confirmation expirée/devis changé, voyages refusés/acceptés et retour après sélection d’une autre planète. Relever les12bits de victoires avant/après récompense éligible, cooldown et redémarrage, sans ajouter de victoire à un témoin. Exercer boutons négatifs/hors bornes, distance/permissions et flood. Vérifier les36slots natifs, déplacements rapides, clavier et FR/EN en320×240. Profil : ouverture chat/menu/touche, pagination de tous talents, seuils serveur personnalisés, énergie/XP réels, inactivité après changement de côté, journal, apprentissage/mort/dimension/reconnexion et absence de profil d’un autre serveur. Contrôler démarrage dédié sans chargement de client et refus des anciens protocoles. Adapter les coordonnées des anciens pilotes UI pendant cette campagne, pas maintenant.
+
+Suite : finir l’intégration des développements V1 et la revue des manques confirmés, sans extensions hors périmètre ni tests intermédiaires ; ensuite une campagne globale sur les sources réunies, corrections et validations P0–P7 avec preuves. V1 NON TERMINÉE/NON VALIDÉE.
+
+
 ## Point de reprise — développement production en lot, tests suspendus
 
 Consigne concepteur réitérée : finir TOUS les développements puis campagne globale/corrections. Ne pas repartir dans Ender/IO/mort/compilation intermédiaire au prochain tour. Le batch Ender déjà programmé est clos, tous clients/serveurs arrêtés, aucun processus à attendre. Préserver les preuves, ne pas lancer de nouveau test avant intégration du lot complet.

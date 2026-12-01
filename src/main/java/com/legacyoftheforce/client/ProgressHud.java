@@ -7,7 +7,8 @@ import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
 public final class ProgressHud {
-    private PlayerProgressSnapshot snapshot;
+    private static PlayerProgressSnapshot snapshot;
+    public static java.util.Optional<PlayerProgressSnapshot> current() { return java.util.Optional.ofNullable(snapshot); }
     public void receive(PlayerProgressSnapshot value) { snapshot = value; }
     public void onLogout(ClientPlayerNetworkEvent.LoggingOut event) { snapshot = null; }
 

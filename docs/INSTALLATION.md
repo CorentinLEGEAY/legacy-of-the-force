@@ -1,0 +1,95 @@
+# Installation et exploitation — version de développement
+
+## Versions ciblées
+
+| Composant | Version du dépôt |
+|---|---|
+| Minecraft Java | 1.21.1 |
+| Java | JDK21,64bits |
+| NeoForge | 21.1.265 |
+| Gradle | Wrapper du dépôt,9.2.1 |
+| Mod | legacyoftheforce,0.1.0-dev |
+| Protocole mod obligatoire | 4 pour les sources actuelles |
+
+Ces numéros décrivent la branche. Le lot récent n’a pas encore été compilé : un ancien JAR0.1.0-dev peut encore annoncer le protocole3 et ne contient pas les nouveaux écrans. Ne considérez pas le nom0.1.0-dev comme une preuve d’identité du contenu : utilisez le commit et le SHA256 du JAR qui a réellement été construit. La release1.0 n’est pas déclarée.
+
+## Construire depuis les sources
+
+Depuis la racine du dépôt, avec Git et un JDK21 installé :
+
+```powershell
+./scripts/gradle.ps1 build --console=plain
+```
+
+Le wrapper télécharge Gradle et les dépendances épinglées ; aucun Gradle système n’est requis. Le script détecte le JDK local sous `.tools/java` si JAVA_HOME est absent. Avec JAVA_HOME configuré, les wrappers standard fonctionnent également :
+
+```powershell
+./gradlew.bat build --console=plain
+```
+
+Sur Linux/macOS, utilisez `./gradlew build --console=plain`. Le résultat prévu est `build/libs/legacyoftheforce-0.1.0-dev.jar`. Installez le JAR principal, pas un éventuel JAR de sources. N’effectuez pas de build pendant la phase de développement groupé si la campagne finale n’est pas encore ouverte ; ces commandes documentent la procédure à venir.
+
+## Client et solo
+
+1. Créez une instance Minecraft Java1.21.1 avec NeoForge21.1.265.
+2. Fermez le jeu et placez le JAR principal dans `mods/` de cette instance. Gardez une seule version du mod.
+3. Lancez le profil NeoForge avec Java21. Vérifiez la présence de Legacy of the Force dans le menu Mods.
+4. Pour une première évaluation, créez un monde distinct de vos sauvegardes habituelles. Pour jouer en réseau, installez exactement le même binaire que le serveur.
+
+Les ressources, sons et modèles du mod sont intégrés au même JAR. Aucun pack récupéré dans un jeu ou film n’est requis. Les shaders ne sont pas un prérequis. Les autres mods et plugins de protection doivent faire l’objet de vérifications de compatibilité propres au serveur.
+
+## Serveur dédié
+
+1. Préparez un dossier de serveur distinct et installez le serveur NeoForge21.1.265 pour Minecraft1.21.1 avec son installateur officiel.
+2. Utilisez Java21 et les scripts de lancement générés par l’installateur. Prenez connaissance de l’EULA Minecraft et configurez son acceptation vous-même avant l’exploitation.
+3. Placez le même JAR dans le dossier `mods/` du serveur. Aucun fichier de test, sourceSet gameTest, compte de test ni monde de campagne n’est à distribuer.
+4. Conservez l’authentification Minecraft pour un serveur exposé. Les propriétés `online-mode=false`, ports locaux et comptes des harnais du dépôt sont réservés aux essais isolés et ne constituent pas une configuration de production.
+5. Démarrez, laissez apparaître le message de fin de démarrage, puis utilisez `stop` pour un arrêt propre. Installez le même binaire chez les clients avant d’ouvrir les connexions.
+
+Les journaux sont dans `logs/latest.log` et les éventuels rapports dans `crash-reports/`. Les fichiers TOML sont créés par NeoForge : conservez les réglages serveur du monde et les réglages client de chaque instance. Ne recopiez pas aveuglément une configuration de campagne avec ses volumes, permissions et règles de combat.
+
+## Développement interactif et écran3
+
+Depuis le dépôt :
+
+```powershell
+./scripts/gradle.ps1 runClient --console=plain
+```
+
+Le lancement de développement cible l’écran Windows3, selon les arguments configurés dans le projet. Si cet écran est absent, la fenêtre garde sa position et un avertissement est journalisé. Pour une dérogation explicite :
+
+```powershell
+./scripts/gradle.ps1 runClient '-PlotfDisplay=2' --console=plain
+```
+
+Ce réglage place la fenêtre Minecraft, sans déplacer les autres applications. Il n’impose aucun écran à une installation normale du JAR. Les scripts `run-adventure-*` et autres campagnes sont des harnais de validation, pas des lanceurs de partie ordinaire.
+
+## Sauvegarder et mettre à jour
+
+Arrêtez proprement le serveur ou quittez le monde solo, puis copiez ensemble :
+
+- Le dossier complet du monde : playerdata, régions, données d’entités, dimensions et `data/legacyoftheforce/` sans filtrer les sous-dossiers.
+- Les configurations du serveur et du monde, datapacks et liste exacte des mods.
+- Le JAR utilisé, son SHA256 et le commit correspondant si la compilation est locale.
+
+Les reçus RPG, opérations de Force, voyages, transactions rares et véhicules retirés font partie de la sauvegarde. Ne restaurez jamais séparément un vieux playerdata, un seul journal ou une dimension d’un autre instant : ils participent au même état durable. Pour revenir en arrière, restaurez une copie cohérente entière avec son binaire compatible.
+
+Avant une mise à jour, testez la copie dans une instance distincte, gardez l’original, mettez à jour serveur et clients ensemble puis vérifiez chargement et sauvegarde. Ne forcez pas la suppression de données d’un schéma inconnu ; le refus conservateur protège l’original. Aucun retour vers un ancien format n’est promis. La validation de migrations et des parcours de reprise reste une gate de livraison, pas une conséquence d’un démarrage réussi.
+
+## Dépannage
+
+| Symptôme | Action |
+|---|---|
+| Client refusé, protocole différent | Installer le même JAR sur les deux côtés ; comparer SHA256, Java, Minecraft et NeoForge. |
+| Java incompatible | Configurer le lanceur ou le script serveur pour Java21, puis relancer. |
+| Recette/commande absente | Vérifier le chargement du mod et la bonne instance ; lire le livre de recettes et le guide joueur. |
+| Fabrication refusée | Libérer le curseur, lire le motif, vérifier pièces/permissions/espace ; le serveur contrôle le devis final. |
+| Progression ou objet en attente | Conserver les données et logs, corriger stockage/droits/espace disque ; laisser les reprises prévues fonctionner. |
+| Blocage de récupération RPG | Après correction du stockage, l’administrateur peut utiliser `/lotf rpg recover` ; voir validation/P1_RPG_REPRISE.md. |
+| Fenêtre sur un autre écran | Vérifier la présence de l’écran Windows3 et le log Development window ; le réglage de dev n’est pas actif dans un profil installé ordinaire. |
+
+Pour un défaut reproductible, relevez commit/SHA256, versions, contexte solo ou réseau, actions exactes et logs utiles. Ne publiez pas de jetons, adresses personnelles ou sauvegardes d’autres joueurs.
+
+## Gates avant publication1.0
+
+La campagne finale doit porter sur le binaire actuel et conserver les résultats : compilation/tests, démarrage du JAR installé et redémarrage, solo, deux vrais clients, six voyages, douze combats, progression, protections, inventaires et sauvegardes. Écoute, appréciation artistique, lisibilité et performance réelle demandent des observations en jeu ; les preuves automatisées ne certifient pas ces aspects. Voir [journal](03_ETAT_DU_PROJET.md), [audit](10_AUDIT_COMPLETUDE_V1.md) et [exigences de tests](05_TESTS_ET_SECURITE.md).

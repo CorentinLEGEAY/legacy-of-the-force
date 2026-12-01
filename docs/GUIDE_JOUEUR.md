@@ -1,0 +1,85 @@
+# Guide joueur — édition de développement
+
+Ce guide décrit le code de la branche, pas une certification V1.0. Les ajouts les plus récents attendent la compilation et la campagne globale. Le JAR déjà présent dans build/libs peut être antérieur aux sources. Consultez [l’état du projet](03_ETAT_DU_PROJET.md) pour les preuves et limites.
+
+## Commencer en survie
+
+Installez la même version du mod et de NeoForge sur le client et le serveur : voir [Installation](INSTALLATION.md). Le monde principal reste l’Overworld vanilla. Les recettes du mod relient fer, cuivre, redstone, quartz et composants de base ; utilisez le livre de recettes. Le premier terminal et le premier speeder ne demandent pas de cristal de sabre. Les commandes de débogage ne sont pas un moyen de progression normal.
+
+1. Développez votre équipement vanilla et construisez un terminal galactique ainsi qu’une zone de départ libre.
+2. Fabriquez une carte de coordonnées, des cellules énergétiques et votre équipement d’expédition. Les cartes des six destinations ont des recettes ; les coordonnées ne s’apprennent pas en sélectionnant simplement une planète.
+3. Dans le terminal, sélectionnez une destination puis **Décoder**. Une planète inconnue masque ses détails. Une destination chargée et connue propose **Départ**, puis **Confirmer** sous dix secondes. Le devis inclut la réserve de retour lorsqu’elle est nécessaire ; le serveur contrôle le stock au moment du paiement.
+4. Explorez, récoltez les ressources et revenez au terminal. **Retour**, puis confirmation, utilise votre réservation et le point de départ conservé. Si celui-ci est dangereux, le serveur recherche une arrivée sûre et peut employer le secours prévu. Gardez une zone libre autour de vos terminaux.
+5. Assemblez votre équipement et poursuivez les expéditions, enseignements facultatifs et combats. Le journal aide à suivre les découvertes sans remplacer les preuves de fabrication ou de victoire.
+
+Sélectionner une carte ne déclenche jamais un voyage. Les refus indiquent notamment une destination inconnue, un paiement insuffisant, un combat récent, une arrivée dangereuse ou une opération à reprendre. En cas d’incertitude de stockage, ne jetez pas les objets : conservez le monde et faites corriger la cause par l’administrateur.
+
+## Force et progression
+
+La progression va du niveau1 au niveau100. L’XP et les points viennent du serveur ; les usages significatifs développent la maîtrise des pouvoirs. L’alignement est compris entre−100 et+100 : tuer volontairement un passif applique−0,1, un hostile+0,1, un boss Jedi−25 et un boss Sith+25, sous réserve d’attribution et d’éligibilité. Les morts automatiques et répétitions de fermes ne constituent pas une source garantie d’XP.
+
+**I** ouvre l’arbre. Les branches communes, lumineuses et obscures montrent prérequis, points et état. La page **Pratique** présente les actions primitives et leur maîtrise. Un pouvoir appris devenu incompatible avec votre orientation reste acquis mais temporairement inactif ; ce statut est indiqué dans l’arbre et le profil. Le serveur décide de chaque apprentissage et de chaque dépense d’énergie.
+
+**Profil** ouvre une page paginée : niveau, points, alignement, XP du niveau et totale gagnée, énergie actuelle/maximale, orientation et capacités. La commande `/lotf profile menu` ouvre directement cette page ; `/lotf profile` conserve le résumé dans le chat. Le raccourci de profil est à assigner dans les contrôles. Le bouton **Journal : cristaux et holocrons** ouvre le journal serveur, également accessible par `/lotf journal`.
+
+Pour la télékinésie, visez sans obstacle puis utilisez **V** pour prendre/déposer ; **G** annule et restitue. Les objets lâchés peuvent être attirés dès le début. Les classes de blocs, portées, groupes, coûts et masses dépendent de la progression et de la configuration. Les conteneurs et blocs interdits ne deviennent pas transportables avec un niveau plus élevé. Une prise conserve les règles de protection et ne donne pas un nouvel exemplaire du bloc.
+
+| Action | Raccourci initial |
+|---|---|
+| Prendre/déposer, annuler | V, G |
+| Pousser / attirer un mob | R / H |
+| Pouvoir suivant / lancer | K / O |
+| Arbre / profil | I / à assigner |
+| Parade / posture / riposte | B / Y / M |
+| Esquive arrière | Alt gauche |
+| Stabiliser / freiner un speeder vide | J / N |
+| Groupe, rotation, projection de blocs, autres esquives | À assigner |
+
+Les contrôles Minecraft sont reconfigurables, notamment en cas de conflit avec un autre mod. Les actions de Force sur véhicule exigent les niveaux, permissions, portée et masse autorisés ; une monture occupée n’est pas une cible libre.
+
+## Sabres et cristaux
+
+Fabriquez un établi et les familles de pièces requises : poignée, émetteur, col, interrupteur, circuit et pommeau ; le cristal est serti séparément. Choisissez les variantes et le type connu. Le devis et les statistiques sont projetés par le serveur. **Assembler** demande un curseur libre et les matériaux annoncés ; son précontrôle client ne réserve pas votre stock et le serveur recalcule tout.
+
+Un sabre sans cristal est une poignée. Tenez-le en main principale à l’établi, puis utilisez **Cristal** : la main secondaire est prioritaire, sinon le cristal disponible de l’inventaire principal. Un échange restitue l’ancien cristal avec son identité. Le clic droit allume/éteint la lame. Les cinq types et les compatibilités de pièces/enseignements sont indiqués par l’atelier ; un choix indisponible ne peut pas être contourné par l’aperçu.
+
+**Finitions** propose les zones de matériaux, teintes et gravures. Prévisualiser est gratuit ; fabriquer ou appliquer sur le sabre tenu consomme le prix annoncé. La couleur de la lame dépend du cristal. La vue3D permet rotation et zoom, puis retour au même atelier. L’aperçu ne possède aucun objet réel et ne change ni dégâts ni portée.
+
+Les cristaux rares proviennent des expéditions. Leur tooltip précise origine, qualités, identité, lien et état naturel/corrompu/purifié. **Lier** démarre l’éveil avec les matières demandées ; pratique, découvertes et sanctuaires/victoires éligibles soutiennent ensuite les paliers supérieurs. Les rituels de corruption/purification et leurs conditions sont affichés par l’atelier. L’analyseur permet de consulter un cristal sans en créer un autre.
+
+En combat, utilisez les attaques vanilla avec une lame active et une recharge suffisante. Parade, postures, riposte et esquives partagent des contraintes d’endurance et de délai. Une parade n’est pas une protection universelle : angle, type de dommage et fenêtre comptent. Les tooltips et messages de refus explicitent les conditions.
+
+## Speeders
+
+Fabriquez un garage et un plan papier. Tenez le plan, ouvrez le garage, chargez **Base** ou composez les couches de la grille. Un châssis, un moteur, une batterie et un pilote reliés sont nécessaires. Ajoutez stabilisateurs, sièges et autres modules compatibles avec les tailles, masses et capacités autorisées. Les diagnostics signalent notamment les modules détachés, sièges bloqués et obstacles à la propulsion.
+
+**Aperçu3D** montre le plan entier, centre de masse et propulsion. La comparaison présente les statistiques serveur par rapport au premier plan valide de la session ; un signal local favorable ne garantit pas la fabrication. Les peintures ont quatre zones et des motifs. Le nom est limité à40caractères sûrs : validez le nom, puis **Enregistrer** pour conserver le brouillon sur le même papier. Fermer sans enregistrer abandonne le brouillon.
+
+**Créer** consomme les pièces réelles et exige une place libre autour du garage. Le plan reste réutilisable avec de nouvelles pièces. Le propriétaire monte par clic droit ; commandes de monture pour accélérer, reculer/freiner et tourner, accroupissement pour descendre. Les permissions des passagers et l’état des sièges sont contrôlés par le serveur. Le véhicule reste dans sa dimension lors d’une déconnexion.
+
+**Diagnostic** sélectionne un véhicule possédé proche, même sans papier. Pour entretenir, videz-le, arrêtez-le et libérez le curseur. **Recharger** utilise des cellules, **Réparer** une trousse pour les pièces endommagées, **Peindre** la teinture annoncée. Une batterie pleine ou une couleur inchangée n’entraîne pas un paiement utile inventé. **Recycler**, suivi de sa confirmation, retire définitivement une épave éligible et restitue des matières selon ses pièces survivantes ; ce n’est pas un bouton de récupération gratuit d’un véhicule intact.
+
+## Six expéditions et douze adversaires
+
+Cette table décrit le périmètre et contient des révélations ; la carte en jeu cache les détails des destinations inconnues. Aucun guide ne fournit les coordonnées exactes d’un cristal rare.
+
+| Destination | Biomes / cristal | Boss Jedi / Sith |
+|---|---|---|
+| Ilum | Glaces et cavernes / bleu | Gardien des cristaux / Seigneur du givre |
+| Tatooine | Dunes et canyons / jaune | Chevalier errant / Exilé du désert |
+| Endor | Forêts et ruines / vert | Gardienne de la nature / Assassin nocturne |
+| Mustafar | Volcans et lave / orange | Protecteur des ruines / Seigneur des flammes |
+| Dagobah | Marais et grottes / cyan | Ermite de la Force / Maître des illusions |
+| Jedha | Falaises et sanctuaires / violet | Gardien du temple / Seigneur des reliques |
+
+Explorez les structures et interagissez avec les autels pour les combats. Une arène impose place, état, permissions et éligibilité ; observer une victoire ne garantit pas une récompense. Les télégraphes, fenêtres et trois phases font partie du contre-jeu. Les boss résistent aux contrôles ordinaires, avec des exceptions annoncées par leur comportement. Le loot et la progression suivent les contributions et délais individuels.
+
+Les holocrons et guides restent facultatifs. Les PNJ peuvent proposer conseils, aide et troc confirmé ; la réputation de faction ne remplace pas l’alignement Force. Le journal distingue découvertes et accomplissements démontrés. Recevoir un sabre ou un véhicule ne prouve pas l’avoir fabriqué.
+
+## Objets rares, sauvegardes et accessibilité
+
+Les sabres et cristaux identifiés utilisent les transferts manuels pris en charge : inventaire, ateliers et stockages natifs adaptés, dont le coffre de l’Ender. Leurs transferts automatiques sont refusés en conservant la source ; les transformations/stockages tiers sans adapter, cadres, porte-armures et Allays ne constituent pas des stockages compatibles. Les objets ordinaires restent soumis aux mécanismes vanilla. Dans un menu Ender protégé, replacez une pile ordinaire dans votre inventaire avant de fermer si le menu le demande. Ces restrictions ne valent pas certification de tous les cas de panne : consulter le journal de validation.
+
+En présence d’un refus de stockage, gardez les journaux et la sauvegarde entière. Ne supprimez pas les reçus, fichiers de reprise ou UUID. Une sauvegarde coordonnée inclut monde, profils, dimensions et données du mod ; voir le guide d’installation.
+
+Dans **Mods → Legacy of the Force → Configuration**, choisissez Vanilla, Amélioré ou Cinématographique et ajustez halo, particules, détails des speeders, HUD, atmosphère, contraste et mouvement réduit. Le bouton d’accessibilité Minecraft donne accès aux sous-titres et réglages natifs. Les effets ne créent pas de lumière dynamique dans le terrain. Le placement automatique sur écran3 concerne les lancements de développement configurés, pas les installations ordinaires.

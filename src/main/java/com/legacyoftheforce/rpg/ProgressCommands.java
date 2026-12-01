@@ -9,7 +9,9 @@ import net.neoforged.neoforge.event.RegisterCommandsEvent;
 public final class ProgressCommands {
     public void register(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("lotf")
-                .then(Commands.literal("profile").executes(context -> {
+                .then(Commands.literal("profile").then(Commands.literal("menu").executes(context->{
+                    SkillMenu.open(context.getSource().getPlayerOrException(),true);return 1;
+                })).executes(context -> {
                     var player = context.getSource().getPlayerOrException();
                     var snapshot = player.getData(ProgressAttachments.PLAYER_PROGRESS).snapshot();
                     ProgressEvents.sync(player);

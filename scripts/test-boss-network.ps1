@@ -1,5 +1,6 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='bn1',[switch]$Fluids)
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='bn1',[switch]$Fluids,[ValidateSet('ilum','tatooine','endor','mustafar','dagobah','jedha')][string]$Planet='ilum',[switch]$Campaign)
 $ErrorActionPreference='Stop'
+if($Planet -ne 'ilum' -and -not $Campaign){throw 'Non-Ilum cases require the full campaign observer.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot));$world=Join-Path $repoPath "run-boss-$Run/world";$prefix=Join-Path $repoPath ".tools/boss-network-$Run"
 if(Test-Path -LiteralPath $world) { throw 'Fresh isolated run required; preserve prior worlds.' }
 & (Join-Path $PSScriptRoot 'test-travel-network.ps1') -Run $Run -PrepareOnly
@@ -9,6 +10,8 @@ $template=(Get-Content -LiteralPath (Join-Path $repoPath 'build/moddev/clientTwo
 $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=(Get-Process -Id $PID).Path
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'run-boss-test-server.ps1'),'-Run',$Run,'-Network')) { $info.ArgumentList.Add($arg) }
 if($Fluids) { $info.ArgumentList.Add('-Fluids') }
+$info.ArgumentList.Add('-Planet');$info.ArgumentList.Add($Planet)
+if($Campaign){$info.ArgumentList.Add('-Campaign')}
 $info.WorkingDirectory=$repoPath;$info.UseShellExecute=$false;$info.CreateNoWindow=$true;$info.RedirectStandardInput=$true;$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
 $runner=[Diagnostics.Process]::new();$runner.StartInfo=$info;$started=Get-Date;$runner.Start() | Out-Null
 $serverOut=$runner.StandardOutput.ReadToEndAsync();$serverErr=$runner.StandardError.ReadToEndAsync();$log=Join-Path $repoPath "run-boss-$Run/logs/latest.log"
@@ -37,6 +40,7 @@ enableVsync:false
         $argsList=[Collections.Generic.List[string]]::new();foreach($arg in $launch.arguments) { $argsList.Add([string]$arg) }
         $main=$argsList.IndexOf('net.neoforged.devlaunch.Main');if($main -lt 0) { throw 'Unexpected native launcher.' }
         if($Fluids) { $argsList.Insert($main,'-Dlotf.validation.bossFluids=true') }
+        $argsList.Insert($main,('-Dlotf.validation.bossPlanet='+$Planet));if($Campaign){$argsList.Insert($main,'-Dlotf.validation.bossCampaign=true')}
         $argsList.Insert($main,'-Xms256M');$argsList.Insert($main,'-Xmx1536M');$argsList.Insert($main,'-Dlotf.validation.bossNetwork=true');$argsList[$argsList.Count-1]='@'+$program.Replace('\','\\')
         $ci=[Diagnostics.ProcessStartInfo]::new();$ci.FileName=Join-Path $repoPath ".tools/java-client-$suffix/bin/java.exe"
         foreach($arg in $argsList) { $ci.ArgumentList.Add($arg) }
@@ -46,7 +50,7 @@ enableVsync:false
         $clients.Add(@{Process=$client;Out=$client.StandardOutput.ReadToEndAsync();Err=$client.StandardError.ReadToEndAsync();Profile=$profile;Name=$name})
         Write-Output "STARTED: native $name PID=$($client.Id)"
     }
-    $deadline=(Get-Date).AddSeconds(660);$passedAt=$null
+    $deadline=(Get-Date).AddSeconds($(if($Campaign){1380}else{660}));$passedAt=$null
     while(-not $runner.HasExited -and (Get-Date) -lt $deadline) {
         $snapshot=Server-Text
         if($snapshot -match 'BOSS_NETWORK_SERVER_FAILED|Boss arenas paused') { throw 'Native server gameplay verification failed; inspect preserved logs.' }
@@ -68,11 +72,12 @@ enableVsync:false
     ($serverOut.GetAwaiter().GetResult()+$serverErr.GetAwaiter().GetResult()) | Set-Content -LiteralPath "$prefix-server.log"
     $serverExit=$runner.ExitCode;$runner.Dispose()
     foreach($item in $clients) {
-        if(-not $item.Process.WaitForExit(20000)) { $item.Process.Kill();$item.Process.WaitForExit(5000) | Out-Null }
+        $clientForced=$false
+        if(-not $item.Process.WaitForExit(20000)) { $clientForced=$true;$item.Process.Kill();$item.Process.WaitForExit(5000) | Out-Null }
         ($item.Out.GetAwaiter().GetResult()+$item.Err.GetAwaiter().GetResult()) | Set-Content -LiteralPath "$prefix-$($item.Name)-console.log"
-        $results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$item.Process.ExitCode;profile=$item.Profile});$item.Process.Dispose()
+        $results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$item.Process.ExitCode;forced=$clientForced;profile=$item.Profile});$item.Process.Dispose()
     }
-    @{run=$Run;observed=$observed;serverExitCode=$serverExit;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$prefix-result.json"
+    @{run=$Run;planet=$Planet;campaign=[bool]$Campaign;observed=$observed;serverExitCode=$serverExit;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$prefix-result.json"
 }
 if($serverExit -ne 0 -or @($results | Where-Object exitCode -ne 0).Count -gt 0 -or (Server-Text) -notmatch 'All dimensions are saved') { throw 'Native server/client shutdown not clean.' }
 foreach($item in $results) { if(-not (Test-Path -LiteralPath (Join-Path $item.profile 'validation/boss-network-client.nbt'))) { throw 'Missing native client proof.' } }

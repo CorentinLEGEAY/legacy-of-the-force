@@ -28,11 +28,13 @@ import net.neoforged.neoforge.client.event.*;
 @EventBusSubscriber(modid="legacyoftheforce",value=Dist.CLIENT)
 public final class BossNetworkClientDriver {
     private static final long STARTED=System.nanoTime();
+    private static final boolean CAMPAIGN=BossNetworkRoute.campaign();
+    private static final Set<UUID> PHASE_TWO=new HashSet<>(),SIGNATURES=new HashSet<>();
     private static final Map<UUID,Seen> SEEN=new LinkedHashMap<>();
     private static final class Seen {
-        final UUID id;final String kind;final Set<Integer> phases=new TreeSet<>();boolean ice,signature,defeated,iceInteracted;long lastIcePush=-100;int guards,forceAttempts;BossAttack lastAttack=BossAttack.NONE;int lastWindup;
+        final UUID id;final String kind;final Set<Integer> phases=new TreeSet<>();boolean ice,signature,defeated,iceInteracted;int observedPhase=-1,capturedPhase=-1;long phaseAt;long lastIcePush=-100;int guards,forceAttempts;BossAttack lastAttack=BossAttack.NONE;int lastWindup;
         Seen(IlumBossEntity boss) { id=boss.getUUID();kind=boss.kind().name(); }
-        CompoundTag tag() { var tag=new CompoundTag();tag.putUUID("encounter",id);tag.putString("kind",kind);tag.putIntArray("phases",phases.stream().mapToInt(Integer::intValue).toArray());tag.putBoolean("ice",ice);tag.putBoolean("signature",signature);tag.putBoolean("defeated",defeated);return tag; }
+        CompoundTag tag() { var tag=new CompoundTag();tag.putUUID("encounter",id);tag.putString("kind",kind);tag.putIntArray("phases",phases.stream().mapToInt(Integer::intValue).toArray());tag.putBoolean("ice",ice);tag.putBoolean("signature",signature);tag.putBoolean("defeated",defeated);tag.putBoolean("phaseTwoAcknowledged",PHASE_TWO.contains(id));tag.putBoolean("damagingSignatureAcknowledged",SIGNATURES.contains(id));return tag; }
     }
     private static long ticks,lastAction,lastUse,lastAttack,lastGuard,forceAt,lastFood;
     private static int attacks,guards,forces,menuClicks,itemUses;
@@ -47,6 +49,9 @@ public final class BossNetworkClientDriver {
     private static void require(boolean condition,String message) { if(!condition) throw new IllegalStateException(message); }
     @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event) {
         if(!Boolean.getBoolean("lotf.validation.bossNetwork")) return;
+        String message=event.getMessage().getString();
+        if(CAMPAIGN&&message.startsWith("LOTF_BOSS_PHASE2 "))PHASE_TWO.add(UUID.fromString(message.substring(17)));
+        if(CAMPAIGN&&message.startsWith("LOTF_BOSS_SIGNATURE "))SIGNATURES.add(UUID.fromString(message.substring(20)));
         if(event.getMessage().getContents() instanceof TranslatableContents feedback && feedback.getKey().equals("force.legacyoftheforce.mob_pushed") && pendingIcePush!=null && ticks-pendingIceAt<10) { pendingIcePush.iceInteracted=true;pendingIcePush=null; }
         if(event.getMessage().getContents() instanceof TranslatableContents text && text.getKey().startsWith("saber.legacyoftheforce.") && text.getArgs().length>0 && text.getArgs()[0] instanceof Number number) endurance=number.doubleValue();
     }
@@ -54,7 +59,7 @@ public final class BossNetworkClientDriver {
         if(!Boolean.getBoolean("lotf.validation.bossNetwork")) return;var mc=Minecraft.getInstance();ticks++;
         if(finished || failed) { if(SOLO || mc.getConnection()==null) mc.stop();return; }
         try {
-            require((System.nanoTime()-STARTED)/1_000_000_000L<720,"Client boss scenario timed out");
+            require((System.nanoTime()-STARTED)/1_000_000_000L<(CAMPAIGN?1320:720),"Client boss scenario timed out");
             if(SOLO && !backedUp && mc.screen instanceof BackupConfirmScreen confirm
                 && mc.gameDirectory.toPath().toAbsolutePath().normalize().getFileName().toString().startsWith("run-boss-client-solo-")
                 && (confirm.getTitle().getString().equals(Component.translatable("selectWorld.backupQuestion.experimental").getString()) || confirm.getTitle().getString().equals(Component.translatable("selectWorld.backupQuestion.customized").getString()))) {
@@ -76,7 +81,7 @@ public final class BossNetworkClientDriver {
             }
             if(RECOVER) { controls(mc,false,false,false);return; }
             require(mc.player.isAlive(),"Client died during the real duel");
-            if(!mc.level.dimension().location().toString().equals("legacyoftheforce:ilum") || !mc.player.getInventory().getItem(0).is(SaberContent.SABER.get())) { controls(mc,false,false,false);return; }
+            if(!mc.level.dimension().location().toString().equals("legacyoftheforce:"+BossNetworkRoute.planet()) || !mc.player.getInventory().getItem(0).is(SaberContent.SABER.get())) { controls(mc,false,false,false);return; }
             if(ticks-lastAction>20) endurance=Math.min(100,endurance+.25);
             if(altar==null || mc.player.distanceToSqr(Vec3.atCenterOf(altar))>150) { altar=findAltar(mc);previous=null;forceAt=0; }
             if(altar==null) { controls(mc,false,false,false);return; }
@@ -101,7 +106,13 @@ public final class BossNetworkClientDriver {
                 useAltar(mc);return;
             }
             previous=boss;var seen=SEEN.computeIfAbsent(boss.getUUID(),ignored->new Seen(previous));seen.phases.add(boss.phase());seen.ice|=ice!=null;if(ice!=null && ice.hurtTime>0) seen.iceInteracted=true;
-            var signature=boss.kind()==BossKind.GUARDIAN ? BossAttack.HEAVY : BossAttack.NOVA;
+            if(CAMPAIGN){
+                if(seen.observedPhase!=boss.phase()){seen.observedPhase=boss.phase();seen.phaseAt=ticks;}
+                if(boss.phase()>0&&seen.capturedPhase!=boss.phase()&&ticks-seen.phaseAt>=10){
+                    seen.capturedPhase=boss.phase();net.minecraft.client.Screenshot.grab(mc.gameDirectory,"boss-"+boss.kind().name().toLowerCase(java.util.Locale.ROOT)+"-phase"+boss.phase()+".png",mc.getMainRenderTarget(),ignored->{});
+                }
+            }
+            var signature=BossNetworkRoute.signature(boss.kind());
             if(seen.lastAttack==signature && seen.lastWindup>0 && boss.windup()==0) seen.signature=true;
             if((seen.lastAttack==BossAttack.SLASH || seen.lastAttack==BossAttack.HEAVY) && seen.lastWindup>0 && boss.windup()==0 && seen.forceAttempts<3) forceAt=ticks+3;
             seen.lastAttack=boss.attack();seen.lastWindup=boss.windup();
@@ -150,7 +161,9 @@ public final class BossNetworkClientDriver {
             if(target==boss && (boss.attack()==BossAttack.SLASH || boss.attack()==BossAttack.HEAVY) && boss.windup()>0 && boss.windup()<=5 && ticks-lastGuard>=24 && endurance>=15 && seen.guards<4) {
                 mc.getConnection().sendCommand("lotf saber guard");guards++;seen.guards++;lastGuard=ticks;lastAction=ticks;endurance-=12;
             }
-            boolean waitMechanic=boss.phase()==2 && (!seen.ice || !seen.iceInteracted) || boss.phase()==3 && !seen.signature;
+            boolean waitMechanic=CAMPAIGN
+                    ?boss.phase()==2&&!PHASE_TWO.contains(boss.getUUID())||boss.phase()==3&&!SIGNATURES.contains(boss.getUUID())
+                    :boss.phase()==2&&(!seen.ice||!seen.iceInteracted)||boss.phase()==3&&!seen.signature;
             if((target==ice || !waitMechanic) && ticks-lastAttack>=45 && endurance>=22 && mc.player.hasLineOfSight(target) && target.getBoundingBox().distanceToSqr(mc.player.getEyePosition())<=7) {
                 mc.gameMode.attack(mc.player,target);mc.player.swing(InteractionHand.MAIN_HAND);attacks++;lastAttack=ticks;lastAction=ticks;endurance-=8;
             }
@@ -182,8 +195,8 @@ public final class BossNetworkClientDriver {
         var tag=new CompoundTag();tag.putUUID("owner",mc.player.getUUID());tag.putString("dimension",mc.level.dimension().location().toString());tag.put("Inventory",mc.player.getInventory().save(new ListTag()));tag.putFloat("health",mc.player.getHealth());cached=tag;
     }
     private static void finish(Minecraft mc) throws Exception {
-        require(cached!=null && SEEN.size()==2 && SEEN.values().stream().allMatch(s->s.phases.containsAll(Set.of(1,2,3)) && s.ice && s.signature && s.defeated),"Both client-observed fights must finish all mechanics before disconnect");
-        var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.put("lastPlayer",cached);var battles=new ListTag();SEEN.values().forEach(s->battles.add(s.tag()));proof.put("battles",battles);
+        require(cached!=null && SEEN.size()==2 && SEEN.values().stream().allMatch(s->s.phases.containsAll(Set.of(1,2,3)) && (CAMPAIGN?PHASE_TWO.contains(s.id)&&SIGNATURES.contains(s.id):s.ice) && s.signature && s.defeated),"Both client-observed fights must finish all mechanics before disconnect");
+        var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("planet",BossNetworkRoute.planet());proof.putBoolean("campaign",CAMPAIGN);proof.put("lastPlayer",cached);var battles=new ListTag();SEEN.values().forEach(s->battles.add(s.tag()));proof.put("battles",battles);
         if(Boolean.getBoolean("lotf.validation.bossFluids")) { require(fluidStage==2,"Native fluid rollback scenario required");proof.put("fluidPrediction",fluidPrediction); }
         proof.putInt("attacks",attacks);proof.putInt("guards",guards);proof.putInt("forces",forces);proof.putInt("menuClicks",menuClicks);proof.putInt("itemUses",itemUses);
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/boss-network-client.nbt"),proof,262144);finished=true;LegacyOfTheForce.LOGGER.info("BOSS_NETWORK_CLIENT_PASS");mc.stop();

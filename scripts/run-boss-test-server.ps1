@@ -1,4 +1,4 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run = 'boss1',[switch]$Network,[switch]$Fluids)
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run = 'boss1',[switch]$Network,[switch]$Fluids,[ValidateSet('ilum','tatooine','endor','mustafar','dagobah','jedha')][string]$Planet='ilum',[switch]$Campaign)
 $ErrorActionPreference = 'Stop'
 $repoPath = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot)); $runPath = Join-Path $repoPath "run-boss-$Run"
 New-Item -ItemType Directory -Path $runPath -Force | Out-Null
@@ -26,6 +26,8 @@ gradle.projectsEvaluated {
     rootProject.neoForge.runs.named('server') {
         gameDirectory = rootProject.file('run-boss-$Run')
         systemProperty 'lotf.validation.bossDedicated', 'true'
+        systemProperty 'lotf.validation.bossPlanet', '$Planet'
+        systemProperty 'lotf.validation.bossCampaign', '$($Campaign.ToString().ToLowerInvariant())'
         systemProperty 'lotf.validation.bossNetwork', '$($Network.ToString().ToLowerInvariant())'
         systemProperty 'lotf.validation.bossFluids', '$($Fluids.ToString().ToLowerInvariant())'
         systemProperty 'neoforge.enableGameTest', 'true'

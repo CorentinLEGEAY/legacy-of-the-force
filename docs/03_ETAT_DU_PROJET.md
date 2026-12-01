@@ -1,5 +1,11 @@
 # 03 — Journal d'avancement
 
+## Campagne six planètes — extension des véritables combats réseau
+
+Tour précédent = progrès vérifié, aac1cf2 poussé ; worktree propre au départ. Les phases et l’objectif complets restent actifs. Relecture SPEC boss/planètes, BossNetworkValidation/ClientDriver, observation native de matrice et oracles : le banc réseau est verrouillé sur Ilum, contrairement à la matrice contrôlée couvrant les12boss. Étendre le même banc aux six planètes sans modifier la production, puis lancer un lot cohérent et collecter les résultats avant corrections.
+
+Mini-plan : BossNetworkRoute (itinéraire/signatures purs), BossNetworkValidation et BossBattleObservation (sélection naturelle des structures, preuves par effet/attaque/dégâts et récompenses), BossNetworkClientDriver (sélection du type, attente des vraies mécaniques, mêmes actions natives), scripts serveur/réseau paramétrés, nouvel oracle planétaire et lanceur de campagne. Initialisation et placement de départ demeurent explicitement fixtures ; aucun soin/dégât/progression injecté pendant les combats, aucune validation de voyage au terminal ou d’aventure depuis zéro déduite. Les voyages payés sur six planètes et solo restent à couvrir séparément. Préserver les anciens modes Ilum et leurs oracles.
+
 ## Campagne regroupée9730e82 —147JUnit/147GameTests/JAR et deux clients
 
 Progrès réel de la continuation : build22s/exit0 ;147JUnit/38suites sans échec/erreur/skip ;147GameTests requis réussis (24s global,9,712s natifs), sauvegarde/arrêt normaux. Audit714JSON/six dimensions/29sons/25mixins communs+2client/huit OBJ/zéro classe de harnais. Correction d’un faux refus de l’auditeur sur CRLF de la bibliothèque MTL, puis exit0. Aucune erreur de compilation à corriger. Rapport complet V1_CAMPAGNE_FINALE_02.md et preuves compactes associées.

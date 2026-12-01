@@ -17,16 +17,7 @@ final class BossBattleObservation {
     boolean signatureStarted;
 
     BossBattleObservation(IlumBossEntity boss, List<ServerPlayer> actors) { this.boss = boss; this.actors = actors; }
-    static BossAttack signature(BossKind kind) {
-        return switch (kind) {
-            case GUARDIAN -> BossAttack.HEAVY; case FROST_LORD -> BossAttack.NOVA;
-            case WANDERING_KNIGHT -> BossAttack.CROSSCUT; case DESERT_EXILE -> BossAttack.SAND_RING;
-            case NATURE_KEEPER -> BossAttack.CANOPY_WAVE; case NIGHT_ASSASSIN -> BossAttack.AMBUSH;
-            case RUINS_PROTECTOR -> BossAttack.RUIN_BREAKER; case FLAME_LORD -> BossAttack.ERUPTION;
-            case FORCE_HERMIT -> BossAttack.MIRE_WAVE; case ILLUSION_MASTER -> BossAttack.SHADOW_CHORUS;
-            case TEMPLE_GUARDIAN -> BossAttack.TEMPLE_WAVE; case RELIC_LORD -> BossAttack.RELIC_STORM;
-        };
-    }
+    static BossAttack signature(BossKind kind) { return BossNetworkRoute.signature(kind); }
     private CompoundTag state() { return boss.saveWithoutId(new CompoundTag()).getCompound("lotfBoss"); }
     private CompoundTag evidence(String effect) {
         var result = new CompoundTag(); result.putString("effect", effect); result.putLong("tick", boss.worldTime());

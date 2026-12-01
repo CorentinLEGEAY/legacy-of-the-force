@@ -1,0 +1,33 @@
+fv1pn304 : deux combats à sockets, scénario/oracle0, scopes de fixture conservés.
+
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "mustafar",
+  "nativePids": [
+    1656,
+    7368,
+    15452
+  ],
+  "bosses": [
+    {
+      "kind": "ruins_protector",
+      "phaseTwoEffect": "TERRAIN_SEAL",
+      "damagingSignature": "RUIN_BREAKER",
+      "contributors": 2
+    },
+    {
+      "kind": "flame_lord",
+      "phaseTwoEffect": "HEAT_POOL",
+      "damagingSignature": "ERUPTION",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 3000,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0,
+  "normallyWornOutSabers": 2,
+  "rareIdentitiesPreserved": 5,
+  "temporaryEncounterEntitiesCleared": true
+}

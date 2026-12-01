@@ -86,3 +86,10 @@ fv1pn303 : scénario exit0, oracle exit0, serveur8724/clients5160/17896 sortis0 
 L’oracle vérifie désormais également qu’aucun objet temporaire lotfArenaIce/lotfIllusion appartenant aux deux rencontres ne reste dans les régions natives, en plus de l’absence de boss/rares au sol. Relecture Endor avec ce contrôle exit0, sans nouvelle instance. Le champ rootRecovery d’Endor est un délai par acteur, pas une liste de blocs modifiés : ne pas inventer une restauration de terrain à partir de ce nom. Preuve compacte V1_BOSS_SIX_PLANETES_ENDOR_EVIDENCE.txt.
 
 Bilan actuel : Ilum/Tatooine/Endor, six combats vérifiés sous leurs préparations documentées. Session5542 EN COURS sur Mustafar/fv1pn304 : serveur7368, clients15452/1656 ; Protecteur des Ruines phase3 avec TERRAIN_SEAL observé et RUIN_BREAKER réellement dommageable. La paire n’est pas encore validée. Dagobah/Jedha suivent automatiquement. Les scopes voyage payé, solo, aventure continue, forte charge et appréciation graphique/audio restent ouverts, aucune phase globale V1 déclarée validée.
+
+
+## Mustafar terminé — huit combats réseau vérifiés
+
+fv1pn304 : scénario/oracle exit0, serveur7368 et clients15452/1656 sortis0 sans forçage, douze PNG. Protecteur : TERRAIN_SEAL puis RUIN_BREAKER dommageable ; Seigneur des Flammes : HEAT_POOL puis ERUPTION dommageable. Deux contributeurs chacun, XP personnelle+3000, −25 puis+25, loot exact, cinq identités rares uniques, deux circuits normalement usés à0, entités temporaires nettoyées et zéro victoire en attente. Aucun soin ou dégât injecté pendant les combats, aucun changement de production pour les réussir.
+
+La même session5542 continue sur Dagobah/fv1pn305 : serveur8164, clients24124/18680. Ermite en phase2, épreuve de perception et illusions constatées, pas de validation de la paire avant sa fin/oracle. Jedha/fv1pn306 suivra automatiquement. Bilan Ilum/Tatooine/Endor/Mustafar = huit combats vérifiés sous leurs préparations documentées. Ne pas répéter ces cas pour corriger un simple défaut de retour textuel ou de capture ; corrections de production après collecte du lot. Les deux autres planètes et les autres gates V1 restent ouvertes.

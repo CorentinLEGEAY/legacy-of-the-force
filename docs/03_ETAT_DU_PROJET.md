@@ -1,5 +1,17 @@
 # 03 — Journal d'avancement
 
+## Développement groupé — bouclier de débris réel et arbre paginé
+
+Tour précédent = progrès réel :b331daf poussé, finition Ilum et archivage de la collecte native terminée. Ce tour ne lance aucun nouveau test/build/serveur/client. Revue des SPEC RPG/Force/quêtes/planètes/speeders : écart confirmé FORCE-07, bouclier commun de débris absent des17pouvoirs ; Protection lumineuse est un buff Résistance et ne couvrait pas ce comportement.
+
+Mini-plan/réalisation : DebrisShieldController prend un bail payé sur les vrais volumes de collision exposés en lecture seule par BlockMoveCoordinator/BlockGroupCoordinator ; AdvancedPowers/ForceModule branchent l'interception avant tick des flèches hostiles non récupérables, vérifications serveur/source/permissions/chunks/ressources, charges/durée/portée/budgets bornés. Aucun bloc généré ni nouveau writer, journal ou reçu. Les tirs de joueurs/objets récupérables/explosifs et blocs en vol sont exclus. Champ natif AbstractArrow.inGround exposé en lecture par AT pour ne pas consommer les flèches fichées. Restauration reste celle des coordinateurs ; elle doit être vérifiée avec le nouveau bail.
+
+Pouvoir18 : donnée niveau35/Réflexes/1point, coût12, durée100ticks, cooldown160, portée6 et3charges ; interception2 par défaut (TOML), entretien normal des blocs maintenu. Catalogue/SkillMenu/ForceKeys/FR-EN/générateur intégrés. SkillScreen pagine les branches et pratiques selon hauteur, garde les index serveur et affiche les prérequis ; protocole obligatoire5 pour le nouveau tableau de slots, formats de connaissances inchangés. Fichiers et procédure détaillés dans validation/V1_BOUCLIER_DEBRIS.md.
+
+Génération JSON/langues exécutée uniquement ; APIs EntityTickEvent/AbstractArrow relues dans la version21.1.265 locale, revue de code/diff. **NON COMPILÉ/NON EXÉCUTÉ/NON VALIDÉ**, aucun test anticipé ; procédures de gameplay, refus/réseau, cycle de vie, petit écran et charge préparées pour le lot final. Le JAR72523... ne contient ni877358d, nib331daf, ni ce pouvoir ; ne pas lui attribuer ces résultats.
+
+Suite : intégrer les derniers écarts de code confirmés puis campagne finale regroupée avec corrections. Préserver les preuves/cas des douze combats terminés ; agrégateur natif non encore relancé. V1/P0–P7 toujours non validés globalement, objectif complet actif, pas de répétition des anciennes micro-matrices pour ce développement.
+
 ## Développement groupé — finition des deux silhouettes d'Ilum
 
 Tour précédent = progrès réel :877358d poussé, configuration boss/retour de maintenance codés mais non compilés. Aucun nouveau test/serveur/client lancé ce tour. Campagne5542 préexistante TERMINÉE/exit1 : dernier cas Jedha/fv1pn306 scénario0/oracle0, le1 global conserve seulement l'ancien refus d'oracle Tatooine (relecture corrigée déjà verte, manifeste original préservé). Dagobah/Jedha terminés avec trois sorties0 par cas, sans client forcé. Copies des preuves existantes archivées, aucune relance d'oracle ; agrégateur six planètes non encore exécuté. Les preuves72523... ne couvrent pas les nouveaux développements. Six PID Dagobah/Jedha vérifiés absents après fin du wrapper ; aucune instance à reprendre.

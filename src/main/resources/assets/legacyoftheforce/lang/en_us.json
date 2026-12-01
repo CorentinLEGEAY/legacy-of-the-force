@@ -1035,5 +1035,13 @@
   "reading.legacyoftheforce.previous": "Previous page",
   "reading.legacyoftheforce.next": "Next page",
   "reading.legacyoftheforce.controls": "Scroll with the mouse wheel. Tab to focus the text; use Up/Down, Page Up/Down, Home and End to read.",
-  "reading.legacyoftheforce.position": "Lines %s to %s of %s"
+  "reading.legacyoftheforce.position": "Lines %s to %s of %s",
+  "power.legacyoftheforce.debris_shield": "Debris shield",
+  "power.legacyoftheforce.debris_shield_help": "Real held blocks intercept hostile arrows crossing them. Player shots, recoverable projectiles and explosives are excluded.",
+  "power.legacyoftheforce.page": "Skills %s/%s",
+  "power.legacyoftheforce.prerequisite": "Prerequisite: %s",
+  "force.legacyoftheforce.debris_armed": "Shield ready: place held blocks in the path of arrows.",
+  "force.legacyoftheforce.debris_needs_blocks": "Hold a real block within range to prepare the shield.",
+  "force.legacyoftheforce.debris_blocked": "Arrow intercepted · charges remaining: %s",
+  "force.legacyoftheforce.debris_ended": "The debris shield ends."
 }

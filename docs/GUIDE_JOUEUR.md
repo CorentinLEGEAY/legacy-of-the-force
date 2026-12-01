@@ -16,6 +16,8 @@ Sélectionner une carte ne déclenche jamais un voyage. Les refus indiquent nota
 
 ## Force et progression
 
+Dernier lot de développement, encore non vérifié en jeu : **Bouclier de débris**, pouvoir commun de niveau35 après Réflexes. Maintenez un vrai bloc ou groupe, sélectionnez ce pouvoir puis lancez-le (**K/O** ou `/lotf force power debris_shield`). Placez les blocs sur la trajectoire des flèches hostiles : la protection dépend de leur forme et position réelles. Elle a une durée, des charges et un coût par interception ; le maintien des blocs consomme toujours sa propre énergie. Elle ne protège pas des explosifs, des tirs de joueurs ou des objets récupérables. L'arbre et la page Pratique disposent désormais de pages sur les petits écrans ; les prérequis restent lisibles au survol des compétences.
+
 La progression va du niveau1 au niveau100. L’XP et les points viennent du serveur ; les usages significatifs développent la maîtrise des pouvoirs. L’alignement est compris entre−100 et+100 : tuer volontairement un passif applique−0,1, un hostile+0,1, un boss Jedi−25 et un boss Sith+25, sous réserve d’attribution et d’éligibilité. Les morts automatiques et répétitions de fermes ne constituent pas une source garantie d’XP.
 
 **I** ouvre l’arbre. Les branches communes, lumineuses et obscures montrent prérequis, points et état. La page **Pratique** présente les actions primitives et leur maîtrise. Un pouvoir appris devenu incompatible avec votre orientation reste acquis mais temporairement inactif ; ce statut est indiqué dans l’arbre et le profil. Le serveur décide de chaque apprentissage et de chaque dépense d’énergie.

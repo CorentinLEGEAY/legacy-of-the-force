@@ -10,7 +10,7 @@ import net.minecraft.util.profiling.ProfilerFiller;
 import net.neoforged.neoforge.event.AddReloadListenerEvent;
 
 public final class PowerCatalog extends SimpleJsonResourceReloadListener {
-    private static final Set<String> SUPPORTED=Set.of("sense","leap","speed","reflexes","freeze","levitate","throw","wave","dominate","protect","heal","support","fear","choke","drain","lightning","chain_lightning");
+    private static final Set<String> SUPPORTED=Set.of("sense","leap","speed","reflexes","freeze","levitate","throw","wave","dominate","debris_shield","protect","heal","support","fear","choke","drain","lightning","chain_lightning");
     private static volatile Map<String,PowerDefinition> definitions=Map.of();
     public PowerCatalog() {super(new Gson(),"powers");}
     public static void register(AddReloadListenerEvent event) {event.addListener(new PowerCatalog());}

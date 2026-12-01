@@ -34,6 +34,25 @@ final class BlockGroupCoordinator {
         this.progress = progress; this.protection = protection; this.anchors = anchors; this.barrier = barrier;
     }
     boolean holding(UUID actor) { return sessions.containsKey(actor); }
+    List<AABB> coverVolumes(ServerPlayer actor) {
+        if (!server.isSameThread()) return List.of();
+        var session = sessions.get(actor.getUUID());
+        if (recoveryPending || session == null || session.velocity != null || !actor.isAlive() || actor.isSpectator()
+                || !actor.level().dimension().equals(session.record.dimension()) || session.displays.stream().anyMatch(Entity::isRemoved)
+                || level(actor) < session.required || session.record.members().size() > capacity(level(actor))
+                || session.record.mass() > ForceRules.massBudget(level(actor)) || !clear(actor, session.record, session.position, session.position)) return List.of();
+        var result = new ArrayList<AABB>(); var world = actor.serverLevel();
+        for (var member : session.record.members()) {
+            if (!world.hasChunkAt(member.source()) || !anchors.matches(world, member.source(), session.record.id())
+                    || !protection.mayModify(actor, world, member.source(), ModificationKind.GRAB)) return List.of();
+            var offset = session.record.offset(member);
+            var origin = session.position.add(offset.getX() - .5, offset.getY() - .5, offset.getZ() - .5);
+            var shapes = DebrisShieldController.shapes(session.record.state(member), world, member.source(), origin);
+            result.addAll(shapes);
+            if (result.size() > 256) return List.of();
+        }
+        return List.copyOf(result);
+    }
     ForceViewSnapshot heldView(ServerPlayer actor){
         var session=sessions.get(actor.getUUID());if(session==null)return null;
         double cost=session.record.mass()*ForceConfig.HOLD_COST.get()*ForceRules.distanceCost(actor,session.position)

@@ -6,6 +6,9 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Gameplay intégré au développement
 
+- Bouclier de débris commun codé : défense directionnelle par formes des vrais blocs maintenus, flèches hostiles non récupérables, énergie/charges/durée/portée/budgets bornés ;18e pouvoir dans les contrôles/arbre FR/EN. Non compilé/non exécuté.
+- Arbre et pratiques paginés selon la hauteur, prérequis traduits dans les tooltips ; protocole obligatoire5 pour les nouveaux tableaux de slots. Connaissances sauvegardées par ID conservées. À vérifier dans le lot final.
+
 - Finition codée, non compilée/non observée : deux silhouettes d'Ilum à atlas64 originaux (capuche et armure, couronne et manteau), accessoires de poignée et matériau lumineux séparé des vêtements pour les douze lames de boss.
 
 - Dernier lot non compilé/non validé : seuils de phase des boss configurables ensemble et réserve d'énergie1–100, défauts historiques conservés ; motif/tooltip de maintenance du sabre usé distincts de l'assemblage incompatible, en FR/EN.
@@ -32,7 +35,7 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Compatibilité
 
-Le protocole obligatoire des sources passe de3à4 pour l’extension des projections des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats existants sont conservés ; la vitrine ajoute son propre format versionné1 et un type d’endpoint explicite. Les résultats147JUnit/147GameTests, boots installés et campagnes réseau restent rattachés à leurs binaires dans le journal ; le dernier JAR72523F52… est antérieur aux développements courants de configuration/maintenance/finition Ilum, non compilés à cette écriture. Parcours réseau/graphique/pannes et gates P0–P7 restent ouverts ; aucune release1.0 annoncée.
+Le protocole obligatoire des sources est5 pour le nouveau tableau de compétences ;4 concernait les extensions précédentes des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats existants sont conservés ; la vitrine ajoute son propre format versionné1 et un type d’endpoint explicite. Les résultats147JUnit/147GameTests, boots installés et campagnes réseau restent rattachés à leurs binaires dans le journal ; le dernier JAR72523F52… est antérieur aux développements courants de configuration/maintenance/finition Ilum/bouclier, non compilés à cette écriture. Parcours réseau/graphique/pannes et gates P0–P7 restent ouverts ; aucune release1.0 annoncée.
 
 ### Validation avant release
 

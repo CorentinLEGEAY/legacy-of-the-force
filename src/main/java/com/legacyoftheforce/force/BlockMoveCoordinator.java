@@ -43,6 +43,21 @@ public final class BlockMoveCoordinator {
     }
 
     public boolean holding(UUID actor) { return sessions.containsKey(actor); }
+    List<AABB> coverVolumes(ServerPlayer actor) {
+        if (!server.isSameThread()) return List.of();
+        var session = sessions.get(actor.getUUID());
+        if (recoveryPending || session == null || !actor.isAlive() || actor.isSpectator()
+                || session.display.isRemoved() || !actor.level().dimension().equals(session.record.dimension())
+                || ForceRules.level(progress, actor) < session.required || session.record.mass() > ForceRules.massBudget(ForceRules.level(progress, actor))
+                || !inRange(actor, session.position) || !actor.serverLevel().hasChunkAt(session.record.source())
+                || !anchors.matches(actor.serverLevel(), session.record.source(), session.record.id())
+                || !protection.mayModify(actor, actor.serverLevel(), session.record.source(), ModificationKind.GRAB)) return List.of();
+        var extent = new AABB(session.position.subtract(.499, .499, .499), session.position.add(.499, .499, .499));
+        var cells = BlockPos.betweenClosedStream(extent).iterator();
+        while (cells.hasNext()) if (!actor.serverLevel().hasChunkAt(cells.next())) return List.of();
+        if (!pathClear(actor, session, session.position)) return List.of();
+        return DebrisShieldController.shapes(session.record.original(), actor.serverLevel(), session.record.source(), session.position.subtract(.5, .5, .5));
+    }
     com.legacyoftheforce.core.api.ForceViewSnapshot heldView(ServerPlayer actor){
         var session=sessions.get(actor.getUUID());if(session==null)return null;
         double cost=session.record.mass()*ForceConfig.HOLD_COST.get()*ForceRules.distanceCost(actor,session.position)

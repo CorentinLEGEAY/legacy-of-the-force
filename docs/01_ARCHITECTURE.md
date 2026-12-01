@@ -1,5 +1,13 @@
 # 01 — Architecture, interfaces et sauvegardes
 
+## Bouclier de débris et protocole5 — développement non validé
+
+Force possède DebrisShieldController : bail éphémère payé pour absorber un nombre borné de flèches hostiles non récupérables traversant les formes de collision des vrais blocs maintenus. BlockMoveCoordinator/BlockGroupCoordinator exposent uniquement une liste immuable de volumes après revalidation serveur des sources, réservations, permissions, chunks et limites ; aucun accès client, writer ou transfert nouveau. Un groupe déjà projeté n'est pas une couverture. Les journaux de blocs restent les seuls auteurs de leur retrait/restitution. Le bail n'est pas sérialisé et prend fin au cycle de vie ; il ne rend pas les blocs cosmétiques ni n'ajoute de blocs gratuits.
+
+Le hook EntityTickEvent.Pre LOWEST vérifie la trajectoire native du prochain tick de flèche et le premier obstacle vanilla avant toute absorption. Seuls Arrow/SpectralArrow de mobs hostiles (ou visant le porteur), pickup DISALLOWED, volants et physiques sont admissibles ; pas de PvP, trident, objet récupérable ou explosif supprimé. L'AT rend AbstractArrow.inGround lisible, jamais écrit. Géométrie, balayages et nombre de baux ont des caps ; aucune recherche ou création de chunks, aucune promesse d'interception au-delà du budget.
+
+SkillMenu ajoute le18e pouvoir aux projections natives, avec pagination locale et contrôles inchangés côté autorité. Les positions des DataSlot changent : ModNetwork exige désormais le protocole5, client et serveur identiques ; les connaissances/maîtrises sauvegardées par ID gardent leur schéma. Détails et validation finale non exécutée : validation/V1_BOUCLIER_DEBRIS.md. Aucun ancien binaire ne prouve ce nouveau contrat.
+
 ### Curseur externe et clics coffre/tonneau — 23 novembre 2026
 
 Cette section actualise le contrat personnel ci-dessous. `legacyoftheforce:personal_menu` est maintenant en version2 ; la lecture1 reste compatible. Les emplacements0–4 gardent le curseur personnel et les quatre entrées2×2. L'emplacement5 contient le curseur externe ou un objet en récupération différée après fermeture pleine. Un objet différé revient dans une place principale libre après sauvegarde native vérifiée ; tant qu'il reste sans place, les nouvelles manipulations externes sont refusées. Les formats inconnus restent conservés, sans migration destructive.

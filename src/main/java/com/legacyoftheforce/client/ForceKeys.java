@@ -28,7 +28,7 @@ public final class ForceKeys {
     private static final KeyMapping POWER_NEXT=new KeyMapping("key.legacyoftheforce.power_next",InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_K,"key.categories.legacyoftheforce");
     private static final KeyMapping POWER_CAST=new KeyMapping("key.legacyoftheforce.power_cast",InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_O,"key.categories.legacyoftheforce");
     private static final KeyMapping SKILLS=new KeyMapping("key.legacyoftheforce.skills",InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_I,"key.categories.legacyoftheforce");
-    private static final String[] POWERS={"sense","leap","speed","reflexes","freeze","levitate","throw","wave","dominate","protect","heal","support","fear","choke","drain","lightning","chain_lightning"};
+    private static final String[] POWERS={"sense","leap","speed","reflexes","freeze","levitate","debris_shield","throw","wave","dominate","protect","heal","support","fear","choke","drain","lightning","chain_lightning"};
     private static int selectedPower;
     private static final KeyMapping GUARD = new KeyMapping("key.legacyoftheforce.saber_guard", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_B, "key.categories.legacyoftheforce");
     private static final KeyMapping TOGGLE = new KeyMapping("key.legacyoftheforce.block_toggle", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_V, "key.categories.legacyoftheforce");

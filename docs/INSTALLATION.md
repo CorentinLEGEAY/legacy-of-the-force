@@ -48,6 +48,8 @@ Les ressources, sons et modèles du mod sont intégrés au même JAR. Aucun pack
 
 Les journaux sont dans `logs/latest.log` et les éventuels rapports dans `crash-reports/`. Les fichiers TOML sont créés par NeoForge : conservez les réglages serveur du monde et les réglages client de chaque instance. Ne recopiez pas aveuglément une configuration de campagne avec ses volumes, permissions et règles de combat.
 
+Les sources du dernier lot de développement exigent le **protocole5** pour l'ajout du bouclier de débris dans les tableaux de compétences. Ce lot n'est pas encore compilé ni validé ; le JAR72523... antérieur reste au protocole4. Après le build final, mettez à jour serveur et tous les clients avec le même JAR identifié ; ne mélangez pas ces deux versions. Les connaissances sauvegardées par identifiant gardent leur format.
+
 ## Développement interactif et écran3
 
 Depuis le dépôt :

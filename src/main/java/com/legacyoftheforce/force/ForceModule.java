@@ -42,7 +42,9 @@ public final class ForceModule {
         this.items = new ItemForceController(progress, protection);
         this.mobs = new MobForceController(progress, protection);
         this.vehicles = new VehicleForceController(progress, protection);
-        this.advanced = new AdvancedPowers(progress, protection, id -> items.holding(id)||vehicles.holding(id)||coordinator!=null&&coordinator.holding(id)||groups!=null&&groups.holding(id));
+        this.advanced = new AdvancedPowers(progress, protection, id -> items.holding(id)||vehicles.holding(id)||coordinator!=null&&coordinator.holding(id)||groups!=null&&groups.holding(id),
+                actor -> groups != null && groups.holding(actor.getUUID()) ? groups.coverVolumes(actor)
+                        : coordinator != null ? coordinator.coverVolumes(actor) : java.util.List.of());
         PrimitivePowerRules.install(Map.of("item_telekinesis", ForceConfig.ITEM_LEVEL::get, "telekinetic_impulse", () -> Math.min(ForceConfig.PUSH_LEVEL.get(), ForceConfig.PULL_LEVEL.get()),
                 "block_telekinesis", ForceConfig.BLOCK_LEVEL::get, "block_group", () -> ForceConfig.GROUP_LEVELS.get().stream().mapToInt(Integer::intValue).min().orElse(100),
                 "vehicle_control", () -> Math.min(ForceConfig.VEHICLE_STABILIZE_LEVEL.get(), ForceConfig.VEHICLE_BRAKE_LEVEL.get())));
@@ -84,6 +86,11 @@ public final class ForceModule {
         if(event.getEntity() instanceof ServerPlayer actor)advanced.cancel(actor.getUUID());
         if (coordinator != null && event.getEntity() instanceof ServerPlayer player) coordinator.cancel(player.getUUID());
         if (event.getEntity() instanceof ServerPlayer player) { items.cancel(player.getUUID()); mobs.cancelActor(player.getUUID()); vehicles.cancel(player.getUUID()); }
+    }
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.LOWEST)
+    public void projectileTick(EntityTickEvent.Pre event) {
+        if (event.getEntity() instanceof net.minecraft.world.entity.projectile.AbstractArrow arrow && advanced.beforeArrow(arrow))
+            event.setCanceled(true);
     }
     @SubscribeEvent public void entityTick(EntityTickEvent.Pre event) {
         if (!event.getEntity().level().isClientSide() && event.getEntity() instanceof net.minecraft.world.entity.item.ItemEntity item) items.beforeTick(item);

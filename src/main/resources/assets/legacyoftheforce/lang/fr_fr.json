@@ -1035,5 +1035,13 @@
   "reading.legacyoftheforce.previous": "Page précédente",
   "reading.legacyoftheforce.next": "Page suivante",
   "reading.legacyoftheforce.controls": "Molette pour défiler. Tab pour sélectionner le texte ; flèches haut/bas, Page précédente/suivante, Début et Fin pour lire.",
-  "reading.legacyoftheforce.position": "Lignes %s à %s sur %s"
+  "reading.legacyoftheforce.position": "Lignes %s à %s sur %s",
+  "power.legacyoftheforce.debris_shield": "Bouclier de débris",
+  "power.legacyoftheforce.debris_shield_help": "Les vrais blocs maintenus interceptent les flèches hostiles qui les traversent. Les tirs de joueurs, objets récupérables et explosifs sont exclus.",
+  "power.legacyoftheforce.page": "Compétences %s/%s",
+  "power.legacyoftheforce.prerequisite": "Prérequis : %s",
+  "force.legacyoftheforce.debris_armed": "Bouclier prêt : placez les blocs face aux flèches.",
+  "force.legacyoftheforce.debris_needs_blocks": "Maintenez un vrai bloc à portée pour préparer le bouclier.",
+  "force.legacyoftheforce.debris_blocked": "Flèche interceptée · charges restantes : %s",
+  "force.legacyoftheforce.debris_ended": "Le bouclier de débris prend fin."
 }

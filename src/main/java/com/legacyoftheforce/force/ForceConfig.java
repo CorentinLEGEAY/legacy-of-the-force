@@ -9,6 +9,8 @@ public final class ForceConfig {
     public static final ModConfigSpec.DoubleValue GROUP_THROW_BASE, GROUP_THROW_MASS, GROUP_THROW_SPEED, GROUP_GRAVITY, GROUP_DAMAGE_CAP, GROUP_DAMAGE_SCALE;
     public static final ModConfigSpec.IntValue CHANNEL_INTERVAL, AREA_TARGETS, CHAIN_TARGETS;
     public static final ModConfigSpec.DoubleValue CHANNEL_COST_FRACTION, CHAIN_RADIUS;
+    public static final ModConfigSpec.IntValue DEBRIS_SHIELDS, DEBRIS_RAY_BUDGET;
+    public static final ModConfigSpec.DoubleValue DEBRIS_HIT_COST;
     public static final ModConfigSpec.IntValue VEHICLE_LIFT_LEVEL, VEHICLE_LIFT_TICKS;
     public static final ModConfigSpec.DoubleValue VEHICLE_LIFT_RISE, VEHICLE_LIFT_STEP, VEHICLE_LIFT_MASS, VEHICLE_LIFT_BASE, VEHICLE_LIFT_HOLD;
     public static final ModConfigSpec.DoubleValue TIER_RANGE_CAP, LOW_LEVEL_RANGE, VERY_LIGHT_MASS, HEAVY_MASS, EXTREME_MASS, DISTANCE_COST, DISTANCE_REFERENCE, DISTANCE_COST_CAP, MASS_SLOWDOWN;
@@ -83,6 +85,9 @@ public final class ForceConfig {
         MOB_MAX_MASS = builder.defineInRange("mob.maxMass", 32.0, 4.0, 64.0);
         MOB_RESISTANCE_LIMIT = builder.defineInRange("mob.immuneResistance", 0.95, 0.5, 1.0);
         CHANNEL_INTERVAL = builder.defineInRange("advanced.channelIntervalTicks",5,1,20);
+        DEBRIS_SHIELDS = builder.defineInRange("debris.maximumActiveShields",32,1,128);
+        DEBRIS_RAY_BUDGET = builder.defineInRange("debris.maximumArrowSweepsPerTick",128,1,1024);
+        DEBRIS_HIT_COST = builder.defineInRange("debris.energyPerBlockedArrow",2d,.1,50);
         CHANNEL_COST_FRACTION = builder.defineInRange("advanced.channelEnergyFraction",.1,.01,1.0);
         AREA_TARGETS = builder.defineInRange("advanced.maximumAreaTargets",8,1,16);
         CHAIN_TARGETS = builder.defineInRange("advanced.maximumLightningTargets",3,1,8);

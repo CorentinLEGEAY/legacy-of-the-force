@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Écart fonctionnel codé — bouclier de débris commun
+
+FORCE-07 : aucun des17pouvoirs ne réalisait cette défense avec les vrais blocs ; Protection est lumineuse et applique Résistance. Nouveau bail commun d'interception directionnelle par formes des prises simples/groupées, coûts/charges/durée/portée et budgets serveur ; pas de décor créé. Catalogue/contrôles/arbre/FR-EN intégrés, pagination pour rendre toutes les entrées accessibles et protocole5 obligatoire. **NON COMPILÉ/NON EXÉCUTÉ**, aucune nouvelle campagne intermédiaire. Procédure V1_BOUCLIER_DEBRIS.md, notamment conservation des blocs, refus, vrais tirs/deux clients/solo et charge ; ne pas convertir ce code en validation.
+
 ## Écart de finition codé — boss d'Ilum
 
 BOSS-04/CLIENT-08/direction06 : le premier duo restait en béton blanc teinté malgré les matériaux originaux des autres planètes. Nouveau modèle articulé à atlas64 avec textiles, coutures, plaques, gantelets, bottes et poignée ; deux textures originales et silhouettes distinctes, générateur intégré. Couche de lame séparée pour les douze boss, afin que le vêtement ne texture pas leur lumière. **NON COMPILÉ/NON OBSERVÉ**, pas de gameplay modifié ni de qualité déclarée. Procédure V1_DESIGN_BOSS_ILUM.md ; toutes les gates demeurent.

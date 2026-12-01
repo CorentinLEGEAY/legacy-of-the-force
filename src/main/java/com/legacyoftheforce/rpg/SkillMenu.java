@@ -16,7 +16,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 /** All eligibility states and costs shown by the tree are projected from the server. */
 public final class SkillMenu extends AbstractContainerMenu {
-    public static final List<List<String>> BRANCHES=List.of(List.of("sense","leap","speed","reflexes","freeze","levitate","throw","wave","dominate"),List.of("protect","heal","support"),List.of("fear","choke","drain","lightning","chain_lightning"));
+    public static final List<List<String>> BRANCHES=List.of(List.of("sense","leap","speed","reflexes","freeze","levitate","debris_shield","throw","wave","dominate"),List.of("protect","heal","support"),List.of("fear","choke","drain","lightning","chain_lightning"));
     public static final int LEARNABLE_COUNT=BRANCHES.stream().mapToInt(List::size).sum();
     public static final List<String> IDS=java.util.stream.Stream.concat(BRANCHES.stream().flatMap(Collection::stream),com.legacyoftheforce.core.api.PrimitivePowerRules.PATHS.stream()).toList();
     private static final DeferredRegister<MenuType<?>> MENUS=DeferredRegister.create(Registries.MENU,LegacyOfTheForce.MOD_ID);

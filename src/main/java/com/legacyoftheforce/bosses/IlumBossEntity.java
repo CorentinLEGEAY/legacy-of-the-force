@@ -64,7 +64,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         }
     }
     @Override protected void defineSynchedData(SynchedEntityData.Builder builder) { super.defineSynchedData(builder); builder.define(HEAT, new CompoundTag()); builder.define(BEAM, new CompoundTag()); builder.define(PHASE, 0); builder.define(ATTACK, 0); builder.define(WINDUP, 0); }
-    void bind(BlockPos pos) { altar = pos.immutable(); cooldown = BossConfig.INTRO.get(); getAttribute(Attributes.MAX_HEALTH).setBaseValue(BossConfig.health(kind, 1)); getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(BossConfig.SPEED.get()); setHealth(getMaxHealth()); }
+    void bind(BlockPos pos) { altar = pos.immutable(); energy = BossConfig.MAX_ENERGY.get(); cooldown = BossConfig.INTRO.get(); getAttribute(Attributes.MAX_HEALTH).setBaseValue(BossConfig.health(kind, 1)); getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(BossConfig.SPEED.get()); setHealth(getMaxHealth()); }
     boolean join(ServerPlayer actor) {
         if (!valid(actor) || altar == null || !BossArenaService.bounds(altar).contains(actor.position())) return false;
         if (!contributors.containsKey(actor.getUUID()) && contributors.size() >= BossConfig.MAX_PLAYERS.get()) return false;
@@ -101,7 +101,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         var service = BossArenaService.forServer(serverLevel().getServer());
         if (service == null || !service.authorized(this)) { discard(); return; }
         bar.setProgress(Math.clamp(getHealth() / getMaxHealth(), 0, 1));
-        if (vulnerable > 0) vulnerable--; if (controlImmunity > 0) controlImmunity--; energy = Math.min(100, energy + BossConfig.ENERGY_REGEN.get());
+        if (vulnerable > 0) vulnerable--; if (controlImmunity > 0) controlImmunity--; energy = Math.min(BossConfig.MAX_ENERGY.get(), energy + BossConfig.ENERGY_REGEN.get());
         if (!BossArenaService.bounds(altar).inflate(1).contains(position())) { service.reset(this); return; }
         if (kind.dark()) for (var actor : serverLevel().getEntitiesOfClass(ServerPlayer.class, BossArenaService.bounds(altar))) join(actor);
         var actors = contributors.keySet().stream().map(id -> serverLevel().getServer().getPlayerList().getPlayer(id)).filter(this::participant).toList();
@@ -113,7 +113,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         if (kind.sacred() && phase() > 0) sacredCombat.tick(this);
         if (kind.swamp() && phase() > 0) swampCombat.tick(this);
         if (phase() > 0) {
-            int nextPhase = getHealth() <= getMaxHealth() * .3 ? 3 : getHealth() <= getMaxHealth() * .7 ? 2 : 1;
+            int nextPhase = BossConfig.phase(getHealth(), getMaxHealth());
             if (nextPhase > phase()) { entityData.set(PHASE, nextPhase); playSound(BossContent.phaseSound(kind), .9f, 1); }
         }
         if (kind.sacred() && sacredCombat.channeling()) return;

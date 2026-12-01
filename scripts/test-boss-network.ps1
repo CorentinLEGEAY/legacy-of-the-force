@@ -29,6 +29,7 @@ try {
         @'
 version:3955
 onboardAccessibility:false
+tutorialStep:none
 renderDistance:3
 simulationDistance:5
 maxFps:30

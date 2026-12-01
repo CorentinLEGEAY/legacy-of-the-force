@@ -43,6 +43,8 @@ Les contrôles Minecraft sont reconfigurables, notamment en cas de conflit avec 
 
 ## Sabres et cristaux
 
+Un circuit à0 d'état empêche l'allumage : réparez le sabre à l'atelier. Le dernier lot ajoute une indication de maintenance dans le tooltip et au clic droit ; ce nouveau libellé attend la vérification finale. Le cristal reste serti avec la même identité.
+
 Fabriquez un établi et les familles de pièces requises : poignée, émetteur, col, interrupteur, circuit et pommeau ; le cristal est serti séparément. Choisissez les variantes et le type connu. Le devis et les statistiques sont projetés par le serveur. **Assembler** demande un curseur libre et les matériaux annoncés ; son précontrôle client ne réserve pas votre stock et le serveur recalcule tout.
 
 Un sabre sans cristal est une poignée. Tenez-le en main principale à l’établi, puis utilisez **Cristal** : la main secondaire est prioritaire, sinon le cristal disponible de l’inventaire principal. Un échange restitue l’ancien cristal avec son identité. Le clic droit allume/éteint la lame. Les cinq types et les compatibilités de pièces/enseignements sont indiqués par l’atelier ; un choix indisponible ne peut pas être contourné par l’aperçu.

@@ -107,6 +107,14 @@ public final class KyberGameTests {
         item.use(helper.getLevel(), actor, InteractionHand.MAIN_HAND);
         helper.assertFalse(actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).active(), "Cooldown expiry must permit extinguishing");
         helper.assertTrue(actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).crystal().orElseThrow().equals(a), "Toggling never mutates crystal identity");
+        for (int tick = 0; tick < SaberConfig.ACTIVATION_INTERVAL.get(); tick++) actor.getCooldowns().tick();
+        var worn = actor.getMainHandItem().get(SaberContent.ASSEMBLY.get()).withCondition(0);
+        actor.getMainHandItem().set(SaberContent.ASSEMBLY.get(), worn);
+        helper.assertTrue(item.use(helper.getLevel(), actor, InteractionHand.MAIN_HAND).getResult()
+                == net.minecraft.world.InteractionResult.FAIL, "Worn circuit cannot ignite");
+        helper.assertTrue(worn.equals(actor.getMainHandItem().get(SaberContent.ASSEMBLY.get())),
+                "Maintenance refusal preserves the entire assembly and crystal");
+        helper.assertFalse(actor.getCooldowns().isOnCooldown(item), "Maintenance refusal does not consume activation cooldown");
         helper.succeed();
     }
 }

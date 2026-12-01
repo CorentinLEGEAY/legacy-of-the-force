@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Dernier développement groupé — paramètres de boss et maintenance
+
+Les seuils70%/30% et la réserve100 étaient encore constants dans IlumBossEntity malgré le contrat de configuration. Paire de seuils validée ensemble et plafond1–100 codés, sauvegardes0–100 conservées et défauts doubles identiques. Retour de circuit usé rendu distinct de l'assemblage incompatible avec tooltip FR/EN. Voir validation/V1_DERNIER_LOT_DEVELOPPEMENT.md. **Non compilé/non testé** : aucune nouvelle campagne avant clôture du lot de développement demandée par le concepteur ; les preuves natives précédentes restent rattachées au binaire72523... . Géométrie et certaines durées historiques ne sont pas déclarées configurables par cet ajout.
+
 ## Écart fonctionnel codé — lecture accessible
 
 CLIENT-01/06/07, QUEST-07 : journal/profil à boutons seuls et paragraphes de dialogue sans limite verticale. Panneau partagé avec molette, clavier, focus, narration et zone découpée, intégré aux trois écrans ; choix de dialogue et autorité serveur conservés. Procédure V1_LECTURE_ACCESSIBLE.md. NON COMPILÉ/NON TESTÉ : petit écran, navigation, écoute, redimensionnement, stocks et deux clients restent à vérifier globalement.

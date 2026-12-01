@@ -5,6 +5,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 public final class BossConfig {
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.DoubleValue HEALTH, DAMAGE, MIN_DAMAGE;
+    public static final ModConfigSpec.ConfigValue<java.util.List<? extends Number>> PHASE_THRESHOLDS;
+    public static final ModConfigSpec.IntValue MAX_ENERGY;
     public static final ModConfigSpec.IntValue CRYO_MATERIALS, CRYO_CRYSTAL_CHANCE;
     public static final ModConfigSpec.IntValue XP, REWARD_COOLDOWN, ARENA_COOLDOWN, RESET_DELAY, WINDUP, MAX_PLAYERS;
     public static final ModConfigSpec.DoubleValue SPEED, ENERGY_REGEN, GROUP_HEALTH, ICE_SPEED, ICE_HEALTH, PULL_SPEED, AIM_RADIUS, GUARD_FACTOR;
@@ -30,6 +32,10 @@ public final class BossConfig {
     private static final java.util.Map<BossAttack, AttackValues> ATTACKS = new java.util.EnumMap<>(BossAttack.class);
     static {
         var b = new ModConfigSpec.Builder();
+        PHASE_THRESHOLDS = b.comment("Health fractions for phases 2 and 3, in descending order; both strictly between 0 and 1.")
+                .define("combat.phaseHealthFractions", java.util.List.<Number>of(.7d, .3d), BossPhaseRules::validThresholds);
+        MAX_ENERGY = b.comment("Initial and maximum arena energy. The schema safety limit remains 100; lowering this does not refill a saved boss.")
+                .defineInRange("combat.maximumEnergy", 100, 1, 100);
         HEALTH = b.defineInRange("ilum.health", 220d, BossHealthRules.MIN_HEALTH, BossHealthRules.MAX_HEALTH); DAMAGE = b.defineInRange("ilum.baseDamage", 5d, 1, 40);
         MIN_DAMAGE = b.defineInRange("rewards.minimumContributionDamage", 2d, .1, 100);
         CRYO_CRYSTAL_CHANCE = b.defineInRange("ilum.expeditionCrystalChancePercent", 25, 0, 100);
@@ -131,6 +137,16 @@ public final class BossConfig {
         SPEC = b.build();
     }
     private static final java.util.concurrent.atomic.AtomicBoolean INVALID_HEALTH_REPORTED=new java.util.concurrent.atomic.AtomicBoolean();
+    private static final java.util.concurrent.atomic.AtomicBoolean INVALID_PHASES_REPORTED=new java.util.concurrent.atomic.AtomicBoolean();
+    static int phase(float health, float maximumHealth) {
+        var thresholds = PHASE_THRESHOLDS.get();
+        if (!BossPhaseRules.validThresholds(thresholds)) {
+            if (INVALID_PHASES_REPORTED.compareAndSet(false, true))
+                com.legacyoftheforce.LegacyOfTheForce.LOGGER.warn("Invalid boss phase thresholds; using 0.7/0.3 until configuration is corrected");
+            thresholds = java.util.List.of(.7d, .3d);
+        }
+        return BossPhaseRules.phase(health, maximumHealth, thresholds.get(0).doubleValue(), thresholds.get(1).doubleValue());
+    }
     static double health(int participants) {
         double base=HEALTH.get(),extra=GROUP_HEALTH.get();
         if(!Double.isFinite(base) || !Double.isFinite(extra)) {

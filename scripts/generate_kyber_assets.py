@@ -82,6 +82,7 @@ for locale,french in [('fr_fr',True),('en_us',False)]:
         'focus_help':'Harmonized crystal, progress ≥ %s. Cost: %s Dagobah essence. Half affinity strength for general advanced power efficiency.'}
     for key,value in messages.items():strings['workshop.legacyoftheforce.'+key]=value
     strings['saber.legacyoftheforce.needs_awakening']='Éveillez le cristal à l’atelier avant d’activer la lame.' if french else 'Awaken the crystal at a workshop before igniting the blade.'
+    strings['saber.legacyoftheforce.needs_maintenance']='Circuit usé : réparez le sabre à l’atelier avant d’activer la lame.' if french else 'Worn circuit: repair the saber at a workshop before igniting the blade.'
     write(path,strings)
 
 # Keep the differentiated material silhouettes when regenerating crystal assets.

@@ -500,6 +500,7 @@
   "workshop.legacyoftheforce.purify_help": "Corrupted crystal · level %s · alignment ≥ %s. Cost: %s Jedha dust + %s amethyst. Preserves origin, identity and bond.",
   "workshop.legacyoftheforce.focus_help": "Harmonized crystal, progress ≥ %s. Cost: %s Dagobah essence. Half affinity strength for general advanced power efficiency.",
   "saber.legacyoftheforce.needs_awakening": "Awaken the crystal at a workshop before igniting the blade.",
+  "saber.legacyoftheforce.needs_maintenance": "Worn circuit: repair the saber at a workshop before igniting the blade.",
   "travel.legacyoftheforce.planet_ilum": "Ilum",
   "travel.legacyoftheforce.info_ilum": "Ice and caves · blue kyber/parry, frost · moderate danger",
   "travel.legacyoftheforce.planet_tatooine": "Tatooine",

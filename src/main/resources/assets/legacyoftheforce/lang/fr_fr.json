@@ -500,6 +500,7 @@
   "workshop.legacyoftheforce.purify_help": "Cristal corrompu · niveau %s · alignement ≥ %s. Coût : %s poussières de Jedha + %s améthystes. Conserve origine, identité et lien.",
   "workshop.legacyoftheforce.focus_help": "Cristal harmonisé, progrès ≥ %s. Coût : %s essence de Dagobah. Moitié du bonus d’affinité contre une économie générale de pouvoirs avancés.",
   "saber.legacyoftheforce.needs_awakening": "Éveillez le cristal à l’atelier avant d’activer la lame.",
+  "saber.legacyoftheforce.needs_maintenance": "Circuit usé : réparez le sabre à l’atelier avant d’activer la lame.",
   "travel.legacyoftheforce.planet_ilum": "Ilum",
   "travel.legacyoftheforce.info_ilum": "Glaces et cavernes · kyber bleu/parade, givre · danger modéré",
   "travel.legacyoftheforce.planet_tatooine": "Tatooine",

@@ -18,8 +18,12 @@ public final class SaberItem extends Item {
         if (!(player instanceof ServerPlayer actor) || actor.isFakePlayer() || !actor.isAlive() || actor.isSpectator()
                 || !actor.server.isSameThread() || !com.legacyoftheforce.core.api.PlayerInventoryHooks.ready(actor) || actor.getCooldowns().isOnCooldown(this) || stack.getCount() != 1) return InteractionResultHolder.fail(stack);
         var saber = stack.get(SaberContent.ASSEMBLY.get());
-        if (saber == null || !saber.supported() || !saber.compatible(SaberCatalog.parts()) || saber.crystal().isEmpty() || saber.condition()==0) {
+        if (saber == null || !saber.supported() || !saber.compatible(SaberCatalog.parts()) || saber.crystal().isEmpty()) {
             actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.cannot_activate"), true); return InteractionResultHolder.fail(stack);
+        }
+        if (saber.condition() == 0) {
+            actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.needs_maintenance"), true);
+            return InteractionResultHolder.fail(stack);
         }
         if(saber.crystal().orElseThrow().state().orElseThrow().bondLevel()<1){actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.needs_awakening"),true);return InteractionResultHolder.fail(stack);}
         boolean active = !saber.active(); stack.set(SaberContent.ASSEMBLY.get(), saber.withActive(active));
@@ -33,6 +37,7 @@ public final class SaberItem extends Item {
         var data = stack.get(SaberContent.ASSEMBLY.get());
         if (data == null || !data.supported()) { lines.add(Component.translatable("saber.legacyoftheforce.invalid")); return; }
         lines.add(Component.translatable("workshop.legacyoftheforce.condition",data.condition()));
+        if (data.condition() == 0) lines.add(Component.translatable("saber.legacyoftheforce.needs_maintenance").withStyle(net.minecraft.ChatFormatting.GOLD));
         lines.add(Component.translatable("saber.legacyoftheforce.type_"+data.type().key()));
         if (data.crystal().isEmpty()) lines.add(Component.translatable("saber.legacyoftheforce.unpowered"));
         else {

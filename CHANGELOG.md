@@ -6,6 +6,8 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Gameplay intégré au développement
 
+- Dernier lot non compilé/non validé : seuils de phase des boss configurables ensemble et réserve d'énergie1–100, défauts historiques conservés ; motif/tooltip de maintenance du sabre usé distincts de l'assemblage incompatible, en FR/EN.
+
 - Progression Force1–100, énergie, points, alignement, attribution des récompenses et maîtrise des pouvoirs ; arbre commun/lumière/obscur et pratiques primitives.
 - Télékinésie d’objets, blocs et groupes, projection, interactions de mobs et de speeders, contrôles et permissions serveur.
 - Sabres composés, cristaux identifiés, cinq types, postures, parade/riposte, lien et rituels ; finitions par zone et aperçus3D.

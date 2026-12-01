@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Consigne courante — aucun nouveau test avant fin des développements
+
+Dernier lot codé sans build/lancement : seuils de phase et réserve d'énergie des boss configurables, motif de maintenance/tooltip FR/EN du circuit usé, finitions du banc. Voir validation/V1_DERNIER_LOT_DEVELOPPEMENT.md. Les tests ajoutés sont préparés seulement, les preuves72523... ne couvrent pas ce code. La campagne déjà engagée termine son dernier cas Jedha en arrière-plan ; aucune nouvelle campagne n'est ouverte à cette étape. Les anciennes ouvertures de campagne ci-dessous sont historiques, pas une autorisation de relances intermédiaires. Regrouper les travaux et conserver les gates P0–P7 entières.
+
 ## Campagne regroupée9730e82 —147JUnit/147GameTests/JAR et deux clients
 
 Progrès réel de la continuation : build22s/exit0 ;147JUnit/38suites sans échec/erreur/skip ;147GameTests requis réussis (24s global,9,712s natifs), sauvegarde/arrêt normaux. Audit714JSON/six dimensions/29sons/25mixins communs+2client/huit OBJ/zéro classe de harnais. Correction d’un faux refus de l’auditeur sur CRLF de la bibliothèque MTL, puis exit0. Aucune erreur de compilation à corriger. Rapport complet V1_CAMPAGNE_FINALE_02.md et preuves compactes associées.

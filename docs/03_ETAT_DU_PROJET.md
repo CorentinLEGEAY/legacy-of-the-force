@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Priorité renouvelée — dernier développement groupé, aucune nouvelle campagne
+
+Consigne concepteur : arrêter la succession de tests et regrouper les développements avant corrections finales. Aucun nouveau client, serveur, build ou test lancé pour ce lot. La campagne déjà engagée5542 continue uniquement jusqu'à sa dernière paire Jedha ; Dagobah/fv1pn305 est maintenant collecté scénario0/oracle0 (Ermite/perception/MIRE_WAVE et Maître/mental_spike/SHADOW_CHORUS). Cela porte à dix les combats vérifiés sur le binaire antérieur72523..., sans valider le nouveau code.
+
+Mini-plan réalisé : BossConfig/BossPhaseRules/IlumBossEntity exposent les deux seuils de phase comme paire ordonnée finie et le maximum d'énergie1–100 ; défauts70%/30% et100 identiques aux anciens calculs doubles. Introduction initialisée au plafond configuré, baisse du plafond appliquée au tick sans invalider les anciennes sauvegardes0–100 ; aucune remise à plein à la lecture. Les phases restent monotones. L'arène et les formats/reçus ne changent pas. SaberItem distingue le circuit usé d'un assemblage incompatible et affiche la maintenance dans le tooltip, traductions FR/EN et générateur intégrés. tutorialStep:none ajouté aux futurs profils du banc seulement, sans relancer les anciens combats.
+
+BossPhaseRulesTest et l'extension KyberGameTests sont écrits, **NON EXÉCUTÉS** ; production **NON COMPILÉE/NON VALIDÉE** depuis ces modifications. Procédure et portée dans validation/V1_DERNIER_LOT_DEVELOPPEMENT.md. Le JAR existant ne contient pas ce lot et ne doit pas être livré comme sa preuve. Contrôle du diff/documentation seulement avant commit ; les vérifications de fonctionnement sont regroupées à la fin conformément à la consigne. Aucun ticket ou phase clos par cette seule écriture.
+
+Suite : conserver la collecte existante sans nouveau lancement, achever la consolidation des écarts de code confirmés, puis une campagne finale groupée et corrections des régressions réelles. Les voyages payés sur six planètes/aventure continue, solo, sécurité/charge et qualité graphique/audio demeurent des preuves distinctes à obtenir ; V1/P0–P7 NON VALIDÉS globalement. Les points historiques ci-dessous restent attachés à leur source et à leur binaire.
+
 ## Campagne courante — huit combats vérifiés, Dagobah actif
 
 Tour précédent = progrès réel :37a1cd3 (Tatooine/usure) puis5a54a14 (Endor/nettoyage) poussés. Ce tour a réellement vérifié Endor puis Mustafar. Endor/fv1pn303 : scénario/oracle0, JVM8724/5160/17896 sorties0 sans forçage, racines/illusion puis CANOPY_WAVE/AMBUSH dommageables ; XP+2400, loot/IDs/reçus et entités temporaires vérifiés. Mustafar/fv1pn304 : scénario/oracle0, JVM7368/15452/1656 sorties0 sans forçage, TERRAIN_SEAL/HEAT_POOL et RUIN_BREAKER/ERUPTION dommageables ; XP+3000 chacun, −25 puis+25, cinq identités rares uniques, deux circuits légalement usés à0,12PNG, zéro victoire en attente et aucune entité temporaire résiduelle. Preuves Endor/Mustafar archivées, rapport V1_BOSS_SIX_PLANETES.md à jour. Aucun changement de production/JAR72523... .

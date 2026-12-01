@@ -7,6 +7,7 @@ import argparse
 from collections import Counter
 import importlib.util
 import json
+import tomllib
 from pathlib import Path
 from read_nbt import load
 
@@ -29,6 +30,17 @@ def stock(items):
     return result
 
 
+def saber(player):
+    found=[item for item in player['Inventory'] if item['id']==MOD+'lightsaber']
+    assert len(found)==1 and found[0]['count']==1
+    result=found[0]['components'][MOD+'saber_assembly']
+    condition=result.get('condition',100)
+    assert 0<=condition<=100 and result['active'] in (0,1)
+    # This route never toggles a healthy blade. Normal wear must switch it off at zero.
+    assert bool(result['active'])==(condition>0)
+    return result
+
+
 def verify(repo,run,planet):
     world=repo/f'run-boss-{run}/world'
     prefix=repo/f'.tools/boss-network-{run}'
@@ -48,7 +60,8 @@ def verify(repo,run,planet):
     cases=[case for case in matrix.CASES if case[0]==planet]
     assert len(cases)==len(proof['battles'])==2
     assert [b['kind'] for b in proof['battles']]==[case[1].upper() for case in cases]
-    clients={};pids={proof['serverPid']};pngs=0;rare_ids=set()
+    wear=tomllib.loads((world.parent/'config/legacyoftheforce-saber.toml').read_text(encoding='utf-8-sig'))['maintenance']['wearPerAttack']
+    clients={};pids={proof['serverPid']};pngs=0;rare_ids=set();broken=0
     for item in launch['clients']:
         profile=Path(item['profile']);client=load(profile/'validation/boss-network-client.nbt')
         assert client['schemaVersion']==1 and client['planet']==planet and client['campaign'] and client['pid']==item['pid']
@@ -74,11 +87,15 @@ def verify(repo,run,planet):
         start=network.profile(initial[owner]);end=network.profile(saved)
         assert start['level']==15 and start['totalXpEarned']==proof['initialXp'] and start['alignmentTenths']==0
         assert end['totalXpEarned']==proof['initialXp']+2*cases[0][3] and end['alignmentTenths']==0
-        a,b=network.saber(initial[owner]),network.saber(saved)
+        a,b=saber(initial[owner]),saber(saved)
+        assert a.get('condition',100)==100 and a['active']==1
         assert a['saberId']==b['saberId'] and a['parts']==b['parts'] and a['type']==b['type']
         for key in ['crystalId','originPlanet','baseKind','purity','stability']:
             assert a['crystal'][key]==b['crystal'][key]
         assert 0<=b.get('condition',100)<=a.get('condition',100) and b['crystal']['bondProgress']>0
+        if b.get('condition',100)==0:
+            assert wear>0 and client['attacks']*wear>=100,'A depleted circuit needs sufficient real attack attempts'
+            broken+=1
         assert network.count(initial[owner]['Inventory'],'minecraft:golden_apple')==16
         assert 0<=network.count(saved['Inventory'],'minecraft:golden_apple')<=16
         receipt=network.loot_receipt(saved);assert receipt==network.loot_receipt(native)
@@ -152,7 +169,8 @@ def verify(repo,run,planet):
     assert not any(token in log for token in ['BOSS_NETWORK_SERVER_FAILED','Boss arenas paused'])
     return {'scope':'real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim',
             'planet':planet,'nativePids':sorted(pids),'bosses':reports,'personalXpDelta':2*cases[0][3],
-            'netAlignment':0,'exactSharedLoot':True,'nativeFramebuffers':pngs,'pendingVictories':0}
+            'netAlignment':0,'exactSharedLoot':True,'nativeFramebuffers':pngs,'pendingVictories':0,
+            'normallyWornOutSabers':broken,'rareIdentitiesPreserved':len(rare_ids)}
 
 
 if __name__=='__main__':

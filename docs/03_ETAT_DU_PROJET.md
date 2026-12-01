@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Point courant — Ilum/Tatooine vérifiés, Endor en combat
+
+Progrès réel de la continuation : anneau SAND_RING dommageable obtenu par marche/recul normaux (sans toucher au boss), fv1pn302/Tatooine terminé avec trois sorties0 sans forçage. L’ancien oracle Ilum supposait une lame toujours allumée ; état natif réel condition0/active0 après112/161attaques conforme au contrat de maintenance. Oracle rectifié pour exiger l’état légal, assez d’attaques au coût configuré et tous les mêmes IDs/pièces/qualités/loot ; relecture indépendante exit0, aucun nouveau combat lancé. XP+2200 chacun, −25 puis+25,12PNG, zéro victoire en attente. Rapport V1_BOSS_SIX_PLANETES.md +preuve Tatooine.
+
+IMPORTANT : manifeste fv1pn3 conserve son oracleExit1/passed=false INITIAL pour Tatooine, non réécrit. Le superviseur pourra finir exit1 pour cette ancienne hypothèse malgré relecture verte. Agrégateur check-boss-six-planets.py sélectionne les scénariosExit0 puis relit vraiment chacun, sans se fier aux couleurs de manifeste, et garde les erreurs initiales dans attempts. Commande finale prévue --campaign fv1pn1 --campaign fv1pn2 --campaign fv1pn3 seulement après les six résultats ; champs source/ports/données/identités/états tous recoupés.
+
+Session exec5542 toujours EN COURS : Endor/fv1pn303, serveur8724/clients5160/17896. Gardienne vaincue, Assassin démarré. Ensuite04Mustafar/05Dagobah/06Jedha ; ne pas relancer. Sondes global .tools/boss-six-fv1pn3-session.log, result.json et vrais processus/port25588. Anciennes sessions69109/55498 TERMINÉES. Stop propre par .tools/boss-six-fv1pn3/stop.requested si nécessaire uniquement. Production/JAR72523... inchangés.
+
+JFR120s réellement extrait/documenté (V1_PROFIL_JVM_01.md), ne prouve ni ticks ni forte charge. Correctifs de fin regroupés dans V1_CORRECTIONS_GROUPEES.md : motif maintenance ambigu (chemin source, clic encore à reproduire) et tutoriel masquant une partie des photos, pas une preuve de bug de clipping. Aucun scope voyage/solo/charge/qualité ni phase globale validé par ces paires de fixture ; V1/objectif entier actif.
+
 ## Point courant — campagne fv1pn3 active, sessions précédentes terminées
 
 Le tour apporte des observations et corrections réelles de banc : fv1pn202 a vaincu le Chevalier Errant, puis le pilote est resté dans la zone sûre de l’anneau de l’Exilé (contact<2,52blocs), empêchant volontairement le dommage exigé. Pas un échec démontré du boss. Arrêt via stop.requested : session55498 terminée/exit1, serveur+deux clients sortis0 sans forçage, sauvegardes conservées. Ilumfv1pn101 demeure la paire réellement vérifiée ; ses oracles renforcés sur privilèges retirés/identités/sol passent aussi, sans nouveau lancement.

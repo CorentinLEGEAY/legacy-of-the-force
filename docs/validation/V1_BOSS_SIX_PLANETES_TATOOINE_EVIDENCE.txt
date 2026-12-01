@@ -1,0 +1,32 @@
+fv1pn302 terminé ; oracle corrigé après hypothèse illégitime de lame toujours allumée. Aucun nouveau lancement.
+
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "tatooine",
+  "nativePids": [
+    1772,
+    12652,
+    18236
+  ],
+  "bosses": [
+    {
+      "kind": "wandering_knight",
+      "phaseTwoEffect": "vault_displacement",
+      "damagingSignature": "CROSSCUT",
+      "contributors": 2
+    },
+    {
+      "kind": "desert_exile",
+      "phaseTwoEffect": "sandstorm",
+      "damagingSignature": "SAND_RING",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 2200,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0,
+  "normallyWornOutSabers": 2,
+  "rareIdentitiesPreserved": 4
+}

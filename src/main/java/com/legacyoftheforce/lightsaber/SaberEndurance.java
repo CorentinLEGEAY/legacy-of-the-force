@@ -42,6 +42,14 @@ public final class SaberEndurance implements INBTSerializable<CompoundTag> {
         var proof = tick == parryTick && target.equals(parryTarget) ? parryCrystal : null;
         parryTarget = null; parryCrystal = null; parryTick = -1; return proof;
     }
+    boolean supported(){return supported;}
+    int attackRemaining(long tick){return remaining(nextAttack,tick);}
+    int guardRemaining(long tick){return remaining(nextGuard,tick);}
+    int parryRemaining(long tick){return supported?remaining(guardUntil,tick):0;}
+    int counterRemaining(long tick,java.util.UUID saber){
+        return supported&&!guarding(tick)&&counterTarget!=null&&saber.equals(counterSaber)?remaining(counterUntil,tick):0;
+    }
+    private static int remaining(long end,long tick){return tick<0||end<=tick?0:(int)Math.min(1_000_000,end-tick);}
     public double energy() { return energy; }
     public boolean attacking(long tick, double cost, int interval, int recovery) {
         if (!spendable(tick, cost) || tick < nextAttack || guarding(tick)) return false;

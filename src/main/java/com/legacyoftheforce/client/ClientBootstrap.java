@@ -19,18 +19,24 @@ public final class ClientBootstrap {
         NeoForge.EVENT_BUS.register(new PlanetAtmosphere());
         var hud = new ProgressHud();
         ClientProjection.install(hud::receive);
-        NeoForge.EVENT_BUS.addListener(hud::render);
         NeoForge.EVENT_BUS.addListener(hud::onLogout);
         NeoForge.EVENT_BUS.addListener(new DiagnosticCommands()::register);
         var forceKeys = new ForceKeys();
         var forceHud = new ForceHud();
         com.legacyoftheforce.core.network.ForceViewProjection.install(forceHud::receive);
         NeoForge.EVENT_BUS.addListener(forceHud::tick);
-        NeoForge.EVENT_BUS.addListener(forceHud::render);
         NeoForge.EVENT_BUS.addListener(forceHud::logout);
         NeoForge.EVENT_BUS.addListener(new SpeederControls()::tick);
         NeoForge.EVENT_BUS.addListener(new SpeederAudio()::tick);
-        NeoForge.EVENT_BUS.addListener(new SpeederHud()::render);
+        var saberHud=new SaberHud();var bossHud=new BossHud();var speederHud=new SpeederHud();
+        com.legacyoftheforce.core.network.SaberViewProjection.install(saberHud::receive);
+        NeoForge.EVENT_BUS.addListener(saberHud::tick);
+        NeoForge.EVENT_BUS.addListener(saberHud::logout);
+        NeoForge.EVENT_BUS.addListener(bossHud::tick);
+        // One callback makes reservation order independent of event subscriber registration details.
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.client.event.RenderGuiEvent.Post event)->{
+            bossHud.render(event);hud.render(event);saberHud.render(event);forceHud.render(event);speederHud.render(event);
+        });
         modBus.addListener(SpeederColors::register);
         modBus.addListener(SaberFinishColors::register);
         modBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event)->event.enqueueWork(SaberFinishColors::properties));

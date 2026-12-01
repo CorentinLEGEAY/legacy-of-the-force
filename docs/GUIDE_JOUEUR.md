@@ -51,6 +51,8 @@ Un sabre sans cristal est une poignée. Tenez-le en main principale à l’étab
 
 Les cristaux rares proviennent des expéditions. Leur tooltip précise origine, qualités, identité, lien et état naturel/corrompu/purifié. **Lier** démarre l’éveil avec les matières demandées ; pratique, découvertes et sanctuaires/victoires éligibles soutiennent ensuite les paliers supérieurs. Les rituels de corruption/purification et leurs conditions sont affichés par l’atelier. L’analyseur permet de consulter un cristal sans en créer un autre.
 
+Le HUD de sabre montre l’état des lames, l’endurance, la posture et la forme, puis les délais d’attaque/parade, la fenêtre de riposte et le cristal/état mécanique. Les valeurs viennent du serveur ; les secondes précédées de ~ sont une aide visuelle. Une recharge positive n’est annoncée disponible qu’après confirmation serveur. Une fenêtre dont la projection est devenue trop ancienne indique son actualisation. Le sabre secondaire est identifié séparément ; sa présence n’accorde pas à elle seule une technique à deux armes. En petite fenêtre, les informations secondaires cèdent la place aux fenêtres de combat et aux barres vanilla.
+
 En combat, utilisez les attaques vanilla avec une lame active et une recharge suffisante. Parade, postures, riposte et esquives partagent des contraintes d’endurance et de délai. Une parade n’est pas une protection universelle : angle, type de dommage et fenêtre comptent. Les tooltips et messages de refus explicitent les conditions.
 
 ## Speeders
@@ -75,6 +77,8 @@ Cette table décrit le périmètre et contient des révélations ; la carte en j
 | Mustafar | Volcans et lave / orange | Protecteur des ruines / Seigneur des flammes |
 | Dagobah | Marais et grottes / cyan | Ermite de la Force / Maître des illusions |
 | Jedha | Falaises et sanctuaires / violet | Gardien du temple / Seigneur des reliques |
+
+À proximité d’un boss, un panneau complémentaire aux barres vanilla indique phase, attaque et temps d’avertissement. En présence de plusieurs boss, il privilégie un avertissement actif puis le plus proche. Ce panneau décrit le combat observé : il n’affirme ni participation ni récompense acquise. Les signaux natifs, sons et télégraphes restent présents. Les nouveaux HUD attendent leur validation en jeu dans la campagne finale.
 
 Explorez les structures et interagissez avec les autels pour les combats. Une arène impose place, état, permissions et éligibilité ; observer une victoire ne garantit pas une récompense. Les télégraphes, fenêtres et trois phases font partie du contre-jeu. Les boss résistent aux contrôles ordinaires, avec des exceptions annoncées par leur comportement. Le loot et la progression suivent les contributions et délais individuels.
 

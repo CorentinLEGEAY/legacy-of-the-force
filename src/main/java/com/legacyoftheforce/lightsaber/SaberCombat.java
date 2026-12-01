@@ -24,6 +24,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 /** Keeps vanilla hit resolution, armour, PvP and kill attribution in the damage path. */
 public final class SaberCombat {
+    private final SaberCombatProjection hud=new SaberCombatProjection();
     private static final net.minecraft.resources.ResourceLocation STYLE_DAMAGE_ID=SaberContent.id("style_damage");
     private static final net.minecraft.resources.ResourceLocation REACH_ID=SaberContent.id("blade_reach");
     private record SecondaryStrike(java.util.UUID actor,java.util.UUID target) {}
@@ -238,12 +239,14 @@ public final class SaberCombat {
             if (!actor.hasData(SaberContent.ENDURANCE)) return;
             var state = actor.getData(SaberContent.ENDURANCE); state.tick(now(actor), SaberConfig.ENDURANCE_RECOVERY.get());
             if (profile(actor.getMainHandItem()).isEmpty()) state.clearCombat();
+            hud.tick(actor);
         }
     }
-    @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent event) { clear(event.getEntity()); }
-    @SubscribeEvent public void dimension(PlayerEvent.PlayerChangedDimensionEvent event) { clear(event.getEntity()); }
+    @SubscribeEvent public void logout(PlayerEvent.PlayerLoggedOutEvent event) { clear(event.getEntity()); hud.remove(event.getEntity().getUUID()); }
+    @SubscribeEvent public void dimension(PlayerEvent.PlayerChangedDimensionEvent event) { clear(event.getEntity()); hud.remove(event.getEntity().getUUID()); }
     @SubscribeEvent public void death(LivingDeathEvent event) { clear(event.getEntity()); }
     private static void clear(LivingEntity actor) { if (!actor.level().isClientSide() && actor.hasData(SaberContent.ENDURANCE)) actor.getData(SaberContent.ENDURANCE).clearCombat(); }
+    @SubscribeEvent public void stopped(net.neoforged.neoforge.event.server.ServerStoppedEvent event){hud.clear();}
     private static boolean valid(ServerPlayer actor) { return actor.server.isSameThread() && actor.isAlive() && !actor.isSpectator() && !actor.isFakePlayer(); }
     private static long now(ServerPlayer actor) { return actor.server.overworld().getGameTime(); }
     private static void feedback(ServerPlayer actor, String key) {var state=actor.getData(SaberContent.ENDURANCE);actor.displayClientMessage(Component.translatable(key,Math.round(state.energy())).append(Component.literal(" · ")).append(Component.translatable("saber.legacyoftheforce.style_"+state.style().name().toLowerCase(java.util.Locale.ROOT))).append(Component.literal(" / ")).append(Component.translatable("saber.legacyoftheforce.form_"+SaberForms.active(actor).form().key())),true);}

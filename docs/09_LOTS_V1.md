@@ -1,5 +1,10 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Lot HUD combat intégré aux développements groupés
+
+CLIENT-02 : projections serveur du sabre/endurance/parade/riposte/recharge et contexte de boss depuis les champs vanilla existants ; nouveaux SaberHud/BossHud, ordre de rendu commun et textes FR/EN. Tout est NON COMPILÉ/NON TESTÉ. Suite : dernière consolidation des exigences d’implémentation P0–P7, terminer les manques confirmés, puis figer le lot et ouvrir une campagne globale/corrections. Ne pas retomber dans une succession de tests isolés avant ce gel.
+
+
 ## Dernier lot de développement ajouté — HUD Force
 
 CLIENT-02/FORCE-09 : inspection serveur sur bail/rate gate/budget global, vues des sessions réelles, réticule et panneau lisibles, prise simple/groupe et coût projeté ; touche assignable avec accroupissement pour groupe. Aucun paiement/reward/saisie exécuté par inspection. Tout le lot est NON COMPILÉ/NON TESTÉ, avec acceptation différée dans03. Il rejoint lames/ateliers/carte/profil/guides du même développement groupé. Conserver la cadence : consolidation de tous les dev, puis une campagne globale et corrections, aucun retour automatique dans des tests isolés.

@@ -3,6 +3,7 @@ package com.legacyoftheforce.lightsaber;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class SaberConfig {
+    public static final ModConfigSpec.IntValue HUD_INTERVAL;
     public static final ModConfigSpec.IntValue CORRUPT_LEVEL,PURIFY_LEVEL,CORRUPT_ALIGNMENT,PURIFY_ALIGNMENT,CORRUPT_REAGENT,PURIFY_REAGENT,CORRUPT_BLAZE,PURIFY_AMETHYST,FOCUS_REAGENT;
     public static final ModConfigSpec.DoubleValue CORRUPTED_DAMAGE,PURIFIED_PARRY;
     public static final ModConfigSpec.DoubleValue DEFENSIVE_DAMAGE,AGGRESSIVE_DAMAGE,DEFENSIVE_ATTACK_COST,AGGRESSIVE_ATTACK_COST,DEFENSIVE_GUARD_COST,AGGRESSIVE_GUARD_COST,DEFENSIVE_PARRY,AGGRESSIVE_PARRY;
@@ -26,6 +27,7 @@ public final class SaberConfig {
     public static final ModConfigSpec.DoubleValue CRYSTAL_PURITY, CRYSTAL_STABILITY, BASE_DAMAGE, PURITY_DAMAGE, ATTACKS_PER_SECOND, BLUE_PARRY_BONUS, SOUND_VOLUME;
     static {
         var builder = new ModConfigSpec.Builder();
+        HUD_INTERVAL=builder.defineInRange("combat.hudSnapshotIntervalTicks",5,2,40);
         FORM_INTERVAL=builder.defineInRange("forms.changeIntervalTicks",80,20,400);
         TWIN_OFFHAND_COST=builder.defineInRange("forms.twin.offhandCostMultiplier",1.6,1.2,2.5);
         TWIN_OFFHAND_DAMAGE=builder.defineInRange("forms.twin.offhandDamageMultiplier",1.1,1,1.3);

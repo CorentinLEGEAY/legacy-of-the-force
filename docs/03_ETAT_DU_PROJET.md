@@ -1,5 +1,19 @@
 # 03 — Journal d'avancement
 
+## Consigne concepteur prioritaire — développement groupé avant campagnes
+
+Le concepteur réitère : « arrête de faire plein de tests, fais tous les dev et corrige-les à la fin ». Priorité à tous les développements V1 restants, puis compilation/campagnes globales/corrections ; ne plus repartir automatiquement dans les matrices Ender/IO/mort avant intégration du lot de développement. Les validations de phase demeurent requises à la fin, aucun statut terminé sur du code non vérifié.
+
+Le batch déjà lancé s’est terminé avant la fermeture demandée : v1ed1/2/3 et reprises v1dr1/2/3, trois sorties0 de l’oracle --deposit ; images persistées comparées, sourcev1ec3 récupérée nativement sans grant, deux acquittements après sélection avant armer vrai dépôt. Les sources/anciens points de retrait restent intacts. Compilation du pilote réussie ; build41s précédemment lancé terminé. Tentative d’observation/fermeture Computer Use ne trouve plus sa fenêtre, les instances étaient déjà fermées. Session6154 terminée, aucune nouvelle campagne lancée après cette consigne. Modifications du banc conservées dans Git ; le JAR installé précédent reste4D0F... tant que production n’est pas reconstruite.
+
+Mini-plan développement intégré suivant, issu CLIENT-03/04/08 et direction06 : lames réellement arrondies et activation/extinction progressive (nouveau SaberBladeRenderer, CompositeSaberRenderer), diagnostics spatiaux précis du garage calculés serveur (nouveau BlueprintDiagnostics, SpeederGarageMenu), repères 2D/3D et messages accessibles FR/EN (SpeederGarageScreen, WorkshopPreviewRenderer, langues). Conserver autorité, dimensions/hitboxes/stats/stock ; utiliser bits réservés des cellules existantes, pas de nouveau paquet/profil sauvegardé. Images et performances à vérifier uniquement dans la campagne finale. Puis poursuivre revue des écarts de développement de tous les modules, pas les seuls tests manquants.
+
+## Dépôt Ender — mini-plan aprèsda2fde4
+
+Tour précédent = progrès vérifié ; dépôt propre. Références 01_ARCHITECTURE Ender mono-fichier,05_TESTS, RareEnderStorage et pilotes relus. Étendre les deux scripts aventure avec EnderDeposit explicite, SaberEnderCrashValidation/ClientDriver et check-saber-ender-crash.py, puis rapport/journal/audit. Source native déjà disponible v1ec3 : vrai retrait AFTER_DURABLE interrompu et vérifié au lot précédent, curseur seul propriétaire dans playerdata. Nouvelle connexion fera sa récupération native au premier slot libre ; aucune édition de profil ni grant, oracle recoupera cette transformation exacte. Cela évite de refaire une préparation synthétique ; conserver source et ancien point de retrait.
+
+Point de dépôt distinct saber-ender-deposit-checkpoint.nbt. Le premier clic sélection inventaire→curseur doit réussir et être acquitté/persisté avant d’armer la coupure du vrai clic curseur→Ender ; deux observateurs natifs nécessaires. Trois nouvelles coupures v1ed1/2/3 et reprises v1dr1/2/3, mêmes protections PID/port/monde/startTime. Vérifier images avant/après, propriétaire durable, stock/slots/UUID/composants/RPG/reçus et témoin inchangés. Compiler puis campagnes séquentielles, aucune réussite anticipée pour IO/dépôt non testé.
+
 ## Point de reprise — trois coupures Ender/reprises natives validées
 
 Lot commencé sur79648aa propre ; compilation9s puis six lanceurs et trois vérificateurs indépendants sorties0. BEFORE_DURABLE v1ec1/v1er1 : kill13900, reprise10356, clients5248/11960puis7992/14108. CLICK_APPLIED v1ec2/v1er2 : kill5308, reprise15500, clients19164/7000puis4388/14976. AFTER_DURABLE v1ec3/v1er3 : kill6908, reprise8896, clients12184/13912puis10844/5892. Deux non-OP sockets/écran3, six JVM distinctes par scénario ; clients sortis0 sans forçage, serveurs de reprise sauvegardés normalement, seuls PID serveurs confirmés coupés. Source v1en2 arrêtée, zéro grant/rollback.

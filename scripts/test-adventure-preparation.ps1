@@ -1,5 +1,6 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$PreparationRun='ap4', [switch]$SmallViewport, [switch]$DesignGallery, [switch]$GarageGallery, [switch]$PersonalMenu, [switch]$Duel, [switch]$KillHeld, [switch]$StorageDeposit, [string]$PythonPath='', [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$PreparationRun='ap4', [switch]$SmallViewport, [switch]$DesignGallery, [switch]$GarageGallery, [switch]$PersonalMenu, [switch]$Duel, [switch]$KillHeld, [switch]$StorageDeposit, [switch]$EnderDeposit, [string]$PythonPath='', [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
 $ErrorActionPreference='Stop'
+if($EnderDeposit -and $Mode -notin @('SaberEnderCrash','SaberEnderCheckpointRecover')){throw 'EnderDeposit requires an explicit Ender boundary mode.'}
 if($Mode -eq 'SaberEnderCrash' -and $TransferStage -notin @('BEFORE_DURABLE','CLICK_APPLIED','AFTER_DURABLE')){throw 'Actual Ender boundary required.'}
 if($GarageGallery -and ($Mode -ne 'SaberRecover' -or $DesignGallery)){throw 'GarageGallery requires isolated SaberRecover without DesignGallery.'}
 if($Mode -eq 'SaberStorageIo' -and $TransferStage -notin @('PREPARED','PLAYER_DURABLE')) {throw 'SaberStorageIo requires a native storage payment boundary.'}
@@ -12,7 +13,7 @@ if($DesignGallery -and $Mode -ne 'SaberRecover') {throw 'DesignGallery requires 
 if($Mode -eq 'SaberPickupCrash' -and -not $TransferStage) {throw 'SaberPickupCrash requires TransferStage.'}
 if($TransferStage -and $Mode -notin @('SaberCrash','SaberPickupCrash','SaberIo','SaberStorageCrash','SaberStorageIo','SaberEnderCrash')) { throw 'TransferStage requires an isolated world-item or storage fault mode.' }
 $killRequested=$KillHeld -or $Mode -in @('ImpulseCrash','SaberCrash','SaberPickupCrash','SaberStorageCrash','SaberEnderCrash')
-$checkpointName=if($Mode -eq 'SaberEnderCrash') {'saber-ender-checkpoint.nbt'} elseif($Mode -eq 'SaberStorageCrash') {if($StorageDeposit) {'saber-storage-deposit-checkpoint.nbt'} else {'saber-storage-checkpoint.nbt'}} elseif($Mode -in @('SaberCrash','SaberPickupCrash') -and $TransferStage) {'saber-transfer-checkpoint.nbt'} elseif($Mode -eq 'SaberCrash') {'saber-crash-drop.nbt'} elseif($Mode -eq 'ImpulseCrash') {'impulse-crash-active.nbt'} else {'block-crash-held.nbt'}
+$checkpointName=if($Mode -eq 'SaberEnderCrash') {if($EnderDeposit){'saber-ender-deposit-checkpoint.nbt'}else{'saber-ender-checkpoint.nbt'}} elseif($Mode -eq 'SaberStorageCrash') {if($StorageDeposit) {'saber-storage-deposit-checkpoint.nbt'} else {'saber-storage-checkpoint.nbt'}} elseif($Mode -in @('SaberCrash','SaberPickupCrash') -and $TransferStage) {'saber-transfer-checkpoint.nbt'} elseif($Mode -eq 'SaberCrash') {'saber-crash-drop.nbt'} elseif($Mode -eq 'ImpulseCrash') {'impulse-crash-active.nbt'} else {'block-crash-held.nbt'}
 if($KillHeld -and $Mode -ne 'Block') { throw 'KillHeld requires isolated Block mode.' }
 if($Duel -and $Mode -ne 'Journey') { throw 'Duel requires the legitimate journey prefix.' }
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot));$world=Join-Path $repoPath "run-adventure-$Run/world";$prefix=Join-Path $repoPath ".tools/adventure-preparation-$Run"
@@ -42,6 +43,7 @@ $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=(Get-Process -Id $PID
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'run-adventure-test-server.ps1'),'-Run',$Run,'-Mode',$Mode)) { $info.ArgumentList.Add($arg) }
 if($Duel) { $info.ArgumentList.Add('-Duel') }
 if($StorageDeposit) { $info.ArgumentList.Add('-StorageDeposit') }
+if($EnderDeposit) { $info.ArgumentList.Add('-EnderDeposit') }
 if($KillHeld) { $info.ArgumentList.Add('-KillHeld') }
 if($TransferStage) { $info.ArgumentList.Add('-TransferStage');$info.ArgumentList.Add($TransferStage) }
 $info.WorkingDirectory=$repoPath;$info.UseShellExecute=$false;$info.CreateNoWindow=$true;$info.RedirectStandardInput=$true;$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
@@ -81,6 +83,7 @@ tutorialStep:none
         if($DesignGallery) { $argsList.Insert($main,'-Dlotf.validation.saberDesignGallery=true') }
         if($GarageGallery) { $argsList.Insert($main,'-Dlotf.validation.garagePresentation=true') }
         if($StorageDeposit) { $argsList.Insert($main,'-Dlotf.validation.saberStorageDeposit=true') }
+        if($EnderDeposit) { $argsList.Insert($main,'-Dlotf.validation.enderDeposit=true') }
         if($Mode -eq 'SaberStorageCheckpointRecover') { $argsList.Insert($main,'-Dlotf.validation.saberStorageCheckpointRecover=true') }
         if($Mode -eq 'SaberEnderCheckpointRecover') { $argsList.Insert($main,'-Dlotf.validation.saberEnderCheckpointRecover=true') }
         if($Mode -eq 'SaberEnderRecover') { $argsList.Insert($main,'-Dlotf.validation.saberEnderRecover=true') }

@@ -2,6 +2,10 @@
 
 Consigne du concepteur du23novembre2026 : regrouper les développements, puis effectuer de grosses campagnes de tests et corriger les défauts. Les exigences de V1.0 et décisions00 restent entières. L'implémentation n'est pas une validation ; les statuts de phase restent dans03.
 
+## Consigne renouvelée du concepteur
+
+Priorité explicite : finir les développements V1 en lots, puis lancer une seule campagne globale et corriger. Suspendre les nouvelles matrices de tests intermédiaires (dont IO/mort/Ender) jusqu’à intégration des fonctionnalités et de la présentation restantes. Conserver les preuves acquises, sans requalifier le code nouveau comme validé.
+
 ## Lots de développement
 
 1. Compléments du socle P2–P4 : atelier sabre complet (catalogue, modification, démontage, entretien, plans, aperçu/statistiques), progression du cristal et intégration des interfaces ; conserver les systèmes déjà jouables et la correction de sauvegarde. Rassembler les frontières de persistance restantes dans la campagne de sécurité.

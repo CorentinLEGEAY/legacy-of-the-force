@@ -1,5 +1,6 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$PreparationRun='ap4', [switch]$SmallViewport, [switch]$DesignGallery, [switch]$GarageGallery, [switch]$PersonalMenu, [switch]$Duel, [switch]$KillHeld, [switch]$StorageDeposit, [switch]$EnderDeposit, [string]$PythonPath='', [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$PreparationRun='ap4', [switch]$SmallViewport, [switch]$DesignGallery, [switch]$GarageGallery, [switch]$UiGallery, [switch]$PersonalMenu, [switch]$Duel, [switch]$KillHeld, [switch]$StorageDeposit, [switch]$EnderDeposit, [string]$PythonPath='', [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
 $ErrorActionPreference='Stop'
+if($UiGallery -and ($Mode -ne 'Recovery' -or $DesignGallery -or $GarageGallery)){throw 'UiGallery requires isolated Recovery mode.'}
 if($EnderDeposit -and $Mode -notin @('SaberEnderCrash','SaberEnderCheckpointRecover')){throw 'EnderDeposit requires an explicit Ender boundary mode.'}
 if($Mode -eq 'SaberEnderCrash' -and $TransferStage -notin @('BEFORE_DURABLE','CLICK_APPLIED','AFTER_DURABLE')){throw 'Actual Ender boundary required.'}
 if($GarageGallery -and ($Mode -ne 'SaberRecover' -or $DesignGallery)){throw 'GarageGallery requires isolated SaberRecover without DesignGallery.'}
@@ -42,6 +43,7 @@ if($SmallViewport) { $template+="`n--width`n640`n--height`n480`n" }
 $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=(Get-Process -Id $PID).Path
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'run-adventure-test-server.ps1'),'-Run',$Run,'-Mode',$Mode)) { $info.ArgumentList.Add($arg) }
 if($Duel) { $info.ArgumentList.Add('-Duel') }
+if($UiGallery) { $info.ArgumentList.Add('-UiGallery') }
 if($StorageDeposit) { $info.ArgumentList.Add('-StorageDeposit') }
 if($EnderDeposit) { $info.ArgumentList.Add('-EnderDeposit') }
 if($KillHeld) { $info.ArgumentList.Add('-KillHeld') }
@@ -73,6 +75,7 @@ lang:fr_fr
 guiScale:2
 tutorialStep:none
 '@ | Set-Content -LiteralPath (Join-Path $profile 'options.txt') -Encoding ascii
+        if($UiGallery -and $index -eq 2){$optionsPath=Join-Path $profile 'options.txt';(Get-Content -LiteralPath $optionsPath -Raw).Replace('lang:fr_fr','lang:en_us') | Set-Content -LiteralPath $optionsPath -Encoding ascii}
         $program="$prefix-client$index-args.txt";$template.Replace('ForceTesterTwo',$name) | Set-Content -LiteralPath $program -Encoding utf8NoBOM
         $argsList=[Collections.Generic.List[string]]::new();foreach($arg in $launch.arguments) { $argsList.Add([string]$arg) }
         $main=$argsList.IndexOf('net.neoforged.devlaunch.Main');if($main -lt 0) { throw 'Unexpected native launcher.' }
@@ -80,6 +83,7 @@ tutorialStep:none
         if($Mode -eq 'BlockRecover') { $argsList.Insert($main,'-Dlotf.validation.blockRecover=true') }
         if($Mode -eq 'ImpulseRecover') { $argsList.Insert($main,'-Dlotf.validation.impulseRecover=true') }
         if($PersonalMenu) { $argsList.Insert($main,'-Dlotf.validation.saberPersonalMenu=true') }
+        if($UiGallery) { $argsList.Insert($main,'-Dlotf.validation.uiCampaign=true') }
         if($DesignGallery) { $argsList.Insert($main,'-Dlotf.validation.saberDesignGallery=true') }
         if($GarageGallery) { $argsList.Insert($main,'-Dlotf.validation.garagePresentation=true') }
         if($StorageDeposit) { $argsList.Insert($main,'-Dlotf.validation.saberStorageDeposit=true') }

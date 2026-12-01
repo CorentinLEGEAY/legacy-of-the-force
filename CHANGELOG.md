@@ -14,7 +14,7 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 - Journaux et reçus durables pour les opérations sensibles, restrictions des transferts rares non adaptés, reprise et protections. La couverture globale des pannes reste à démontrer.
 - Profils graphiques, réglages d’accessibilité, modèles/matériaux et sons originaux, localisation française et anglaise.
 
-### Lot courant — pas encore compilé ni testé
+### Lot courant — campagne finale en cours
 
 - Lames à maillage radial, pointe arrondie, coeur blanc/halo et transitions locales d’allumage/extinction respectant le mouvement réduit.
 - Diagnostics spatiaux des plans serveur, repères2D/3D, infobulles par cellule et comparaison de statistiques dans le garage.
@@ -28,7 +28,7 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Compatibilité
 
-Le protocole obligatoire des sources passe de3à4 pour l’extension des projections des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats persistants du lot courant ne sont pas modifiés. Le binaire de développement déjà présent sous build/libs peut encore appartenir au lot précédent : reconstruire pendant la campagne finale avant toute distribution de ce code.
+Le protocole obligatoire des sources passe de3à4 pour l’extension des projections des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats existants sont conservés ; la vitrine ajoute son propre format versionné1 et un type d’endpoint explicite. Le JAR courant2ABB99F8… contient les lots récents et passe le build,147JUnit,147GameTests requis et deux boots autonomes. Parcours réseau/graphique/pannes et gates P0–P7 restent ouverts ; ce résultat n’est pas une release1.0.
 
 ### Validation avant release
 

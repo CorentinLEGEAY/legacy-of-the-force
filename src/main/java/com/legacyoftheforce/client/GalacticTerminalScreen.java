@@ -5,7 +5,6 @@ import com.legacyoftheforce.planets.PlanetId;
 import com.legacyoftheforce.planets.TravelService;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
@@ -111,7 +110,7 @@ public final class GalacticTerminalScreen extends AbstractContainerScreen<Galact
                 lines.addAll(font.split(Component.literal(menu.defeated(menu.selectedPlanet(),dark)?"[+] ":"[ ] ")
                         .append(Component.translatable("entity.legacyoftheforce."+menu.selectedPlanet().bossId(dark).getPath())),260));
             lines.addAll(font.split(statusText(),260));
-            graphics.renderTooltip(font,lines,Optional.empty(),mouseX,mouseY);
+            graphics.renderTooltip(font,lines,mouseX,mouseY);
         }
     }
 }

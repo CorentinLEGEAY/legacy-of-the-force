@@ -1,5 +1,27 @@
 # 03 — Journal d'avancement
 
+## Campagne globale — build,147JUnit/147GameTests et JAR installé réussis
+
+La base2721d81 est entrée dans la campagne finale regroupée après les lots de développement. Deux erreurs de compilation initiales corrigées ensemble : sélection de pouvoir client partagée et surcharge d’infobulle de carte (API21.1.265 lue). Build complet suivant exit0/28s ;147JUnit en38suites, zéro échec/erreur/skip.9cas nouveaux sur codecs/contraintes, fenêtres serveur et diagnostics. Compilation de tous les harnais natifs réussie, avertissements dépréciés conservés.
+
+Suite native complète exit0 :147GameTests requis passent, dont3nouveaux EquipmentDisplayGameTests (menus/journal/reçus/fichiers playerdata/région et rechargement du type, projection du seul slot0,4formats futurs/malformés opaques, protection/remise à vide et politique neutre des autres services). Connexions de fixture, pas deux clients réels ni preuve visuelle. Les exceptions d’IO volontairement injectées restent visibles et leurs reprises sont vertes ; voir validation/V1_CAMPAGNE_FINALE.md et EVIDENCE.txt.
+
+Audit JAR exit0 :714JSON,29sons, six dimensions,25mixins communs/2client et zéro classe de harnais distribuée. Vitrine ajoutée aux ressources exigées. Nouveau SHA2562ABB99F87EF424ECA6C432B0B0DCE174A8DC9CD83FFC46B2F636D47E0BB7D28F : remplace4D0F... comme artefact courant, sans certification V1. JAR installé sous NeoForge21.1.265 : deux JVM15364/15440, sorties0, aucun kill forcé, sauvegarde et relecture natives. Oracle packaged-fv101 réussi (métadonnées/mixins/eau/containers/Ilum), pas de GUI/combat revendiqué.
+
+Suite déjà lancée : matrice douze boss/six dimensions fv1bm1 -AllKinds -BattlesOnly, session exec26034 confirmée vivante pendant cette écriture, premiers marqueurs guardian/frost_lord reçus. Reprendre en sondant le même handle ou l’état natif, sans relancer un second serveur sur une simple absence de sortie. Log .tools/campaign-final-v1-2721d81-01/boss-matrix.log ; oracle final à exécuter une fois la sortie réelle obtenue. Tous autres handles de build/GameTests/smoke de ce tour sont terminaux.
+
+Après matrice : parcours deux vrais clients et solo, nouvelles pages/HUD/lames/ateliers/vitrine, six voyages/douze combats, sauvegardes/protections/charge et corrections groupées. L’ensemble P0–P7 n’est PAS validé par ces premières passes. Les mentions « non compilé » des sections historiques sont désormais remplacées pour ce lot par les résultats ci-dessus ; leur prudence visuelle/réseau reste pertinente. Goal complet actif.
+
+
+## Gel du lot de développement — ouverture de la campagne globale
+
+Base2721d81091ed41aa530fa7578936dee2c4f3d0fb, worktree relu propre au départ. Dernière continuation : vitrine ajoutée/poussée, progression réelle. Les écarts d’implémentation confirmés sont codés ; inventaire consolidé dans validation/V1_CAMPAGNE_FINALE.md. Relecture de RPG/récompenses, classes physiques/sièges, six dimensions,17pouvoirs,5types de sabres, douze fiches de boss et roadmap effectuée pour fixer le périmètre de la campagne, pas pour déclarer sa validation. Aucun périmètre P0–P7 retiré.
+
+La consigne concepteur est appliquée : développements regroupés puis campagne globale/corrections. Le lot est maintenant figé pour lancer ce regroupement : build complet, suites/couvertures manquantes, GameTests, JAR installé, parcours solo/deux clients/graphique/stockage/protections/charge. Les corrections de compilation peuvent être nécessaires avant d’exécuter le runtime ; les échecs indépendants seront ensuite collectés et traités ensemble. Ne pas rouvrir des fonctionnalités optionnelles ou une succession de micro-tests Ender sans lien avec les résultats de la campagne.
+
+Étape actuelle : lancement du build complet ; aucun résultat nouveau annoncé avant sa sortie. Tout ce qui suit dans le journal est historique de développement/proof antérieure, pas validation des nouvelles sources. V1 NON TERMINÉE, goal entier actif.
+
+
 ## Lot de développement — support persistant de cristal/sabre
 
 La continuation précédente a produit/poussé97b3566 (HUD sabre/boss), progression réelle. État de départ relu propre. Aucune compilation, aucun test ni lancement de jeu dans cette continuation ; génération de ressources de production uniquement. Consigne concepteur maintenue : tout développer puis campagne globale/corrections. V1/P0–P7 restent soumis à leurs gates.

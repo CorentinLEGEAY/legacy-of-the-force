@@ -1,5 +1,10 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Campagne globale ouverte après gel2721d81
+
+Les développements confirmés sont regroupés et gelés ; voir validation/V1_CAMPAGNE_FINALE.md. La consigne « développer puis tester/corriger à la fin » passe maintenant à la campagne globale. Les anciennes mentions « ne lancer aucun test avant intégration » ci-dessous sont satisfaites pour ce lot et ne doivent pas empêcher cette campagne. Build/suites complets, JAR installé, parcours solo/dédié deux clients/graphique/reprises/charge, corrections groupées et gates P0–P7 toujours requises ; aucune validation à l’ouverture.
+
+
 ## Support d’exposition ajouté au lot groupé
 
 CONTENT-02 : l’analyseur tenu n’assurait pas la présentation persistante. EquipmentDisplayBlock/Entity complète ce manque avec stockage27slots natif explicitement adapté au journal et projection publique du premier objet seulement. Recette/modèle/loot/localisation générés, protections de retrait et format versionné opaque. NON COMPILÉ/NON TESTÉ. Consolider les derniers manques de développement confirmés puis figer le lot et ouvrir la campagne globale ; ne pas relancer des micro-campagnes Ender/IO entre développements.

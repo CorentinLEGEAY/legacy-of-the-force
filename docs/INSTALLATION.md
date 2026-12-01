@@ -11,7 +11,7 @@
 | Mod | legacyoftheforce,0.1.0-dev |
 | Protocole mod obligatoire | 4 pour les sources actuelles |
 
-Ces numéros décrivent la branche. Le lot récent n’a pas encore été compilé : un ancien JAR0.1.0-dev peut encore annoncer le protocole3 et ne contient pas les nouveaux écrans. Ne considérez pas le nom0.1.0-dev comme une preuve d’identité du contenu : utilisez le commit et le SHA256 du JAR qui a réellement été construit. La release1.0 n’est pas déclarée.
+Ces numéros décrivent la branche. La campagne finale dispose maintenant d’un JAR compilé, SHA256 `2ABB99F87EF424ECA6C432B0B0DCE174A8DC9CD83FFC46B2F636D47E0BB7D28F`, avec147JUnit et147GameTests requis réussis, puis deux démarrages/arrêts autonomes vérifiés. Cela ne valide pas les parcours graphiques/réseau ni la V1.0 entière : voir [la campagne](validation/V1_CAMPAGNE_FINALE.md). Le nom0.1.0-dev ne suffit pas à identifier un binaire ; comparez son hash et son commit.
 
 ## Construire depuis les sources
 
@@ -27,7 +27,7 @@ Le wrapper télécharge Gradle et les dépendances épinglées ; aucun Gradle sy
 ./gradlew.bat build --console=plain
 ```
 
-Sur Linux/macOS, utilisez `./gradlew build --console=plain`. Le résultat prévu est `build/libs/legacyoftheforce-0.1.0-dev.jar`. Installez le JAR principal, pas un éventuel JAR de sources. N’effectuez pas de build pendant la phase de développement groupé si la campagne finale n’est pas encore ouverte ; ces commandes documentent la procédure à venir.
+Sur Linux/macOS, utilisez `./gradlew build --console=plain`. Le résultat prévu est `build/libs/legacyoftheforce-0.1.0-dev.jar`. Installez le JAR principal, pas un éventuel JAR de sources.
 
 ## Client et solo
 

@@ -36,7 +36,7 @@ def audit(path):
         for locale in ['fr_fr','en_us']:
             language=parsed[f'assets/legacyoftheforce/lang/{locale}.json']
             for key in expected_sounds:assert language.get(sounds[key]['subtitle']),f'Missing {locale} subtitle {key}'
-            for block in ['crystal_inspector','speeder_charger','kinetic_receiver']:
+            for block in ['crystal_inspector','speeder_charger','kinetic_receiver','equipment_display']:
                 assert language.get('block.legacyoftheforce.'+block)
                 for location in [f'assets/legacyoftheforce/blockstates/{block}.json',f'assets/legacyoftheforce/models/block/{block}.json',f'assets/legacyoftheforce/models/item/{block}.json',f'data/legacyoftheforce/recipe/{block}.json',f'data/legacyoftheforce/loot_table/blocks/{block}.json']:assert location in parsed,location
         for particle in ['force_arc','speeder_wake']:

@@ -1,0 +1,56 @@
+CAMPAIGN BASE 2721d81091ed41aa530fa7578936dee2c4f3d0fb + two compile fixes (ForceKeys, GalacticTerminalScreen).
+Scope: build/unit/native fixtures/static artifact/two standalone boots only. No two-socket or visual certification.
+
+unit-summary.json
+{
+  "tests": 147,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "suiteFiles": 38
+}
+
+artifact-audit.json
+{
+  "scope": "static artifact only; no runtime claim",
+  "jarSha256": "2abb99f87ef424eca6c432b0b0dce174a8dc9cd83ffc46b2f636d47e0bb7d28f",
+  "jsonDocuments": 714,
+  "declaredCommonMixinClasses": 25,
+  "declaredClientMixinClasses": 2,
+  "harnessClassesDistributed": 0,
+  "planetDimensionResources": [
+    "dagobah",
+    "endor",
+    "ilum",
+    "jedha",
+    "mustafar",
+    "tatooine"
+  ],
+  "originalSoundEvents": 29,
+  "audioBytes": 139167
+}
+
+packaged-oracle.json
+{
+  "jarSha256": "2ABB99F87EF424ECA6C432B0B0DCE174A8DC9CD83FFC46B2F636D47E0BB7D28F",
+  "standaloneServerPids": [
+    15364,
+    15440
+  ],
+  "distributedHarnessClasses": 0,
+  "declaredRequiredCommonMixins": 25,
+  "declaredClientOnlyMixins": 2,
+  "questGuides": 12,
+  "nativeFlowSavedAcrossRestart": true,
+  "ilumLoaded": true
+}
+
+build-after-compile-fixes.log
+BUILD SUCCESSFUL in 28s
+
+gametest.log
+[19:01:14] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'equipment_display:0' (3 tests)...
+[19:01:14] [Server thread/INFO] [minecraft/GameTestServer]: ========= 147 GAME TESTS COMPLETE IN 10.10 s ======================
+[19:01:14] [Server thread/INFO] [minecraft/GameTestServer]: All 147 required tests passed :)
+[19:01:15] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+BUILD SUCCESSFUL in 24s

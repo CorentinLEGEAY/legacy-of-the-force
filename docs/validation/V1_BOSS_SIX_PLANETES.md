@@ -40,3 +40,14 @@ fv1pn101 : scénario exit0, oracle planétaire exit0. Serveur4252, clients14772/
 La capture phase2 du second client sur le Gardien a été lue : boss, lame et HUD présents. Un toast de tutoriel reste visible dans ce profil neuf ; ne pas en déduire une validation globale de lisibilité ou une absence de notifications gênantes. Les autres captures restent à examiner, PNG valide ne valant pas appréciation.
 
 La même session69109 poursuit automatiquement fv1pn102/Tatooine. Clients18832/2344 observés connectés, Chevalier Errant préparé dans son temple généré. Les cinq paires suivantes ne sont pas déclarées réussies. Reprendre en sondant69109 et le statut natif avant toute relance, conserver le global et tous les mondes.
+
+
+## Rectification du pilote — première tentative Tatooine abandonnée
+
+Le site Tatooine était généré et les deux joueurs connectés, mais aucun duel ne commençait : findAltar du client comparait encore uniquement les deux blocs d’autel Ilum. Défaut du banc, pas un échec démontré du gameplay Tatooine. Il est inutile de laisser expirer cinq fois le même défaut de pilote.
+
+L’ancienne session69109 est désormais TERMINÉE. Parents et propriétaire du client ont été contrôlés par PID/ligne de commande/parenté avant arrêt : orchestrateur14864 puis client18832 de fv1pn102. Le wrapper a alors envoyé stop à son serveur : sortie0 et « All dimensions are saved » ; second client2344 sorti0, tous ces processus ensuite absents et port25588 libre. Le client18832 a été arrêté extérieurement (exit−1), même si forced=false du manifeste ne comptabilise que les kills faits par le wrapper. L’annotation stopped-for-driver-fix.json conserve cette distinction. fv1pn102 est INCOMPLET/NON VALIDÉ ; aucune donnée Ilum ni sauvegarde existante effacée.
+
+Correction : le détecteur utilise les deux blocs BossContent.altar des types de la planète sélectionnée. Compilation du harnais exit0/2s. Un fichier stop.requested propre à la campagne est maintenant transmis au wrapper ; il permet à une prochaine annulation de déclencher directement son finally (stop natif et nettoyage) sans tuer le parent. Aucun changement de production.
+
+Reprise lancée : `test-boss-six-planets.ps1 -Run fv1pn2 -Planets tatooine,endor,mustafar,dagobah,jedha` (tableau PowerShell explicite dans l’exécution). Session exec55498, global .tools/boss-six-fv1pn2-session.log, premier casfv1pn202. Ilum n’est pas rejoué ; sa preuve indépendante reste acquise. Pour un bilan des six planètes, combiner le cas Ilum fv1pn101 avec les cinq cas de cette reprise seulement après leurs sorties et oracles réels. Le result.json d’une sélection de cinq conserve volontairement complete=false pour la couverture totale de six. Aucun succès nouveau anticipé.

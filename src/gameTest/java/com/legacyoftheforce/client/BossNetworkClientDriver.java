@@ -178,7 +178,7 @@ public final class BossNetworkClientDriver {
     private static BlockPos findAltar(Minecraft mc) {
         BlockPos selected=null;double distance=Double.MAX_VALUE;
         for(var pos:BlockPos.betweenClosed(mc.player.blockPosition().offset(-6,-2,-6),mc.player.blockPosition().offset(6,2,6))) {
-            var state=mc.level.getBlockState(pos);if(!state.is(BossContent.JEDI_ALTAR.get()) && !state.is(BossContent.SITH_ALTAR.get())) continue;
+            var state=mc.level.getBlockState(pos);if(BossNetworkRoute.kinds().stream().noneMatch(kind->state.is(BossContent.altar(kind)))) continue;
             double value=mc.player.distanceToSqr(Vec3.atCenterOf(pos));if(value<distance) { selected=pos.immutable();distance=value; }
         }
         return selected;

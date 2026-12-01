@@ -1,4 +1,4 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='bn1',[switch]$Fluids,[ValidateSet('ilum','tatooine','endor','mustafar','dagobah','jedha')][string]$Planet='ilum',[switch]$Campaign)
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='bn1',[switch]$Fluids,[ValidateSet('ilum','tatooine','endor','mustafar','dagobah','jedha')][string]$Planet='ilum',[switch]$Campaign,[string]$CancelPath='')
 $ErrorActionPreference='Stop'
 if($Planet -ne 'ilum' -and -not $Campaign){throw 'Non-Ilum cases require the full campaign observer.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot));$world=Join-Path $repoPath "run-boss-$Run/world";$prefix=Join-Path $repoPath ".tools/boss-network-$Run"
@@ -52,6 +52,7 @@ enableVsync:false
     }
     $deadline=(Get-Date).AddSeconds($(if($Campaign){1380}else{660}));$passedAt=$null
     while(-not $runner.HasExited -and (Get-Date) -lt $deadline) {
+        if($CancelPath -and (Test-Path -LiteralPath $CancelPath)){throw 'Owned campaign requested a graceful stop; preserve this incomplete case.'}
         $snapshot=Server-Text
         if($snapshot -match 'BOSS_NETWORK_SERVER_FAILED|Boss arenas paused') { throw 'Native server gameplay verification failed; inspect preserved logs.' }
         foreach($item in $clients) {

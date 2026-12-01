@@ -1,5 +1,13 @@
 # 03 — Journal d'avancement
 
+## Point courant — reprise des cinq planètes après correction de pilote
+
+Ilum/fv1pn101 est terminé et vérifié (deux sockets,2boss/3phases/signatures dommageables/loot/reçus, oracle0). Tatooine/fv1pn102 n’a démarré aucun combat : détecteur client resté limité aux seuls blocs d’autels Ilum. Ancienne session69109 TERMINÉE ; arrêt vérifié du parent14864/client18832, puis serveur arrêté/sauvé normalement par le wrapper, second client2344 sorti0. Testclient18832 exit−1 extérieur au wrapper, annotation conservée, aucune validation de ce cas. Mondes/logs/proof Ilum préservés.
+
+Pilote corrigé : détection des deux vrais autels de la planète sélectionnée, compilation2s/exit0. Ajout d’une demande de stop par fichier transmise au wrapper pour nettoyage natif lors d’une future annulation. Aucun changement de production/JAR72523... . Reprise EN COURS : cinq planètes seulement sous fv1pn2, session exec55498, global .tools/boss-six-fv1pn2-session.log ; premier cas Tatooine fv1pn202, puis03..06. Sondez ce handle et les vrais processus/port25588 avant toute relance, ne jamais repartir de l’ancienne69109.
+
+Rapport V1_BOSS_SIX_PLANETES.md mis à jour avec arrêt, scopes, preuves et commandes. À la fin, combiner Ilumfv1pn101 et les cinq cas fv1pn2 après vérification, pas avant ; le manifeste d’un sous-ensemble cinq n’annonce pas six validées. Corriger les défauts indépendants ensemble ; ce défaut commun de détection justifiait de débloquer le pilote immédiatement plutôt que laisser cinq délais inutiles. V1/P0–P7 NON VALIDÉS globalement, objectif entier actif.
+
 ## Campagne six planètes — extension des véritables combats réseau
 
 Banc ajouté/poussé40f13b4, compilation2s. Campagne fv1pn1 réellement lancée, session69109 : premier cas Ilum/fv1pn101 terminé, scénario+oracle indépendants exit0, serveur4252/clients14772/4740 tous sortis0 sans forçage. Deux combats/3phases/effets et signatures dommageables, deux contributeurs, XP+1600/alignement−25puis+25, inventaires rares et loot exacts,12PNG, aucun boss/victoire restant. Voir V1_BOSS_SIX_PLANETES.md et preuve Ilum associée. Préparations d’équipement/niveau/placement explicites, aucun voyage terminal ou aventure naturelle depuis zéro revendiqué.

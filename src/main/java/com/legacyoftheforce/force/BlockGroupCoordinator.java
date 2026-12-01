@@ -34,6 +34,8 @@ final class BlockGroupCoordinator {
         this.progress = progress; this.protection = protection; this.anchors = anchors; this.barrier = barrier;
     }
     boolean holding(UUID actor) { return sessions.containsKey(actor); }
+    int diagnosticBlocks() { return (int)sessions.values().stream().flatMap(session -> session.displays.stream()).filter(display -> !display.isRemoved()).count(); }
+    int diagnosticSessions() { return sessions.size(); }
     List<AABB> coverVolumes(ServerPlayer actor) {
         if (!server.isSameThread()) return List.of();
         var session = sessions.get(actor.getUUID());

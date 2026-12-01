@@ -43,6 +43,8 @@ public final class BlockMoveCoordinator {
     }
 
     public boolean holding(UUID actor) { return sessions.containsKey(actor); }
+    int diagnosticBlocks() { return (int)sessions.values().stream().filter(session -> !session.display.isRemoved()).count(); }
+    int diagnosticSessions() { return sessions.size(); }
     List<AABB> coverVolumes(ServerPlayer actor) {
         if (!server.isSameThread()) return List.of();
         var session = sessions.get(actor.getUUID());

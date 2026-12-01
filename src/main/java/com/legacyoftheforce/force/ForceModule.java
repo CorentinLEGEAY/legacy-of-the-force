@@ -36,6 +36,13 @@ public final class ForceModule {
     private final VehicleForceController vehicles;
     private final AdvancedPowers advanced;
     private long nextGlobalAction;
+    public Map<String, Long> diagnostics(net.minecraft.server.MinecraftServer server) {
+        if (!server.isSameThread()) throw new IllegalStateException("Force diagnostics require the server thread");
+        return Map.of("moving_blocks", (long)(coordinator == null ? 0 : coordinator.diagnosticBlocks()) + (groups == null ? 0 : groups.diagnosticBlocks()),
+                "single_sessions", (long)(coordinator == null ? 0 : coordinator.diagnosticSessions()),
+                "group_sessions", (long)(groups == null ? 0 : groups.diagnosticSessions()),
+                "power_channels", (long)advanced.diagnosticChannels(), "debris_leases", (long)advanced.diagnosticShields());
+    }
     public ForceModule(PlayerProgressService progress, ProtectedWorldService protection, TransactionAnchorAccess anchors, ChunkDurabilityBarrier barrier) {
         ForceInspectionAccess.install(inspection::request);
         this.progress = progress; this.protection = protection; this.anchors = anchors; this.barrier = barrier;

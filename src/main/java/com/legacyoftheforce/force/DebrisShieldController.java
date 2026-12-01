@@ -123,6 +123,7 @@ final class DebrisShieldController {
             actor.displayClientMessage(Component.translatable("force.legacyoftheforce.debris_ended"), true);
     }
     void cancel(UUID actor) { leases.remove(actor); }
+    int diagnosticLeases() { return leases.size(); }
     void stop() { leases.clear(); sweepTick = Long.MIN_VALUE; sweeps = 0; }
 
     static List<AABB> shapes(BlockState state, ServerLevel world, BlockPos source, Vec3 origin) {

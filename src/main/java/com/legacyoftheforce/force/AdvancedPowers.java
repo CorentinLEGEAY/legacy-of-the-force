@@ -47,6 +47,8 @@ final class AdvancedPowers {
     }
     void beforeTick(Mob mob){suspensions.beforeTick(mob);}
     boolean beforeArrow(net.minecraft.world.entity.projectile.AbstractArrow arrow) { return debris.beforeArrow(arrow); }
+    int diagnosticChannels() { return channels.size(); }
+    int diagnosticShields() { return debris.diagnosticLeases(); }
     void commands(RegisterCommandsEvent event) {
         event.getDispatcher().register(Commands.literal("lotf").then(Commands.literal("skill")
             .then(Commands.literal("list").executes(ctx->{var actor=ctx.getSource().getPlayerOrException();for(var def:progress.powers())actor.sendSystemMessage(Component.translatable("power.legacyoftheforce.entry",Component.translatable("power.legacyoftheforce."+path(def.id())),def.requirement().requiredLevel(),def.points(),progress.hasLearnedPower(actor.getUUID(),def.id())?"✓":progress.knowsPower(actor.getUUID(),def.id())?"~":"—"));return 1;}))

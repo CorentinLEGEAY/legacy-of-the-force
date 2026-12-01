@@ -35,6 +35,13 @@ public final class BossArenaService {
     private final DurableOperationStore victories;
     private boolean ready = true;
     public static BossArenaService forServer(MinecraftServer server) { return SERVICES.get(server); }
+    public static Map<String, Long> diagnostics(MinecraftServer server) {
+        if (!server.isSameThread()) throw new IllegalStateException("Boss diagnostics require the server thread");
+        var service = forServer(server);
+        if (service == null) return Map.of("available", 0L);
+        return Map.of("available", 1L, "tracked_arenas", (long)service.arenas.size(),
+                "active_arenas", service.arenas.values().stream().filter(tag -> tag.getString("state").equals("ACTIVE")).count());
+    }
     public static void start(MinecraftServer server, PlayerProgressService progress) throws IOException { start(server,progress,ignored->{}); }
     static void start(MinecraftServer server,PlayerProgressService progress,java.util.function.Consumer<Checkpoint> checkpoints) throws IOException { SERVICES.put(server,new BossArenaService(server,progress,checkpoints)); }
     public static void stop(MinecraftServer server) { SERVICES.remove(server); }

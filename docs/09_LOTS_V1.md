@@ -2,6 +2,8 @@
 
 ## Consigne courante — aucun nouveau test avant fin des développements
 
+CORE-08 : /lotf diagnostics [log] codé, agrégats serveur/Force/speeders/arènes en lecture seule, permission2 et rate limit, aucune tâche périodique ni nouveau paquet. Localisation générée seulement, non compilé/non exécuté ; V1_DIAGNOSTICS_RUNTIME.md prépare la vérification finale du même lot.
+
 Bouclier de débris commun manquant (FORCE-07) codé à partir des vrais blocs maintenus, avec coûts/charges/budgets et source/permissions revalidés ;18e pouvoir, arbre/pratiques paginés et protocole5. Génération seulement, non compilé/non exécuté ; procédure V1_BOUCLIER_DEBRIS.md. Il rejoint le même lot de configuration/maintenance/finition, sans nouvelle campagne intermédiaire.
 
 Extension du même lot : finition des deux boss d'Ilum (atlas64 originaux, capuche/plastron et couronne/manteau, détails mécaniques de poignée) et couche de lame indépendante pour les douze boss. Voir validation/V1_DESIGN_BOSS_ILUM.md. Génération seulement, non compilé/non observé ; pas de nouvelle campagne ou nouvelle preuve de qualité.

@@ -12,6 +12,14 @@ import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import net.neoforged.neoforge.event.server.*;
 
 public final class SpeederAssemblyLifecycle {
+    public static Map<String, Long> diagnostics(MinecraftServer server) {
+        if (!server.isSameThread()) throw new IllegalStateException("Speeder diagnostics require the server thread");
+        long loaded = 0, occupied = 0;
+        for (var level : server.getAllLevels()) for (var entity : level.getAllEntities()) {
+            if (entity instanceof SpeederEntity vehicle && !vehicle.isRemoved()) { loaded++; if (vehicle.isVehicle()) occupied++; }
+        }
+        return Map.of("loaded", loaded, "occupied", occupied);
+    }
     @SubscribeEvent public void commands(net.neoforged.neoforge.event.RegisterCommandsEvent event) {
         var root = net.minecraft.commands.Commands.literal("guests");
         for (boolean allow : new boolean[]{true,false}) root.then(net.minecraft.commands.Commands.literal(allow ? "allow" : "revoke")

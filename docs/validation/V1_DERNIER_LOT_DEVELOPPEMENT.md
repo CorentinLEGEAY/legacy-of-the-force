@@ -4,6 +4,8 @@ Consigne : développements avant nouvelles campagnes, collecte des défauts puis
 
 ## Contenu codé
 
+- CORE-08 : commande administrateur de diagnostic runtime, agrégats/timings immuables et bornés, aucun tick logger ou writer ; V1_DIAGNOSTICS_RUNTIME.md. Langues générées, non compilé/non exécuté.
+
 - FORCE-07 : bouclier de débris commun par volumes des vraies prises, coûts/charges/budgets et cycle de vie serveur ;18e pouvoir, arbre/pratiques paginés et protocole5 obligatoire. Voir V1_BOUCLIER_DEBRIS.md. Aucune compilation ou exécution, seul générateur de donnée/langues utilisé.
 
 - BOSS-04/CLIENT-08 : deux boss d'Ilum à modèles et atlas64 originaux, finitions textiles/armures et poignée ; couche de lame neutre distincte du vêtement pour les douze boss. Voir V1_DESIGN_BOSS_ILUM.md. Généré seulement, ni compilation ni observation de jeu.

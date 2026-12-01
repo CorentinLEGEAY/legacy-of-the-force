@@ -1,5 +1,17 @@
 # 03 — Journal d'avancement
 
+## Développement groupé — diagnostics administrateur en lecture seule
+
+Tour précédent = progrès réel :9da78f7 poussé, bouclier18/arbre/protocole5 codés sans compilation. Ce tour continue sans nouveau test/build/serveur/client. Le journal possède bien ses filtres ; revue core/speeders confirme un manque CORE-08 : DiagnosticRequest/lotf_probe observe le protocole mais aucun snapshot administrateur de temps de tick/blocs/véhicules/arènes n'était présenté.
+
+Mini-plan/réalisation : core.api.RuntimeDiagnostics (sources modulaires et snapshot immuable), core.diagnostics.DiagnosticCommands (/lotf diagnostics, option log, permission2 et délai configurable40ticks), câblage racine ; compteurs en lecture seule dans ForceModule/coordinateurs/AdvancedPowers/DebrisShieldController, SpeederAssemblyLifecycle et BossArenaService ; ServerConfig, langues/générateur, guide/installateur et procédure. Core ne connaît aucune classe interne des autres modules, les providers sont raccordés dans LegacyOfTheForce.
+
+Temps moyen/fenêtre maximale lus dans MinecraftServer1.21.1 ; API vérifiée dans les classes de la version NeoForge21.1.265 épinglée. Les compteurs de blocs/canaux/baux et arènes utilisent les collections serveur ; les speeders sont comptés dans les seules entités déjà chargées, sur demande. Aucun log ou scan par tick, aucune ouverture de chunk, écriture de profil, attribution ou nouveau paquet. Collecte limitée à16sources×16compteurs ; affichage32lignes, erreurs de source explicites sans zéro artificiel, coût de collecte annoncé. Délai nettoyé au logout/stop. Protocole5 inchangé.
+
+Générateur de19clés FR/EN exécuté uniquement ; lecture API/revue du diff. **NON COMPILÉ/NON EXÉCUTÉ/NON VALIDÉ**. Procédure complète validation/V1_DIAGNOSTICS_RUNTIME.md ; pas de benchmark ou de validation de charge déduit de ces compteurs. Le JAR72523... reste antérieur à tous les lots récents.
+
+Suite : finir la revue des écarts de code obligatoires, notamment confronter la limite de plans physiques sauvegardés de SPEED-08 au modèle d'items existant sans inventer une bibliothèque ni rétrécir le contrat ; puis figer le lot complet et campagne finale regroupée/corrections. Préserver les douze combats et tous les mondes/preuves. V1/P0–P7 NON VALIDÉS globalement, objectif entier actif.
+
 ## Développement groupé — bouclier de débris réel et arbre paginé
 
 Tour précédent = progrès réel :b331daf poussé, finition Ilum et archivage de la collecte native terminée. Ce tour ne lance aucun nouveau test/build/serveur/client. Revue des SPEC RPG/Force/quêtes/planètes/speeders : écart confirmé FORCE-07, bouclier commun de débris absent des17pouvoirs ; Protection lumineuse est un buff Résistance et ne couvrait pas ce comportement.

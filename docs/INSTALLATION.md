@@ -52,6 +52,8 @@ Les sources du dernier lot de développement exigent le **protocole5** pour l'aj
 
 ## Développement interactif et écran3
 
+Le dernier lot ajoute `/lotf diagnostics` pour la console ou un administrateur de niveau2, et `/lotf diagnostics log` pour conserver l'agrégat dans le journal. Ce code attend le build final ; le JAR72523... ne contient pas la commande. Après intégration, elle affiche temps de tick/collecte et compteurs Force/speeders/arènes, sans écrire les sauvegardes ni charger des chunks. Intervalle minimal configurable40ticks ; aucun sondage automatique. Voir validation/V1_DIAGNOSTICS_RUNTIME.md pour les vérifications et la portée des chiffres.
+
 Depuis le dépôt :
 
 ```powershell

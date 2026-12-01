@@ -1,5 +1,7 @@
 # 04 — Valeurs de gameplay initiales (configurables)
 
+Diagnostics administrateur : `diagnostics.minimumIntervalTicks=40` (20–1200) dans la configuration serveur commune, distinct de `network.requestIntervalTicks` de l'ancienne sonde. Collecte ponctuelle seulement, aucune incidence sur les règles de gameplay. Nouveau code non compilé/non exécuté.
+
 ## Bouclier de débris commun — développement non validé
 
 `powers/debris_shield.json` : niveau35, prérequis Réflexes,1point, coût initial12, cooldown160ticks, durée100ticks, portée6 et3charges (`magnitude`, borné1–40 à l'exécution). Alignement libre. `debris.energyPerBlockedArrow=2` (0,1–50), modifié par distance/maîtrise/affinité ; entretien ordinaire des blocs en plus. `debris.maximumActiveShields=32` (1–128) et `debris.maximumArrowSweepsPerTick=128` (1–1024). Défense directionnelle sur les formes de vrais blocs maintenus, uniquement flèches hostiles non récupérables, pas de protection globale ni de PvP. Sous surcharge, les tirs non inspectés restent natifs ; valeurs à mesurer dans la campagne finale. Aucune valeur validée en jeu pour ce lot.

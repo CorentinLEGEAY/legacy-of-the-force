@@ -6,6 +6,8 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Gameplay intégré au développement
 
+- /lotf diagnostics [log] codé pour les administrateurs : temps de tick/collecte et compteurs modulaires Force/speeders/arènes, lecture seule et délai configurable, sans tâche périodique ni nouveau paquet. Non compilé/non exécuté.
+
 - Bouclier de débris commun codé : défense directionnelle par formes des vrais blocs maintenus, flèches hostiles non récupérables, énergie/charges/durée/portée/budgets bornés ;18e pouvoir dans les contrôles/arbre FR/EN. Non compilé/non exécuté.
 - Arbre et pratiques paginés selon la hauteur, prérequis traduits dans les tooltips ; protocole obligatoire5 pour les nouveaux tableaux de slots. Connaissances sauvegardées par ID conservées. À vérifier dans le lot final.
 

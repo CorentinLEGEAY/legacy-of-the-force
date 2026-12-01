@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Écart fonctionnel codé — diagnostic runtime administrateur
+
+CORE-08 : l'ancienne sonde de protocole n'affichait pas les compteurs/timings demandés. /lotf diagnostics [log] ajoute un snapshot immuable modulaire, permission2, délai40ticks configurable et limites de sources/affichage. Temps de tick natifs et de collecte, projections Force/canaux/baux, speeders chargés/occupés et états d'arènes ; pas d'action de gameplay, de scan/log périodique ou de chargement de chunks. **NON COMPILÉ/NON EXÉCUTÉ** ; procédure V1_DIAGNOSTICS_RUNTIME.md. Ces mesures à la demande ne certifient pas la forte charge.
+
 ## Écart fonctionnel codé — bouclier de débris commun
 
 FORCE-07 : aucun des17pouvoirs ne réalisait cette défense avec les vrais blocs ; Protection est lumineuse et applique Résistance. Nouveau bail commun d'interception directionnelle par formes des prises simples/groupées, coûts/charges/durée/portée et budgets serveur ; pas de décor créé. Catalogue/contrôles/arbre/FR-EN intégrés, pagination pour rendre toutes les entrées accessibles et protocole5 obligatoire. **NON COMPILÉ/NON EXÉCUTÉ**, aucune nouvelle campagne intermédiaire. Procédure V1_BOUCLIER_DEBRIS.md, notamment conservation des blocs, refus, vrais tirs/deux clients/solo et charge ; ne pas convertir ce code en validation.

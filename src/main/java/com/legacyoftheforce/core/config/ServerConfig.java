@@ -7,6 +7,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.DoubleValue MASTERY_ENERGY_REDUCTION, MASTERY_TRAVEL_DISTANCE, MASTERY_MIN_HEALTH_CHANGE, MASTERY_MIN_LEAP_HEIGHT;
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.IntValue REQUEST_INTERVAL_TICKS;
+    public static final ModConfigSpec.IntValue DIAGNOSTIC_INTERVAL;
     public static final ModConfigSpec.IntValue MAX_BLOCKS_PER_PLAYER;
     public static final ModConfigSpec.IntValue MAX_BLOCKS_PER_DIMENSION;
     public static final ModConfigSpec.DoubleValue MAX_ENERGY;
@@ -29,6 +30,7 @@ public final class ServerConfig {
     public static final ModConfigSpec.DoubleValue FORCE_CREDIT_MIN_DISTANCE;
     static {
         var builder = new ModConfigSpec.Builder();
+        DIAGNOSTIC_INTERVAL = builder.defineInRange("diagnostics.minimumIntervalTicks", 40, 20, 1200);
         MASTERY_RANK_ONE=builder.defineInRange("mastery.rankOneUses",10,1,29998);
         MASTERY_RANK_TWO=builder.defineInRange("mastery.rankTwoUses",30,2,29999);
         MASTERY_RANK_THREE=builder.defineInRange("mastery.rankThreeUses",75,3,30000);

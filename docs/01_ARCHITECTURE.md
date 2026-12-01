@@ -1,5 +1,11 @@
 # 01 — Architecture, interfaces et sauvegardes
 
+## Diagnostic runtime — agrégats en lecture seule
+
+core.api.RuntimeDiagnostics accepte au plus16sources nommées fournissant chacune16compteurs numériques non négatifs. Les modules construisent leurs copies sur le thread serveur ; le câblage reste dans LegacyOfTheForce, sans import de leurs détails par core. Le snapshot expose Map/Set immuables, copie la fenêtre de ticks native et isole les erreurs de chaque source comme indisponibles, jamais comme compteurs0 de remplacement. Aucune donnée joueur/item/transaction n'est sérialisée ou transmise par un nouveau paquet.
+
+/lotf diagnostics [log] exige permission2, rate limit `diagnostics.minimumIntervalTicks` et ne diffuse pas aux autres administrateurs ; l'option log écrit uniquement l'agrégat. Les compteurs Force/arènes lisent les collections serveur, les speeders parcourent uniquement les entités déjà chargées sur demande, sans ticket de chunk. Aucun sondage par tick ; noms de joueurs/UUID/inventaires absents. Développement non compilé/non exécuté, acceptation V1_DIAGNOSTICS_RUNTIME.md.
+
 ## Bouclier de débris et protocole5 — développement non validé
 
 Force possède DebrisShieldController : bail éphémère payé pour absorber un nombre borné de flèches hostiles non récupérables traversant les formes de collision des vrais blocs maintenus. BlockMoveCoordinator/BlockGroupCoordinator exposent uniquement une liste immuable de volumes après revalidation serveur des sources, réservations, permissions, chunks et limites ; aucun accès client, writer ou transfert nouveau. Un groupe déjà projeté n'est pas une couverture. Les journaux de blocs restent les seuls auteurs de leur retrait/restitution. Le bail n'est pas sérialisé et prend fin au cycle de vie ; il ne rend pas les blocs cosmétiques ni n'ajoute de blocs gratuits.

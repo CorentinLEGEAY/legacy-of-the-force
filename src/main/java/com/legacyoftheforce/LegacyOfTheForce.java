@@ -111,8 +111,13 @@ public final class LegacyOfTheForce {
         com.legacyoftheforce.core.api.WorldProtectionHooks.register(saberStorage);
         NeoForge.EVENT_BUS.register(new com.legacyoftheforce.lightsaber.KyberBondService());
         NeoForge.EVENT_BUS.register(new TransactionContent());
-        NeoForge.EVENT_BUS.register(new ForceModule(new ProgressService(), new VanillaProtectedWorldService(),
-                new WorldTransactionAnchors(), new VerifiedChunkSaveBarrier()));
+        var force = new ForceModule(new ProgressService(), new VanillaProtectedWorldService(),
+                new WorldTransactionAnchors(), new VerifiedChunkSaveBarrier());
+        NeoForge.EVENT_BUS.register(force);
+        com.legacyoftheforce.core.api.RuntimeDiagnostics.register("force", force::diagnostics);
+        com.legacyoftheforce.core.api.RuntimeDiagnostics.register("speeders", com.legacyoftheforce.speeder.SpeederAssemblyLifecycle::diagnostics);
+        com.legacyoftheforce.core.api.RuntimeDiagnostics.register("bosses", com.legacyoftheforce.bosses.BossArenaService::diagnostics);
+        NeoForge.EVENT_BUS.register(new com.legacyoftheforce.core.diagnostics.DiagnosticCommands());
         ProgressAttachments.TYPES.register(modBus);
         com.legacyoftheforce.rpg.SkillMenu.register(modBus);
         NeoForge.EVENT_BUS.addListener(com.legacyoftheforce.rpg.SkillMenu::commands);

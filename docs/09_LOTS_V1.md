@@ -2,6 +2,8 @@
 
 ## Consigne courante — aucun nouveau test avant fin des développements
 
+SPEED-08 : plafond des modèles personnels réalisé par archive de conception native, sauvegarde conjointe avec le plan du garage, liste/chargement/oubli confirmé et accès Plans. Configuration16/64, données opaques conservées, protocole6 ; traductions générées et3tests préparés seulement, aucune compilation/exécution. Rapport V1_ARCHIVE_PLANS_SPEEDER.md. Cet ajout termine l'écart de code recensé sur la limite des plans sans créer de matériaux gratuits.
+
 CORE-08 : /lotf diagnostics [log] codé, agrégats serveur/Force/speeders/arènes en lecture seule, permission2 et rate limit, aucune tâche périodique ni nouveau paquet. Localisation générée seulement, non compilé/non exécuté ; V1_DIAGNOSTICS_RUNTIME.md prépare la vérification finale du même lot.
 
 Bouclier de débris commun manquant (FORCE-07) codé à partir des vrais blocs maintenus, avec coûts/charges/budgets et source/permissions revalidés ;18e pouvoir, arbre/pratiques paginés et protocole5. Génération seulement, non compilé/non exécuté ; procédure V1_BOUCLIER_DEBRIS.md. Il rejoint le même lot de configuration/maintenance/finition, sans nouvelle campagne intermédiaire.

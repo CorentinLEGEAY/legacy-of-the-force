@@ -4,7 +4,7 @@ Mod unique Minecraft Java1.21.1 / NeoForge21.1.265 / Java21. **Version de dével
 
 - Force : arbre de18pouvoirs et pratiques historiques, groupes/rotation/projection, touches reconfigurables et maîtrise. Le dernier pouvoir, bouclier de débris lié aux vrais blocs maintenus, est codé mais non compilé/non validé. Voir le journal pour les conditions serveur.
 - Sabres :25pièces/cinq types, double maniement/formes, six familles de cristaux, éveil/rituels, finitions/gravures et aperçu orbital. Atelier valide ressources et identités.
-- Speeders :17modules, trois classes/grilles, passagers invités, cargaison, dégâts/entretien, quatre couleurs/motifs, répartition des masses et plans nommables. Fabrication et entretien restent serveur.
+- Speeders :17modules, trois classes/grilles, passagers invités, cargaison, dégâts/entretien, quatre couleurs/motifs, répartition des masses et plans nommables. Archive personnelle plafonnée et chargement de modèles ajoutés au dernier lot non compilé/non validé ; fabrication et entretien restent serveur.
 - Exploration : Ilum, Tatooine, Endor, Mustafar, Dagobah et Jedha, chacune avec ressources/structures/cristal et deux boss codés. Journal d’expéditions et sept rôles de PNJ, dialogues/aide/réputation distincte de l’alignement.
 - Finition : profils graphiques, accessibilité, aperçus des ateliers, LOD speeder, sprites et audio originaux. Leur qualité visuelle/auditive et leur performance attendent observation en jeu.
 

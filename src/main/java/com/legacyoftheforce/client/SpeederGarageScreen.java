@@ -95,6 +95,10 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         nameBox=addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font,leftPos+8,topPos+imageHeight-22,96,18,Component.translatable("speeder.legacyoftheforce.draft_name")));
         nameBox.setMaxLength(40);nameBox.setValue(editedName);nameBox.setHint(Component.translatable("speeder.legacyoftheforce.draft_name"));nameBox.setResponder(value->editedName=value);
         nameApply=addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.name_apply"),b->submitName()).bounds(leftPos+108,topPos+imageHeight-22,84,18).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.name_help"))).build());
+        var library=addRenderableWidget(Button.builder(Component.translatable("library.legacyoftheforce.open"),b->click(67))
+                .bounds(leftPos+196,topPos+imageHeight-22,52,18)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("library.legacyoftheforce.open_help"))).build());
+        editorWidgets.add(library);
         updateMode();initPreview();
     }
     private void submitName(){if(nameBox!=null&&nameSequence<Long.MAX_VALUE&&SpeederBlueprint.validName(nameBox.getValue()))net.neoforged.neoforge.network.PacketDistributor.sendToServer(new BlueprintNameRequest(menu.containerId,menu.nameSession(),nameSequence++,nameBox.getValue()));}

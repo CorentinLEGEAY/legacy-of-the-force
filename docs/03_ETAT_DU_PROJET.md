@@ -1,5 +1,19 @@
 # 03 — Journal d'avancement
 
+## Développement groupé — archive personnelle des plans de speeders
+
+Tour précédent = progrès réel :f7ed273 poussé, diagnostics codés sans compilation. Ce tour clôt l'écart de code confirmé SPEED-08 : les items de plan et leur sauvegarde existaient, mais aucun plafond configurable de modèles sauvegardés par joueur n'était appliqué. Décision technique : archive personnelle de données de conception, alimentée aussi par Enregistrer du garage ; ne pas confondre ce plafond avec le nombre d'objets physiques partagés dans les coffres du monde.
+
+Mini-plan/réalisation : BlueprintLibraryData (attachment schéma1, copie à la mort, opaque conservé), BlueprintLibraryService/Commands (liste paginée, sauvegarde/chargement et oubli confirmé) ; SpeederContent/Config/GarageMenu et bouton Plans dans SpeederGarageScreen ; câblage racine, protocole6 pour le nouveau type persistant/statuts, langues/générateur,3JUnit préparés et documentation. Aucun nouveau test/build/serveur/client lancé.
+
+Archive16modèles par défaut, configurable1–64, budget technique512Kio. Abaisser la limite garde tous les modèles existants et autorise leurs mises à jour ; nouveaux IDs refusés tant que plein. Chaque Enregistrer du garage écrit ensemble plan physique et archive dans le même playerdata natif ; comparaison exacte des inventaires et de l'attachment après VerifiedPlayerSaveBarrier, contrôle préalable de la taille globale4Mio. Erreur IO incertaine : données vivantes conservées, déconnexion/relecture native, jamais SAVED ni restauration d'un ancien inventaire.
+
+Chargement via archive exige un plan physique identifié et un garage accessible : copie du modèle sous l'UUID du plan tenu, auteur d'origine conservé, aucun matériau/cargaison/énergie/vehicule accordé. Oublier demande confirmation bornée liée à la copie exacte du modèle ; supprime uniquement l'entrée personnelle après sauvegarde vérifiée. Formats inconnus/corrompus conservés sans mutation. Commandes own-player, rate gate et cleanup, pas de nouveau paquet ; liens de chat proposent une commande à valider avec Entrée. Le bouton Plans demande un second clic avant d'abandonner un brouillon non sauvegardé, puis ouvre la liste native.
+
+Génération des traductions exécutée ; BlueprintLibraryDataTest écrit, **NON EXÉCUTÉ**. Tout le lot **NON COMPILÉ/NON VALIDÉ** ; le JAR72523... reste antérieur aux développements courants. Procédure et limites validation/V1_ARCHIVE_PLANS_SPEEDER.md. Protocole6 courant (4 pour le JAR historique,5 introduit auparavant par l'arbre), pas de migration destructive des connaissances ou plans1/2.
+
+Suite : dernière consolidation des écarts obligatoires des SPEC, puis gel de l'ensemble des développements et campagne finale regroupée/corrections. Éviter les extensions facultatives ou nouvelles micro-matrices entre ces développements. Conserver les preuves des douze combats et tous les mondes ; P0–P7/V1 non validés globalement, objectif entier actif.
+
 ## Développement groupé — diagnostics administrateur en lecture seule
 
 Tour précédent = progrès réel :9da78f7 poussé, bouclier18/arbre/protocole5 codés sans compilation. Ce tour continue sans nouveau test/build/serveur/client. Le journal possède bien ses filtres ; revue core/speeders confirme un manque CORE-08 : DiagnosticRequest/lotf_probe observe le protocole mais aucun snapshot administrateur de temps de tick/blocs/véhicules/arènes n'était présenté.

@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Écart fonctionnel codé — plafond personnel des modèles de speeders
+
+SPEED-08 : les plans physiques étaient réutilisables, nommés et partagés mais sans limite de modèles sauvegardés par joueur. Archive personnelle versionnée et plafonnée, Enregistrer du garage couplé au même playerdata, chargement sur un plan physique existant et oubli confirmé ; pas de catalogue de véhicules vivants ni de matériaux. Protocole6, bouton Plans et commandes/liens natifs FR/EN. Configuration abaissée sans effacement, futurs/corrompus conservés et refus d'écriture. **NON COMPILÉ/NON EXÉCUTÉ**,3JUnit préparés ; acceptation V1_ARCHIVE_PLANS_SPEEDER.md dans le lot final regroupé.
+
 ## Écart fonctionnel codé — diagnostic runtime administrateur
 
 CORE-08 : l'ancienne sonde de protocole n'affichait pas les compteurs/timings demandés. /lotf diagnostics [log] ajoute un snapshot immuable modulaire, permission2, délai40ticks configurable et limites de sources/affichage. Temps de tick natifs et de collecte, projections Force/canaux/baux, speeders chargés/occupés et états d'arènes ; pas d'action de gameplay, de scan/log périodique ou de chargement de chunks. **NON COMPILÉ/NON EXÉCUTÉ** ; procédure V1_DIAGNOSTICS_RUNTIME.md. Ces mesures à la demande ne certifient pas la forte charge.

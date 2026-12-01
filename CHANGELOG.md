@@ -6,6 +6,8 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Gameplay intégré au développement
 
+- Archive personnelle plafonnée des modèles de speeders : sauvegarde conjointe avec le plan du garage, liste paginée/chargement/oubli confirmé, accès Plans et FR/EN ; conservation des modèles lors d'une baisse de limite et des données inconnues. Chargement exige un plan physique existant, aucun matériau accordé. Non compilé/non exécuté, protocole6.
+
 - /lotf diagnostics [log] codé pour les administrateurs : temps de tick/collecte et compteurs modulaires Force/speeders/arènes, lecture seule et délai configurable, sans tâche périodique ni nouveau paquet. Non compilé/non exécuté.
 
 - Bouclier de débris commun codé : défense directionnelle par formes des vrais blocs maintenus, flèches hostiles non récupérables, énergie/charges/durée/portée/budgets bornés ;18e pouvoir dans les contrôles/arbre FR/EN. Non compilé/non exécuté.
@@ -37,7 +39,7 @@ Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est
 
 ### Compatibilité
 
-Le protocole obligatoire des sources est5 pour le nouveau tableau de compétences ;4 concernait les extensions précédentes des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats existants sont conservés ; la vitrine ajoute son propre format versionné1 et un type d’endpoint explicite. Les résultats147JUnit/147GameTests, boots installés et campagnes réseau restent rattachés à leurs binaires dans le journal ; le dernier JAR72523F52… est antérieur aux développements courants de configuration/maintenance/finition Ilum/bouclier, non compilés à cette écriture. Parcours réseau/graphique/pannes et gates P0–P7 restent ouverts ; aucune release1.0 annoncée.
+Le protocole obligatoire des sources est6 pour l'archive de plans/statuts ;5 introduisait le nouveau tableau de compétences,4 les extensions précédentes des menus natifs. Client et serveur doivent utiliser le même binaire. Les formats existants sont conservés ; vitrine et archive ajoutent chacune leur format versionné1. Les résultats147JUnit/147GameTests, boots installés et campagnes réseau restent rattachés à leurs binaires dans le journal ; le dernier JAR72523F52… est antérieur aux développements courants de configuration/maintenance/finition Ilum/bouclier/diagnostics/archive, non compilés à cette écriture. Parcours réseau/graphique/pannes et gates P0–P7 restent ouverts ; aucune release1.0 annoncée.
 
 ### Validation avant release
 

@@ -3,6 +3,7 @@ package com.legacyoftheforce.speeder;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class SpeederConfig {
+    public static final ModConfigSpec.IntValue SAVED_BLUEPRINTS, LIBRARY_INTERVAL, LIBRARY_CONFIRMATION;
     public static final ModConfigSpec SPEC;
     public static final ModConfigSpec.DoubleValue INERTIA_PENALTY,REFERENCE_RADIUS,MINIMUM_RESPONSE,MAXIMUM_TRIM,STABILIZER_DAMPING,SPEED_STEERING_LOSS;
     public static final ModConfigSpec.DoubleValue ARMOR_CAP;
@@ -23,6 +24,9 @@ public final class SpeederConfig {
             GRAVITY, IDLE_ENERGY, THRUST_ENERGY, STEERING_ENERGY, MASS_ENERGY;
     static {
         var builder = new ModConfigSpec.Builder();
+        SAVED_BLUEPRINTS = builder.defineInRange("plans.maximumSavedPerPlayer", 16, 1, BlueprintLibraryData.MAX_ENTRIES);
+        LIBRARY_INTERVAL = builder.defineInRange("plans.minimumActionIntervalTicks", 20, 10, 1200);
+        LIBRARY_CONFIRMATION = builder.defineInRange("plans.forgetConfirmationTicks", 100, 40, 1200);
         CARGO_MAX_SLOTS=builder.defineInRange("cargo.maximumSlotsPerVehicle",27,1,27);
         CARGO_INTERVAL=builder.defineInRange("cargo.minimumTransferIntervalTicks",5,1,1200);
         CARGO_MASS_PER_ITEM=builder.defineInRange("cargo.massPerItem",.02,.001,10);

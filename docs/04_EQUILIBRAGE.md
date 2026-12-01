@@ -1,5 +1,7 @@
 # 04 — Valeurs de gameplay initiales (configurables)
 
+Archive de plans de speeders, développement non validé : `plans.maximumSavedPerPlayer=16` (1–64), `plans.minimumActionIntervalTicks=20` (10–1200), `plans.forgetConfirmationTicks=100` (40–1200). L'oubli par commande garde une fenêtre au moins égale à deux intervalles d'action pour rester confirmable. Le plafond compte les modèles personnels archivés, pas les copies d'items du monde. Une baisse conserve les anciennes entrées et leurs modifications ; refus des nouveaux IDs tant que plein. Budgets techniques512Kio d'archive, préflight du playerdata4Mio avec marge d'encodage ; aucun coût de matériaux à l'archivage ou chargement, fabrication de véhicules inchangée et toujours payée.
+
 Diagnostics administrateur : `diagnostics.minimumIntervalTicks=40` (20–1200) dans la configuration serveur commune, distinct de `network.requestIntervalTicks` de l'ancienne sonde. Collecte ponctuelle seulement, aucune incidence sur les règles de gameplay. Nouveau code non compilé/non exécuté.
 
 ## Bouclier de débris commun — développement non validé

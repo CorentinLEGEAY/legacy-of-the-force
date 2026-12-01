@@ -25,6 +25,8 @@ public final class SpeederContent {
     private static final DeferredRegister<MenuType<?>> MENUS = DeferredRegister.create(Registries.MENU, LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister<EntityType<?>> ENTITIES = DeferredRegister.create(Registries.ENTITY_TYPE, LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister<net.neoforged.neoforge.attachment.AttachmentType<?>> ATTACHMENTS = DeferredRegister.create(net.neoforged.neoforge.registries.NeoForgeRegistries.ATTACHMENT_TYPES, LegacyOfTheForce.MOD_ID);
+    public static final Supplier<net.neoforged.neoforge.attachment.AttachmentType<BlueprintLibraryData>> BLUEPRINT_LIBRARY = ATTACHMENTS.register("speeder_blueprint_library", () ->
+            net.neoforged.neoforge.attachment.AttachmentType.serializable(BlueprintLibraryData::new).copyOnDeath().build());
     public static final Supplier<net.neoforged.neoforge.attachment.AttachmentType<AssemblyReceipt>> ASSEMBLY_RECEIPT = ATTACHMENTS.register("speeder_assembly_receipt", () ->
             net.neoforged.neoforge.attachment.AttachmentType.builder(AssemblyReceipt::empty).serialize(AssemblyReceipt.CODEC).copyOnDeath().build());
     public static final Supplier<net.neoforged.neoforge.attachment.AttachmentType<AssemblyReceipt>> RECHARGE_RECEIPT = ATTACHMENTS.register("speeder_recharge_receipt", () ->

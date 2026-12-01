@@ -8,7 +8,7 @@ import net.minecraft.world.item.ItemStack;
 
 public final class SpeederGarageMenu extends AbstractContainerMenu implements com.legacyoftheforce.core.api.PlayerInventoryOnlyMenu {
     public enum Status { EDITING, SAVED, HOLD_BLUEPRINT, READ_ONLY, CHANGED, TOO_FAR, COOLDOWN,
-        BUILD_BUILT, BUILD_INVALID, BUILD_SAVE_FIRST, BUILD_CLEAR_CURSOR, BUILD_MISSING, BUILD_SPACE, BUILD_PERMISSION, BUILD_BUSY, BUILD_UNAVAILABLE, BUILD_PENDING, NAME_CHANGED, NAME_INVALID, NAME_DENIED, SAVE_UNAVAILABLE, SAVE_PENDING }
+        BUILD_BUILT, BUILD_INVALID, BUILD_SAVE_FIRST, BUILD_CLEAR_CURSOR, BUILD_MISSING, BUILD_SPACE, BUILD_PERMISSION, BUILD_BUSY, BUILD_UNAVAILABLE, BUILD_PENDING, NAME_CHANGED, NAME_INVALID, NAME_DENIED, SAVE_UNAVAILABLE, SAVE_PENDING, LIBRARY_FULL, LIBRARY_UNAVAILABLE, LIBRARY_CONFIRM }
     private final Inventory inventory;
     private final ContainerLevelAccess access;
     private SpeederBlueprint draft,savedBlueprint;
@@ -22,6 +22,8 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     private final UUID originalId;
     private final boolean readOnly;
     private long nextAction,lastNameSequence=-1;
+    private long libraryOpenUntil;
+    private SpeederBlueprint libraryConfirmedDraft;
     private boolean assemblyAttemptClosed;
     private UUID inspectedVehicle;
     private long nextInspection;
@@ -92,12 +94,16 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     private boolean saveDraft(ServerPlayer actor){
         if(!mayEdit(actor)||!sourceUnchanged(actor)){status.set(Status.CHANGED.ordinal());broadcastChanges();return false;}
         if(!BlueprintValidator.inspect(draft,SpeederCatalog.definitions(),SpeederConfig.limits()).valid()){status.set(Status.EDITING.ordinal());broadcastChanges();return false;}
+        var archive=BlueprintLibraryService.candidate(actor,draft);
+        if(archive.data()==null){status.set((archive.result()==BlueprintLibraryService.Result.FULL?Status.LIBRARY_FULL:Status.LIBRARY_UNAVAILABLE).ordinal());broadcastChanges();return false;}
         nextAction=actor.server.overworld().getGameTime()+10;
-        try{com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor);}catch(RuntimeException invalid){status.set(Status.SAVE_UNAVAILABLE.ordinal());broadcastChanges();return false;}
+        try{com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor);if(!BlueprintLibraryService.fitsPlayerSave(actor,archive.data(),draft)){status.set(Status.LIBRARY_FULL.ordinal());broadcastChanges();return false;}}catch(RuntimeException invalid){status.set(Status.SAVE_UNAVAILABLE.ordinal());broadcastChanges();return false;}
+        actor.setData(SpeederContent.BLUEPRINT_LIBRARY.get(),archive.data());
         actor.getMainHandItem().set(SpeederContent.BLUEPRINT.get(),draft);inventory.setChanged();
         try{
             var expected=com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor);var saved=new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().persist(actor);
-            if(!com.legacyoftheforce.core.operation.NativeOwnedItems.read(saved).equals(expected)||!com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor).equals(expected))throw new java.io.IOException("Native blueprint aggregate differs");
+            if(!com.legacyoftheforce.core.operation.NativeOwnedItems.read(saved).equals(expected)||!com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor).equals(expected)
+                    ||!BlueprintLibraryService.savedMatches(actor,saved,archive.data()))throw new java.io.IOException("Native blueprint aggregate differs");
             savedBlueprint=draft;status.set(Status.SAVED.ordinal());actor.inventoryMenu.broadcastChanges();broadcastChanges();return true;
         }catch(java.io.IOException|RuntimeException failure){status.set(Status.SAVE_PENDING.ordinal());com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Blueprint save uncertain; retaining live items for native recovery",failure);actor.connection.disconnect(net.minecraft.network.chat.Component.translatable("speeder.legacyoftheforce.save_pending"));return false;}
     }
@@ -198,11 +204,21 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     @Override public boolean clickMenuButton(Player player, int button) {
         if (!(player instanceof ServerPlayer actor) || actor.isFakePlayer() || !actor.server.isSameThread() || actor.containerMenu != this || inventory.player != actor) return false;
         if (!stillValid(actor)) { status.set(Status.TOO_FAR.ordinal()); return false; }
-        if (!(button >= 0 && button < 45) && !(button >= 50 && button <= 66)
+        if (!(button >= 0 && button < 45) && !(button >= 50 && button <= 67)
                 && !(button>=1000&&button<1420) && !(button>=2000&&button<=2002)
                 && !(button >= 2100 && button <= 2100 + SpeederContent.PART_NAMES.size())) return false;
         long tick = actor.server.overworld().getGameTime();
         if (tick < nextAction) { status.set(Status.COOLDOWN.ordinal()); return false; }
+        if (button == 67) {
+            if (!com.legacyoftheforce.core.api.PlayerInventoryHooks.ready(actor)
+                    || !access.evaluate((level,pos)->new com.legacyoftheforce.core.security.VanillaProtectedWorldService().mayUseContainer(actor,(net.minecraft.server.level.ServerLevel)level,pos),false)) return false;
+            nextAction=tick+10;
+            if (!readOnly && !draft.equals(savedBlueprint) && (tick>libraryOpenUntil || !draft.equals(libraryConfirmedDraft))) {
+                libraryConfirmedDraft=draft;libraryOpenUntil=tick+SpeederConfig.LIBRARY_CONFIRMATION.get();
+                status.set(Status.LIBRARY_CONFIRM.ordinal());broadcastChanges();return true;
+            }
+            actor.closeContainer();BlueprintLibraryCommands.list(actor,1);return true;
+        }
         if (button == 66) {
             if (!diagnostic() || inspectedVehicle == null) return false;
             if (!inspectedVehicle.equals(recycleTarget) || tick > recycleUntil) {

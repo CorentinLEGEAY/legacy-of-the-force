@@ -1,5 +1,13 @@
 # 01 — Architecture, interfaces et sauvegardes
 
+## Archive personnelle des plans — protocole6, développement non validé
+
+`legacyoftheforce:speeder_blueprint_library` est un attachment joueur sérialisé CompoundTag schéma1, `entries` de modèles SpeederBlueprint1/2,64entrées/512Kio maximum techniques, copie à la mort. Aucune référence d'objet vivant, énergie, inventaire de véhicule ou matériau n'est interprétée. UUID/auteur et champs opaques du plan sont conservés ; l'archive personnelle appartient au joueur, l'auteur du modèle peut être celui d'un plan partagé. Format futur/invalide ou UUID dupliqué : original complet retenu, lecture des entrées/mutations bloquées, aucun écrasement ou effacement partiel.
+
+Enregistrer au garage met à jour plan tenu+archive avant un unique VerifiedPlayerSaveBarrier, puis vérifie inventaires natifs et tag d'attachment exacts sur disque/en mémoire. Préflight de la capacité et de la taille du playerdata avant mutation ; après un échec incertain, déconnexion et image vivante conservée, aucun rollback d'inventaire. Pas de nouveau writer, journal monde ou reçu de matériaux ; tout l'agrégat modifié réside dans le même fichier joueur. Le chargement de modèle conserve l'UUID du plan physique destinataire et l'auteur du modèle source, sans créer d'item. L'oubli confirmé conserve tous les plans physiques.
+
+Commandes propres au joueur, sauvegarde/chargement près d'un garage autorisé, inventaire personnel disponible ; liste paginée et actions par UUID, oubli lié à la copie exacte/expiration. Un bouton garage ouvre la liste après confirmation de l'abandon d'un brouillon ; liens de chat SUGGEST_COMMAND, validation explicite par Entrée. Protocole obligatoire6 pour le nouveau type d'attachment et les statuts de menu ; anciens plans1/2 et connaissances par ID inchangés. Validation complète différée, V1_ARCHIVE_PLANS_SPEEDER.md.
+
 ## Diagnostic runtime — agrégats en lecture seule
 
 core.api.RuntimeDiagnostics accepte au plus16sources nommées fournissant chacune16compteurs numériques non négatifs. Les modules construisent leurs copies sur le thread serveur ; le câblage reste dans LegacyOfTheForce, sans import de leurs détails par core. Le snapshot expose Map/Set immuables, copie la fenêtre de ticks native et isole les erreurs de chaque source comme indisponibles, jamais comme compteurs0 de remplacement. Aucune donnée joueur/item/transaction n'est sérialisée ou transmise par un nouveau paquet.
@@ -12,7 +20,7 @@ Force possède DebrisShieldController : bail éphémère payé pour absorber un 
 
 Le hook EntityTickEvent.Pre LOWEST vérifie la trajectoire native du prochain tick de flèche et le premier obstacle vanilla avant toute absorption. Seuls Arrow/SpectralArrow de mobs hostiles (ou visant le porteur), pickup DISALLOWED, volants et physiques sont admissibles ; pas de PvP, trident, objet récupérable ou explosif supprimé. L'AT rend AbstractArrow.inGround lisible, jamais écrit. Géométrie, balayages et nombre de baux ont des caps ; aucune recherche ou création de chunks, aucune promesse d'interception au-delà du budget.
 
-SkillMenu ajoute le18e pouvoir aux projections natives, avec pagination locale et contrôles inchangés côté autorité. Les positions des DataSlot changent : ModNetwork exige désormais le protocole5, client et serveur identiques ; les connaissances/maîtrises sauvegardées par ID gardent leur schéma. Détails et validation finale non exécutée : validation/V1_BOUCLIER_DEBRIS.md. Aucun ancien binaire ne prouve ce nouveau contrat.
+SkillMenu ajoute le18e pouvoir aux projections natives, avec pagination locale et contrôles inchangés côté autorité. Les positions des DataSlot changent : ce lot introduisait le protocole5 ; les sources courantes exigent6 depuis l'archive de plans, client/serveur identiques. Les connaissances/maîtrises sauvegardées par ID gardent leur schéma. Détails et validation finale non exécutée : validation/V1_BOUCLIER_DEBRIS.md. Aucun ancien binaire ne prouve ce nouveau contrat.
 
 ### Curseur externe et clics coffre/tonneau — 23 novembre 2026
 

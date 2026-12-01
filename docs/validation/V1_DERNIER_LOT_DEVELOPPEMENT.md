@@ -4,6 +4,8 @@ Consigne : développements avant nouvelles campagnes, collecte des défauts puis
 
 ## Contenu codé
 
+- SPEED-08 : archive personnelle plafonnée des modèles, même sauvegarde native que le plan physique, chargement/oubli confirmé et bouton Plans ; protocole6,3tests préparés non exécutés. Voir V1_ARCHIVE_PLANS_SPEEDER.md. Aucun lancement intermédiaire.
+
 - CORE-08 : commande administrateur de diagnostic runtime, agrégats/timings immuables et bornés, aucun tick logger ou writer ; V1_DIAGNOSTICS_RUNTIME.md. Langues générées, non compilé/non exécuté.
 
 - FORCE-07 : bouclier de débris commun par volumes des vraies prises, coûts/charges/budgets et cycle de vie serveur ;18e pouvoir, arbre/pratiques paginés et protocole5 obligatoire. Voir V1_BOUCLIER_DEBRIS.md. Aucune compilation ou exécution, seul générateur de donnée/langues utilisé.

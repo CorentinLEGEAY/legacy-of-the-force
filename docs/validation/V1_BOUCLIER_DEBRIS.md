@@ -30,7 +30,7 @@ Génération exécutée : `scripts/generate_debris_shield_assets.py`, un JSON et
 
 ## Procédure reproductible pour la campagne finale — non exécutée
 
-1. Construire tout le lot (configuration, finition Ilum, bouclier), vérifier les ressources et l'AT dans le JAR identifié ; dédié sans classes client. Client4 refusé, clients5 acceptés.
+1. Construire tout le lot courant (dont configuration, finition Ilum, bouclier et archive), vérifier les ressources et l'AT dans le JAR identifié ; dédié sans classes client. Protocole courant6 depuis l'archive, clients antérieurs refusés ;5 était celui introduit par ce premier lot de bouclier.
 2. Solo puis dédié/deux clients sur écran3. Niveau35 acquis normalement ou fixture d'acceptation déclarée, apprentissage des prérequis et du bouclier par le menu/`lotf skill learn debris_shield`. Même progression enregistrée avant/après, aucune attribution cachée pendant le cas.
 3. Sans bloc maintenu, lancer `lotf force power debris_shield` : refus, aucun débit/cooldown. Prendre un bloc autorisé, le placer sur la trajectoire réelle d'un squelette (ajuster le point de maintien), préparer le pouvoir et laisser le tir traverser le bloc. Constater une seule flèche retirée avant impact, coût initial+entretien+interception exacts, charge diminuée, aucun dégât de cette flèche, bloc/UUID d'opération conservé et mêmes vues client.
 4. Tir passant à côté/par derrière, mur devant la couverture, joueur archer, flèche récupérable, trident/potion et flèche fichée : aucun retrait ni charge/dépense d'interception. Dégâts et autres protections restent natifs. Répéter avec groupe tourné et formes partielles : un trou réel laisse passer le tir.

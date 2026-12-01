@@ -118,6 +118,7 @@ public final class LegacyOfTheForce {
         com.legacyoftheforce.core.api.RuntimeDiagnostics.register("speeders", com.legacyoftheforce.speeder.SpeederAssemblyLifecycle::diagnostics);
         com.legacyoftheforce.core.api.RuntimeDiagnostics.register("bosses", com.legacyoftheforce.bosses.BossArenaService::diagnostics);
         NeoForge.EVENT_BUS.register(new com.legacyoftheforce.core.diagnostics.DiagnosticCommands());
+        NeoForge.EVENT_BUS.register(new com.legacyoftheforce.speeder.BlueprintLibraryCommands());
         ProgressAttachments.TYPES.register(modBus);
         com.legacyoftheforce.rpg.SkillMenu.register(modBus);
         NeoForge.EVENT_BUS.addListener(com.legacyoftheforce.rpg.SkillMenu::commands);

@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Confirmation de progression — développement ajouté
+
+Apprentissage et maîtrise vérifient désormais les trois tags RPG et objets possédés relus/en mémoire après la barrière native ; pratique kyber vérifie l'image des objets, même UUID conservé. Ancien manque de comparaison constaté dans le code, aucune panne déjà reproduite prétendue. Sources/cas préparés et limites dans validation/V1_CONFIRMATION_PROGRESSION.md ; non compilé/non exécuté, aucun nouveau lancement. Suite : préparer le coordinateur/oracle du parcours groupé manquant, sans nouvelle extension facultative ni répétition des anciennes campagnes.
+
 ## Correction de production — collisions du bouclier
 
 Après a411d64, priorité native bloc/entité ajoutée : une couverture derrière une victime ne doit plus annuler son impact. Défaut trouvé en revue de sources, correction et trois cas GameTest préparés, non compilés/non exécutés ; voir validation/V1_BOUCLIER_DEBRIS.md. Protocole6 inchangé. Les anciennes preuves ne couvrent pas ce code. Développement groupé maintenu, pas de nouvelle instance ni campagne intermédiaire.

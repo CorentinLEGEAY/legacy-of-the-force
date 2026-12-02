@@ -22,7 +22,16 @@ public final class KyberBondService {
         catch (IllegalArgumentException invalidRules) { return false; }
         if (updated.equals(crystal)) return false;
         stack.set(SaberContent.ASSEMBLY.get(), saber.updateCrystal(updated)); actor.getInventory().setChanged();
-        try{new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().persist(actor);}catch(java.io.IOException|RuntimeException uncertain){com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Kyber practice save uncertain; native aggregate retained",uncertain);actor.connection.disconnect(Component.translatable("saber.legacyoftheforce.menu_recovery"));return false;}
+        try {
+            var expected=com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor);
+            var saved=new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().persist(actor);
+            if(!com.legacyoftheforce.core.operation.NativeOwnedItems.read(saved).equals(expected)
+                    ||!com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor).equals(expected))
+                throw new java.io.IOException("Native kyber practice inventory differs");
+        } catch(java.io.IOException|RuntimeException uncertain) {
+            com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Kyber practice save uncertain; native aggregate retained",uncertain);
+            actor.connection.disconnect(Component.translatable("saber.legacyoftheforce.menu_recovery"));return false;
+        }
         actor.containerMenu.broadcastChanges();
         var state = updated.state().orElseThrow(); actor.displayClientMessage(Component.translatable("crystal.legacyoftheforce.practice", state.bondLevel(), state.bondProgress()), true); return true;
     }

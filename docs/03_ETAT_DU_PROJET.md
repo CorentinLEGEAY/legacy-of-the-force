@@ -1,5 +1,18 @@
 # 03 — Journal d'avancement
 
+## Développement groupé — confirmation de la progression sauvegardée
+
+Tour précédent = progrès réel :655ccc0 poussé, priorité des impacts du bouclier corrigée et cas différés préparés. Dépôt propre à la reprise. Aucun nouveau build, test ou processus de jeu pour ce lot ; la cadence demandée reste développement groupé puis campagne finale.
+
+Revue RPG-04/06, LIGHT-06/08, CORE-06/07 et contrat explicite de VerifiedPlayerSaveBarrier : la génération native seule n'atteste pas les champs de l'appelant. ProgressService.learnPower/creditPowerUse et KyberBondService.record confirmaient sans comparer leurs tags/objets. Il s'agit d'un écart de contrat confirmé dans le code, pas d'une panne déjà reproduite. Mini-plan réalisé : nouveau RpgPlayerSave privé au module, branchement des deux chemins ProgressService, comparaison NativeOwnedItems dans KyberBondService, RpgPlayerSaveGameTests et rapport validation/V1_CONFIRMATION_PROGRESSION.md.
+
+Réalisation : avant une seule écriture existante, copie des trois tags RPG (progression/points, connaissances, maîtrise/anti-répétition) et des objets possédés ; comparaison exacte du disque relu et de la mémoire avant confirmation. Lien kyber : même comparaison des objets après pratique, composant du même cristal inclus. Erreur/manque/divergence utilisent les chemins pending/déconnexion existants ; aucune restauration historique ou restitution de points. Aucun nouveau writer/journal, schéma, protocole, coût ou règle d'éligibilité. Coût des captures/comparaisons à inclure au profilage, sans prétendre une mesure de charge.
+
+Trois cas GameTest préparés seulement : relecture indépendante points/compétence/pratique ; suppression ciblée de chaque tag à SaveToFile avec vraie génération conservée ; dérive mémoire après écriture avec images intactes et refus. Acteurs natifs embarqués avec points/pratique/objets de fixture déclarés, pas un apprentissage survie ni deux sockets. **NON COMPILÉ/NON EXÉCUTÉ** ; les153JUnit/147GameTests acquis sur a4c455f/JAR6A1… restent antérieurs aux trois lots récents. Lecture des API locales et revue du diff uniquement.
+
+Suite concrète : préparer ensemble les scénarios natifs encore manquants du delta bouclier/archive/diagnostics/progression et leurs oracles avant une campagne groupée ; FinalRuntimeClientDriver a les clics d'écran mais pas encore de coordinateur/oracle complet. Ne pas repartir en audit répétitif de code inchangé ni en campagnes intermédiaires. Voyages payés/aventure continue, solo, persistance/sécurité/charge et visuel/audio restent des gates distinctes P0–P7 ; V1 non validée globalement, objectif intégral actif.
+
+
 ## Développement groupé — priorité des collisions du bouclier
 
 Tour précédent = progrès réel : a411d64 poussé, garage corrigé et résultats existants archivés. Dépôt propre à cette reprise ; aucune instance relancée. La demande « tous les développements puis tests/corrections à la fin » demeure prioritaire.

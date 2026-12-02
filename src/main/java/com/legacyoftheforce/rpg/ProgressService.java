@@ -17,7 +17,7 @@ public final class ProgressService implements PlayerProgressService {
         var actor=onlinePlayer(playerId);
         if(actor==null||!com.legacyoftheforce.core.api.PlayerInventoryHooks.ready(actor)||actor.isFakePlayer()||actor.isSpectator()||!actor.isAlive()||context==null||context.equals(playerId)||!(hasLearnedPower(playerId,id)||com.legacyoftheforce.core.api.PrimitivePowerRules.eligible(actor.getData(ProgressAttachments.PLAYER_PROGRESS).snapshot(),id)))return false;
         if(!actor.getData(ProgressAttachments.POWER_MASTERY).credit(id,context,actor.server.overworld().getGameTime()))return false;
-        try{new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().persist(actor);return true;}
+        try{RpgPlayerSave.persist(actor);return true;}
         catch(java.io.IOException|RuntimeException failure){com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Mastery save uncertain; native aggregate retained",failure);actor.connection.disconnect(net.minecraft.network.chat.Component.translatable("rpg.legacyoftheforce.mastery_pending"));return false;}
     }
     @Override public java.util.Set<net.minecraft.resources.ResourceLocation> rewardedBosses(UUID playerId){var actor=onlinePlayer(playerId);return actor==null?java.util.Set.of():actor.getData(ProgressAttachments.PLAYER_PROGRESS).rewardedBosses();}
@@ -29,7 +29,7 @@ public final class ProgressService implements PlayerProgressService {
         var actor=onlinePlayer(playerId);var definition=power(id);if(actor==null||!com.legacyoftheforce.core.api.PlayerInventoryHooks.ready(actor)||actor.isFakePlayer()||actor.isSpectator()||!actor.isAlive()||definition.isEmpty())return false;
         var data=actor.getData(ProgressAttachments.LEARNED_POWERS);var rule=definition.get();var progress=actor.getData(ProgressAttachments.PLAYER_PROGRESS);
         if(!data.canLearn(id)||!rule.requirement().isEligible(progress.snapshot())||!rule.prerequisite().isEmpty()&&!data.knows(rule.prerequisite())||!progress.trySpendSkillPoints(rule.points()))return false;data.learn(id);
-        try {new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().persist(actor);}catch(java.io.IOException|RuntimeException failure) {com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Learning save uncertain; reconnect from native aggregate",failure);actor.connection.disconnect(net.minecraft.network.chat.Component.translatable("rpg.legacyoftheforce.learning_pending"));return false;}ProgressEvents.sync(actor);return true;
+        try {RpgPlayerSave.persist(actor);}catch(java.io.IOException|RuntimeException failure) {com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Learning save uncertain; reconnect from native aggregate",failure);actor.connection.disconnect(net.minecraft.network.chat.Component.translatable("rpg.legacyoftheforce.learning_pending"));return false;}ProgressEvents.sync(actor);return true;
     }
     private static UUID bossReceipt(UUID event, UUID player) { return UUID.nameUUIDFromBytes(("boss/" + event + "/" + player).getBytes(java.nio.charset.StandardCharsets.UTF_8)); }
     @Override public com.legacyoftheforce.core.api.BossRewardStatus bossRewardStatus(UUID playerId, UUID eventId) {

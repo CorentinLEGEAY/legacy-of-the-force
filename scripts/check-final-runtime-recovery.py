@@ -54,6 +54,7 @@ def verify(repo, run):
     assert proof['scope'] == 'read_only_reconnect_of_declared_fixture_acquired_state'
     assert proof['sourceRun'] == source_run and proof['source'] == manifest['source']
     assert proof['originalPid'] == old['pid']
+    assert proof['diagnostics']['force.moving_blocks'] == proof['diagnostics']['force.debris_leases'] == 0
     assert proof['jvmStartedEpochMillis'] > datetime.fromisoformat(previous['finishedUtc']).timestamp()*1000
     sockets = proof['sockets']
     assert len(sockets) == 2 and len({s['remote'] for s in sockets}) == 2

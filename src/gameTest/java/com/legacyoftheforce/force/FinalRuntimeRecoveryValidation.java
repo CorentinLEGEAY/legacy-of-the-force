@@ -95,8 +95,9 @@ public final class FinalRuntimeRecoveryValidation {
             if(s.stage==2){for(int i=0;i<2;i++)s.action(i,"capture","reloaded-library");s.stage=3;s.entered=now;return;}
             s.proof.put("after",snapshot(s));
             var diagnostics=com.legacyoftheforce.core.api.RuntimeDiagnostics.snapshot(s.server);
-            require(diagnostics.unavailable().isEmpty()&&Long.valueOf(0).equals(diagnostics.values().get("moving_blocks"))
-                    &&Long.valueOf(0).equals(diagnostics.values().get("debris_leases")),"No restored temporary shield leases or projections");
+            var counts=new CompoundTag();diagnostics.values().forEach(counts::putLong);s.proof.put("diagnostics",counts);
+            require(diagnostics.unavailable().isEmpty()&&Long.valueOf(0).equals(diagnostics.values().get("force.moving_blocks"))
+                    &&Long.valueOf(0).equals(diagnostics.values().get("force.debris_leases")),"No restored temporary shield leases or projections");
             s.proof.putBoolean("passed",true);write(s);s.finished=true;
             LegacyOfTheForce.LOGGER.info("FINAL_RECOVERY_SERVER_PASS");
             for(int i=0;i<2;i++){s.actor(i).sendSystemMessage(Component.literal("LOTF_FINAL_PASS"));s.action(i,"finish","");}

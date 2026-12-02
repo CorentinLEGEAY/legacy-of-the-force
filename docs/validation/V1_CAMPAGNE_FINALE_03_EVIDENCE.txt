@@ -1,0 +1,203 @@
+{
+  "sourceCommit": "a4c455f5fab3e0a697b4c607101089eb67a3d590",
+  "protocol": 6,
+  "unit": {
+    "tests": 153,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suiteFiles": 40,
+    "allFilesFresh": true
+  },
+  "requiredGameTests": 147,
+  "artifact": {
+    "scope": "static artifact only; no runtime claim",
+    "jarSha256": "6a1b89e60d6938569b945ab5fb3ffc1fd27600fa3d391341cad9a04f8e1eaef7",
+    "jsonDocuments": 715,
+    "declaredCommonMixinClasses": 25,
+    "declaredClientMixinClasses": 2,
+    "harnessClassesDistributed": 0,
+    "planetDimensionResources": [
+      "dagobah",
+      "endor",
+      "ilum",
+      "jedha",
+      "mustafar",
+      "tatooine"
+    ],
+    "originalSoundEvents": 29,
+    "audioBytes": 139167,
+    "facetedCrystalMeshes": 8
+  },
+  "installedServer": {
+    "jarSha256": "6A1B89E60D6938569B945AB5FB3FFC1FD27600FA3D391341CAD9A04F8E1EAEF7",
+    "standaloneServerPids": [
+      20824,
+      9564
+    ],
+    "distributedHarnessClasses": 0,
+    "declaredRequiredCommonMixins": 25,
+    "declaredClientOnlyMixins": 2,
+    "questGuides": 12,
+    "nativeFlowSavedAcrossRestart": true,
+    "ilumLoaded": true
+  },
+  "installedProcessExits": [
+    {
+      "exitCode": 0,
+      "pid": 20824,
+      "forced": false,
+      "phase": 1
+    },
+    {
+      "exitCode": 0,
+      "pid": 9564,
+      "forced": false,
+      "phase": 2
+    }
+  ],
+  "previousSocketCombat": {
+    "scope": "twelve real socket fights on six generated planets; initial loadout and arena placement fixtures",
+    "planetCount": 6,
+    "nativeBossFights": 12,
+    "nativeFramebuffers": 72,
+    "perCasePids": {
+      "ilum": [
+        4252,
+        4740,
+        14772
+      ],
+      "tatooine": [
+        1772,
+        12652,
+        18236
+      ],
+      "endor": [
+        5160,
+        8724,
+        17896
+      ],
+      "mustafar": [
+        1656,
+        7368,
+        15452
+      ],
+      "dagobah": [
+        8164,
+        18680,
+        24124
+      ],
+      "jedha": [
+        15496,
+        23408,
+        24268
+      ]
+    },
+    "attempts": [
+      {
+        "campaign": "fv1pn1",
+        "oracleExit": 0,
+        "planet": "ilum",
+        "run": "fv1pn101",
+        "scenarioExit": 0,
+        "passed": true
+      },
+      {
+        "campaign": "fv1pn2",
+        "planet": "tatooine",
+        "run": "fv1pn202",
+        "oracleExit": null,
+        "scenarioExit": 1,
+        "passed": false
+      },
+      {
+        "campaign": "fv1pn3",
+        "run": "fv1pn302",
+        "planet": "tatooine",
+        "scenarioExit": 0,
+        "oracleExit": 1,
+        "passed": false
+      },
+      {
+        "campaign": "fv1pn3",
+        "run": "fv1pn303",
+        "planet": "endor",
+        "scenarioExit": 0,
+        "oracleExit": 0,
+        "passed": true
+      },
+      {
+        "campaign": "fv1pn3",
+        "run": "fv1pn304",
+        "planet": "mustafar",
+        "scenarioExit": 0,
+        "oracleExit": 0,
+        "passed": true
+      },
+      {
+        "campaign": "fv1pn3",
+        "run": "fv1pn305",
+        "planet": "dagobah",
+        "scenarioExit": 0,
+        "oracleExit": 0,
+        "passed": true
+      },
+      {
+        "campaign": "fv1pn3",
+        "run": "fv1pn306",
+        "planet": "jedha",
+        "scenarioExit": 0,
+        "oracleExit": 0,
+        "passed": true
+      }
+    ],
+    "terminalVoyagesCertified": false,
+    "continuousSurvivalAdventureCertified": false,
+    "visualOrAudioQualityCertified": false,
+    "soloCertified": false,
+    "globalV1Certified": false
+  },
+  "globalV1Validated": false,
+  "mainJarEquivalence": {
+    "scope": "development main classes/resources byte-identical to current packaged JAR; no gameplay claim",
+    "mainClassFiles": 528,
+    "mainResourceFiles": 834,
+    "equalTestResourceOverlaps": []
+  },
+  "uiNetwork": {
+    "pids": [
+      5700,
+      20524,
+      16912
+    ],
+    "ownersReloaded": 2,
+    "sameInventoriesAndReceipts": true,
+    "samePaintedVehicles": 2,
+    "mineStillEmpty": true,
+    "lootNotReissued": true,
+    "scope": "named run binary only; empty display station fixtures",
+    "displayNativeRoundTrips": 2,
+    "nativeClientClicks": 22,
+    "framebufferPngs": 34,
+    "physicalResolution": [
+      640,
+      480
+    ],
+    "guiResolution": [
+      320,
+      240
+    ],
+    "languages": [
+      "fr_fr",
+      "en_us"
+    ],
+    "displayPrivateSlotVerifiedServerSide": 26,
+    "sameRareComponentsAndFinalSlots": true,
+    "nativeReaderChecks": 4,
+    "visualQualityOrNarratorCertification": false,
+    "newerSourcesCertified": false,
+    "oracleExit": 0,
+    "run": "fg03ui"
+  },
+  "scopeWarning": "Garage footer overlap confirmed by source and actual screenshot after oracle; later source corrections not certified by this binary."
+}

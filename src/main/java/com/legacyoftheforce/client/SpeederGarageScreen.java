@@ -96,7 +96,8 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         nameBox.setMaxLength(40);nameBox.setValue(editedName);nameBox.setHint(Component.translatable("speeder.legacyoftheforce.draft_name"));nameBox.setResponder(value->editedName=value);
         nameApply=addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.name_apply"),b->submitName()).bounds(leftPos+108,topPos+imageHeight-22,84,18).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.name_help"))).build());
         var library=addRenderableWidget(Button.builder(Component.translatable("library.legacyoftheforce.open"),b->click(67))
-                .bounds(leftPos+196,topPos+imageHeight-22,52,18)
+                // This row is shared with recycling, which is visible only in diagnostic mode.
+                .bounds(leftPos+260,topPos+202,paintWidth,16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("library.legacyoftheforce.open_help"))).build());
         editorWidgets.add(library);
         updateMode();initPreview();
@@ -158,7 +159,6 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
                 graphics.drawString(font, Component.translatable("speeder.legacyoftheforce.instance", menu.inspectedVehicle().toString().substring(0, 8)), 8, 42, 0xc9f5ff, false);
                 graphics.drawString(font, Component.translatable("speeder.legacyoftheforce.charge", String.format(Locale.ROOT, "%.1f", menu.instanceEnergy()), String.format(Locale.ROOT, "%.1f", menu.instanceCapacity())), 8, 58, 0xc9f5ff, false);
                 graphics.drawString(font, Component.translatable("speeder.legacyoftheforce.integrity", menu.integrity(), menu.damaged(), menu.modules()), 8, 74, 0xc9f5ff, false);
-                graphics.drawString(font,Component.translatable("speeder.legacyoftheforce.handling",Math.round(menu.handlingResponse()*100),String.format(Locale.ROOT,"%+.1f",menu.handlingTrim()*100)),8,90,0xb9dfb4,false);
             }
             var result = Component.translatable("speeder.legacyoftheforce.recharge_" + menu.rechargeStatus().name().toLowerCase(Locale.ROOT));
             graphics.drawString(font, font.plainSubstrByWidth(result.getString(), 240), 8, 114, 0xffd085, false);
@@ -166,16 +166,17 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         }
         var stats = Component.translatable("speeder.legacyoftheforce.stats", String.format(Locale.ROOT, "%.1f", menu.mass()), String.format(Locale.ROOT, "%.1f", menu.thrust()));
         graphics.drawString(font, font.plainSubstrByWidth(stats.getString(), 140), 8, 106, 0xc9f5ff, false);
-        graphics.drawString(font,Component.translatable("speeder.legacyoftheforce.handling_response",Math.round(menu.handlingResponse()*100)),148,106,0xb9dfb4,false);
-        graphics.drawString(font,Component.translatable("speeder.legacyoftheforce.handling_trim",String.format(Locale.ROOT,"%+.1f",menu.handlingTrim()*100)),148,117,0xb9dfb4,false);
         String key = menu.status() != SpeederGarageMenu.Status.EDITING ? menu.status().name().toLowerCase(Locale.ROOT) : "error_" + menu.error().name().toLowerCase(Locale.ROOT);
         graphics.drawString(font, font.plainSubstrByWidth(Component.translatable("speeder.legacyoftheforce." + key).getString(), 140), 8, 117, 0xffd085, false);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xd5e9e9, false);
     }
     private void handlingTooltip(GuiGraphics g,int mouseX,int mouseY){
         int x=mouseX-leftPos,y=mouseY-topPos;
-        if(menu.diagnostic()?x>=8&&x<248&&y>=88&&y<102:x>=148&&x<252&&y>=104&&y<130)
-            g.renderTooltip(font,font.split(Component.translatable("speeder.legacyoftheforce.handling_help"),230),mouseX,mouseY);
+        if(menu.diagnostic()&&(menu.diagnosticStatus()==GarageDiagnostics.Status.READY||menu.diagnosticStatus()==GarageDiagnostics.Status.OCCUPIED)
+                &&x>=8&&x<248&&y>=72&&y<87){
+            var text=handlingSummary().copy().append("\n").append(Component.translatable("speeder.legacyoftheforce.handling_help"));
+            g.renderTooltip(font,font.split(text,230),mouseX,mouseY);
+        }
     }
     private static int contrast(int rgb) {
         int brightness = ((rgb >>> 16) & 255) * 299 + ((rgb >>> 8) & 255) * 587 + (rgb & 255) * 114;
@@ -203,8 +204,8 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         if (selectedRow >= 0 && selectedRow < 5) graphics.fill(leftPos + 150, topPos + 21 + selectedRow * 18, leftPos + 153, topPos + 35 + selectedRow * 18, 0xff4ae0dd);
         renderTooltip(graphics, mouseX, mouseY);
         handlingTooltip(graphics,mouseX,mouseY);
-        if (mouseX >= leftPos + 8 && mouseX < leftPos + 168 && mouseY >= topPos + 104 && mouseY < topPos + 116)
-            graphics.renderTooltip(font, comparisonTooltip(), Optional.empty(), mouseX, mouseY);
+        if (mouseX >= leftPos + 8 && mouseX < leftPos + 148 && mouseY >= topPos + 104 && mouseY < topPos + 116)
+            graphics.renderTooltip(font, comparisonTooltip(), mouseX, mouseY);
         if(mouseX>=leftPos+8&&mouseX<leftPos+148&&mouseY>=topPos+117&&mouseY<topPos+129){
             String key=menu.status()!=SpeederGarageMenu.Status.EDITING?menu.status().name().toLowerCase(Locale.ROOT):"error_"+menu.error().name().toLowerCase(Locale.ROOT);
             graphics.renderTooltip(font,Component.translatable("speeder.legacyoftheforce."+key),mouseX,mouseY);
@@ -218,12 +219,14 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
                     Component.translatable("speeder.legacyoftheforce.no_materials")), Optional.empty(), mouseX, mouseY);
         }
     }
-    private List<Component> comparisonTooltip(){
+    private List<net.minecraft.util.FormattedCharSequence> comparisonTooltip(){
         var text=new ArrayList<Component>();
         text.add(Component.translatable("speeder.legacyoftheforce.power",String.format(Locale.ROOT,"%.1f",menu.lift()),String.format(Locale.ROOT,"%.0f",menu.capacity())));
         text.add(Component.translatable("speeder.legacyoftheforce.stability",String.format(Locale.ROOT,"%.0f%%",menu.stability()*100)));
         text.add(Component.translatable("speeder.legacyoftheforce.class_"+menu.vehicleClass().name().toLowerCase(Locale.ROOT)));
         text.add(Component.translatable("speeder.legacyoftheforce.seats",menu.seats()));
+        text.add(handlingSummary());
+        text.add(Component.translatable("speeder.legacyoftheforce.handling_help"));
         var current=GarageStats.projected(menu);
         if(menu.error()!=BlueprintValidator.Error.NONE||!current.usable())text.add(Component.translatable("speeder.legacyoftheforce.compare_invalid"));
         else if(referenceStats==null)text.add(Component.translatable("speeder.legacyoftheforce.compare_pending"));
@@ -233,8 +236,9 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
             text.add(delta("lift",current.lift(),referenceStats.lift()));text.add(delta("capacity",current.capacity(),referenceStats.capacity()));
             text.add(delta("stability",current.stability()*100,referenceStats.stability()*100));
         }
-        return text;
+        return text.stream().flatMap(line->font.split(line,230).stream()).toList();
     }
+    private Component handlingSummary(){return Component.translatable("speeder.legacyoftheforce.handling",Math.round(menu.handlingResponse()*100),String.format(Locale.ROOT,"%+.1f",menu.handlingTrim()*100));}
     private Component delta(String key,float current,float reference){return Component.translatable("speeder.legacyoftheforce.compare_"+key,String.format(Locale.ROOT,"%.1f",current),String.format(Locale.ROOT,"%+.1f",current-reference));}
     private void moduleTooltip(GuiGraphics graphics,int mouseX,int mouseY){
         int step=cellStep(),dx=mouseX-leftPos-8,dz=mouseY-topPos-38;

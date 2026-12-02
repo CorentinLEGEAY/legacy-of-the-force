@@ -1,5 +1,16 @@
 # 03 — Journal d'avancement
 
+## Reprise — développements et corrections groupés avant nouveaux tests
+
+Consigne concepteur renouvelée : arrêter les tests répétés, terminer le développement puis corriger en fin de lot. Aucun nouveau build/test/serveur/client lancé pendant cette reprise. Les dernières sessions sont toutes terminées ; ne pas relancer fg03ui ou fg03p1.
+
+Résultats déjà acquis sur a4c455f/protocole6/JAR6A1B89E6… : build0,153JUnit sans erreur,147GameTests requis, audit packaging, deux démarrages du serveur installé avec sauvegarde/reprise et oracle0. Deux clients non-OP fg03ui FR/EN, écran3, GUI320×240 : sorties0 sans forçage,34captures/22clics, conservation des inventaires/reçus/identités/véhicules et quatre contrôles des panneaux de lecture.528classes/834ressources principales identiques au JAR. Agrégateur des douze combats historiques relu0, toujours sur l'ancien72523… avec fixtures. Rapport et limites : validation/V1_CAMPAGNE_FINALE_03.md et preuve JSON associée ; les mentions NON COMPILÉ des entrées anciennes décrivent leur date, pas ce résultat ultérieur.
+
+Mini-plan CLIENT-01/04 et SPEED-08 : corriger SpeederGarageScreen et documenter dans V1_CORRECTIONS_GROUPEES.md. Défaut confirmé dans le code et une capture native : Plans et Aperçu3D partagent le pied de fenêtre. Plans déplacé dans le panneau latéral, sur la rangée du recyclage uniquement visible dans l'autre mode. Les statistiques de conduite superposées aux commandes passent dans l'infobulle des statistiques/du diagnostic ; texte explicatif replié à230px. Aucun changement de paquet, sauvegarde, coût ou droit. **Correction non compilée/non observée après modification**, validation différée en fin de lot. Procédure : petit/grand écran FR/EN, clic réel sur Plans et Aperçu, retour puis diagnostic/recyclage, valeurs et infobulles sans recouvrement ; vérifier aussi la navigation clavier.
+
+Brouillon de pilote FinalRuntimeClientDriver sous gameTest conservé : compilé avant cette reprise, non exécuté, coordinateur/oracle non écrits. Il ne justifie aucune validation supplémentaire. Ne pas développer des harnais intermédiaires au détriment du lot demandé. Prochaine tâche : poursuivre la revue des écarts de production obligatoires, puis une campagne regroupée des comportements affectés et gates encore ouvertes (bouclier/archive/diagnostics, solo, six voyages payés/aventure, persistance/sécurité/charge, visuel/audio). V1/P0–P7 non validés globalement, objectif intégral actif.
+
+
 ## Gel du lot de développement — passage à la campagne finale regroupée
 
 Tour précédent = progrès réel :42e1ca3 poussé, archive personnelle/plafond de plans intégrés et tests de données préparés. Dépôt propre à la reprise. Consolidation CORE-02/BOSS-08/FORCE-07 : cinq paramètres encore constants de l'IA commune exposés dans BossConfig/IlumBossEntity (engagement7/36 au carré, attente énergie20ticks, recul0,7, Nova40ticks), puis amplificateur de contrôle Force configurable et multiplié par magnitude. Défauts exacts conservés, formats/caps d'état sauvegardé inchangés. Fichiers et chiffres dans04 ; compilation/runtime non encore lancés à cette écriture.

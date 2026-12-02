@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Actualisation — résultats acquis, correction du garage en cours
+
+Le gel a4c455f a ensuite passé build,153JUnit,147GameTests requis, audit packaging, serveur installé sauvegarde/reprise et parcours UI/persistance fg03ui à deux clients. Voir validation/V1_CAMPAGNE_FINALE_03.md pour la source, le JAR et les limites. Les mentions non compilé ci-dessous sont historiques. Une vraie capture révèle le chevauchement Plans/Aperçu3D et la revue du rendu révèle des statistiques sous les boutons ; correction SpeederGarageScreen codée, non compilée/non observée. La consigne renouvelée est de regrouper les développements puis les vérifications en fin de lot ; aucun nouveau lancement pour cette correction. Les gates fonctionnelles/native/solo/charge et la certification globale restent ouvertes.
+
 ## Lot candidat figé pour validation finale
 
 Tous les écarts de code confirmés pendant cette revue sont intégrés, y compris les derniers paramètres communs d'IA et l'intensité de contrôle Force. Gel des développements décrit dans V1_GEL_DEVELOPPEMENTS_03.md ; passer à la campagne globale regroupée et collecter les erreurs avant corrections. Cela ne transforme pas cet audit partiel en certification exhaustive : les exigences/gates restent à éprouver, un défaut de comportement découvert reste à corriger. Aucune compilation ou validation nouvelle à cette écriture, aucun ancien JAR ne couvre les derniers lots.

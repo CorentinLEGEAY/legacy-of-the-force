@@ -1,5 +1,10 @@
 # Audit de complétude V1 — revue en cours
 
+## Reprise acquise validée — fg04r2
+
+Suite de la collecte04 : reprise sans nouvelles attributions dans une nouvelle JVM et deux nouvelles connexions, comparaison des objets/archive/RPG/maîtrise/énergie/santé, UI FR/EN écran3 et source inchangée. Wrapper0/oracle0, trois arrêts normaux, six PNG ; JAR9EC… inchangé. Rapport et limites : validation/V1_REPRISE_ETATS_ACQUIS.md. Ne pas répéter les suites vertes inchangées. Prochaine gate : six voyages payés et aventure continue ; solo/IO/claims/charge et visuels/audio restent requis. V1/P0–P7 non validés globalement.
+
+
 ## Collecte04 du lot consolidé terminée
 
 Build/JAR9EC0DA89… :153JUnit et153GameTests requis réussis, parcours fg04n5 archive/diagnostics/bouclier à deux sockets FR/EN et clics réels avec oracle0, puis serveur installé fg04p1 sauvegarde/reprise dans deux JVM avec oracle0. Tous les processus sont terminés ; anciens essais rouges conservés. Les états « non compilé/non exécuté » ci-dessous sont historiques. Sources, fixtures et limites dans validation/V1_CAMPAGNE_FINALE_04.md ; aucune validation globale P0–P7. Ne pas répéter ces suites vertes sans changement pertinent. Prochaine gate : conservation/reconnexion/nouvelle JVM des nouveaux états sur une sauvegarde existante, sans nouvelle attribution ni réinitialisation ; voyages payés/aventure continue, solo/IO/claims/charge et visuels/audio restent aussi requis.

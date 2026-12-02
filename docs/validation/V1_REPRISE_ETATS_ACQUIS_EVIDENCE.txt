@@ -1,0 +1,62 @@
+{
+  "oracle": {
+    "run": "fg04r2",
+    "sourceRun": "fg04n5",
+    "source": "da8385c1993d3af5d640103a0f715a606b209018",
+    "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+    "packagedFilesCompared": 1363,
+    "harnessClassesExcluded": 194,
+    "players": 2,
+    "framebufferPngs": 6,
+    "sourceWorldUnchanged": true,
+    "noGameplayGrants": true,
+    "scope": "read_only_reconnect_of_declared_fixture_acquired_state",
+    "globalV1Certified": false
+  },
+  "run": "fg04r2",
+  "source": "da8385c1993d3af5d640103a0f715a606b209018",
+  "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+  "serverPid": 7368,
+  "startedUtc": "2026-12-02T22:37:43.6260614Z",
+  "finishedUtc": "2026-12-02T22:38:25.6856055Z",
+  "serverExitCode": 0,
+  "serverStillLive": false,
+  "clients": [
+    {
+      "name": "FinalOne",
+      "pid": 11032,
+      "exitCode": 0,
+      "forced": false
+    },
+    {
+      "name": "FinalTwo",
+      "pid": 13804,
+      "exitCode": 0,
+      "forced": false
+    }
+  ],
+  "counts": {
+    "force.group_sessions": 0,
+    "bosses.tracked_arenas": 0,
+    "server.tick_average_ns": 2328302,
+    "force.debris_leases": 0,
+    "bosses.available": 1,
+    "force.power_channels": 0,
+    "server.players": 2,
+    "speeders.loaded": 0,
+    "server.tick_maximum_ns": 15918500,
+    "bosses.active_arenas": 0,
+    "force.single_sessions": 0,
+    "server.query_ns": 3868100,
+    "speeders.occupied": 0,
+    "force.moving_blocks": 0
+  },
+  "previousAttempt": {
+    "run": "fg04r1",
+    "observed": false,
+    "cause": "unqualified diagnostic keys in test harness; fixed with force. prefix; production unchanged",
+    "allThreeProcessesExitZeroUnforced": true
+  },
+  "scope": "read_only_reconnect_of_declared_fixture_acquired_state",
+  "globalV1Certified": false
+}

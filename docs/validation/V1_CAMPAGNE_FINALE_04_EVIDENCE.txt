@@ -185,5 +185,99 @@
     "nativeSeconds": 10.38,
     "globalSeconds": 25,
     "originalFailurePreserved": true
+  },
+  "nativeFourthAttempt": {
+    "manifest": {
+      "serverStillLive": false,
+      "run": "fg04n4",
+      "serverExitCode": 0,
+      "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+      "finishedUtc": "2026-12-02T21:55:42.0850984Z",
+      "failure": "Final server recorded a failed or incomplete case; preserve its proof.",
+      "clients": [
+        {
+          "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-one-fg04n4",
+          "forced": false,
+          "exitCode": 0,
+          "pid": 24224,
+          "name": "FinalOne"
+        },
+        {
+          "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-two-fg04n4",
+          "forced": false,
+          "exitCode": 0,
+          "pid": 18436,
+          "name": "FinalTwo"
+        }
+      ],
+      "observed": false,
+      "source": "557c3d60b0b8820e8d3c608cccde04d4eca001ad"
+    },
+    "serverPid": 13216,
+    "scope": "one real paid interception; grouped run refused on fixture geometry",
+    "casesObserved": [
+      {
+        "name": "archive",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "diagnostics",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "shield",
+        "passed": false,
+        "error": "java.lang.IllegalStateException: Probe event failure: java.lang.IllegalStateException: Victim and held cover must compete within the same native flight segment"
+      }
+    ],
+    "shots": [
+      {
+        "spectral": 0,
+        "nativeRemoved": 1,
+        "arrow": [
+          -814812389,
+          -1661319866,
+          -1091900953,
+          -1330690332
+        ],
+        "expected": "blocked",
+        "expectedCost": 2.04,
+        "startTick": 1186,
+        "finishTick": 1188,
+        "blocked": 1,
+        "damaged": 0,
+        "victim": [
+          1097822360,
+          1892626988,
+          -1075035760,
+          2126577176
+        ],
+        "energyAfter": 68.95913634525517,
+        "flightSegmentIntersectsCover": 1,
+        "case": "firstArrow",
+        "energyBefore": 70.99913634525518
+      }
+    ],
+    "pendingShot": {
+      "spectral": 0,
+      "eventError": "java.lang.IllegalStateException: Victim and held cover must compete within the same native flight segment",
+      "arrow": [
+        -1648866398,
+        1491157312,
+        -2138389288,
+        2062180560
+      ],
+      "expected": "victim",
+      "victim": [
+        -1716432385,
+        -477212978,
+        -1612945873,
+        -291627753
+      ],
+      "startTick": 1189,
+      "case": "victimBeforeCover"
+    }
   }
 }

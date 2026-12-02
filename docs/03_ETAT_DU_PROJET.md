@@ -1,5 +1,13 @@
 # 03 — Journal d'avancement
 
+## Collecte04 — première flèche réellement interceptée, sonde de concurrence à reprendre
+
+557c3d6 poussé. fg04n4/session65274 TERMINÉE/exit1 : serveur13216 et clients24224/18436 sortis0 sans forçage, sauvegarde/arrêt normaux. Archive/diagnostics et apprentissage au coût exact franchis. Bloc réel pris/déplacé, bouclier armé ; première flèche réellement retirée, coût2,04 vérifié (70,99913634525518→68,95913634525517), charge et contexte réels. Pas de validation globale de ce parcours.
+
+La sonde vache est refusée par le garde ajouté : la victime est rencontrée dans un tick qui n'atteint pas encore la couverture, donc ne teste pas la concurrence voulue. Segment de fixture porté à3blocs depuis2,5devant jusqu'à0,5derrière le volume ; garder l'exigence de même segment et tous les débits/dégâts. Aucun code de production changé, harnais compilé0/2s,153JUnit/153GameTests requis déjà verts non répétés. Dossier et preuves V1_CAMPAGNE_FINALE_04 actualisés ; aucun Java de cet essai à reprendre.
+
+Suite : commit puis reprise intégrée pour les cinq sondes/trois charges et oracle, ensuite serveur installé/save/restart9EC… . Toutes les gates originales restent ouvertes, V1 non validée globalement.
+
 ## Collecte04 —153GameTests requis verts ; coût du banc rectifié
 
 35f5513 poussé. fg04n3 terminé/session95655 exit1 : serveur et clients19908/21928 sortis0 sans forçage, monde sauvegardé ; archive/diagnostics observés, cas bouclier refusé avant les tirs. Deux preuves client d'échec conservées. Cause exacte : le jeu débite correctement quatre points pour cinq connaissances, Perception coûte0 ; le banc attendait cinq. Rectification des affirmations précédentes :34→31 avant bouclier puis31→30, pas29. Coordinateur/oracle/pilote calculent maintenant le coût depuis les définitions/slots projetés, sans toucher les règles du jeu.

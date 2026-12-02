@@ -200,7 +200,8 @@ public final class FinalRuntimeValidation {
         var actor=s.actor(0);var world=actor.serverLevel();var display=projection(s);var center=display.position().add(.5,.5,.5);var towards=actor.getEyePosition().subtract(center).normalize();
         if(s.shooter==null){s.shooter=EntityType.SKELETON.create(world);s.shooter.setNoAi(true);s.shooter.setPos(Vec3.atCenterOf(camp(0).offset(5,0,5)));require(world.addFreshEntity(s.shooter),"Native fixture shooter must enter the world");}
         AbstractArrow arrow=spectral?EntityType.SPECTRAL_ARROW.create(world):EntityType.ARROW.create(world);require(arrow!=null,"Native arrow factory required");
-        arrow.setPos(center.subtract(towards.scale(2.5)));arrow.setDeltaMovement(towards.scale(1.25));arrow.setNoGravity(true);arrow.setBaseDamage(2);
+        // From2.5blocks in front to0.5behind the cover in one tick: the nearer cow and cover must compete.
+        arrow.setPos(center.subtract(towards.scale(2.5)));arrow.setDeltaMovement(towards.scale(3));arrow.setNoGravity(true);arrow.setBaseDamage(2);
         arrow.setOwner(expected.equals("player")?s.actor(1):s.shooter);arrow.pickup=expected.equals("player")?AbstractArrow.Pickup.ALLOWED:AbstractArrow.Pickup.DISALLOWED;
         LivingEntity victim=actor;
         if(expected.equals("victim")){var cow=EntityType.COW.create(world);cow.setNoAi(true);cow.setPos(center.subtract(towards.scale(1.3)).add(0,-.5,0));require(world.addFreshEntity(cow),"Native intermediary victim fixture required");victim=cow;}

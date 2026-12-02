@@ -1,5 +1,9 @@
 # Diagnostics runtime — développement regroupé, non validé
 
+## Actualisation — preuves obtenues et limites
+
+Collecte04/JAR9EC0DA89… : compilé ; fg04n5/oracle0 vérifie refus réel aux deux clients non-OP sans en-tête réservé, console autorisée, répétition immédiate refusée et état joueur inchangé. Compteurs de deux joueurs et baux0/1/0 recoupés pendant le parcours. Ces snapshots ne sont pas un benchmark de charge ; erreurs de fournisseurs, budgets et lifecycle restent leurs contrôles distincts. Les mentions non compilé/non exécuté plus bas sont historiques. Voir V1_CAMPAGNE_FINALE_04.md et sa preuve associée.
+
 ## Exigence et changement
 
 CORE-08 demande des traces de durée de tick, nombre de blocs mobiles, véhicules et boss en combat. L'ancienne sonde DiagnosticRequest/lotf_probe vérifie le protocole et n'est pas ce diagnostic. Nouveau chemin serveur `/lotf diagnostics`, option `log`, lecture seule et permission2 ; aucune modification de l'ancienne sonde ou de ses preuves.

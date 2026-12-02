@@ -1,5 +1,9 @@
 # Archive personnelle de modèles — développement non validé
 
+## Actualisation — preuves obtenues et limites
+
+Collecte04/JAR9EC0DA89… : compilation et trois tests de données verts ; fg04n5/oracle0 avec deux sockets non-OP pour sauvegarde A/B, plafond2/refusC, confidentialité, chargement vers UUID existant, mise à jour au plafond, oubli confirmé sans supprimer les items et clics Plans/Aperçu. Sauvegardes natives finales relues, arrêt propre. Ce scénario ne valide pas encore copie à la mort, formats opaques en serveur réel, abaissement de configuration en natif, reconnexion, nouvelle JVM joueur ou IO/crash ; le redémarrage installé est un smoke distinct. Les mentions non compilé/non exécuté plus bas sont historiques. Voir V1_CAMPAGNE_FINALE_04.md et sa preuve associée.
+
 ## Exigence et choix technique
 
 SPEED-08 exige une quantité maximale configurable de plans sauvegardés par joueur, avec nom/auteur et partage sans matériaux. Les plans étaient seulement des items : nommage et save natif existaient, aucun plafond de modèles personnels. Ajout d'une archive de données de conception, alimentée aussi par Enregistrer du garage. La limite porte sur les entrées personnelles, pas sur les objets physiques partagés et stockés dans le monde ; elle ne confisque pas ces objets.

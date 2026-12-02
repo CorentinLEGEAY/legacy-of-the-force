@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Collecte04 du lot consolidé terminée
+
+Build/JAR9EC0DA89… :153JUnit et153GameTests requis réussis, parcours fg04n5 archive/diagnostics/bouclier à deux sockets FR/EN et clics réels avec oracle0, puis serveur installé fg04p1 sauvegarde/reprise dans deux JVM avec oracle0. Tous les processus sont terminés ; anciens essais rouges conservés. Les états « non compilé/non exécuté » ci-dessous sont historiques. Sources, fixtures et limites dans validation/V1_CAMPAGNE_FINALE_04.md ; aucune validation globale P0–P7. Ne pas répéter ces suites vertes sans changement pertinent. Prochaine gate : conservation/reconnexion/nouvelle JVM des nouveaux états sur une sauvegarde existante, sans nouvelle attribution ni réinitialisation ; voyages payés/aventure continue, solo/IO/claims/charge et visuels/audio restent aussi requis.
+
 ## Confirmation de progression — développement ajouté
 
 Apprentissage et maîtrise vérifient désormais les trois tags RPG et objets possédés relus/en mémoire après la barrière native ; pratique kyber vérifie l'image des objets, même UUID conservé. Ancien manque de comparaison constaté dans le code, aucune panne déjà reproduite prétendue. Sources/cas préparés et limites dans validation/V1_CONFIRMATION_PROGRESSION.md ; non compilé/non exécuté, aucun nouveau lancement. Suite : préparer le coordinateur/oracle du parcours groupé manquant, sans nouvelle extension facultative ni répétition des anciennes campagnes.

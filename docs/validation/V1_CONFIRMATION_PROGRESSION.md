@@ -1,5 +1,9 @@
 # Confirmation native des apprentissages, maîtrises et pratiques kyber
 
+## Actualisation — preuves obtenues et limites
+
+Collecte04/JAR9EC0DA89… : compilé ; les trois cas natifs de sauvegarde RPG passent (relecture, suppression des tags malgré génération valide, dérive mémoire sans rollback). fg04n5 vérifie apprentissage/coûts/maîtrise et conservation des objets à deux sockets ; cinq connaissances coûtent quatre points par défaut, Perception étant gratuite. Le nouveau contrôle KyberBondService ne reçoit pas pour autant une certification complète du lien sur deux clients, ni des IO/crash/death/restart ; ces gates restent ouvertes. Les mentions non compilé/non exécuté plus bas sont historiques. Voir V1_CAMPAGNE_FINALE_04.md et sa preuve associée.
+
 ## Écart de contrat confirmé dans les sources
 
 CORE-06/07, RPG-04 et LIGHT-06/08 imposent conservation et confirmation serveur. VerifiedPlayerSaveBarrier écrit par le chemin vanilla, force le fichier et vérifie une génération monotone ; son contrat indique explicitement que les appelants doivent comparer leurs champs. ProgressService.learnPower/creditPowerUse et KyberBondService.record confirmaient auparavant directement après cette barrière, sans cette comparaison. Aucun échec réel de sauvegarde de ces parcours n'est prétendu reproduit par cette seule revue.

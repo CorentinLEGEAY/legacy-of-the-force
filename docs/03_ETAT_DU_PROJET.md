@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Collecte04 terminée —153JUnit/153GameTests, parcours groupé et JAR installé
+
+Progrès réel de la continuation : AT compilable corrigé fd52bd9, puis défauts du banc corrigés en lots c99f9d6/35f5513/557c3d6/2292561 ; aucune autre production modifiée entre les essais. Build complet0,153JUnit/40rapports sans échec/erreur/skip,153GameTests requis verts après conservation du premier rouge. JAR9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3, protocole6 ; audit715JSON/six dimensions/29sons/huit maillages/25mixins communs+deux clients,1363fichiers principaux identiques,192classes de harnais exclues.
+
+fg04n5 source2292561 : serveur15292 et clients10636/19804, tous sortis0 sans forçage, wrapper0/oracle indépendant0. Trois cas intégrés archive/diagnostics/bouclier, vrais clics Plans/Aperçu, apprentissage et débits exacts, cinq flèches physiques/trois interceptions dont spectrale, victime avant couverture dans le même segment et tir de joueur non interceptés mais dommageables, une maîtrise par contexte, source de pierre restaurée, aucun bail/bloc mobile, mêmes six plans/UUID/archives et14PNG FR/EN. GUI320×180 de stress forcée déclarée, second GUI320×240 natif ; fixtures niveau35/plans/mobs/tirs explicites, pas une aventure naturelle ou une qualité visuelle/audio certifiée.
+
+Installé fg04p1 : deux JVM24540/20272 sorties0 sans forçage sur le même monde, oracle indépendant0, même JAR/zéro harnais/12guides/Ilum et flux/conteneurs préservés à la reprise. Cinq PID finaux absents et port25589 libéré. Tous les anciens échecs et mondes conservés, arrêt lent fg04n1 non effacé ni présenté comme expliqué. Rapport et preuve portable validation/V1_CAMPAGNE_FINALE_04.md/_EVIDENCE.txt ; logs .tools/campaign-final-v1-4e3406f-04/.
+
+Sessions59570/17413/16782/35868/44365/95655/20390/65274/30013/51435 toutes TERMINÉES ; aucune instance à reprendre. Ne pas refaire les suites/parcours verts sans modification pertinente. Prochaine gate concrète : reprise/reconnexion/nouvelle JVM des nouveaux états archive/maîtrise sur une sauvegarde existante, sans nouvelle attribution ni réinitialisation, puis voyages payés six planètes/aventure continue et solo/IO/claims/charge/kyber/visuels/audio. Périmètre original entier maintenu ; V1/P0–P7 non validés globalement, objectif actif.
+
 ## Collecte04 — première flèche réellement interceptée, sonde de concurrence à reprendre
 
 557c3d6 poussé. fg04n4/session65274 TERMINÉE/exit1 : serveur13216 et clients24224/18436 sortis0 sans forçage, sauvegarde/arrêt normaux. Archive/diagnostics et apprentissage au coût exact franchis. Bloc réel pris/déplacé, bouclier armé ; première flèche réellement retirée, coût2,04 vérifié (70,99913634525518→68,95913634525517), charge et contexte réels. Pas de validation globale de ce parcours.

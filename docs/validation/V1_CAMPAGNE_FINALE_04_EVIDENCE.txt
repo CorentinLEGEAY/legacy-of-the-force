@@ -279,5 +279,84 @@
       "startTick": 1189,
       "case": "victimBeforeCover"
     }
-  }
+  },
+  "nativeFinal": {
+    "source": "2292561f3d571194814200cf26c3282ec2cdfd3c",
+    "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+    "pids": [
+      15292,
+      10636,
+      19804
+    ],
+    "cases": [
+      "archive",
+      "diagnostics",
+      "shield"
+    ],
+    "nativeArrowProbes": 5,
+    "nativeInterceptions": 3,
+    "framebufferPngs": 14,
+    "packagedFilesCompared": 1363,
+    "declaredFixture": true,
+    "forcedSmallGui": true,
+    "soloCertified": false,
+    "crashIoCertified": false,
+    "paidVoyagesCertified": false,
+    "continuousAdventureCertified": false,
+    "loadCertified": false,
+    "visualOrAudioQualityCertified": false,
+    "globalV1Certified": false,
+    "wrapperExit": 0,
+    "oracleExit": 0
+  },
+  "installedFinal": {
+    "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+    "standaloneServerPids": [
+      24540,
+      20272
+    ],
+    "distributedHarnessClasses": 0,
+    "declaredRequiredCommonMixins": 25,
+    "declaredClientOnlyMixins": 2,
+    "questGuides": 12,
+    "nativeFlowSavedAcrossRestart": true,
+    "ilumLoaded": true,
+    "oracleExit": 0,
+    "manifest": {
+      "world": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265\\jar-smoke-fg04p1",
+      "phases": [
+        {
+          "forced": false,
+          "exitCode": 0,
+          "pid": 24540,
+          "phase": 1
+        },
+        {
+          "forced": false,
+          "exitCode": 0,
+          "pid": 20272,
+          "phase": 2
+        }
+      ],
+      "mixinVerbose": true,
+      "serverRoot": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265",
+      "sourceJar": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\build\\libs\\legacyoftheforce-0.1.0-dev.jar",
+      "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+      "run": "fg04p1"
+    }
+  },
+  "currentRequiredGameTests": {
+    "total": 153,
+    "passed": 153,
+    "failed": 0,
+    "exit": 0,
+    "originalFailurePreserved": true
+  },
+  "remainingGates": [
+    "solo and lifecycle/IO for new archive/shield/progression paths",
+    "six paid planetary round-trips and continuous RPG adventure",
+    "relevant protection/load/balance checks",
+    "native kyber practice and broader visual/audio observations",
+    "complete original P0-P7 acceptance, not only this delta"
+  ]
 }

@@ -1,5 +1,9 @@
 # Bouclier de débris — développement regroupé, non validé
 
+## Actualisation — preuves obtenues et limites
+
+Collecte04/JAR9EC0DA89… : compilé ; trois nouveaux GameTests collisions verts après correction du témoin sans propriétaire. fg04n5/oracle0 : apprentissage réel à deux clients, coût du catalogue, refus sans couverture sans mutation, pierre réellement tenue/déplacée, cinq flèches natives dont trois interceptions payées (spectrale comprise), victime avant couverture dans le même segment et tir de joueur non interceptés mais dommageables ; trois charges, pratique au vrai tireur et restitution de la pierre. Fixtures déclarées. Solo, groupes tournés/claims/lifecycle/IO/reload et charge restent ouverts ; aucun succès global de Force/P0–P7 déduit. Les mentions non compilé/non exécuté plus bas sont historiques. Voir V1_CAMPAGNE_FINALE_04.md et sa preuve associée.
+
 ## Correction de l'ordre des impacts — après a411d64
 
 Écart constaté dans les sources : le balayage avant tick limitait la trajectoire aux blocs vanilla, mais ignorait les entités rencontrées avant la couverture. Une flèche traversant d'abord une victime puis le volume tenu pouvait être retirée avant son tick, annulant à tort ce premier impact.

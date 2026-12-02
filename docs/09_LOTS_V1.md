@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Collecte04 du lot consolidé terminée
+
+Build/JAR9EC0DA89… :153JUnit et153GameTests requis réussis, parcours fg04n5 archive/diagnostics/bouclier à deux sockets FR/EN et clics réels avec oracle0, puis serveur installé fg04p1 sauvegarde/reprise dans deux JVM avec oracle0. Tous les processus sont terminés ; anciens essais rouges conservés. Les états « non compilé/non exécuté » ci-dessous sont historiques. Sources, fixtures et limites dans validation/V1_CAMPAGNE_FINALE_04.md ; aucune validation globale P0–P7. Ne pas répéter ces suites vertes sans changement pertinent. Prochaine gate : conservation/reconnexion/nouvelle JVM des nouveaux états sur une sauvegarde existante, sans nouvelle attribution ni réinitialisation ; voyages payés/aventure continue, solo/IO/claims/charge et visuels/audio restent aussi requis.
+
 ## Parcours final groupé préparé — aucune nouvelle exécution
 
 Correctifs garage/impacts/confirmation RPG-kyber intégrés dans a411d64/655ccc0/6d657a9. Coordinateur, pilote client, scripts et oracle du parcours archive/diagnostics/bouclier désormais écrits, non compilés/non exécutés : validation/V1_PARCOURS_FINAL_GROUPE.md. La prochaine étape est la compilation/suite et campagne regroupées de fin de lot ; ne pas relancer des audits de code inchangé ni créer d'extensions. Les preuves existantes gardent leur portée et toutes les gates P0–P7 restent requises.

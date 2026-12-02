@@ -1,6 +1,8 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,[string]$PythonPath)
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,[string]$PythonPath,
+      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun)
 $ErrorActionPreference='Stop'
 if(-not $Run){throw 'Choose a fresh run identifier.'}
+if(Get-NetTCPConnection -State Listen -LocalPort 25589 -ErrorAction SilentlyContinue){throw 'Port25589 is already occupied; preserve the existing server.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $prefix=Join-Path $repoPath ".tools/final-$Run"
 $world=Join-Path $repoPath "run-final-$Run/world"
@@ -23,6 +25,8 @@ if(-not $PythonPath -or -not (Test-Path -LiteralPath $PythonPath)){throw 'An exi
 if($LASTEXITCODE -ne 0){throw 'Build the current JAR: its main bytes differ from the prepared native run. No server/client launched.'}
 $serverInfo=[Diagnostics.ProcessStartInfo]::new();$serverInfo.FileName=(Get-Process -Id $PID).Path
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'run-final-runtime-server.ps1'),'-Run',$Run,'-Source',$source)){$serverInfo.ArgumentList.Add($arg)}
+if($RecoverFromRun){$serverInfo.ArgumentList.Add('-RecoverFromRun');$serverInfo.ArgumentList.Add($RecoverFromRun)}
+$serverMarker=if($RecoverFromRun){'FINAL_RECOVERY_SERVER'}else{'FINAL_NATIVE_SERVER'}
 $serverInfo.WorkingDirectory=$repoPath;$serverInfo.UseShellExecute=$false;$serverInfo.CreateNoWindow=$true
 $serverInfo.RedirectStandardInput=$true;$serverInfo.RedirectStandardOutput=$true;$serverInfo.RedirectStandardError=$true
 $runner=[Diagnostics.Process]::new();$runner.StartInfo=$serverInfo
@@ -79,7 +83,7 @@ tutorialStep:none
     $deadline=(Get-Date).AddSeconds(660)
     while(-not $runner.HasExited -and (Get-Date) -lt $deadline){
         $text=Server-Text
-        if($text -match 'FINAL_NATIVE_SERVER_FAILED'){throw 'Final server recorded a failed or incomplete case; preserve its proof.'}
+        if($text -match ($serverMarker+'_FAILED')){throw 'Final server recorded a failed or incomplete case; preserve its proof.'}
         $finished=0
         foreach($item in $clients){
             $clientLog=Join-Path $item.Profile 'logs/latest.log'
@@ -89,7 +93,7 @@ tutorialStep:none
                 $finished++
             }
         }
-        if($finished -eq 2 -and $text -match 'FINAL_NATIVE_SERVER_PASS'){$observed=$true;break}
+        if($finished -eq 2 -and $text -match ($serverMarker+'_PASS')){$observed=$true;break}
         Start-Sleep -Milliseconds 250
     }
     if(-not $observed){throw 'Final grouped scenario did not finish within its bound.'}
@@ -108,7 +112,7 @@ finally {
             $results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$item.Process.ExitCode;forced=$forced;profile=$item.Profile});$item.Process.Dispose()
         }else{$results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$null;forced=$true;profile=$item.Profile})}
     }
-    @{run=$Run;source=$source;jarSha256=$jarHash;observed=$observed;failure=$failureText;serverExitCode=$serverExit;serverStillLive=$serverStillLive;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$prefix-result.json"
+    @{run=$Run;source=$source;recoveryFromRun=$RecoverFromRun;startedUtc=$started.ToUniversalTime().ToString('O');jarSha256=$jarHash;observed=$observed;failure=$failureText;serverExitCode=$serverExit;serverStillLive=$serverStillLive;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$prefix-result.json"
 }
 if($failureText){throw $failureText}
 if(-not $observed -or $serverStillLive -or $serverExit -ne 0 -or (Server-Text) -notmatch 'All dimensions are saved' -or @($results|Where-Object {$_.exitCode -ne 0 -or $_.forced}).Count -ne 0){throw 'Final native shutdown is not verified clean.'}

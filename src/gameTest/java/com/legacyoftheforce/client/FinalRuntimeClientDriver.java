@@ -73,6 +73,7 @@ public final class FinalRuntimeClientDriver {
             if(ticks<waitUntil)return;
             if(current.kind().equals("learn_shield")){learnShield(mc);return;}
             if(current.kind().equals("garage")){garage(mc);return;}
+            if(current.kind().equals("review_state")){reviewState(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -102,6 +103,18 @@ public final class FinalRuntimeClientDriver {
             }
             completed(mc);
         }catch(Exception failure){fail(mc,failure);}
+    }
+    private static void reviewState(Minecraft mc) {
+        if(step==4){completed(mc);return;}
+        if(step==0){mc.getConnection().sendCommand("lotf skill menu");step=1;waitUntil=ticks+16;return;}
+        if(!(mc.screen instanceof SkillScreen screen)||!(mc.player.containerMenu instanceof SkillMenu menu))return;
+        var values=current.value().split(" ");require(values.length==3,"Expected saved level, points and shield uses");
+        int index=SkillMenu.IDS.indexOf("debris_shield");
+        require(menu.level()==Integer.parseInt(values[0])&&menu.points()==Integer.parseInt(values[1])
+                &&menu.state(index)==3&&menu.uses(index)==Integer.parseInt(values[2]),"Reconnected skill projection must match native saved state");
+        if(step==1){capture(mc,"reloaded-tree");clickWidget(screen,button(screen,"profile.legacyoftheforce.title"));step=2;waitUntil=ticks+12;return;}
+        require(screen.children().stream().anyMatch(child->child instanceof ReadOnlyTextPane),"Profile must open through the real mouse hitbox");
+        capture(mc,"reloaded-profile");mc.player.closeContainer();step=4;waitUntil=ticks+12;
     }
     private static boolean allowedCommand(String command) {
         if(command.length()>256||!command.matches("[a-z0-9_:. -]+"))return false;

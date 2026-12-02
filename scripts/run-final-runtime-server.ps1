@@ -1,11 +1,32 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
-      [ValidatePattern('^[0-9a-f]{40}$')][string]$Source)
+      [ValidatePattern('^[0-9a-f]{40}$')][string]$Source,
+      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun)
 $ErrorActionPreference='Stop'
 if(-not $Run -or -not $Source){throw 'A fresh run identifier and exact source commit are required.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $runPath=Join-Path $repoPath "run-final-$Run"
 if(Test-Path -LiteralPath $runPath){throw 'Fresh final world required; existing evidence is preserved.'}
 New-Item -ItemType Directory -Path (Join-Path $runPath 'world/serverconfig') | Out-Null
+if($RecoverFromRun){
+    $previous=Get-Content -LiteralPath (Join-Path $repoPath ".tools/final-$RecoverFromRun-result.json") -Raw | ConvertFrom-Json
+    $jarHash=(Get-FileHash -LiteralPath (Join-Path $repoPath 'build/libs/legacyoftheforce-0.1.0-dev.jar') -Algorithm SHA256).Hash
+    if(-not $previous.observed -or $previous.failure -or $previous.serverStillLive -or $previous.serverExitCode -ne 0 -or $previous.jarSha256 -ne $jarHash -or @($previous.clients | Where-Object {$_.forced -or $_.exitCode -ne 0}).Count){throw 'Recovery requires a cleanly stopped source run of this production artifact.'}
+    $sourceWorld=Join-Path $repoPath "run-final-$RecoverFromRun/world"
+    if((Get-Item -LiteralPath $sourceWorld).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Recovery refuses a linked source world.'}
+    if(Get-ChildItem -LiteralPath $sourceWorld -Recurse -Attributes ReparsePoint){throw 'Recovery refuses linked source entries.'}
+    $sourceLock=[IO.File]::Open((Join-Path $sourceWorld 'session.lock'),[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
+    try {
+        $files=@(Get-ChildItem -LiteralPath $sourceWorld -Recurse -File | Where-Object {$_.FullName -ne (Join-Path $sourceWorld 'session.lock')})
+        $hashes=@($files | ForEach-Object {@{path=[IO.Path]::GetRelativePath($sourceWorld,$_.FullName);sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}})
+        foreach($file in $files){
+            if($file.Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Recovery refuses linked source files.'}
+            $target=Join-Path (Join-Path $runPath 'world') ([IO.Path]::GetRelativePath($sourceWorld,$file.FullName))
+            New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
+            Copy-Item -LiteralPath $file.FullName -Destination $target
+        }
+        @{sourceRun=$RecoverFromRun;files=$hashes} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoPath ".tools/final-$Run-recovery-source.json")
+    } finally {$sourceLock.Dispose()}
+}
 @'
 server-ip=127.0.0.1
 server-port=25589
@@ -23,6 +44,7 @@ max-players=2
 view-distance=3
 simulation-distance=3
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'server.properties') -Encoding ascii
+if(-not $RecoverFromRun){
 @'
 [plans]
 maximumSavedPerPlayer=2
@@ -31,12 +53,17 @@ maximumSavedPerPlayer=2
 [rpg]
 energyRegenPerSecond=0.0
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'world/serverconfig/legacyoftheforce-server.toml') -Encoding ascii
+}
+$campaign=if($RecoverFromRun){'false'}else{'true'}
+$recovery=if($RecoverFromRun){'true'}else{'false'}
 $initPath=Join-Path $repoPath ".tools/final-$Run-server.init.gradle"
 @"
 gradle.projectsEvaluated {
     rootProject.neoForge.runs.named('server') {
         gameDirectory = rootProject.file('run-final-$Run')
-        systemProperty 'lotf.validation.finalCampaign', 'true'
+        systemProperty 'lotf.validation.finalCampaign', '$campaign'
+        systemProperty 'lotf.validation.finalRecovery', '$recovery'
+        systemProperty 'lotf.validation.recoveryFrom', '$RecoverFromRun'
         systemProperty 'lotf.validation.source', '$Source'
     }
 }

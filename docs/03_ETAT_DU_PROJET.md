@@ -1,3 +1,7 @@
+## Reprise des états acquis — harnais regroupé préparé
+
+Suite de la collecte04 verte, sans modification de production. Mode RecoverFromRun des deux lanceurs, coordinateur FinalRuntimeRecoveryValidation, consultation client review_state et oracle indépendant ajoutés ; mini-plan/fichiers/procédure dans validation/V1_REPRISE_ETATS_ACQUIS.md. Copie exclusive d'un monde arrêté sans nouvelles attributions, source hashée et conservée, coordinateur de fixtures désactivé. Objets/archive, RPG/énergie/points, connaissances, maîtrise et santé sont comparés après nouvelle connexion et sauvegarde native ; profil/arbre/listes consultés sans apprentissage ni combat. Développement du harnais seulement à cette écriture, non compilé/non exécuté ; aucun succès anticipé. Les153JUnit/153GameTests déjà verts ne sont pas à répéter. Prochaine action : compilation ciblée des harnais puis nouvelle reprise fg04r1 depuis fg04n5, oracle et journal ; voyages payés/survie continue, solo/IO/claims/charge et visuels/audio restent distincts. V1/P0–P7 non validés globalement.
+
 # 03 — Journal d'avancement
 
 ## Collecte04 terminée —153JUnit/153GameTests, parcours groupé et JAR installé

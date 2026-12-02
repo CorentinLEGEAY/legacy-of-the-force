@@ -90,6 +90,8 @@ def verify(repo, run):
     assert all(c['passed'] and c['error'] == '' and len(c['before']) == len(c['after']) == 2 for c in cases)
     assert len(proof['initial']) == 2
     initial_ids = set()
+    power_costs = {power: json.loads((repo/f'src/main/resources/data/legacyoftheforce/powers/{power}.json').read_text(encoding='utf-8-sig'))['points']
+                   for power in ('sense', 'leap', 'speed', 'reflexes', 'debris_shield')}
     frames = 0
     for role, name in enumerate(('FinalOne', 'FinalTwo')):
         initial = proof['initial'][role]
@@ -117,7 +119,8 @@ def verify(repo, run):
         final = cases[2]['after'][role]
         assert plans(final) == expected and saved_plans(final) == knowledge
         progress = attachments(final)[MOD+'player_progress']
-        assert progress['level'] == 35 and progress['skillPoints'] == 29
+        initial_points = attachments(initial)[MOD+'player_progress']['skillPoints']
+        assert progress['level'] == 35 and progress['skillPoints'] == initial_points-sum(power_costs.values())
         assert progress['totalXpEarned'] == progress['xpInLevel'] == progress['alignmentTenths'] == 0
         assert 0 <= progress['forceEnergy'] <= progress['maxForceEnergy'] == 100
         powers = attachments(final)[MOD+'learned_powers']
@@ -141,7 +144,7 @@ def verify(repo, run):
         assert any(a['kind'] == 'command' and a['value'] == 'lotf diagnostics' for a in actions)
         assert any(a['kind'] == 'garage' for a in actions)
         learned = [a for a in client['actions'] if 'pointsBefore' in a]
-        assert len(learned) == 1 and learned[0]['pointsBefore'] - learned[0]['pointsAfter'] == 1 and learned[0]['state'] == 3
+        assert len(learned) == 1 and learned[0]['pointsBefore'] - learned[0]['pointsAfter'] == learned[0]['pointCost'] == power_costs['debris_shield'] and learned[0]['state'] == 3
         assert bool(learned[0]['paged']) == (role == 0)
         text = '\n'.join(m['text'] for m in client['messages'] if not m['text'].startswith('LOTF_FINAL_'))
         language = json.loads((repo/f'src/main/resources/assets/legacyoftheforce/lang/{client["language"]}.json').read_text(encoding='utf-8-sig'))
@@ -163,12 +166,14 @@ def verify(repo, run):
     assert [s['case'] for s in shots] == ['firstArrow', 'victimBeforeCover', 'playerArrowPasses', 'spectralArrow', 'lastCharge']
     assert len({ilum.uid(s['arrow']) for s in shots}) == 5
     for shot in shots:
-        assert shot['nativeRemoved'] and shot['finishTick'] >= shot['startTick'] and 'eventError' not in shot
+        assert shot['nativeRemoved'] and shot['flightSegmentIntersectsCover'] and shot['finishTick'] >= shot['startTick'] and 'eventError' not in shot
         if shot['expected'] == 'blocked':
             assert shot['blocked'] and not shot['damaged'] and shot['expectedCost'] > 0
             assert abs(shot['energyBefore']-shot['energyAfter']-shot['expectedCost']) < 1e-7
         else:
             assert not shot['blocked'] and shot['damaged'] and shot['nativeDamage'] > 0
+            if shot['expected'] == 'victim':
+                assert shot['victimBeforeCoverInSameSegment']
     chunk = ilum.read_chunk(world/'region', 200//16, 203//16)
     assert ilum.block(chunk, 200, 66, 203) == 'minecraft:stone'
     log = (repo/f'run-final-{run}/logs/latest.log').read_text(encoding='utf-8', errors='replace')

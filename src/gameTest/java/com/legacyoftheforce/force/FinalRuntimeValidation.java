@@ -37,6 +37,7 @@ public final class FinalRuntimeValidation {
     private static final Map<MinecraftServer,Session> SESSIONS=new IdentityHashMap<>();
     private static final List<String> NAMES=List.of("FinalOne","FinalTwo");
     private static final String SHIELD="legacyoftheforce:debris_shield";
+    private static final List<String> LEARNING_PATH=List.of("sense","leap","speed","reflexes","debris_shield");
     @FunctionalInterface private interface Work {void run() throws Exception;}
     private record Step(String name,Work enter,BooleanSupplier ready,Work check) {}
     private record CasePlan(String name,List<Step> steps) {}
@@ -53,7 +54,7 @@ public final class FinalRuntimeValidation {
     }
     private static final class Probe {
         final AbstractArrow arrow;final String expected;final LivingEntity victim;final CompoundTag proof=new CompoundTag();
-        double before,cost=Double.NaN;boolean sampled,blocked,damaged;String error;
+        double before,cost=Double.NaN;boolean sampled,blocked,damaged,coverInCurrentSegment,coverInAnySegment;String error;
         Probe(AbstractArrow arrow,String expected,LivingEntity victim){this.arrow=arrow;this.expected=expected;this.victim=victim;}
         boolean done(){return error!=null||(expected.equals("blocked")?blocked:damaged);}
     }
@@ -167,8 +168,14 @@ public final class FinalRuntimeValidation {
         s.plans.add(new CasePlan("diagnostics",diagnostics));
         var shield=new ArrayList<Step>();
         shield.add(both(s,"emptyHands","slot","3",()->{}));
-        for(var power:List.of("sense","leap","speed","reflexes"))shield.add(both(s,"learn-"+power,"command","lotf skill learn "+power,()->{for(var actor:s.actors)require(new ProgressService().hasLearnedPower(actor.getUUID(),"legacyoftheforce:"+power),"Prerequisite must really be learned: "+power);}));
-        shield.add(both(s,"learnShieldThroughTree","learn_shield","",()->{for(var actor:s.actors)require(new ProgressService().hasLearnedPower(actor.getUUID(),SHIELD)&&actor.getData(ProgressAttachments.PLAYER_PROGRESS).snapshot().skillPoints()==29,"Real tree learning must debit five points including prerequisites");}));
+        for(var power:LEARNING_PATH.subList(0,4))shield.add(both(s,"learn-"+power,"command","lotf skill learn "+power,()->{for(var actor:s.actors)require(new ProgressService().hasLearnedPower(actor.getUUID(),"legacyoftheforce:"+power),"Prerequisite must really be learned: "+power);}));
+        shield.add(both(s,"learnShieldThroughTree","learn_shield","",()->{
+            int cost=LEARNING_PATH.stream().mapToInt(power->new ProgressService().power("legacyoftheforce:"+power).orElseThrow().points()).sum();
+            for(int role=0;role<2;role++){
+                int initial=((CompoundTag)s.initial.get(role)).getCompound("neoforge:attachments").getCompound("legacyoftheforce:player_progress").getInt("skillPoints");
+                var actor=s.actor(role);require(new ProgressService().hasLearnedPower(actor.getUUID(),SHIELD)&&actor.getData(ProgressAttachments.PLAYER_PROGRESS).snapshot().skillPoints()==initial-cost,"Real tree learning must debit the exact catalog cost, including free perception");
+            }
+        }));
         shield.add(new Step("noCoverBefore",()->s.unchanged=stableState(s),()->true,()->{}));
         shield.add(action(s,"noCoverRefusal",0,"command","lotf force power debris_shield",()->require(stableState(s).equals(s.unchanged)&&metric(s,"force.debris_leases")==0,"No-cover refusal must not debit or start a shield")));
         var point=Vec3.atCenterOf(source());
@@ -193,7 +200,7 @@ public final class FinalRuntimeValidation {
         var actor=s.actor(0);var world=actor.serverLevel();var display=projection(s);var center=display.position().add(.5,.5,.5);var towards=actor.getEyePosition().subtract(center).normalize();
         if(s.shooter==null){s.shooter=EntityType.SKELETON.create(world);s.shooter.setNoAi(true);s.shooter.setPos(Vec3.atCenterOf(camp(0).offset(5,0,5)));require(world.addFreshEntity(s.shooter),"Native fixture shooter must enter the world");}
         AbstractArrow arrow=spectral?EntityType.SPECTRAL_ARROW.create(world):EntityType.ARROW.create(world);require(arrow!=null,"Native arrow factory required");
-        arrow.setPos(center.subtract(towards.scale(2.5)));arrow.setDeltaMovement(towards);arrow.setNoGravity(true);arrow.setBaseDamage(2);
+        arrow.setPos(center.subtract(towards.scale(2.5)));arrow.setDeltaMovement(towards.scale(1.25));arrow.setNoGravity(true);arrow.setBaseDamage(2);
         arrow.setOwner(expected.equals("player")?s.actor(1):s.shooter);arrow.pickup=expected.equals("player")?AbstractArrow.Pickup.ALLOWED:AbstractArrow.Pickup.DISALLOWED;
         LivingEntity victim=actor;
         if(expected.equals("victim")){var cow=EntityType.COW.create(world);cow.setNoAi(true);cow.setPos(center.subtract(towards.scale(1.3)).add(0,-.5,0));require(world.addFreshEntity(cow),"Native intermediary victim fixture required");victim=cow;}
@@ -201,9 +208,10 @@ public final class FinalRuntimeValidation {
         require(world.addFreshEntity(arrow),"Native moving arrow must enter the world");
     },()->s.probe!=null&&s.probe.done(),()->{
         var p=s.probe;require(p.error==null,"Probe event failure: "+p.error);require(p.sampled&&p.arrow.isRemoved(),"Probe must be sampled before native tick and finish without fixture removal");
+        require(p.coverInAnySegment,"The native flight segment must really intersect the held shape");
         require(p.expected.equals("blocked")==p.blocked,"Only eligible arrows before a victim may be blocked");
         require(metric(s,"force.debris_leases")==((s.interceptions<3)?1:0),"Three and only three charges must end the lease before its expiry");
-        p.proof.putBoolean("nativeRemoved",true);p.proof.putBoolean("blocked",p.blocked);p.proof.putBoolean("damaged",p.damaged);p.proof.putLong("finishTick",s.now());s.shots.add(p.proof);
+        p.proof.putBoolean("flightSegmentIntersectsCover",p.coverInAnySegment);p.proof.putBoolean("nativeRemoved",true);p.proof.putBoolean("blocked",p.blocked);p.proof.putBoolean("damaged",p.damaged);p.proof.putLong("finishTick",s.now());s.shots.add(p.proof);
         if(p.expected.equals("victim"))p.victim.discard();s.probe=null;
     });}
     @SubscribeEvent(priority=EventPriority.HIGHEST) public static void beforeArrow(EntityTickEvent.Pre event){
@@ -212,6 +220,7 @@ public final class FinalRuntimeValidation {
         p.before=s.actor(0).getData(ProgressAttachments.PLAYER_PROGRESS).snapshot().forceEnergy();
         var display=projection(s);var start=arrow.position();var end=start.add(arrow.getDeltaMovement());var shape=new AABB(display.position(),display.position().add(1,1,1));
         var hit=shape.contains(start)?Optional.of(start):shape.clip(start,end);
+        p.coverInCurrentSegment=hit.isPresent();p.coverInAnySegment|=p.coverInCurrentSegment;
         if(hit.isPresent())p.cost=ForceConfig.DEBRIS_HIT_COST.get()*ForceRules.distanceCost(s.actor(0),hit.get())*new ProgressService().mastery(s.actor(0).getUUID(),SHIELD).energyMultiplier()*CrystalAffinityAccess.get(s.actor(0)).advancedCost();
         }catch(Exception failure){p.error=failure.toString();p.proof.putString("eventError",p.error);}
     }
@@ -229,6 +238,7 @@ public final class FinalRuntimeValidation {
         if(!(event.getEntity().level() instanceof net.minecraft.server.level.ServerLevel level))return;var s=SESSIONS.get(level.getServer());
         if(s==null||s.probe==null||event.getSource().getDirectEntity()!=s.probe.arrow)return;var p=s.probe;
         try {require(!p.expected.equals("blocked")&&event.getEntity()==p.victim&&event.getNewDamage()>0,"Only the intended unblocked native victim may be damaged");
+        if(p.expected.equals("victim")){require(p.coverInCurrentSegment,"Victim and held cover must compete within the same native flight segment");p.proof.putBoolean("victimBeforeCoverInSameSegment",true);}
         require(Math.abs(s.actor(0).getData(ProgressAttachments.PLAYER_PROGRESS).snapshot().forceEnergy()-p.before)<1e-7,"A rejected interception must not charge energy");
         p.damaged=true;p.proof.putFloat("nativeDamage",event.getNewDamage());
         }catch(Exception failure){p.error=failure.toString();p.proof.putString("eventError",p.error);}

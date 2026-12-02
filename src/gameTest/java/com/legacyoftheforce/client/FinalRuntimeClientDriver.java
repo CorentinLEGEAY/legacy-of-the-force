@@ -25,7 +25,7 @@ public final class FinalRuntimeClientDriver {
     private static final long STARTED=System.nanoTime();
     private static Action current;
     private static long ticks,waitUntil,startedAt,lastSequence=-1;
-    private static int step,pointsBefore;
+    private static int step,pointsBefore,pointCost;
     private static boolean active,failed,passed,paged,smallGuiApplied,finished;
 
     private static boolean eligible(Minecraft mc) {
@@ -128,13 +128,13 @@ public final class FinalRuntimeClientDriver {
             }
             if(menu.state(index)==0)return;
             require(menu.state(index)==1&&node.active,"Shield must be learnable through the actual button");
-            capture(mc,"tree-shield");pointsBefore=menu.points();click(screen,node);step=3;waitUntil=ticks+12;return;
+            capture(mc,"tree-shield");pointsBefore=menu.points();pointCost=menu.cost(index);click(screen,node);step=3;waitUntil=ticks+12;return;
         }
         if(step==3) {
             if(menu.state(index)!=3)return;
-            require(menu.points()==pointsBefore-1,"Learning must consume one real skill point");
+            require(menu.points()==pointsBefore-pointCost,"Learning must consume the projected real skill point cost");
             capture(mc,"tree-learned");var row=new CompoundTag();row.putInt("index",index);row.putBoolean("paged",paged);
-            row.putInt("pointsBefore",pointsBefore);row.putInt("pointsAfter",menu.points());row.putInt("state",menu.state(index));actions.add(row);
+            row.putInt("pointsBefore",pointsBefore);row.putInt("pointsAfter",menu.points());row.putInt("pointCost",pointCost);row.putInt("state",menu.state(index));actions.add(row);
             mc.player.closeContainer();step=4;waitUntil=ticks+12;return;
         }
         completed(mc);

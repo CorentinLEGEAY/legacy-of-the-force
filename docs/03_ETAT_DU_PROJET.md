@@ -1,8 +1,16 @@
 # 03 — Journal d'avancement
 
+## Collecte04 —153GameTests requis verts ; coût du banc rectifié
+
+35f5513 poussé. fg04n3 terminé/session95655 exit1 : serveur et clients19908/21928 sortis0 sans forçage, monde sauvegardé ; archive/diagnostics observés, cas bouclier refusé avant les tirs. Deux preuves client d'échec conservées. Cause exacte : le jeu débite correctement quatre points pour cinq connaissances, Perception coûte0 ; le banc attendait cinq. Rectification des affirmations précédentes :34→31 avant bouclier puis31→30, pas29. Coordinateur/oracle/pilote calculent maintenant le coût depuis les définitions/slots projetés, sans toucher les règles du jeu.
+
+Géométrie des futures sondes renforcée avant leur première exécution : vitesse1,25, preuve que victime et couverture concourent dans le même segment, chaque sonde croisant une vraie forme. Reprise GameTest après correction de la flèche sans propriétaire : main standard sans filtre, une suite globale153/153requis réussie (10,38s natifs/25s global), sortie0/save/stop normaux. Ancien rouge conservé,153JUnit non rejoués, production/JAR9EC… inchangés.
+
+Capture de garage existante FR GUI320×180 relue : Plans/Aperçu séparés et valeurs sans recouvrement, clics natifs observés. Pas de qualité générale déduite. Prochaine action : commit de ces correctifs de banc puis reprise intégrée et oracle ; installé/save/restart9EC… et toutes les gates originales restent ouvertes. Aucun Java de fg04n3 à reprendre. V1 non validée globalement.
+
 ## Collecte04 — archive/diagnostics observés, acquittement du pilote corrigé
 
-c99f9d6 poussé. fg04n2 terminé, session44365 exit1 : clients7220/23432 sur écran3, archive et diagnostics ont franchi leurs assertions serveur, apprentissage réel du bouclier et cinq points débités sur chacun. Captures arbre natif des deux clients conservées. Pas de preuve finale client : après fermeture de SkillScreen, le pilote exigeait encore cet écran pour acquitter step4, donc timeout côté serveur. Aucun tir encore testé. Serveur sauvegardé/arrêté0, clients forcés, manifeste observed=false conservé ; pas de certification de fin de parcours. Le blocage d'arrêt de fg04n1 n'est pas reproduit ici, sans cause établie.
+c99f9d6 poussé. fg04n2 terminé, session44365 exit1 : clients7220/23432 sur écran3, archive et diagnostics ont franchi leurs assertions serveur, apprentissage réel du bouclier observé (débit rectifié à quatre points, cf. entrée ci-dessus). Captures arbre natif des deux clients conservées. Pas de preuve finale client : après fermeture de SkillScreen, le pilote exigeait encore cet écran pour acquitter step4, donc timeout côté serveur. Aucun tir encore testé. Serveur sauvegardé/arrêté0, clients forcés, manifeste observed=false conservé ; pas de certification de fin de parcours. Le blocage d'arrêt de fg04n1 n'est pas reproduit ici, sans cause établie.
 
 Correction ciblée du pilote : terminer step4 avant le garde d'écran ; preuve finale passed=true exigée par l'oracle, preuve d'échec distincte/fermeture en cas de perte de connexion après activation. Harnais recompilés0/2s, production/resources UP-TO-DATE et JAR9EC… inchangé. Rapport V1_CAMPAGNE_FINALE_04.md et preuves intermédiaires mis à jour. Aucun de ces processus à reprendre.
 

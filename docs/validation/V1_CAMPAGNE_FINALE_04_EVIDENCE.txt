@@ -129,5 +129,61 @@
     "incompleteCase": "shield",
     "globalV1Validated": false
   },
-  "harnessSecondFixCompileExit": 0
+  "harnessSecondFixCompileExit": 0,
+  "nativeThirdAttempt": {
+    "manifest": {
+      "failure": "Final server recorded a failed or incomplete case; preserve its proof.",
+      "source": "35f551394af98970043100f8d2bcbb849aa3b634",
+      "observed": false,
+      "run": "fg04n3",
+      "serverStillLive": false,
+      "serverExitCode": 0,
+      "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+      "finishedUtc": "2026-12-02T21:48:49.9561160Z",
+      "clients": [
+        {
+          "name": "FinalOne",
+          "pid": 19908,
+          "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-one-fg04n3",
+          "exitCode": 0,
+          "forced": false
+        },
+        {
+          "name": "FinalTwo",
+          "pid": 21928,
+          "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-two-fg04n3",
+          "exitCode": 0,
+          "forced": false
+        }
+      ]
+    },
+    "serverPid": 21948,
+    "scope": "failed integrated fixture; exact learning costs observed",
+    "casesObserved": [
+      {
+        "name": "archive",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "diagnostics",
+        "passed": true,
+        "error": ""
+      },
+      {
+        "name": "shield",
+        "passed": false,
+        "error": "java.lang.IllegalStateException: Real tree learning must debit five points including prerequisites"
+      }
+    ]
+  },
+  "gameTestsCorrection": {
+    "total": 153,
+    "passed": 153,
+    "failed": 0,
+    "exit": 0,
+    "nativeSeconds": 10.38,
+    "globalSeconds": 25,
+    "originalFailurePreserved": true
+  }
 }

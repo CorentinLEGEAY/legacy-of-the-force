@@ -32,8 +32,20 @@ Prochaine collecte : run neuf après commit de ces corrections, sans effacer fg0
 
 ## Essai fg04n2 — collecte partielle et correction d'acquittement
 
-Source c99f9d6, même production/JAR9EC… . Deux clients7220/23432 liés au pilote normalisé, sur écran3. Archive (cap/refus/chargement/oubli/confidentialité et vrais clics garage) et diagnostics ont terminé leurs assertions serveur ; leurs snapshots natifs intermédiaires sont conservés. Le bouclier a été réellement appris par les deux boutons, avec cinq points au total et captures première page/page du pouvoir/après apprentissage. Aucune interception n'a encore été exercée.
+Source c99f9d6, même production/JAR9EC… . Deux clients7220/23432 liés au pilote normalisé, sur écran3. Archive (cap/refus/chargement/oubli/confidentialité et vrais clics garage) et diagnostics ont terminé leurs assertions serveur ; leurs snapshots natifs intermédiaires sont conservés. Le bouclier a été réellement appris par les deux boutons, avec quatre points au total (rectification ultérieure par relecture : Perception gratuite) et captures première page/page du pouvoir/après apprentissage. Aucune interception n'a encore été exercée.
 
 Le pilote ferme ensuite le menu à step3, puis exige encore SkillScreen avant d'atteindre step4 : il n'acquitte jamais l'action. Timeout explicite côté serveur, manifeste observed=false ; serveur sauvegardé/arrêté normalement (exit0), clients finalement forcés. Pas de preuve finale client ou de validation complète de ces cas déduite des assertions intermédiaires. Le problème d'arrêt de fg04n1 n'est pas reproduit ici, sans être déclaré expliqué.
 
 Correction ciblée : acquitter step4 avant de vérifier l'existence de l'écran ; garder les assertions sur apprentissage/points. Le pilote marque maintenant explicitement passed=true dans sa preuve finale, et, après connexion active, enregistre une preuve d'échec distincte et ferme son client si la connexion originale disparaît. L'oracle exige le marqueur passed. Compilation des seuls harnais0/2s, production/resources UP-TO-DATE, JAR inchangé. Nouvelle exécution groupée nécessaire pour disposer des trois cas intégrés et des preuves finales des clients ; aucun duel/ancien inventaire payé ou suite unitaire inchangée relancé pour cela.
+
+## Essai fg04n3 — débit correct, attente du banc incorrecte
+
+Source35f5513, même JAR9EC… . Serveur et clients19908/21928 sortis0 sans forçage, sauvegarde/arrêt normaux ; manifeste observed=false conservé car le cas bouclier est refusé. Archive et diagnostics ont de nouveau franchi les contrôles. Les deux preuves d'échec client préservent les actions/frames au lieu de perdre cette collecte.
+
+Rectification explicite des mentions précédentes de cinq points : elles provenaient d'une attente erronée du banc, pas d'un débit prouvé. Les playerdata natifs et les lignes du pilote montrent34→31 après les prérequis, puis31→30 au bouclier ; cinq connaissances coûtent **quatre** points car sense.json fixe Perception à0. Le calcul du jeu est correct. Coordinateur/oracle utilisent désormais la somme des définitions et le débit projeté du menu, sans modifier l'économie ni retirer l'exigence de correspondance exacte.
+
+Avant le premier tir, géométrie des sondes renforcée : vitesse initiale1,25 pour faire concourir victime et couverture dans le même segment natif ; l'observateur doit prouver cette intersection au tick du dommage. Chaque sonde doit couper une forme réelle, afin de ne pas faire passer un simple tir manqué pour une exclusion. Aucun de ces tirs n'avait encore été exécuté dans fg04n3.
+
+La reprise du GameTest propriétaire corrigé est désormais exécutée : le main standard transmet toute la collection sans filtre, donc une seule reprise de la suite globale,153/153requis réussis,10,380s natifs/25s global, sortie0 et sauvegarde/arrêt normaux. Le rouge initial est conservé. Les153JUnit précédents ne sont pas relancés. Source de production/JAR inchangés.
+
+Capture existante final-23-garage-controls.png du client FR GUI320×180 relue : Plans séparé dans le panneau droit, Aperçu3D en pied, statistiques sans superposition aux commandes. Les clics réels avaient fonctionné ; ce contrôle local ne vaut pas appréciation générale des items/audio. Suite : prochaine reprise intégrée des trois cas avec ces attentes corrigées puis oracle, JAR installé/save/restart et gates restantes.

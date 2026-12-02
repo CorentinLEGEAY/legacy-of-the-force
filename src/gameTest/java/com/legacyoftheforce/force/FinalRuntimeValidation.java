@@ -71,6 +71,9 @@ public final class FinalRuntimeValidation {
         require(server.isDedicatedServer()&&server.getPort()==25589&&root.getParent().getFileName().toString().startsWith("run-final-"),"Isolated final dedicated world required");
         require(!Files.exists(root.resolve("validation/final-runtime-server.nbt")),"Preserve existing final proof");
         require(SpeederConfig.SAVED_BLUEPRINTS.get()==2&&ServerConfig.ENERGY_REGEN_PER_SECOND.get()==0,"Declared capacity2/no-regeneration fixture profile required");
+        // Establish declared world rules before the first client can wait at the flat-world spawn.
+        server.overworld().getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,server);
+        server.overworld().getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false,server);
         SESSIONS.put(server,new Session(server,root));
     }
     @SubscribeEvent public static void stop(ServerStoppedEvent event){SESSIONS.remove(event.getServer());}
@@ -99,6 +102,7 @@ public final class FinalRuntimeValidation {
     }
     private static void initialize(Session s)throws Exception{
         require(s.server.getPlayerList().getPlayerCount()==2,"Exactly two native clients required");
+        for(var name:NAMES){var actor=s.server.getPlayerList().getPlayerByName(name);require(actor!=null&&actor.isAlive()&&!actor.hasDisconnected(),"Both original actors must be alive before any fixture grant");}
         var world=s.server.overworld();world.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,s.server);
         world.getGameRules().getRule(GameRules.RULE_NATURAL_REGENERATION).set(false,s.server);
         for(int role=0;role<2;role++){

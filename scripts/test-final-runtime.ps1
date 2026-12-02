@@ -34,8 +34,14 @@ $observed=$false;$failureText=$null;$serverExit=$null;$serverStillLive=$false
 function Server-Text {if((Test-Path -LiteralPath $log) -and (Get-Item -LiteralPath $log).LastWriteTime -ge $started){return Get-Content -LiteralPath $log -Raw};return ''}
 try {
     $deadline=(Get-Date).AddSeconds(180)
-    while(-not $runner.HasExited -and (Get-Date) -lt $deadline -and (Server-Text) -notmatch 'Done \([0-9.,]+s\)!'){Start-Sleep -Milliseconds 250}
-    if($runner.HasExited -or (Server-Text) -notmatch 'Done \([0-9.,]+s\)!'){throw 'Final native server did not start.'}
+    $ready=$false
+    while(-not $runner.HasExited -and (Get-Date) -lt $deadline){
+        $snapshot=[string](Server-Text)
+        $listener=Get-NetTCPConnection -State Listen -LocalPort 25589 -ErrorAction SilentlyContinue | Where-Object {$_.LocalAddress -eq '127.0.0.1'}
+        if($snapshot -match 'Done \([0-9.,]+s\)!' -and $listener){$ready=$true;break}
+        Start-Sleep -Milliseconds 250
+    }
+    if(-not $ready -or $runner.HasExited){throw 'Final native server did not start.'}
     foreach($index in 1,2){
         $suffix=if($index -eq 1){'one'}else{'two'};$name=if($index -eq 1){'FinalOne'}else{'FinalTwo'}
         $profile=Join-Path $repoPath "run-final-client-$suffix-$Run";New-Item -ItemType Directory -Path $profile | Out-Null
@@ -44,7 +50,7 @@ try {
 version:3955
 onboardAccessibility:false
 renderDistance:3
-simulationDistance:3
+simulationDistance:5
 maxFps:30
 pauseOnLostFocus:false
 fullscreen:false

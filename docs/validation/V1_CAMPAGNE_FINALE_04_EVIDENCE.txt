@@ -1,0 +1,90 @@
+{
+  "scope": "partial grouped campaign; no V1 certification",
+  "initialSource": "4e3406fa75203a1b7b1b8c8449fa349472bbae2a",
+  "buildAttempts": [
+    {
+      "exit": 1,
+      "reason": "native override visibility"
+    },
+    {
+      "exit": 0,
+      "seconds": 76
+    }
+  ],
+  "unit": {
+    "tests": 153,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "suiteFiles": 40,
+    "allFilesFresh": true
+  },
+  "artifact": {
+    "scope": "static artifact only; no runtime claim",
+    "jarSha256": "9ec0da891bd4692627107343570807da5017d07732c9af2a4174f0c7c5bf59a3",
+    "jsonDocuments": 715,
+    "declaredCommonMixinClasses": 25,
+    "declaredClientMixinClasses": 2,
+    "harnessClassesDistributed": 0,
+    "planetDimensionResources": [
+      "dagobah",
+      "endor",
+      "ilum",
+      "jedha",
+      "mustafar",
+      "tatooine"
+    ],
+    "originalSoundEvents": 29,
+    "audioBytes": 139167,
+    "facetedCrystalMeshes": 8
+  },
+  "packagedEquivalence": {
+    "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+    "packagedFilesCompared": 1363,
+    "harnessClassesExcluded": 192
+  },
+  "gameTests": {
+    "total": 153,
+    "passed": 152,
+    "failed": 1,
+    "exit": 1,
+    "failedCase": "nativeOwnerExclusionIsNotReimplementedAsAnAllEntityRay",
+    "fixtureCause": "setOwner(null) is a native no-op; source corrected, rerun pending"
+  },
+  "nativeAttempt": {
+    "finishedUtc": "2026-12-02T21:37:23.4270321Z",
+    "observed": false,
+    "run": "fg04n1",
+    "failure": "Final server recorded a failed or incomplete case; preserve its proof.",
+    "serverStillLive": true,
+    "serverExitCode": null,
+    "clients": [
+      {
+        "pid": 19716,
+        "exitCode": -1,
+        "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-one-fg04n1",
+        "forced": true,
+        "name": "FinalOne"
+      },
+      {
+        "pid": 19516,
+        "exitCode": -1,
+        "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-two-fg04n1",
+        "forced": true,
+        "name": "FinalTwo"
+      }
+    ],
+    "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+    "source": "fd52bd9e83a902a5b33742e25d4b46f51b038df3"
+  },
+  "serverForcedCleanup": {
+    "forced": true,
+    "cpuSeconds": 315.84375,
+    "utc": "2026-12-02T21:39:50.3425927Z",
+    "startTime": "2026-12-02T21:33:31.4065639Z",
+    "pid": 8656,
+    "reason": "Failed fixture already requested normal stop; native Server thread remained in chunk unloading. Two thread dumps preserved. No shutdown or gameplay success claimed."
+  },
+  "harnessFixCompileExit": 0,
+  "globalV1Validated": false
+}

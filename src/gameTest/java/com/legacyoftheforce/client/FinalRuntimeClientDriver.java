@@ -30,7 +30,7 @@ public final class FinalRuntimeClientDriver {
 
     private static boolean eligible(Minecraft mc) {
         return Boolean.getBoolean("lotf.validation.finalCampaign")
-                && mc.gameDirectory.toPath().getFileName().toString().startsWith("run-final-client-")
+                && mc.gameDirectory.toPath().toAbsolutePath().normalize().getFileName().toString().startsWith("run-final-client-")
                 && mc.getCurrentServer()!=null && mc.getCurrentServer().ip.equals("127.0.0.1:25589");
     }
     private static void require(boolean valid,String message) {if(!valid)throw new IllegalStateException(message);}
@@ -61,6 +61,7 @@ public final class FinalRuntimeClientDriver {
                 mc.getWindow().setGuiScale(2d);smallGuiApplied=true;
                 if(mc.screen!=null)mc.screen.resize(mc,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());
             }
+            if(!active)LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_BOUND profile={} server={} pid={}",mc.gameDirectory.toPath().toAbsolutePath().normalize(),mc.getCurrentServer().ip,ProcessHandle.current().pid());
             active=true;require(mc.player.isAlive(),"Original client must stay alive");
             if(current==null) {
                 current=QUEUE.poll();if(current==null)return;

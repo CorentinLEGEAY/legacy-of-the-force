@@ -1,5 +1,15 @@
 # 03 — Journal d'avancement
 
+## Collecte04 — premier essai natif refusé, corrections du banc regroupées
+
+fd52bd9 poussé ; JAR9EC0DA89… compilé,153JUnit verts,152/153GameTests (un défaut de fixture). Essai fg04n1 : serveur8656, clients19716/19516 sur écran3 ; client2 connecté trop tôt/refusé, puis reconnecté via interface existante. Client1 mort par slime avant cette reconnexion : coordinateur refuse, zéro des trois cas validé. Le pilote était inactif car le gameDir `.` n'était pas normalisé, confirmé par sources/arguments ; simulationDistance3 rejetée aussi. Tous les manifestes/logs/monde conservés.
+
+Arrêt normal demandé mais serveur resté dans le déchargement natif de chunks ; deux dumps et CPU actif observés. Processus/source/PID vérifiés par la preuve avant arrêt forcé du seul8656. Deux clients forcés par le wrapper. **Essai échoué, pas d'arrêt propre/save complet annoncé** ; manifeste original serverStillLive=true conservé, nettoyage documenté séparément. Session35868 TERMINÉE/exit1 ; aucun de ces trois Java à reprendre.
+
+Corrections groupées dans test-final-runtime.ps1, FinalRuntimeValidation/FinalRuntimeClientDriver et DebrisShieldCollisionGameTests : attendre explicitement log+port, supprimer spawns dès le démarrage, refuser deux acteurs non vivants avant fixture, normaliser le chemin client, distance5 ; utiliser une autre flèche sans propriétaire au lieu de setOwner(null). Compilation des seuls harnais réussie2s, production/resources UP-TO-DATE, JAR inchangé ; ni nouvelle campagne ni ancienne preuve devenue verte par cette écriture. Rapport V1_CAMPAGNE_FINALE_04.md et preuve JSON.
+
+Suite immédiate : commit de ces corrections puis run natif groupé neuf, conserver fg04n1 et collecter les cas indépendants. Cas propriétaire et serveur installé/save/restart9EC… encore à vérifier. Les autres gates solo/aventure/voyages/sécurité/charge/kyber/visuel restent entières ; V1/P0–P7 non validés globalement.
+
 ## Campagne groupée04 ouverte — compilation réussie, un cas de banc à corriger
 
 Progrès réel précédent4e3406f : parcours natif groupé préparé et poussé, dépôt propre à l'ouverture. Aucun ancien processus à reprendre. Compilation globale exécutée ; premier échec AT/visibilité override ThrownTrident, corrigé en exposant le même helper natif, sans intercepter les tridents. Sources épinglées relues, premier log conservé. Second build/compilation de tous les harnais réussis1m16s,153JUnit/40rapports sans erreur/échec/skip. Audit JAR9EC0DA89… :715JSON/six dimensions/29sons/huit maillages,1363fichiers principaux identiques,192classes de harnais exclues.

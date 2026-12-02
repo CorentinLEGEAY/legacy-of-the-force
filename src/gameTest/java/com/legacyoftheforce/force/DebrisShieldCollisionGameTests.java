@@ -58,8 +58,9 @@ public final class DebrisShieldCollisionGameTests {
         var start=arrow.position();var end=start.add(arrow.getDeltaMovement());
         helper.assertTrue(Double.isInfinite(DebrisShieldController.firstNativeCollision(arrow,start,end)),
                 "The owner's root vehicle must be excluded until the native arrow has left it");
-        arrow.setOwner(null);
-        helper.assertTrue(Double.isFinite(DebrisShieldController.firstNativeCollision(arrow,start,end)),
+        // setOwner(null) is a native no-op; create a genuinely unowned comparison projectile.
+        var unowned=helper.spawn(EntityType.ARROW,1.1f,1.4f,1.5f);unowned.setDeltaMovement(3.5,0,0);
+        helper.assertTrue(unowned.getOwner()==null&&Double.isFinite(DebrisShieldController.firstNativeCollision(unowned,start,end)),
                 "The same cow without the native ownership exclusion must bound the ray");
         helper.succeed();
     }

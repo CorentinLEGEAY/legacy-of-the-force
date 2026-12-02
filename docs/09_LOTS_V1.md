@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Parcours final groupé préparé — aucune nouvelle exécution
+
+Correctifs garage/impacts/confirmation RPG-kyber intégrés dans a411d64/655ccc0/6d657a9. Coordinateur, pilote client, scripts et oracle du parcours archive/diagnostics/bouclier désormais écrits, non compilés/non exécutés : validation/V1_PARCOURS_FINAL_GROUPE.md. La prochaine étape est la compilation/suite et campagne regroupées de fin de lot ; ne pas relancer des audits de code inchangé ni créer d'extensions. Les preuves existantes gardent leur portée et toutes les gates P0–P7 restent requises.
+
 ## Gel du lot consolidé — campagne globale à exécuter
 
 Les écarts de code confirmés de la revue courante sont intégrés (877358d/b331daf/9da78f7/f7ed273/42e1ca3 et consolidation des paramètres d'IA/Force). Le lot est figé conformément à « développer puis tester/corriger à la fin ». Ouvrir désormais une campagne regroupée, pas de nouveaux développements facultatifs ni de micro-tests isolés. V1_GEL_DEVELOPPEMENTS_03.md précise les scopes ; aucun résultat n'est anticipé, toutes les gates originales demeurent. Les interdictions historiques de tests avant ce gel sont satisfaites pour le lot courant.

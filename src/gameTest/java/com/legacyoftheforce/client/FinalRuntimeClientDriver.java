@@ -26,7 +26,7 @@ public final class FinalRuntimeClientDriver {
     private static Action current;
     private static long ticks,waitUntil,startedAt,lastSequence=-1;
     private static int step,pointsBefore;
-    private static boolean active,failed,passed,paged;
+    private static boolean active,failed,passed,paged,smallGuiApplied;
 
     private static boolean eligible(Minecraft mc) {
         return Boolean.getBoolean("lotf.validation.finalCampaign")
@@ -55,6 +55,12 @@ public final class FinalRuntimeClientDriver {
         try {
             require((System.nanoTime()-STARTED)/1_000_000_000L<600,"Grouped client deadline exceeded");
             if(mc.player==null||mc.level==null||mc.gameMode==null||mc.getConnection()==null)return;
+            if(Boolean.getBoolean("lotf.validation.smallGui")&&!smallGuiApplied){
+                require(mc.getWindow().getWidth()==640&&mc.getWindow().getHeight()==360,"Small GUI fixture requires640x360 framebuffer");
+                // Deliberate stress viewport below vanilla's selectable minimum height, using the native Window setter.
+                mc.getWindow().setGuiScale(2d);smallGuiApplied=true;
+                if(mc.screen!=null)mc.screen.resize(mc,mc.getWindow().getGuiScaledWidth(),mc.getWindow().getGuiScaledHeight());
+            }
             active=true;require(mc.player.isAlive(),"Original client must stay alive");
             if(current==null) {
                 current=QUEUE.poll();if(current==null)return;
@@ -63,6 +69,7 @@ public final class FinalRuntimeClientDriver {
             require(ticks-startedAt<2400,"Fixture action timed out: "+current.kind());
             if(ticks<waitUntil)return;
             if(current.kind().equals("learn_shield")){learnShield(mc);return;}
+            if(current.kind().equals("garage")){garage(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -128,10 +135,48 @@ public final class FinalRuntimeClientDriver {
         completed(mc);
     }
     private static void click(SkillScreen screen,Button button) {
+        clickWidget(screen,button);
+    }
+    private static void clickWidget(net.minecraft.client.gui.screens.Screen screen,Button button) {
         require(button.visible&&button.active,"Widget must be visible and active");
         double x=button.getX()+button.getWidth()/2d,y=button.getY()+button.getHeight()/2d;
+        if(screen instanceof ResponsiveContainerScreen<?> responsive){x*=responsive.layoutScale();y*=responsive.layoutScale();}
         require(screen.mouseClicked(x,y,0),"Native screen must accept the widget click");
         screen.mouseReleased(x,y,0);
+    }
+    private static Button button(net.minecraft.client.gui.screens.Screen screen,String key) {
+        String label=Component.translatable(key).getString();
+        return screen.children().stream().filter(child->child instanceof Button).map(child->(Button)child)
+                .filter(value->value.visible&&value.active&&value.getMessage().getString().equals(label)).findFirst().orElseThrow();
+    }
+    private static void garage(Minecraft mc) {
+        if(step==0){
+            var coordinates=current.value().split(" ");require(coordinates.length==3,"Garage block coordinates required");
+            var pos=new net.minecraft.core.BlockPos(Integer.parseInt(coordinates[0]),Integer.parseInt(coordinates[1]),Integer.parseInt(coordinates[2]));
+            require(mc.player.distanceToSqr(Vec3.atCenterOf(pos))<25,"Fixture garage must be in native reach");
+            mc.gameMode.useItemOn(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos),net.minecraft.core.Direction.UP,pos,false));
+            step=1;waitUntil=ticks+16;return;
+        }
+        if(step==1){
+            if(!(mc.screen instanceof SpeederGarageScreen screen))return;
+            var library=button(screen,"library.legacyoftheforce.open");var preview=button(screen,"preview.legacyoftheforce.open");
+            require(library.getX()+library.getWidth()<=preview.getX()||preview.getX()+preview.getWidth()<=library.getX()
+                    ||library.getY()+library.getHeight()<=preview.getY()||preview.getY()+preview.getHeight()<=library.getY(),"Plans and Preview hitboxes must not overlap");
+            capture(mc,"garage-controls");clickWidget(screen,preview);step=2;waitUntil=ticks+12;return;
+        }
+        if(step==2){
+            require(mc.screen instanceof SpeederGarageScreen screen&&screen.previewOpen(),"Mouse must open the real 3D preview");
+            capture(mc,"garage-preview");clickWidget(mc.screen,button(mc.screen,"preview.legacyoftheforce.back"));step=3;waitUntil=ticks+12;return;
+        }
+        if(step==3){
+            require(mc.screen instanceof SpeederGarageScreen screen&&!screen.previewOpen(),"Mouse must return to the same garage menu");
+            clickWidget(mc.screen,button(mc.screen,"library.legacyoftheforce.open"));step=4;waitUntil=ticks+24;return;
+        }
+        if(step==4){
+            require(mc.screen==null&&mc.player.containerMenu==mc.player.inventoryMenu,"Plans must close the garage through the real server action");
+            completed(mc);
+        }
     }
     private static void capture(Minecraft mc,String key) {
         require(key.matches("[a-z0-9_-]{1,40}"),"Invalid capture name");
@@ -143,10 +188,13 @@ public final class FinalRuntimeClientDriver {
         var row=new CompoundTag();row.putLong("sequence",current.sequence());row.putString("kind",current.kind());row.putString("value",current.value());row.putLong("tick",ticks);
         row.putInt("selected",mc.player.getInventory().selected);actions.add(row);
         LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_ACTION {} {}",current.sequence(),current.kind());current=null;
+        mc.getConnection().sendCommand("lotf_final_ack "+row.getLong("sequence"));
     }
     private static void finish(Minecraft mc)throws Exception {
         var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putUUID("owner",mc.player.getUUID());
         proof.putString("server",mc.getCurrentServer().ip);proof.put("actions",actions);proof.put("messages",messages);proof.put("frames",frames);
+        proof.putString("language",mc.getLanguageManager().getSelected());proof.putInt("guiWidth",mc.getWindow().getGuiScaledWidth());proof.putInt("guiHeight",mc.getWindow().getGuiScaledHeight());
+        proof.putBoolean("forcedSmallGui",smallGuiApplied);
         proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.putString("dimension",mc.level.dimension().location().toString());
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client.nbt"),proof,2*1024*1024);
         LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_PASS");mc.stop();

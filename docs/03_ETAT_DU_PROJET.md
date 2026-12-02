@@ -1,5 +1,18 @@
 # 03 — Journal d'avancement
 
+## Fin de préparation du parcours groupé — archive, diagnostics, bouclier
+
+Tour précédent = progrès réel :6d657a9 poussé, confirmation des sauvegardes apprentissage/maîtrise/lien kyber ajoutée. Dépôt propre à la reprise. Aucun nouveau build, test ou processus Minecraft lancé pour cette préparation ; les trois lots de production a411d64/655ccc0/6d657a9 restent non compilés/non exercés.
+
+Mini-plan réalisé : FinalRuntimeValidation serveur sous gameTest ; FinalRuntimeClientDriver avec acquittements numérotés et clics d'écran ; scripts run-final-runtime-server.ps1/test-final-runtime.ps1/check-final-runtime.py ; procédure validation/V1_PARCOURS_FINAL_GROUPE.md. Les trois cas réunissent archive/capacité/chargement/oubli/confidentialité et vrais clics Plans/Aperçu, diagnostics non-OP/console/rate gate sans mutation, apprentissage réel des prérequis/bouclier puis cinq flèches physiques et restitution du bloc. Les coûts sont comparés entre Pre et effet payé, les blessures natives observées, les fichiers/UUID et régions relus par Python. Les cas indépendants continuent après assertion quand aucun client n'a d'action inachevée ; pertes de socket/incomplétude conservées comme échecs.
+
+Fixtures explicites uniquement au départ pour les joueurs : niveau35/34points/100énergie, trois plans finis chacun/camp/garage/pierre ; plafond archive2, régénération0 et monde loopback frais. Squelette sans IA, vache et flèches sont des sondes natives déclarées, pas des munitions payées ou une aventure survie. Le bloc est déplacé par le vrai regard client hors de l'ancre source solide, qui reste intacte ; aucun déplacement direct de la représentation. Deux Java non-OP/FR-EN sur écran3. GUI320×180 du premier client forcée par le setter Window, sous le minimum sélectionnable vanilla ; second GUI320×240 natif. Aucun onPress direct pour les boutons contrôlés. Le vérificateur de packaging refuse avant lancement un JAR dont les octets diffèrent des classes/ressources principales préparées.
+
+**NON COMPILÉ/NON EXÉCUTÉ** : aucune preuve de ce nouveau parcours, aucun nombre de succès anticipé. Les153JUnit/147GameTests acquis sur a4c455f/JAR6A1… sont antérieurs ; les six GameTests collisions/RPG préparés depuis n'y figurent pas. Le pilote auparavant sans coordinateur/oracle dispose maintenant de leurs sources, pas de leur validation. Scripts/Java relus avec API locales épinglées ; erreurs de compilation ou de banc encore possibles.
+
+Prochaine action concrète : après commit de cette préparation, une compilation/suite regroupée `scripts/gradle.ps1 build compileGameTestJava --console=plain`, suite GameTest globale/audit du candidat et dédié installé pertinents, puis `scripts/test-final-runtime.ps1 -Run <neuf> -PythonPath <python-existant>` et le vérificateur indépendant. Ne pas rouvrir d'audits répétitifs ou de fonctionnalités facultatives pour différer cette campagne de fin de lot. Collecter les défauts indépendants avant corrections, ne rejouer que les comportements affectés et gates manquantes. Les voyages payés/aventure continue, solo, persistance/IO/claims/charge, kyber natif et visuel/audio restent distincts ; V1/P0–P7 toujours non validés globalement, objectif intégral actif.
+
+
 ## Développement groupé — confirmation de la progression sauvegardée
 
 Tour précédent = progrès réel :655ccc0 poussé, priorité des impacts du bouclier corrigée et cas différés préparés. Dépôt propre à la reprise. Aucun nouveau build, test ou processus de jeu pour ce lot ; la cadence demandée reste développement groupé puis campagne finale.

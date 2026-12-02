@@ -131,7 +131,7 @@ def verify(repo, run):
             assert attachments(native).get(MOD+key) == attachments(final).get(MOD+key)
         profile = repo/f'run-final-client-{("one", "two")[role]}-{run}'
         client = load(profile/'validation/final-runtime-client.nbt')
-        assert client['schemaVersion'] == 1 and client['owner'] == initial['UUID'] and client['pid'] == clients[role]['pid']
+        assert client['schemaVersion'] == 1 and client['passed'] and client['owner'] == initial['UUID'] and client['pid'] == clients[role]['pid']
         assert client['Inventory'] == native['Inventory'] and client['server'] == '127.0.0.1:25589'
         assert client['language'] == ('fr_fr', 'en_us')[role]
         assert (client['guiWidth'], client['guiHeight']) == (320, (180, 240)[role])

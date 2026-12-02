@@ -26,7 +26,7 @@ public final class FinalRuntimeClientDriver {
     private static Action current;
     private static long ticks,waitUntil,startedAt,lastSequence=-1;
     private static int step,pointsBefore;
-    private static boolean active,failed,passed,paged,smallGuiApplied;
+    private static boolean active,failed,passed,paged,smallGuiApplied,finished;
 
     private static boolean eligible(Minecraft mc) {
         return Boolean.getBoolean("lotf.validation.finalCampaign")
@@ -51,7 +51,9 @@ public final class FinalRuntimeClientDriver {
     }
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
-        var mc=Minecraft.getInstance();if(!eligible(mc)||failed)return;ticks++;
+        var mc=Minecraft.getInstance();if(failed||finished)return;
+        if(active&&!eligible(mc)){fail(mc,new IllegalStateException("Original native connection ended before completion"));return;}
+        if(!eligible(mc))return;ticks++;
         try {
             require((System.nanoTime()-STARTED)/1_000_000_000L<600,"Grouped client deadline exceeded");
             if(mc.player==null||mc.level==null||mc.gameMode==null||mc.getConnection()==null)return;
@@ -107,6 +109,8 @@ public final class FinalRuntimeClientDriver {
                 ||Set.of("lotf force grab","lotf force cancel","lotf force power debris_shield","lotf force status","lotf diagnostics").contains(command);
     }
     private static void learnShield(Minecraft mc) {
+        // Closing the server menu removes SkillScreen; acknowledge before requiring that screen again.
+        if(step==4){completed(mc);return;}
         if(step==0){mc.getConnection().sendCommand("lotf skill menu");step=1;waitUntil=ticks+12;return;}
         if(!(mc.screen instanceof SkillScreen screen)||!(mc.player.containerMenu instanceof SkillMenu menu))return;
         int index=SkillMenu.IDS.indexOf("debris_shield");require(index>=0,"Shield must be part of the production tree");
@@ -193,14 +197,21 @@ public final class FinalRuntimeClientDriver {
     }
     private static void finish(Minecraft mc)throws Exception {
         var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putUUID("owner",mc.player.getUUID());
-        proof.putString("server",mc.getCurrentServer().ip);proof.put("actions",actions);proof.put("messages",messages);proof.put("frames",frames);
+        proof.putBoolean("passed",true);proof.putString("server",mc.getCurrentServer().ip);proof.put("actions",actions);proof.put("messages",messages);proof.put("frames",frames);
         proof.putString("language",mc.getLanguageManager().getSelected());proof.putInt("guiWidth",mc.getWindow().getGuiScaledWidth());proof.putInt("guiHeight",mc.getWindow().getGuiScaledHeight());
         proof.putBoolean("forcedSmallGui",smallGuiApplied);
         proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.putString("dimension",mc.level.dimension().location().toString());
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client.nbt"),proof,2*1024*1024);
-        LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_PASS");mc.stop();
+        LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_PASS");finished=true;mc.stop();
     }
     private static void fail(Minecraft mc,Exception failure) {
-        failed=true;LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILED",failure);if(active)mc.stop();
+        failed=true;LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILED",failure);
+        try {
+            var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putBoolean("passed",false);proof.putLong("pid",ProcessHandle.current().pid());
+            proof.putString("error",failure.toString());proof.put("actions",actions);proof.put("messages",messages);proof.put("frames",frames);
+            if(mc.player!=null){proof.putUUID("owner",mc.player.getUUID());proof.put("Inventory",mc.player.getInventory().save(new ListTag()));}
+            AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client-failed.nbt"),proof,2*1024*1024);
+        }catch(Exception evidenceFailure){LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILURE_PROOF_UNAVAILABLE",evidenceFailure);}
+        if(active)mc.stop();
     }
 }

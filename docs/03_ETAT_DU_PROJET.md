@@ -1,5 +1,13 @@
 # 03 — Journal d'avancement
 
+## Collecte04 — archive/diagnostics observés, acquittement du pilote corrigé
+
+c99f9d6 poussé. fg04n2 terminé, session44365 exit1 : clients7220/23432 sur écran3, archive et diagnostics ont franchi leurs assertions serveur, apprentissage réel du bouclier et cinq points débités sur chacun. Captures arbre natif des deux clients conservées. Pas de preuve finale client : après fermeture de SkillScreen, le pilote exigeait encore cet écran pour acquitter step4, donc timeout côté serveur. Aucun tir encore testé. Serveur sauvegardé/arrêté0, clients forcés, manifeste observed=false conservé ; pas de certification de fin de parcours. Le blocage d'arrêt de fg04n1 n'est pas reproduit ici, sans cause établie.
+
+Correction ciblée du pilote : terminer step4 avant le garde d'écran ; preuve finale passed=true exigée par l'oracle, preuve d'échec distincte/fermeture en cas de perte de connexion après activation. Harnais recompilés0/2s, production/resources UP-TO-DATE et JAR9EC… inchangé. Rapport V1_CAMPAGNE_FINALE_04.md et preuves intermédiaires mis à jour. Aucun de ces processus à reprendre.
+
+Suite : commit puis nouvelle exécution des trois cas intégrés pour preuves finales ; pas de nouvelle suite unitaire, combat ou ancien parcours de sauvegarde sans rapport. Cas propriétaire corrigé encore à exercer et serveur installé/save/restart9EC… à vérifier. Toutes les gates originales demeurent, V1 non validée.
+
 ## Collecte04 — premier essai natif refusé, corrections du banc regroupées
 
 fd52bd9 poussé ; JAR9EC0DA89… compilé,153JUnit verts,152/153GameTests (un défaut de fixture). Essai fg04n1 : serveur8656, clients19716/19516 sur écran3 ; client2 connecté trop tôt/refusé, puis reconnecté via interface existante. Client1 mort par slime avant cette reconnexion : coordinateur refuse, zéro des trois cas validé. Le pilote était inactif car le gameDir `.` n'était pas normalisé, confirmé par sources/arguments ; simulationDistance3 rejetée aussi. Tous les manifestes/logs/monde conservés.

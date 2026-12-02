@@ -86,5 +86,48 @@
     "reason": "Failed fixture already requested normal stop; native Server thread remained in chunk unloading. Two thread dumps preserved. No shutdown or gameplay success claimed."
   },
   "harnessFixCompileExit": 0,
-  "globalV1Validated": false
+  "globalV1Validated": false,
+  "nativeSecondAttempt": {
+    "manifest": {
+      "observed": false,
+      "serverExitCode": 0,
+      "serverStillLive": false,
+      "failure": "Final server recorded a failed or incomplete case; preserve its proof.",
+      "clients": [
+        {
+          "forced": true,
+          "exitCode": -1,
+          "pid": 7220,
+          "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-one-fg04n2",
+          "name": "FinalOne"
+        },
+        {
+          "forced": true,
+          "exitCode": -1,
+          "pid": 23432,
+          "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-two-fg04n2",
+          "name": "FinalTwo"
+        }
+      ],
+      "run": "fg04n2",
+      "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+      "finishedUtc": "2026-12-02T21:45:30.3787312Z",
+      "source": "c99f9d69480346ce1770ea6bbc536bcaaf3c5413"
+    },
+    "serverPid": 2748,
+    "scope": "partial server observations; no completed client proof",
+    "casesObserved": [
+      {
+        "name": "archive",
+        "passed": true
+      },
+      {
+        "name": "diagnostics",
+        "passed": true
+      }
+    ],
+    "incompleteCase": "shield",
+    "globalV1Validated": false
+  },
+  "harnessSecondFixCompileExit": 0
 }

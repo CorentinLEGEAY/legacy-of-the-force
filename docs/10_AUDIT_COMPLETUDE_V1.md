@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Correction de production — collisions du bouclier
+
+Après a411d64, priorité native bloc/entité ajoutée : une couverture derrière une victime ne doit plus annuler son impact. Défaut trouvé en revue de sources, correction et trois cas GameTest préparés, non compilés/non exécutés ; voir validation/V1_BOUCLIER_DEBRIS.md. Protocole6 inchangé. Les anciennes preuves ne couvrent pas ce code. Développement groupé maintenu, pas de nouvelle instance ni campagne intermédiaire.
+
 ## Actualisation — résultats acquis, correction du garage en cours
 
 Le gel a4c455f a ensuite passé build,153JUnit,147GameTests requis, audit packaging, serveur installé sauvegarde/reprise et parcours UI/persistance fg03ui à deux clients. Voir validation/V1_CAMPAGNE_FINALE_03.md pour la source, le JAR et les limites. Les mentions non compilé ci-dessous sont historiques. Une vraie capture révèle le chevauchement Plans/Aperçu3D et la revue du rendu révèle des statistiques sous les boutons ; correction SpeederGarageScreen codée, non compilée/non observée. La consigne renouvelée est de regrouper les développements puis les vérifications en fin de lot ; aucun nouveau lancement pour cette correction. Les gates fonctionnelles/native/solo/charge et la certification globale restent ouvertes.

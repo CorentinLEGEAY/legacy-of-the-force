@@ -112,11 +112,11 @@ public final class FinalRuntimeClientDriver {
                 String next=ReadOnlyTextPane.pageButton(true,()->{}).build().getMessage().getString();
                 var button=screen.children().stream().filter(child->child instanceof Button).map(child->(Button)child)
                         .filter(value->value.visible&&value.active&&value.getMessage().getString().equals(next)).findFirst().orElseThrow();
-                button.onPress();paged=true;waitUntil=ticks+12;return;
+                click(screen,button);paged=true;waitUntil=ticks+12;return;
             }
             if(menu.state(index)==0)return;
             require(menu.state(index)==1&&node.active,"Shield must be learnable through the actual button");
-            capture(mc,"tree-shield");pointsBefore=menu.points();node.onPress();step=3;waitUntil=ticks+12;return;
+            capture(mc,"tree-shield");pointsBefore=menu.points();click(screen,node);step=3;waitUntil=ticks+12;return;
         }
         if(step==3) {
             if(menu.state(index)!=3)return;
@@ -126,6 +126,12 @@ public final class FinalRuntimeClientDriver {
             mc.player.closeContainer();step=4;waitUntil=ticks+12;return;
         }
         completed(mc);
+    }
+    private static void click(SkillScreen screen,Button button) {
+        require(button.visible&&button.active,"Widget must be visible and active");
+        double x=button.getX()+button.getWidth()/2d,y=button.getY()+button.getHeight()/2d;
+        require(screen.mouseClicked(x,y,0),"Native screen must accept the widget click");
+        screen.mouseReleased(x,y,0);
     }
     private static void capture(Minecraft mc,String key) {
         require(key.matches("[a-z0-9_-]{1,40}"),"Invalid capture name");

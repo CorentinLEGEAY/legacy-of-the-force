@@ -20,6 +20,7 @@ import net.minecraft.world.level.ClipContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 
 /** A paid directional defense using the collision shapes of real, transactionally held blocks. */
@@ -67,6 +68,7 @@ final class DebrisShieldController {
         var definition = progress.power(POWER); if (definition.isEmpty()) return false;
         var def = definition.get();
         ServerPlayer defender = null; Vec3 nearest = null;
+        double nativeCollision = Double.NaN;
         for (var entry : List.copyOf(leases.entrySet())) {
             var actor = world.getServer().getPlayerList().getPlayer(entry.getKey()); var lease = entry.getValue();
             if (!valid(actor, lease, now) || actor.level() != world || !(owner instanceof Enemy || owner.getTarget() == actor)) continue;
@@ -74,12 +76,14 @@ final class DebrisShieldController {
             var envelope = actor.getBoundingBox().inflate(radius);
             if (!envelope.contains(start) && envelope.clip(start, end).isEmpty()) continue;
             if (!MobForceController.loadedRay(actor, start, end)) continue;
-            var obstacle = world.clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, arrow));
-            var unobstructedEnd = obstacle.getLocation();
+            // Defer this native query until a loaded, eligible shield is near the flight segment.
+            if (Double.isNaN(nativeCollision)) nativeCollision = firstNativeCollision(arrow, start, end);
             var shapes = cover.apply(actor); if (shapes.size() > MAX_SHAPES) continue;
             for (var shape : shapes) {
                 if (shape.getCenter().distanceToSqr(actor.getEyePosition()) > radius * radius) continue;
-                var hit = shape.contains(start) ? Optional.of(start) : shape.clip(start, unobstructedEnd);
+                var hit = shape.contains(start) ? Optional.of(start) : shape.clip(start, end);
+                // Native impacts win ties. A block behind a victim must not erase the victim's hit.
+                if (hit.isPresent() && hit.get().distanceToSqr(start) >= nativeCollision) continue;
                 if (hit.isEmpty() || !protection.mayModify(actor, world, BlockPos.containing(hit.get()), ModificationKind.MOVE_THROUGH)) continue;
                 if (nearest == null || hit.get().distanceToSqr(start) < nearest.distanceToSqr(start)) {
                     defender = actor; nearest = hit.get();
@@ -101,6 +105,19 @@ final class DebrisShieldController {
         defender.displayClientMessage(Component.translatable("force.legacyoftheforce.debris_blocked", remaining), true);
         committed.accept(defender, owner.getUUID());
         return true;
+    }
+
+    /** Squared flight distance to the first native obstacle; this query never applies an impact. */
+    static double firstNativeCollision(AbstractArrow arrow, Vec3 start, Vec3 end) {
+        var obstacle = arrow.level().clip(new ClipContext(start, end, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, arrow));
+        var limit = obstacle.getLocation();
+        double distance = obstacle.getType() == HitResult.Type.MISS ? Double.POSITIVE_INFINITY : start.distanceToSqr(limit);
+        var entityHit = arrow.findHitEntity(start, limit);
+        if (entityHit == null) return distance;
+        // The native helper returns an EntityHitResult at the entity centre, not at the ray entry.
+        // Its collision expansion is 0.3F in the pinned ProjectileUtil implementation.
+        var contact = entityHit.getEntity().getBoundingBox().inflate((double)0.3F).clip(start, limit);
+        return Math.min(distance, contact.map(start::distanceToSqr).orElse(0d));
     }
 
     private boolean valid(ServerPlayer actor, Lease lease, long now) {

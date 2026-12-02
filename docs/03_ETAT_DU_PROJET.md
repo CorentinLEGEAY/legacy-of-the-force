@@ -1,5 +1,16 @@
 # 03 — Journal d'avancement
 
+## Développement groupé — priorité des collisions du bouclier
+
+Tour précédent = progrès réel : a411d64 poussé, garage corrigé et résultats existants archivés. Dépôt propre à cette reprise ; aucune instance relancée. La demande « tous les développements puis tests/corrections à la fin » demeure prioritaire.
+
+Revue des SPEC Force/sabres/core puis des sources21.1.265 : défaut de production confirmé dans DebrisShieldController. Le contrôleur ne tenait compte que des blocs vanilla et pouvait retirer une flèche derrière une victime avant que son tick natif ne la blesse. Mini-plan réalisé : DebrisShieldController.firstNativeCollision compare la couverture au premier obstacle bloc/entité ; AT expose AbstractArrow.findHitEntity, sans changer l'impact ni ses exclusions ; DebrisShieldCollisionGameTests prépare trois cas différés ; rapport V1_BOUCLIER_DEBRIS.md et corrections groupées actualisés. Aucun nouveau coût, droit, paquet, format de sauvegarde ou writer.
+
+La requête est calculée au plus une fois par flèche après validation du segment chargé près d'un porteur ; calcul de distance sur l'entrée dans la boîte native0,3F, car EntityHitResult indique son centre. Égalités et couverture derrière victime reviennent à la simulation native ; aucune prétention d'interception après la première victime d'une flèche perforante dans le même tick. Le pilote FinalRuntimeClientDriver préparé passe désormais par les clics de l'écran, sans appel direct aux widgets qui masquerait les recouvrements ; son coordinateur/oracle restent non écrits.
+
+**NON COMPILÉ/NON EXÉCUTÉ** : zéro nouveau build, test ou processus de jeu pour ce lot. Les trois nouveaux cas ne sont pas inclus dans les147GameTests déjà réussis ;153JUnit/147GameTests/JAR6A1… restent attachés à a4c455f. Procédure différée : vrais blocs/bail, victime avant/après couverture et mur, propriétaire/piercing, dégâts/débits/charges/progression et conservation, puis mêmes vues à deux clients/solo. Aucune gate close. Suite : consolider les derniers défauts de production confirmés avant la campagne finale groupée ; conserver les gates P0–P7, notamment voyages payés/aventure, sauvegardes/sécurité/charge et visuel/audio.
+
+
 ## Reprise — développements et corrections groupés avant nouveaux tests
 
 Consigne concepteur renouvelée : arrêter les tests répétés, terminer le développement puis corriger en fin de lot. Aucun nouveau build/test/serveur/client lancé pendant cette reprise. Les dernières sessions sont toutes terminées ; ne pas relancer fg03ui ou fg03p1.

@@ -1,5 +1,19 @@
 # Bouclier de débris — développement regroupé, non validé
 
+## Correction de l'ordre des impacts — après a411d64
+
+Écart constaté dans les sources : le balayage avant tick limitait la trajectoire aux blocs vanilla, mais ignorait les entités rencontrées avant la couverture. Une flèche traversant d'abord une victime puis le volume tenu pouvait être retirée avant son tick, annulant à tort ce premier impact.
+
+Mini-plan/réalisation : DebrisShieldController et META-INF/accesstransformer.cfg pour la requête native ; DebrisShieldCollisionGameTests pour la régression différée ; journal et suivi de corrections. Lecture directe des sources épinglées21.1.265 : AbstractArrow.tick/findHitEntity/canHitEntity et ProjectileUtil. Aucun portage depuis une ancienne API.
+
+Le contrôleur cherche maintenant, une fois par flèche examinée et seulement après validation d'un segment chargé proche d'un porteur, la première collision native bloc/entité. L'AT expose findHitEntity uniquement pour cet appel, sans appliquer de choc ni modifier ses exclusions propriétaire/véhicule/entités déjà transpercées. Le résultat natif est centré sur l'entité : la distance d'entrée est reprise sur sa boîte avec l'expansion0,3F utilisée par ProjectileUtil dans cette version. Seule une forme tenue strictement avant l'obstacle peut absorber ; une égalité revient au tick natif. Aucun impact, dégât, coût ou retrait n'est appliqué par cette requête.
+
+Pour une flèche perforante, une couverture après la première victime n'annule pas son tick pour anticiper un impact ultérieur : la séquence native conserve la priorité. Le bouclier ne prétend donc pas assurer une interception après un premier impact du même tick. Les vérifications de droits, énergie, formes, charges et budgets restent celles du pouvoir ; aucun nouveau writer ou schéma.
+
+Trois GameTests préparés mais **NON COMPILÉS/NON EXÉCUTÉS** : couverture avant/après une vache et dommage réel du tick natif ; mur avant victime et flèche réellement fichée sans dommage derrière ; exclusion native du propriétaire puis disparition de cette exclusion sans propriétaire. Ces cas ciblent la requête de collision, pas l'intégralité du bail de bouclier ni deux sockets. Le pilote client préparé utilise désormais mouseClicked/mouseReleased de l'écran aux centres des widgets plutôt que onPress directement ; il reste non exécuté et sans coordinateur complet.
+
+À intégrer à la campagne finale : bouclier réel et même flèche avec victime avant/après la couverture, égalité géométrique, mur, propriétaire/véhicule, flèches perforantes ; vérifier dégâts, charges, débit, progression et conservation des blocs. **Aucune compilation, suite, instance serveur ou client lancée pour ce lot**, conformément à la consigne de développement groupé. Les résultats153JUnit/147GameTests acquis sur a4c455f et JAR6A1B89E6… sont antérieurs à cette correction ; le protocole6 ne change pas.
+
 ## Écart confirmé et périmètre
 
 FORCE-07 liste le bouclier de débris parmi les pouvoirs communs. La revue a trouvé17pouvoirs, dont Protection lumineuse qui applique Résistance, mais aucun pouvoir de débris ni interception par les projections BlockDisplay des vraies prises. Ce lot ajoute une défense physique liée aux blocs déjà maintenus ; aucune création de décor gratuit, aucun remplacement de Protection.

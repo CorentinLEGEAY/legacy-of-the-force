@@ -1,5 +1,13 @@
 # 03 — Journal d'avancement
 
+## Campagne groupée04 ouverte — compilation réussie, un cas de banc à corriger
+
+Progrès réel précédent4e3406f : parcours natif groupé préparé et poussé, dépôt propre à l'ouverture. Aucun ancien processus à reprendre. Compilation globale exécutée ; premier échec AT/visibilité override ThrownTrident, corrigé en exposant le même helper natif, sans intercepter les tridents. Sources épinglées relues, premier log conservé. Second build/compilation de tous les harnais réussis1m16s,153JUnit/40rapports sans erreur/échec/skip. Audit JAR9EC0DA89… :715JSON/six dimensions/29sons/huit maillages,1363fichiers principaux identiques,192classes de harnais exclues.
+
+Suite globale réellement terminée :153GameTests,152réussis et1échec, sortie1 avec sauvegarde/arrêt normaux. Le nouveau test propriétaire échoue car setOwner(null) ne retire pas le propriétaire dans cette version native ; source et seconde assertion identifiées. Les cinq autres nouveaux cas passent. Garder la preuve rouge, corriger la fixture par une autre flèche réellement sans propriétaire après collecte des cas indépendants. Dossier .tools/campaign-final-v1-4e3406f-04 ; sessions59570/17413/16782 TERMINÉES, aucune relance de ces handles. Rapport validation/V1_CAMPAGNE_FINALE_04.md.
+
+Suite immédiate : identifier le candidat AT enregistré, puis parcours natif groupé archive/diagnostics/bouclier neuf sur écran3 et oracle indépendant ; nouveau JAR installé/save/restart. Aucun succès réseau de ce parcours encore annoncé. Rassembler les défauts avant corrections ciblées, ne pas refaire les152cas inchangés pour le seul test mal préparé. Objectif V1/P0–P7 intégral maintenu, non validé globalement.
+
 ## Fin de préparation du parcours groupé — archive, diagnostics, bouclier
 
 Tour précédent = progrès réel :6d657a9 poussé, confirmation des sauvegardes apprentissage/maîtrise/lien kyber ajoutée. Dépôt propre à la reprise. Aucun nouveau build, test ou processus Minecraft lancé pour cette préparation ; les trois lots de production a411d64/655ccc0/6d657a9 restent non compilés/non exercés.

@@ -16,7 +16,7 @@ COMMON_MIXINS = {
         'RareDispenserMixin','RareMobPickupMixin','RareInvWrapperMixin','RareSidedInvWrapperMixin',
         'RareDeathEntryMixin','RareDeathEquipmentMixin','RareDeathDropsMixin','RareDeathRespawnMixin'},
 }
-CLIENT_MIXINS = {'ResponsiveScreenMixin','ResponsiveGraphicsMixin'}
+CLIENT_MIXINS = {'ResponsiveScreenMixin','ResponsiveGraphicsMixin','SpeederRiderPoseMixin'}
 QUESTS = {'echo_of_ilum','path_of_traveler','holocron_ward','holocron_twin','holocron_precision','holocron_momentum',
           'expedition_ilum','expedition_tatooine','expedition_endor','expedition_mustafar','expedition_dagobah','expedition_jedha'}
 
@@ -65,7 +65,7 @@ def verify(repo,run):
     assert ilum.block(chunk,0,99,0)==ilum.block(chunk,1,99,0)=='minecraft:stone'
     assert ilum.block(chunk,4,100,0)==ilum.block(chunk,5,100,0)=='minecraft:chest'
     assert ilum.block(chunk,4,99,0)=='minecraft:hopper'
-    return {'jarSha256':digest,'standaloneServerPids':[p['pid'] for p in result['phases']],'distributedHarnessClasses':0,'declaredRequiredCommonMixins':25,'declaredClientOnlyMixins':2,'questGuides':12,'nativeFlowSavedAcrossRestart':True,'ilumLoaded':True}
+    return {'jarSha256':digest,'standaloneServerPids':[p['pid'] for p in result['phases']],'distributedHarnessClasses':0,'declaredRequiredCommonMixins':25,'declaredClientOnlyMixins':len(CLIENT_MIXINS),'questGuides':12,'nativeFlowSavedAcrossRestart':True,'ilumLoaded':True}
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('run');args=parser.parse_args();assert 1<=len(args.run)<=12 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789_-' for c in args.run)
     print(json.dumps(verify(Path(__file__).resolve().parent.parent,args.run),indent=2))

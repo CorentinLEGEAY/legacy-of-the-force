@@ -48,7 +48,19 @@ public final class SpeederEntityGameTests {
         helper.assertTrue(Math.abs(offset.x + .5) < 1e-6 && Math.abs(offset.z) < 1e-6 && Math.abs(renderedHips - .71875) < 1e-6,
                 "Pilot hips must meet the rendered cushion of the offset seat, not float above the abstract cell");
         vehicle.setYRot(90); offset = vehicle.getPassengerRidingPosition(actor).subtract(vehicle.position());
-        helper.assertTrue(Math.abs(offset.x) < 1e-6 && Math.abs(offset.z + .5) < 1e-6, "Seat anchor must rotate with the same transform as rendered modules"); helper.succeed();
+        helper.assertTrue(Math.abs(offset.x) < 1e-6 && Math.abs(offset.z + .5) < 1e-6, "Seat anchor must rotate with the same transform as rendered modules");
+        vehicle.yRotO=0;
+        helper.assertTrue(Math.abs(vehicle.passengerSeatFacing(actor,.5f).orElseThrow()-45)<1e-6,"Sitting pose must interpolate the vehicle orientation instead of the rider's free look");
+        for(int yaw:java.util.List.of(0,90,180,270)){
+            vehicle.yRotO=yaw;vehicle.setYRot(yaw);
+            helper.assertTrue(Math.abs(vehicle.passengerSeatFacing(actor,1).orElseThrow()-yaw)<1e-6,"All vehicle orientations must project the same seat transform");
+        }
+        helper.assertTrue(vehicle.passengerSeatFacing(actor,Float.NaN).isEmpty(),"Reject an invalid interpolation projection");
+        actor.stopRiding();helper.assertTrue(vehicle.passengerSeatFacing(actor,1).isEmpty(),"An unmounted actor must keep its ordinary rendering");
+        vehicle.discard();parts.set(3,new SpeederBlueprint.PlacedModule(SpeederContent.id("seat_pilot"),new SpeederBlueprint.Cell(3,2,1),1));
+        var rotated=new SpeederEntity(SpeederContent.VEHICLE.get(),helper.getLevel());rotated.initialize(VehicleState.create(UUID.randomUUID(),actor.getUUID(),snapshot.blueprint().withModules(parts),snapshot.pose(),1000));helper.getLevel().addFreshEntity(rotated);helper.assertTrue(actor.startRiding(rotated,true),"Force only the fixture remount past vanilla's dismount delay");
+        rotated.yRotO=90;rotated.setYRot(90);
+        helper.assertTrue(Math.abs(rotated.passengerSeatFacing(actor,1).orElseThrow()-180)<1e-6,"Module rotation must add to vehicle rotation for the physical seat");helper.succeed();
     }
     @GameTest(template = "empty_large", timeoutTicks = 100)
     public static void protectedCellInsideTheFootprintStopsTheWholeVehicle(GameTestHelper helper) {

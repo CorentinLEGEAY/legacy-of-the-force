@@ -402,15 +402,24 @@ public final class SpeederEntity extends Entity implements VehicleForceTargetPro
         int height = parts.stream().mapToInt(p -> p.at().y()).max().orElse(0) - parts.stream().mapToInt(p -> p.at().y()).min().orElse(0) + 1;
         return EntityDimensions.scalable(Math.max(width, depth) * .5f, height * .5f);
     }
-    @Override protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
-        var plan = visualPlan(); if (plan.isEmpty() || plan.get().modules().isEmpty()) return new Vec3(0, dimensions.height(), 0);
-        var parts = plan.get().modules();
+    private Optional<SpeederBlueprint.PlacedModule> passengerSeat(Entity passenger,List<SpeederBlueprint.PlacedModule> parts) {
         boolean pilot = entityData.get(OWNER).filter(passenger.getUUID()::equals).isPresent();
+        if(pilot)return parts.stream().filter(part->part.kind().equals(SpeederContent.id("seat_pilot"))).findFirst();
         int guestIndex = 0;
         for (var rider : getPassengers()) { if (rider == passenger) break; if (!entityData.get(OWNER).filter(rider.getUUID()::equals).isPresent()) guestIndex++; }
-        var seats = passengerSeats();
-        var seat = pilot ? parts.stream().filter(part -> part.kind().equals(SpeederContent.id("seat_pilot"))).findFirst()
-                : guestIndex < seats.size() ? Optional.of(seats.get(guestIndex)) : Optional.<SpeederBlueprint.PlacedModule>empty();
+        for(int i=0;i<parts.size();i++)if(parts.get(i).kind().equals(SpeederContent.id("seat_passenger"))&&moduleHealth(i)>0&&guestIndex--==0)return Optional.of(parts.get(i));
+        return Optional.empty();
+    }
+    /** Read-only seat orientation; never changes the rider's authoritative look or vehicle input. */
+    public OptionalDouble passengerSeatFacing(Entity passenger,float partialTick) {
+        var plan=visualPlan();
+        if(!Float.isFinite(partialTick)||!getPassengers().contains(passenger)||plan.isEmpty())return OptionalDouble.empty();
+        var seat=passengerSeat(passenger,plan.get().modules());
+        return seat.isEmpty()?OptionalDouble.empty():OptionalDouble.of(net.minecraft.util.Mth.rotLerp(Math.clamp(partialTick,0,1),yRotO,getYRot())+90*seat.get().rotation());
+    }
+    @Override protected Vec3 getPassengerAttachmentPoint(Entity passenger, EntityDimensions dimensions, float scale) {
+        var plan = visualPlan(); if (plan.isEmpty() || plan.get().modules().isEmpty()) return new Vec3(0, dimensions.height(), 0);
+        var parts = plan.get().modules();var seat=passengerSeat(passenger,parts);
         if (seat.isEmpty()) return new Vec3(0, dimensions.height(), 0);
         double centerX = (parts.stream().mapToInt(p -> p.at().x()).min().orElse(0) + parts.stream().mapToInt(p -> p.at().x()).max().orElse(0)) / 2.0;
         double centerZ = (parts.stream().mapToInt(p -> p.at().z()).min().orElse(0) + parts.stream().mapToInt(p -> p.at().z()).max().orElse(0)) / 2.0;

@@ -18,7 +18,7 @@ def audit(path):
             for side,target in [('mixins',common),('client',client)]:
                 for name in data.get(side,[]):
                     entry=data['package'].replace('.','/')+'/'+name+'.class';assert entry in names,f'Missing mixin {entry}';target.append(entry)
-        assert len(common)==25 and len(client)==2,(len(common),len(client))
+        assert len(common)==25 and len(client)==3,(len(common),len(client))
         assert not parsed['legacyoftheforce.client.mixins.json'].get('mixins'),'Client renderer mixins must not load on the dedicated server'
         for source in (ROOT/'src/gameTest/java').rglob('*.java'):
             stem=source.relative_to(ROOT/'src/gameTest/java').with_suffix('').as_posix()

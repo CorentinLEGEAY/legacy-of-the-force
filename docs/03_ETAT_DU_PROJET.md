@@ -1,3 +1,11 @@
+## Dernier lot visuel — sièges et documentation de livraison
+
+Tour précédent = progrès : b8d4126 poussé, confirmation durable des formes et parcours avancé préparés. Reprise depuis ce commit propre ; aucune campagne active présumée. Consigne développements d'abord maintenue : aucun test/build/oracle/nouveau Minecraft lancé.
+
+Écart réellement resté ouvert dans P3-03_SEAT/P3-03_NATIVE : coussin8pixels trop étroit face aux cuisses vanilla8/16×0,9375bloc. Mini-plan/fichiers/acceptation dans validation/V1_DESIGN_SIEGES.md. generate_speeder_seats.py produit une assise15pixels/0,46875bloc, coque et dossier élargis/dégagés, charnières/nervures/garnitures/attaches. Hauteur du dessus7 et ancrage natif inchangés. Le générateur complet partage la fonction ; génération ciblée des deux modèles effectuée avec sortie0. Cette génération est un développement, pas une preuve de contact rendu. NON COMPILÉ/NON OBSERVÉ ; ne pas réutiliser les anciens PNG comme preuve des nouveaux sièges.
+
+README/INSTALLATION/CHANGELOG/CREDITS actualisés : B1D343… dernier candidat vérifié distinct des sources, version0.1.0-dev/protocole6 conservés, statut P0–P4 réconcilié et P5–P7/V1 encore en cours. Les preuves historiques gardent leurs versions/fixtures. Prochaine action : finir le rapprochement des exigences restantes et le gel de tous les développements, puis campagne regroupée fg10s1 et observation ciblée des nouveaux sièges, sans rejouer les anciennes fabrications/entretiens/conduites vertes. Les défauts seront corrigés après collecte.
+
 ## Reprise développement P5 — contrôles regroupés différés
 
 Consigne renouvelée appliquée : terminer les développements avant campagne, corriger après collecte. Aucun test, build, oracle, client ni serveur lancé pendant cette reprise. Mini-plan et fichiers : validation/P5_CLOTURE.md. P0–P4 conservent leurs preuves, P5/P6/P7 et V1 restent EN COURS ; aucun blocage humain établi.

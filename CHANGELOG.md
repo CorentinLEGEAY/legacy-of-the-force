@@ -2,6 +2,10 @@
 
 ## Non publié — sources de développement0.1.0-dev
 
+Développements postérieurs au dernier candidat B1D343… : apprentissage/sélection des formes de combat confirment l'agrégat discipline+objets natifs/mémoire avant succès ; reprise sans rollback incertain en cas de divergence. Géométrie des sièges pilote/passager retravaillée : assise adaptée aux proportions vanilla, dossier dégagé, charnières et garnitures détaillées. Ces changements ne sont pas encore compilés ni validés. Parcours avancé regroupé pouvoirs/formes/rituels/reprise et oracle préparés, aucune exécution prétendue. Sources et documentation enregistrées ; version officielle inchangée.
+
+Socles P2–P4 réconciliés depuis leurs preuves : fg08p1 (156JUnit/169GameTests, opérations d'atelier/coupures/reprises et serveur installé) et fg09v1 (commandes Force sur véhicule, caches natifs, entretien et reprise à deux sockets). Les portées/fixtures et les anciens binaires sont conservés dans les bilans de phase ; aucune clôture V1 globale déduite.
+
 Outillage c4d384e : chemin du JAR déterminé par gradle.properties, identité/version contrôlées avant installation, ancienne copie connue conservée sous extension inactive ; processus de contrôle séparés avec vrais codes OS/PID/dates et chemin explicite de l'audit. Corrige le faux exit0 de l'audit omis dans fg07b1 ; fg07t1 vérifie onze cas ciblés et l'audit réel D361… sans nouveau Minecraft. Matrice de clôture des phases ajoutée, douze combats historiques réconciliés séparément ; aucune version1.0 publiée.
 
 Campagne regroupée06 (source9b7bcf7, candidatD361…) :156JUnit/168GameTests, audits/installé/reprise, rotation/distance/dépôt/projection partagée, vraie coupure32/reprise et mesure de charge actuelles vérifiés dans leurs portées. Distance des blocs/groupes réglable via nearer/farther, raccourcis et molette avec Inspecter ; portée contrôlée pour l'enveloppe complète. Le geste physique de molette/clavier et la validation globale/livraison restent distincts. Voir docs/validation/V1_CAMPAGNE_FINALE_06.md ; les mentions non compilé/non exécuté des lots historiques ci-dessous ne décrivent pas ce candidat.

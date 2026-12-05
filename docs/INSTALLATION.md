@@ -1,5 +1,7 @@
 # Installation et exploitation — version de développement
 
+État courant : version officielle `0.1.0-dev`/protocole6 ; dernier JAR vérifié SHA256 `B1D343B161E99A40AD52D421DABA5B07865B36CCCFA5D82504DAD721366F3013` (fg08p1/fg09v1). Les sources postérieures renforcent la sauvegarde des formes et retravaillent les sièges ; elles ne sont pas encore compilées ni vérifiées. Les exemples ci-dessous utilisent la version de développement ; le JAR final1.0 attend la clôture des phases et la campagne regroupée. [Journal courant](03_ETAT_DU_PROJET.md) et [matrice](11_VALIDATION_PHASES_V1.md) font foi. Les paragraphes de campagne ci-dessous restent historiques et rattachés à leurs binaires.
+
 Le candidat D361… a désormais aussi son audit statique effectivement exécuté : fg07t1/code OS0, après correction du lanceur initial qui avait omis l'argument JAR. L'historique erroné est conservé et expliqué dans validation/V1_PACKAGING_VERSIONNE.md. Les outils sélectionnent le nom de fichier depuis gradle.properties et refusent les métadonnées d'une autre version ; le passage officiel à1.0 reste conditionné à la matrice11, sans relancer les anciens parcours verts pour cette seule correction.
 
 ## Versions ciblées
@@ -13,7 +15,7 @@ Le candidat D361… a désormais aussi son audit statique effectivement exécut�
 | Mod | legacyoftheforce,0.1.0-dev |
 | Protocole mod obligatoire | 6 pour les sources actuelles |
 
-Ces numéros décrivent la branche. Le candidat courant est le JAR SHA256 `D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581`, source de production9b7bcf7. La campagne groupée fg07b1 a passé156JUnit/168GameTests, audits et deux démarrages du serveur installé. Deux vrais clients ont observé rotation/distance/dépôt/projection, puis une vraie coupure du serveur en maintien32 et une reprise dans une nouvelle JVM ; régions, inventaires et journaux recoupés par un oracle indépendant. Mesure actuelle32blocs :1200ticks/~20ticks/s, p95pré/post1,7525ms, FPS29–30 limités30. Fixtures et limites dans [la campagne06](validation/V1_CAMPAGNE_FINALE_06.md). Les anciens candidats DB2E…/26A75… et leurs preuves restent historiques ; le solo/voyages/visuels gardent leurs propres binaires. Audit final de clôture/livraison en cours, aucune release1.0 annoncée. Le nom0.1.0-dev ne suffit pas à identifier un binaire ; comparez son hash et son commit.
+Ces numéros décrivent la branche. Le candidat historique de la campagne06 est le JAR SHA256 `D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581`, source de production9b7bcf7. La campagne groupée fg07b1 a passé156JUnit/168GameTests, audits et deux démarrages du serveur installé. Deux vrais clients ont observé rotation/distance/dépôt/projection, puis une vraie coupure du serveur en maintien32 et une reprise dans une nouvelle JVM ; régions, inventaires et journaux recoupés par un oracle indépendant. Mesure actuelle32blocs :1200ticks/~20ticks/s, p95pré/post1,7525ms, FPS29–30 limités30. Fixtures et limites dans [la campagne06](validation/V1_CAMPAGNE_FINALE_06.md). Les anciens candidats DB2E…/26A75… et leurs preuves restent historiques ; le solo/voyages/visuels gardent leurs propres binaires. Audit final de clôture/livraison en cours, aucune release1.0 annoncée. Le nom0.1.0-dev ne suffit pas à identifier un binaire ; comparez son hash et son commit.
 
 ## Construire depuis les sources
 

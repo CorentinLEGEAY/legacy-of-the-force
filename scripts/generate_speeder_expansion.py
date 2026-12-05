@@ -5,6 +5,7 @@ the current speeder item-model pass; run after the historical prototype generato
 """
 import json
 from pathlib import Path
+from generate_speeder_seats import seat_geometry
 
 ROOT = Path(__file__).resolve().parents[1] / 'src/main/resources'
 ASSETS = ROOT / 'assets/legacyoftheforce'
@@ -33,17 +34,7 @@ def bolts(y, x=(2, 13), z=(2, 13)):
 
 
 def seat(pilot):
-    result = [box([3,3,3],[13,5,13],'alloy',True), box([4,5,3.5],[12,7,12],'grip'),
-              box([3,7,10.5],[13,14,13],'alloy',True), box([4,7,10],[12,13,10.6],'grip'),
-              box([5.5,0,5.5],[10.5,3,10.5],'gunmetal'), box([2,7,5],[3,9,11],'edge'),
-              box([13,7,5],[14,9,11],'edge')]
-    for y in (7.5,9,10.5,12): result.append(box([4.3,y,9.85],[11.7,y+.25,10.1],'gunmetal'))
-    if pilot:
-        result += [box([2,4,1],[3,8,2],'gunmetal'),box([13,4,1],[14,8,2],'gunmetal'),
-                   box([2,8,1],[6,9,2],'grip'),box([10,8,1],[14,9,2],'grip'),box([6,8,1],[10,10,2],'indicator')]
-    else:
-        result += [box([5,10,9.7],[6,12,10],'button'),box([10,10,9.7],[11,12,10],'button'),box([7,6.8,6],[9,7.3,8],'copper')]
-    return result + bolts(4.8, (3,12), (3,12))
+    return seat_geometry(box, pilot)
 
 
 geometry = {}

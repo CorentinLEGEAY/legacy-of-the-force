@@ -26,11 +26,11 @@ La phase est formellement réconciliée dans [P1_PHASE.md](validation/P1_PHASE.m
 | P1-04 | fb2/bk1→br1 et P1-04_* : vrai bloc, refus/permissions, deux sockets, restitution, coupure/reprise/inter-chunks/solo. |
 | P1-05 | mi2/mic1→mir1/miu1 et P1-05_* : impulsions/résistance/coûts/contention, deux sockets et interruptions/rechargement. |
 
-## P2 — socle réconcilié ; P3–P4 à clôturer
+## P2–P4 — socles MVP réconciliés
 
 Le lot P2 a été figé puis exécuté dans une seule campagne, après les développements identifiés : [P2_CLOTURE.md](validation/P2_CLOTURE.md). Aucune correction intermédiaire et aucune répétition des campagnes vertes. Le socle MVP P2 est validé par réconciliation explicite dans [P2_PHASE.md](validation/P2_PHASE.md) ; cela ne valide pas les approfondissements P5 ou la V1 entière.
 
-Les anciens en-têtes P2 PARTIEL/EN COURS sont conservés comme historique, avec renvoi vers P2_PHASE. Ils précèdent les preuves ultérieures de transferts et de reprise. Prochaine tâche : clôture P3, en distinguant ses preuves moteur/solo/réseau et les manques précis. Pas de nouveau test sans manque confirmé.
+Les anciens en-têtes PARTIEL/EN COURS sont conservés comme historique, avec renvois vers les bilans de phase. Ils précèdent de nombreuses preuves ultérieures. [P3_PHASE.md](validation/P3_PHASE.md) ajoute la collecte fg09v1 à deux sockets pour Force/cache/entretien du même véhicule et sa reprise, cinq contrôles0 sans production changée. [P4_PHASE.md](validation/P4_PHASE.md) réconcilie les cinq tickets de la boucle Ilum, sans nouveau voyage/duel/quête rejoué. Prochaine clôture : P5–P7, depuis les preuves acquises et les seuls manques précis.
 
 | Ticket | Preuves déjà localisées | État de clôture |
 |---|---|---|
@@ -38,14 +38,14 @@ Les anciens en-têtes P2 PARTIEL/EN COURS sont conservés comme historique, avec
 | P2-02 | P2-02, stockage rares, extraction/insertion ad4, solo ; fg08p1-x-c→r. | Socle validé ; identités/échange plein/reprise, pas de registre global universel. |
 | P2-03 | P2-03, P4-03_NETWORK/SOLO et douze combats réconciliés fg07a1. | Socle validé ; fournitures et versions des duels explicites. |
 | P2-04 | P2-04 complément17:48, bornes/lien/bonus et fg08p1-w-c→r. | Socle validé ; seuils accélérés déclarés, modèle0–4 distinct du parcours légendaire P5. |
-| P3-01 | P3-01, garage v1gg3/4, archive fg04n5→r2. | À réconcilier : grilles/plans et refus sans consommation. |
-| P3-02 | P3-02_ASSEMBLY/CRASH/ENTITY/GARAGE/RECHARGE*, pilotage solo fg05s6. | À réconcilier : construction, conduite, énergie et reprise. |
-| P3-03 | P3-03_NATIVE/PAINT/SEAT/RECYCLE, deux véhicules payés/peints conservés et fg05s6. | À réconcilier : stats/peintures/dégâts/réparation/persistance. |
-| P3-04 | P3-04 et adaptateur Force/VehicleForceController ; cas natifs associés. | À réconcilier : preuves de stabilisation/freinage réseau et permissions. |
-| P4-01 | P4-01 et dimensions/structures/ressources chargées, Ilum des aventures et du serveur installé. | Preuves localisées, clôture de phase à formaliser. |
-| P4-02 | P4-02_NETWORK/CRASH/DISCONNECT, fg04v1 douze trajets payés, atlas fg04r2/o1 et solo fg05s6. | Preuves localisées, coûts/arrivées/reprise à réunir. |
-| P4-03 | P4-03_NETWORK/SOLO/ARENA_CRASH/FLUIDS/HEALTH/LOOT/LIFECYCLE ; paire Ilum et agrégat fg07a1. | Preuves localisées, arènes/protections/récompenses à réunir. |
-| P4-04 | P4-04 et qn4/qs*/ql1/qc2 : holocrons personnels, solo/réseau, cycle de vie, reload catalogue. | Preuves localisées, clôture à formaliser. |
+| P3-01 | P3-01, garage v1gg3/4, archive fg04n5→r2. | Socle validé : P3_PHASE, grilles/plans/refus et reprise. |
+| P3-02 | P3-02_ASSEMBLY/CRASH/ENTITY/GARAGE/RECHARGE*, pilotage solo fg05s6. | Socle validé : fabrication payée distincte du véhicule de fixture fg09v1. |
+| P3-03 | P3-03_NATIVE/PAINT/SEAT/RECYCLE, deux véhicules payés/peints ; fg09v1 entretien/cache/reprise. | Socle validé ; confort/contact esthétique et performance chiffrée non déduits. |
+| P3-04 | P3-04 et fg09v1 commandes réelles à deux sockets, coûts/refus/amortissement et soulèvement fini. | Socle validé ; adaptateur de test ne certifie pas tous les mods de claims. |
+| P4-01 | P4-01 et dimensions/structures/ressources chargées, Ilum des aventures et du serveur installé. | Socle validé : P4_PHASE, génération/minage/sauvegarde. |
+| P4-02 | P4-02_NETWORK/CRASH/DISCONNECT, fg04v1 douze trajets payés, atlas fg04r2/o1 et solo fg05s6. | Socle validé ; acteurs des crashes internes et vraies sockets distingués. |
+| P4-03 | P4-03_NETWORK/SOLO/ARENA_CRASH/FLUIDS/HEALTH/LOOT/LIFECYCLE ; paire Ilum et agrégat fg07a1. | Socle validé ; versions/fixtures des duels et delta des configs explicités. |
+| P4-04 | P4-04 et qn4/qs*/ql1/qc2 : holocrons personnels, solo/réseau, cycle de vie, reload catalogue. | Socle validé ; journal facultatif, pas de récompense économique implicite. |
 | P4-05 | Rapport P4-05 explicitement VALIDÉ : ap4→ad4→ar1, crafts payés, extraction/sertissage, duel/retour/personnalisation/reprise. | Boucle guidée validée dans ce périmètre ; pas une aventure sans préparation. |
 
 ## P5 — approfondissements à clôturer par système

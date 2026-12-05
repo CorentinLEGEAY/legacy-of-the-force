@@ -1,0 +1,185 @@
+{
+  "vehicleUuid": [
+    348361510,
+    1369655738,
+    -1710652781,
+    54530662
+  ],
+  "force": [
+    {
+      "kind": "foreign",
+      "accepted": null,
+      "energyBefore": 100.0,
+      "energyAfter": null,
+      "energyAfterObservation": 100.0
+    },
+    {
+      "kind": "claim",
+      "accepted": null,
+      "energyBefore": 100.0,
+      "energyAfter": null,
+      "energyAfterObservation": 100.0
+    },
+    {
+      "kind": "stabilize",
+      "accepted": 1,
+      "energyBefore": 100.0,
+      "energyAfter": 91.95241151178567,
+      "energyAfterObservation": 91.95241151178567
+    },
+    {
+      "kind": "cooldown",
+      "accepted": null,
+      "energyBefore": 91.95241151178567,
+      "energyAfter": null,
+      "energyAfterObservation": 91.95241151178567
+    },
+    {
+      "kind": "brake",
+      "accepted": 1,
+      "energyBefore": 91.95241151178567,
+      "energyAfter": 83.90482302357134,
+      "energyAfterObservation": 83.90482302357134
+    },
+    {
+      "kind": "lift",
+      "accepted": 1,
+      "energyBefore": 83.90482302357134,
+      "energyAfter": 40.44784518721399,
+      "energyAfterObservation": 40.44784518721399
+    }
+  ],
+  "liftSamples": 59,
+  "liftRise": 1.1999999999999744,
+  "finalVehicle": {
+    "garaged": 0,
+    "schemaVersion": 1,
+    "ownerId": [
+      1097822360,
+      1892626988,
+      -1075035760,
+      2126577176
+    ],
+    "speed": 0.0,
+    "yaw": 0.0,
+    "blueprint": {
+      "secondary": 16351261,
+      "schemaVersion": 2,
+      "gridSize": [
+        5,
+        3,
+        3
+      ],
+      "name": "Prototype",
+      "pattern": 3,
+      "authorId": [
+        1097822360,
+        1892626988,
+        -1075035760,
+        2126577176
+      ],
+      "lighting": 8439583,
+      "blueprintId": [
+        363115656,
+        1460553067,
+        -1854275665,
+        376703471
+      ],
+      "accent": 1481884,
+      "modules": [
+        {
+          "kind": "legacyoftheforce:chassis_light",
+          "at": [
+            2,
+            1,
+            1
+          ],
+          "rotation": 0
+        },
+        {
+          "kind": "legacyoftheforce:engine_standard",
+          "at": [
+            1,
+            1,
+            1
+          ],
+          "rotation": 0
+        },
+        {
+          "kind": "legacyoftheforce:battery_small",
+          "at": [
+            3,
+            1,
+            1
+          ],
+          "rotation": 0
+        },
+        {
+          "kind": "legacyoftheforce:seat_pilot",
+          "at": [
+            2,
+            2,
+            1
+          ],
+          "rotation": 0
+        }
+      ],
+      "primary": 3949738
+    },
+    "lastMaintenance": {
+      "operation": [
+        465429819,
+        1169378016,
+        -1819398129,
+        2119545238
+      ],
+      "schemaVersion": 1,
+      "revision": 7
+    },
+    "x": 200.5,
+    "y": 65.0,
+    "moduleHealth": [
+      100,
+      100,
+      100,
+      100
+    ],
+    "z": 206.01359562737804,
+    "vehicleId": [
+      348361510,
+      1369655738,
+      -1710652781,
+      54530662
+    ],
+    "verticalSpeed": 0.0,
+    "dimension": "minecraft:overworld",
+    "energy": 250.0
+  },
+  "ownerProgress": {
+    "rewardEvents": [],
+    "schemaVersion": 1,
+    "rewardRevision": 0,
+    "level": 70,
+    "skillPoints": 69,
+    "forceEnergy": 40.44784518721399,
+    "alignmentTenths": 0,
+    "recentKills": [],
+    "xpInLevel": 0,
+    "maxForceEnergy": 100.0,
+    "totalXpEarned": 0,
+    "powerCooldowns": {
+      "legacyoftheforce:vehicle_control": 993
+    },
+    "bossRewardCooldowns": {}
+  },
+  "ownerReceipt": {
+    "schemaVersion": 1,
+    "operation": [
+      465429819,
+      1169378016,
+      -1819398129,
+      2119545238
+    ],
+    "revision": 7
+  }
+}

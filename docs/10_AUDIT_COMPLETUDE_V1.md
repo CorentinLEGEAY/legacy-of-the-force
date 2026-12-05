@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Socles P3 et P4 réconciliés
+
+fg09v1/source9d57045 cinq contrôles0, même production/JARB1D343… : commandes Force et caches rendus à deux sockets, cinq peintures/dégât/entretien/reload/profils, reprise native sans attribution,32PNG et source conservée. P3_CLOTURE/P3_PHASE détaillent fixtures, paiements et bornes ; pas de suites/build globaux répétés. P4_PHASE réunit ses cinq tickets déjà prouvés, versions/fixtures explicites et aucun nouveau voyage/duel/quête/solo rejoué. P0–P4 socles réconciliés, suite P5/P6/P7 et livraison ; la V1 entière n'est pas encore validée.
+
 ## Socle P2 réconcilié après le gel des développements
 
 fg08p1/gel2d0832a/JARB1D343… : une campagne regroupée,15contrôles0,156JUnit/169GameTests, trois vrais clics d'atelier/coupures/reprises à deux sockets, deux boots installés. Correctifs limités aux confirmations d'objets possédés de fabrication/échange/rituel ; cinq fichiers de classes changés,1369autres fichiers du JAR identiques àD361…. Rapports et limites dans validation/P2_CLOTURE.md ; P2_PHASE.md clôt les quatre tickets MVP en conservant versions/fixtures/portées historiques et les approfondissements P5 distincts. Aucune campagne verte antérieure rejouée. Prochaine clôture P3 et les manques réseau précis, pas une nouvelle extension ni des suites globales automatiques pour du seul code de harnais. P0–P7/V1 reste EN COURS.

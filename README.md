@@ -1,5 +1,8 @@
 # Legacy of the Force
 
+Candidat visuel construit le05 décembre2026 : JAR14097007… avec sept stations mécaniques refaites. Compilation réussie ; observation native de ce rendu encore en attente. Les preuves de gameplay/reprise/voyages du JAR9EC… restent historiques et rattachées à ce binaire archivé. Voir [galerie native](docs/validation/V1_GALERIE_ASSETS_NATIVE.md).
+
+
 Mod unique Minecraft Java1.21.1 / NeoForge21.1.265 / Java21. **Version de développement ; V1.0 non validée.** Le code actuel comprend progression Force1–100, pouvoirs et vrais blocs mobiles, sabres modulaires/kyber, speeders, six planètes et douze boss. Les premières campagnes ont vérifié144GameTests standards,138tests unitaires, le JAR installé après redémarrage et une boucle guidée à deux clients vers Ilum avec boss/retour/personnalisation. Une matrice dédiée a ensuite vérifié les douze combats sur six dimensions avec acteurs contrôlés, effets de phase et dégâts réels de signature, puis relecture des sauvegardes. Le solo et les deux clients sur toutes les planètes, les pannes et la finition globale restent à vérifier ; les preuves sont rattachées à leurs binaires.
 
 - Force : arbre de18pouvoirs et pratiques historiques, groupes/rotation/projection, touches reconfigurables et maîtrise. Le bouclier de débris lié aux vrais blocs maintenus est compilé et exercé à deux clients (tirs, coûts, charges, restitution) ; solo/IO/charge restent ouverts. Voir le journal pour les conditions serveur.

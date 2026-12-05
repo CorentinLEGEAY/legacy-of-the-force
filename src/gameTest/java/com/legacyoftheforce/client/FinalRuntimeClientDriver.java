@@ -31,6 +31,10 @@ public final class FinalRuntimeClientDriver {
     private static boolean active,failed,passed,paged,smallGuiApplied,finished;
     private static BlockPos portable;
     private static int portableBefore;
+    private static int galleryPage;
+    private static ListTag galleryInventory;
+    private static ClientConfig.Profile galleryProfile;
+    private static java.util.concurrent.CompletableFuture<Void> galleryReload;
 
     private static boolean eligible(Minecraft mc) {
         return Boolean.getBoolean("lotf.validation.finalCampaign")
@@ -79,6 +83,7 @@ public final class FinalRuntimeClientDriver {
             if(current.kind().equals("garage")){garage(mc);return;}
             if(current.kind().equals("review_state")){reviewState(mc);return;}
             if(current.kind().startsWith("travel_")){travel(mc);return;}
+            if(current.kind().equals("asset_gallery")){assetGallery(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -108,6 +113,31 @@ public final class FinalRuntimeClientDriver {
             }
             completed(mc);
         }catch(Exception failure){fail(mc,failure);}
+    }
+    private static void showGallery(Minecraft mc,int page){
+        ClientConfig.PROFILE.set(page>=14?ClientConfig.Profile.values()[page-14]:galleryProfile);
+        mc.setScreen(new V1AssetGalleryScreen(page));waitUntil=ticks+24;
+    }
+    private static void assetGallery(Minecraft mc){
+        require(Boolean.getBoolean("lotf.validation.finalAssets"),"Explicit native asset review flag required");
+        if(step==4){completed(mc);return;}
+        if(step==0){galleryInventory=mc.player.getInventory().save(new ListTag());galleryProfile=ClientConfig.PROFILE.get();galleryPage=0;
+            showGallery(mc,0);step=1;waitUntil=ticks+140;return;}
+        if(step==2){
+            if(!galleryReload.isDone())return;galleryReload.join();galleryPage=0;showGallery(mc,0);step=3;return;
+        }
+        require(mc.screen instanceof V1AssetGalleryScreen,"The native gallery must remain open");
+        var screen=(V1AssetGalleryScreen)mc.screen;var row=screen.observed();row.putBoolean("afterReload",step==3);row.putString("profile",ClientConfig.PROFILE.get().name());actions.add(row);
+        capture(mc,"assets-"+(step==3?"reload-":"page-")+galleryPage);
+        galleryPage++;
+        if(step==1&&galleryPage==V1AssetGalleryScreen.PAGES){
+            ClientConfig.PROFILE.set(galleryProfile);mc.setScreen(null);galleryReload=mc.reloadResourcePacks();step=2;waitUntil=ticks+8;return;
+        }
+        if(step==3&&galleryPage==4){
+            require(galleryInventory.equals(mc.player.getInventory().save(new ListTag())),"Preview/reload must not create server or client owned items");
+            ClientConfig.PROFILE.set(galleryProfile);mc.setScreen(null);step=4;waitUntil=ticks+12;return;
+        }
+        showGallery(mc,galleryPage);
     }
     private static void useTerminal(Minecraft mc,BlockPos pos){
         require(mc.player.canInteractWithBlock(pos,0),"Terminal must be within native reach");
@@ -282,6 +312,7 @@ public final class FinalRuntimeClientDriver {
         LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_PASS");finished=true;mc.stop();
     }
     private static void fail(Minecraft mc,Exception failure) {
+        if(galleryProfile!=null)ClientConfig.PROFILE.set(galleryProfile);
         failed=true;LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILED",failure);
         try {
             var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putBoolean("passed",false);proof.putLong("pid",ProcessHandle.current().pid());

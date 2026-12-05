@@ -1,8 +1,9 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,[string]$PythonPath,
-      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages)
+      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery)
 $ErrorActionPreference='Stop'
 if(-not $Run){throw 'Choose a fresh run identifier.'}
 if($RecoverFromRun -and $PlanetVoyages){throw 'Read-only recovery and supplied travel are separate scopes.'}
+if($AssetGallery -and ($RecoverFromRun -or $PlanetVoyages)){throw 'Native asset review requires its own fresh world and scope.'}
 if(Get-NetTCPConnection -State Listen -LocalPort 25589 -ErrorAction SilentlyContinue){throw 'Port25589 is already occupied; preserve the existing server.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $prefix=Join-Path $repoPath ".tools/final-$Run"
@@ -28,7 +29,8 @@ $serverInfo=[Diagnostics.ProcessStartInfo]::new();$serverInfo.FileName=(Get-Proc
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'run-final-runtime-server.ps1'),'-Run',$Run,'-Source',$source)){$serverInfo.ArgumentList.Add($arg)}
 if($RecoverFromRun){$serverInfo.ArgumentList.Add('-RecoverFromRun');$serverInfo.ArgumentList.Add($RecoverFromRun)}
 if($PlanetVoyages){$serverInfo.ArgumentList.Add('-PlanetVoyages')}
-$serverMarker=if($RecoverFromRun){'FINAL_RECOVERY_SERVER'}elseif($PlanetVoyages){'FINAL_VOYAGES_SERVER'}else{'FINAL_NATIVE_SERVER'}
+if($AssetGallery){$serverInfo.ArgumentList.Add('-AssetGallery')}
+$serverMarker=if($RecoverFromRun){'FINAL_RECOVERY_SERVER'}elseif($PlanetVoyages){'FINAL_VOYAGES_SERVER'}elseif($AssetGallery){'FINAL_ASSETS_SERVER'}else{'FINAL_NATIVE_SERVER'}
 $serverInfo.WorkingDirectory=$repoPath;$serverInfo.UseShellExecute=$false;$serverInfo.CreateNoWindow=$true
 $serverInfo.RedirectStandardInput=$true;$serverInfo.RedirectStandardOutput=$true;$serverInfo.RedirectStandardError=$true
 $runner=[Diagnostics.Process]::new();$runner.StartInfo=$serverInfo
@@ -51,7 +53,7 @@ try {
     foreach($index in 1,2){
         $suffix=if($index -eq 1){'one'}else{'two'};$name=if($index -eq 1){'FinalOne'}else{'FinalTwo'}
         $profile=Join-Path $repoPath "run-final-client-$suffix-$Run";New-Item -ItemType Directory -Path $profile | Out-Null
-        $language=if($index -eq 1){'fr_fr'}else{'en_us'};$height=if($index -eq 1){360}else{480}
+        $language=if($index -eq 1){'fr_fr'}else{'en_us'};$height=if($AssetGallery){720}elseif($index -eq 1){360}else{480};$width=if($AssetGallery){1280}else{640}
         @"
 version:3955
 onboardAccessibility:false
@@ -66,11 +68,12 @@ guiScale:2
 tutorialStep:none
 "@ | Set-Content -LiteralPath (Join-Path $profile 'options.txt') -Encoding ascii
         $program="$prefix-client$index-args.txt"
-        ($template.Replace('ForceTesterTwo',$name)+"`n--width`n640`n--height`n$height`n") | Set-Content -LiteralPath $program -Encoding utf8NoBOM
+        ($template.Replace('ForceTesterTwo',$name)+"`n--width`n$width`n--height`n$height`n") | Set-Content -LiteralPath $program -Encoding utf8NoBOM
         $arguments=[Collections.Generic.List[string]]::new();foreach($arg in $launch.arguments){$arguments.Add([string]$arg)}
         $main=$arguments.IndexOf('net.neoforged.devlaunch.Main');if($main -lt 0){throw 'Unexpected native launch entry point.'}
         foreach($arg in @('-Xms256M','-Xmx1536M','-Dlotf.validation.finalCampaign=true','-Dlotf.dev.display=3')){$arguments.Insert($main,$arg)}
-        if($index -eq 1){$arguments.Insert($main,'-Dlotf.validation.smallGui=true')}
+        if($AssetGallery){$arguments.Insert($main,'-Dlotf.validation.finalAssets=true')}
+        if($index -eq 1 -and -not $AssetGallery){$arguments.Insert($main,'-Dlotf.validation.smallGui=true')}
         $arguments[$arguments.Count-1]='@'+$program.Replace('\','\\')
         $clientInfo=[Diagnostics.ProcessStartInfo]::new();$clientInfo.FileName=Join-Path $repoPath ".tools/java-client-$suffix/bin/java.exe"
         if(-not (Test-Path -LiteralPath $clientInfo.FileName)){throw 'Existing isolated Java21 client runtime required.'}
@@ -80,7 +83,7 @@ tutorialStep:none
         foreach($entry in $launch.environment.PSObject.Properties){$clientInfo.Environment[$entry.Name]=[string]$entry.Value}
         $client=[Diagnostics.Process]::new();$client.StartInfo=$clientInfo;$client.Start() | Out-Null
         $clients.Add(@{Process=$client;Out=$client.StandardOutput.ReadToEndAsync();Err=$client.StandardError.ReadToEndAsync();Profile=$profile;Name=$name})
-        Write-Output "STARTED: $name PID=$($client.Id), display3, $language, 640x$height"
+        Write-Output "STARTED: $name PID=$($client.Id), display3, $language, ${width}x$height"
     }
     $deadline=(Get-Date).AddSeconds(660)
     while(-not $runner.HasExited -and (Get-Date) -lt $deadline){
@@ -114,7 +117,7 @@ finally {
             $results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$item.Process.ExitCode;forced=$forced;profile=$item.Profile});$item.Process.Dispose()
         }else{$results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$null;forced=$true;profile=$item.Profile})}
     }
-    @{run=$Run;source=$source;recoveryFromRun=$RecoverFromRun;planetVoyages=[bool]$PlanetVoyages;startedUtc=$started.ToUniversalTime().ToString('O');jarSha256=$jarHash;observed=$observed;failure=$failureText;serverExitCode=$serverExit;serverStillLive=$serverStillLive;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$prefix-result.json"
+    @{run=$Run;source=$source;recoveryFromRun=$RecoverFromRun;planetVoyages=[bool]$PlanetVoyages;assetGallery=[bool]$AssetGallery;startedUtc=$started.ToUniversalTime().ToString('O');jarSha256=$jarHash;observed=$observed;failure=$failureText;serverExitCode=$serverExit;serverStillLive=$serverStillLive;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$prefix-result.json"
 }
 if($failureText){throw $failureText}
 if(-not $observed -or $serverStillLive -or $serverExit -ne 0 -or (Server-Text) -notmatch 'All dimensions are saved' -or @($results|Where-Object {$_.exitCode -ne 0 -or $_.forced}).Count -ne 0){throw 'Final native shutdown is not verified clean.'}

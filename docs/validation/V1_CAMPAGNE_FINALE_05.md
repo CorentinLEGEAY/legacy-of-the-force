@@ -13,6 +13,8 @@ Source de production7051c0349844bc1cb9b9825b8b4137ae0abfd522. JAR SHA25626A75E3B
 
 Logs et JSON locaux : .tools/campaign-final-v1-7051c03-05/ ; essai solo brut .tools/solo-adventure-fg05s1-* et run-adventure-solo-fg05s1/. Toutes les copies et preuves antérieures sont conservées.
 
+Extraits portables build/JUnit/GT/audit/JVM installées : V1_CAMPAGNE_FINALE_05_EVIDENCE.txt. fg05s3/4/5 restent des essais rouges normaux, non effacés : surface de collision après descente, curseur intermédiaire puis stock de carburant initial ignoré par le harnais. Les deux crafts de fg05s5 sont natifs (4→6cellules, coût2cuivre/8redstone), sans réussite globale prétendue. Scénario de retour relu avant reprise : utiliser le terminal portable possédé, pas supposer un bloc présent près de l'ancre Ilum. Détails et prochaines copies dans V1_SOLO_AVENTURE.md.
+
 ## Suite et limites
 
 Suite solo fg05s2/sourcef3455fe : les huit premières phases natives jusqu'à PARKED sont enregistrées, notamment apprentissage1point, saut réel102,9 et véhicule déplacé avec énergie dépensée. Arrêt du garde de marche pendant la chute normale suivant la descente (Y102,823/OnGround0). Capture HUD de conduite réellement inspectée ; elle ne montre pas le véhicule entier. Attente du sol et vue troisième personne préparées pour fg05s3 ; aucune modification de production. PID7876 sorti0 sans forçage, aucune réussite finale de ce parcours ni reprise solo encore revendiquée.

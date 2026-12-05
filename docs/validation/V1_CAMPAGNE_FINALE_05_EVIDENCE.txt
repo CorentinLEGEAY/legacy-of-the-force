@@ -1,0 +1,118 @@
+CAMPAGNE05 — extrait des artefacts natifs, pas une certification V1 globale
+Production source: 7051c0349844bc1cb9b9825b8b4137ae0abfd522
+[12:25:08] [Server thread/INFO] [minecraft/GameTestServer]: ========= 153 GAME TESTS COMPLETE IN 10.71 s ======================
+[12:25:08] [Server thread/INFO] [minecraft/GameTestServer]: All 153 required tests passed :)
+BUILD SUCCESSFUL in 47s
+
+junit.json
+{
+  "suites": 40,
+  "tests": 153,
+  "errors": 0,
+  "failures": 0,
+  "skipped": 0
+}
+
+artifact.json
+{
+  "scope": "static artifact only; no runtime claim",
+  "jarSha256": "26a75e3b2a2edd62d2ed506eda2ff1f8370bc33fdb5fe2057c4675744ccb0950",
+  "jsonDocuments": 715,
+  "declaredCommonMixinClasses": 25,
+  "declaredClientMixinClasses": 2,
+  "harnessClassesDistributed": 0,
+  "planetDimensionResources": [
+    "dagobah",
+    "endor",
+    "ilum",
+    "jedha",
+    "mustafar",
+    "tatooine"
+  ],
+  "originalSoundEvents": 29,
+  "audioBytes": 139167,
+  "facetedCrystalMeshes": 8
+}
+
+packaged-oracle.json
+{
+  "jarSha256": "26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950",
+  "standaloneServerPids": [
+    19384,
+    6256
+  ],
+  "distributedHarnessClasses": 0,
+  "declaredRequiredCommonMixins": 25,
+  "declaredClientOnlyMixins": 2,
+  "questGuides": 12,
+  "nativeFlowSavedAcrossRestart": true,
+  "ilumLoaded": true
+}
+
+JUnit native XML suites:
+{"name": "com.legacyoftheforce.bosses.ArenaMovementTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.015"}
+{"name": "com.legacyoftheforce.bosses.BossHealthRulesTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.004"}
+{"name": "com.legacyoftheforce.bosses.BossLootTransactionTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.022"}
+{"name": "com.legacyoftheforce.bosses.BossPhaseRulesTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.001"}
+{"name": "com.legacyoftheforce.core.network.HudProtocolTest", "tests": "4", "failures": "0", "errors": "0", "skipped": "0", "time": "0.011"}
+{"name": "com.legacyoftheforce.core.network.ProtocolTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.004"}
+{"name": "com.legacyoftheforce.core.operation.AtomicNbtFileTest", "tests": "6", "failures": "0", "errors": "0", "skipped": "0", "time": "4.409"}
+{"name": "com.legacyoftheforce.core.operation.DurableOperationStoreTest", "tests": "6", "failures": "0", "errors": "0", "skipped": "0", "time": "0.128"}
+{"name": "com.legacyoftheforce.core.operation.NativeOwnedItemsTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.002"}
+{"name": "com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest", "tests": "5", "failures": "0", "errors": "0", "skipped": "0", "time": "0.035"}
+{"name": "com.legacyoftheforce.core.security.RequestGateTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.001"}
+{"name": "com.legacyoftheforce.force.ForceImpulseMathTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.002"}
+{"name": "com.legacyoftheforce.force.MobForceStateTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.001"}
+{"name": "com.legacyoftheforce.lightsaber.KyberBondTest", "tests": "6", "failures": "0", "errors": "0", "skipped": "0", "time": "0.011"}
+{"name": "com.legacyoftheforce.lightsaber.KyberDataTest", "tests": "4", "failures": "0", "errors": "0", "skipped": "0", "time": "0.003"}
+{"name": "com.legacyoftheforce.lightsaber.SaberDataTest", "tests": "4", "failures": "0", "errors": "0", "skipped": "0", "time": "0.003"}
+{"name": "com.legacyoftheforce.lightsaber.SaberEnduranceTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.0"}
+{"name": "com.legacyoftheforce.lightsaber.SaberProjectionWindowsTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.0"}
+{"name": "com.legacyoftheforce.lightsaber.SaberTransferReceiptTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.003"}
+{"name": "com.legacyoftheforce.planets.IlumFrostSettingsTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.006"}
+{"name": "com.legacyoftheforce.planets.TravelTransactionTest", "tests": "6", "failures": "0", "errors": "0", "skipped": "0", "time": "0.018"}
+{"name": "com.legacyoftheforce.quests.QuestDefinitionTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.016"}
+{"name": "com.legacyoftheforce.quests.QuestStateTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.003"}
+{"name": "com.legacyoftheforce.rpg.AlignmentEligibilityTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.005"}
+{"name": "com.legacyoftheforce.rpg.AlignmentThresholdsTest", "tests": "4", "failures": "0", "errors": "0", "skipped": "0", "time": "0.003"}
+{"name": "com.legacyoftheforce.rpg.BossRewardReceiptTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.235"}
+{"name": "com.legacyoftheforce.rpg.CombatProgressTest", "tests": "6", "failures": "0", "errors": "0", "skipped": "0", "time": "0.003"}
+{"name": "com.legacyoftheforce.rpg.PlayerProgressTest", "tests": "6", "failures": "0", "errors": "0", "skipped": "0", "time": "0.003"}
+{"name": "com.legacyoftheforce.rpg.PowerAndForceCreditTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.002"}
+{"name": "com.legacyoftheforce.rpg.RewardTransactionsTest", "tests": "7", "failures": "0", "errors": "0", "skipped": "0", "time": "0.359"}
+{"name": "com.legacyoftheforce.speeder.AssemblyCoordinatorTest", "tests": "5", "failures": "0", "errors": "0", "skipped": "0", "time": "0.425"}
+{"name": "com.legacyoftheforce.speeder.BlueprintDiagnosticsTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.004"}
+{"name": "com.legacyoftheforce.speeder.BlueprintLibraryDataTest", "tests": "3", "failures": "0", "errors": "0", "skipped": "0", "time": "0.002"}
+{"name": "com.legacyoftheforce.speeder.BlueprintNamingTest", "tests": "2", "failures": "0", "errors": "0", "skipped": "0", "time": "0.002"}
+{"name": "com.legacyoftheforce.speeder.BlueprintTest", "tests": "8", "failures": "0", "errors": "0", "skipped": "0", "time": "0.008"}
+{"name": "com.legacyoftheforce.speeder.RechargeTransactionTest", "tests": "6", "failures": "0", "errors": "0", "skipped": "0", "time": "0.011"}
+{"name": "com.legacyoftheforce.speeder.SpeederMotionTest", "tests": "7", "failures": "0", "errors": "0", "skipped": "0", "time": "0.01"}
+{"name": "com.legacyoftheforce.speeder.SpeederPerformanceTest", "tests": "5", "failures": "0", "errors": "0", "skipped": "0", "time": "0.005"}
+{"name": "com.legacyoftheforce.speeder.SpeederSalvageTest", "tests": "1", "failures": "0", "errors": "0", "skipped": "0", "time": "0.002"}
+{"name": "com.legacyoftheforce.speeder.VehicleStateTest", "tests": "4", "failures": "0", "errors": "0", "skipped": "0", "time": "0.013"}
+
+packaged-fg05p1-result.json
+{
+  "world": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265\\jar-smoke-fg05p1",
+  "run": "fg05p1",
+  "mixinVerbose": true,
+  "jarSha256": "26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950",
+  "serverRoot": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265",
+  "phases": [
+    {
+      "pid": 19384,
+      "forced": false,
+      "exitCode": 0,
+      "phase": 1
+    },
+    {
+      "pid": 6256,
+      "forced": false,
+      "exitCode": 0,
+      "phase": 2
+    }
+  ],
+  "sourceJar": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\build\\libs\\legacyoftheforce-0.1.0-dev.jar"
+}
+
+Solo is pending. Failed copies fg05s1–4 preserved; do not infer native solo completion from build or packaged smoke.

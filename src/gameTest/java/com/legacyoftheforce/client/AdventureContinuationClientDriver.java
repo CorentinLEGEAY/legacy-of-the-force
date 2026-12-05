@@ -73,7 +73,7 @@ public final class AdventureContinuationClientDriver {
         if(!mc.player.getMainHandItem().isEmpty())row.put("held",mc.player.getMainHandItem().save(mc.level.registryAccess()));frames.add(row);
     }
     private static GalacticTerminalMenu terminal(Minecraft mc){require(mc.screen instanceof GalacticTerminalScreen&&mc.player.containerMenu instanceof GalacticTerminalMenu,"Native galactic terminal required");return (GalacticTerminalMenu)mc.player.containerMenu;}
-    private static BlockHitResult placement(Minecraft mc){
+    static BlockHitResult placement(Minecraft mc){
         for(var mutable:BlockPos.betweenClosed(mc.player.blockPosition().offset(-2,-2,-2),mc.player.blockPosition().offset(2,1,2))){var support=mutable.immutable();if(mc.level.getBlockState(support).getCollisionShape(mc.level,support).isEmpty())continue;
             for(var face:Direction.values()){var pos=support.relative(face);var state=mc.level.getBlockState(pos);if((!state.isAir()&&!state.is(net.minecraft.world.level.block.Blocks.SNOW))||!mc.player.canInteractWithBlock(pos,0)||mc.level.players().stream().anyMatch(p->new AABB(pos).intersects(p.getBoundingBox())))continue;
                 return new BlockHitResult(Vec3.atCenterOf(support).add(Vec3.atLowerCornerOf(face.getNormal()).scale(.5)),face,support,false);}}

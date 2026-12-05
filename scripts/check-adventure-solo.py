@@ -52,7 +52,7 @@ def verify(repo,run):
         for frame in cp['frames']:
             with Image.open(profile/'screenshots'/frame['file']) as image:assert image.size==(1280,720);image.verify()
     assert second['jvmStartedEpochMillis']>first['jvmStartedEpochMillis']
-    phases=('LEARNED','SABER_OFF','SABER_ON','LEAP','BLOCK_DENIED','MOUNTED','DRIVEN','PARKED','CRAFTED','AWAY','HOME','FINISHED')
+    phases=('LEARNED','SABER_OFF','SABER_ON','LEAP','BLOCK_DENIED','MOUNTED','DRIVEN','PARKED','CRAFTED','AWAY','PLACED','HOME','FINISHED')
     rows={r['phase']:r for r in first['snapshots']}
     assert [r['phase'] for r in first['snapshots']]==list(phases)
     assert first['baseline']['Inventory']==first['loaded']['Inventory']==original['Inventory']
@@ -84,7 +84,11 @@ def verify(repo,run):
     assert paid.stock(rows['CRAFTED']['player']['Inventory'])==paid.stock(previous)
     away,home=rows['AWAY'],rows['HOME']
     assert paid.stock(away['player']['Inventory'])==paid.debit(previous,{MOD+'speeder_energy_cell':2})
-    assert away['player']['Inventory']==home['player']['Inventory']
+    placed=rows['PLACED']
+    assert paid.stock(placed['player']['Inventory'])==paid.debit(away['player']['Inventory'],{MOD+'galactic_terminal':1})
+    assert placed['player']['Inventory']==home['player']['Inventory']
+    tx,ty,tz=placed['terminal'];terminal_chunk=base.ilum.read_chunk(world/'dimensions/legacyoftheforce/ilum/region',tx//16,tz//16)
+    assert base.ilum.block(terminal_chunk,tx,ty,tz)==MOD+'galactic_terminal'
     for row,kind,revision,dimension,credit in ((away,'OUTBOUND',7,MOD+'ilum',True),(home,'RETURN',8,'minecraft:overworld',False)):
         raw=row['player'];journal=row['journal']
         assert raw['Dimension']==dimension and atlas(raw)['revision']==revision and bool(atlas(raw)['returnCredit'])==credit and 'pending' not in atlas(raw)

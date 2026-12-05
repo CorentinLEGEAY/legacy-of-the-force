@@ -33,7 +33,7 @@ public final class SoloAdventureValidation {
     private static boolean enabled(){return Boolean.getBoolean("lotf.validation.soloAdventure");}
     private static boolean reload(){return System.getProperty("lotf.validation.soloAdventure.mode","").equals("Reload");}
     private static String mode(){return reload()?"reload":"first";}
-    private static final List<String> FIRST=List.of("LEARNED","SABER_OFF","SABER_ON","LEAP","BLOCK_DENIED","MOUNTED","DRIVEN","PARKED","CRAFTED","AWAY","HOME","FINISHED");
+    private static final List<String> FIRST=List.of("LEARNED","SABER_OFF","SABER_ON","LEAP","BLOCK_DENIED","MOUNTED","DRIVEN","PARKED","CRAFTED","AWAY","PLACED","HOME","FINISHED");
     private static final class Session {
         final MinecraftServer server;final Path root;final UUID owner,vehicleId;final CompoundTag baseline,proof=new CompoundTag();final ListTag snapshots=new ListTag();
         final long started;final List<String> phases=reload()?List.of("FINISHED"):FIRST;ServerPlayer actor;int phase;boolean initialized,finished;double maxY;CompoundTag mounted;
@@ -46,6 +46,7 @@ public final class SoloAdventureValidation {
     private static void require(boolean valid,String message){if(!valid)throw new IllegalStateException(message);}
     private static CompoundTag progress(CompoundTag raw){return raw.getCompound("neoforge:attachments").getCompound("legacyoftheforce:player_progress");}
     private static CompoundTag atlas(CompoundTag raw){return raw.getCompound("neoforge:attachments").getCompound("legacyoftheforce:travel_state");}
+    private static int count(CompoundTag raw,String id){return raw.getList("Inventory",Tag.TAG_COMPOUND).stream().map(t->(CompoundTag)t).filter(t->t.getString("id").equals(id)).mapToInt(t->t.getInt("count")).sum();}
     public static BlockPos source(){return AdventureRoute.camp(0).offset(1,-1,1);}
     private static long moving(Session s){var d=RuntimeDiagnostics.snapshot(s.server);require(d.unavailable().isEmpty(),"Native diagnostics available");return d.values().get("force.moving_blocks");}
     private static void feedback(Session s,String text){s.actor.sendSystemMessage(Component.literal("LOTF_SOLO_"+text));}
@@ -103,7 +104,10 @@ public final class SoloAdventureValidation {
             case "DRIVEN"->{var current=s.vehicle().saveWithoutId(new CompoundTag());var a=s.mounted.getList("Pos",Tag.TAG_DOUBLE);var b=current.getList("Pos",Tag.TAG_DOUBLE);
                 double dx=a.getDouble(0)-b.getDouble(0),dz=a.getDouble(2)-b.getDouble(2);require(dx*dx+dz*dz>.0001&&current.getCompound("vehicleState").getDouble("energy")<s.mounted.getCompound("vehicleState").getDouble("energy"),"Native input must move owned speeder horizontally and spend charge");row.put("vehicle",current);}
             case "PARKED"->require(!actor.isPassenger(),"Native dismount required");
-            case "CRAFTED"->require(actor.getInventory().countItem(SpeederContent.ENERGY_CELL.get())==2,"Two natively crafted fuel cells required");
+            case "CRAFTED"->require(actor.getInventory().countItem(SpeederContent.ENERGY_CELL.get())==count(s.baseline,"legacyoftheforce:speeder_energy_cell")+2,"Two natively crafted fuel cells in addition to retained original fuel required");
+            case "PLACED"->{require(actor.level().dimension().equals(PlanetId.ILUM.dimension())&&actor.getInventory().countItem(PlanetContent.TERMINAL_ITEM.get())==count(s.baseline,"legacyoftheforce:galactic_terminal")-1,"Return terminal must spend one originally owned portable item");
+                var placed=new ArrayList<BlockPos>();for(var pos:BlockPos.betweenClosed(actor.blockPosition().offset(-3,-2,-3),actor.blockPosition().offset(3,2,3)))if(actor.serverLevel().getBlockState(pos).is(PlanetContent.TERMINAL.get()))placed.add(pos.immutable());
+                require(placed.size()==1,"One actual nearby return terminal required");var pos=placed.getFirst();row.putIntArray("terminal",new int[]{pos.getX(),pos.getY(),pos.getZ()});}
             case "AWAY","HOME"->{var receipt=AtomicNbtFile.read(s.root.resolve("data/legacyoftheforce/travel/"+s.owner+".nbt"),262144);boolean home=phase.equals("HOME");
                 require(actor.level().dimension().equals(home?Level.OVERWORLD:PlanetId.ILUM.dimension())&&receipt.getString("phase").equals("DONE")&&receipt.getString("kind").equals(home?"RETURN":"OUTBOUND"),"Real completed solo travel required");row.put("journal",receipt);}
             case "FINISHED"->{require(moving(s)==0&&actor.serverLevel().getBlockState(source()).is(Blocks.STONE)&&!actor.isPassenger(),"Final native world must be safe and restored");

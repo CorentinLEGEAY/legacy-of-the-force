@@ -4,7 +4,6 @@ import java.nio.charset.StandardCharsets;
 import java.util.UUID;
 import com.legacyoftheforce.core.api.PlayerInventoryHooks;
 import com.legacyoftheforce.core.api.PlayerProgressAccess;
-import com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -40,7 +39,7 @@ final class SaberForms {
         if(!actor.server.isSameThread()||!actor.isAlive()||actor.isFakePlayer()||actor.isSpectator()||actor.containerMenu!=actor.inventoryMenu
                 ||!PlayerInventoryHooks.ready(actor)||!eligible(actor,form)||!actor.getData(SaberContent.DISCIPLINE).select(form,actor.server.overworld().getGameTime()))return false;
         actor.getData(SaberContent.ENDURANCE).clearCombat();
-        try{new VerifiedPlayerSaveBarrier().persist(actor);}catch(java.io.IOException|RuntimeException failure){
+        try{SaberDisciplineSave.persist(actor);}catch(java.io.IOException|RuntimeException failure){
             com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Combat form save uncertain; native aggregate retained",failure);
             actor.connection.disconnect(Component.translatable("saber.legacyoftheforce.menu_recovery"));return false;
         }

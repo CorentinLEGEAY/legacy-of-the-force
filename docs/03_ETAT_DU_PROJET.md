@@ -1,3 +1,13 @@
+## Reprise développement P5 — contrôles regroupés différés
+
+Consigne renouvelée appliquée : terminer les développements avant campagne, corriger après collecte. Aucun test, build, oracle, client ni serveur lancé pendant cette reprise. Mini-plan et fichiers : validation/P5_CLOTURE.md. P0–P4 conservent leurs preuves, P5/P6/P7 et V1 restent EN COURS ; aucun blocage humain établi.
+
+SaberDisciplineSave confirme désormais discipline et agrégat NativeOwnedItems natifs/mémoire après l'unique barrière de sauvegarde existante. CombatHolocronItem et SaberForms l'utilisent avant confirmation ; même schéma/writer, refus/déconnexion de reprise sans rollback incertain. Écart trouvé en lecture, pas une perte déjà reproduite prétendue. Régression d'altération Inventory/EnderItems/discipline avec checkpoint valide écrite pour les deux producteurs, NON COMPILÉE/NON EXÉCUTÉE.
+
+FinalSystemsValidation et pilote natif préparés : seize pouvoirs et trois refus, huit holocrons physiques, sept sélections, styles/deuxième lame/contre/esquives, corruption et purification du même cristal par deux joueurs via vrais dépôts/ramassages, Focus et reprise dans une autre JVM. Niveaux/connaissances/historique de cristal/cibles/coups injectés/matériaux explicitement de fixture ; pas d'acquisition naturelle prétendue. Modes exclusifs SystemsProfile/SystemsRecoverFromRun, oracle indépendant et collecteur test-p5-closure.ps1 écrits ; clients FR/EN écran3. Tout ce lot reste NON COMPILÉ/NON EXÉCUTÉ.
+
+Prochaine action : achever le rapprochement des derniers développements P5–P7 et le gel ; future commande groupée `./scripts/test-p5-closure.ps1 -Run fg10s1`, puis corriger les défauts collectés et seulement les contrôles affectés. Ne pas rejouer fg09v1/fg08p1, charge/groupes/solo/voyages/galeries/douze boss verts. B1D343… reste le dernier candidat vérifié et ne contient pas le nouveau correctif ; version0.1.0-dev conservée. Les documents historiques ci-dessous gardent leurs versions/portées.
+
 ## P3 validé, boucle P4 réconciliée — prochaine clôture P5–P7
 
 9d57045 poussé, fg09v1 terminé sortie0/cinq contrôles OS0 sans correction intermédiaire : compilation gameTest2s, préflight, parcours natif, reprise et oracle. Production/JAR B1D343… inchangés ;1373fichiers principaux comparés/225classes de harnais exclues. Aucune suite globale, build JAR ou ancien parcours vert relancé. Rectification du compte textuel de préflight P2 :1373fichiers principaux, comme son JSON brut, distinct des1374entrées comparées dans le delta ZIP incluant le manifeste ; résultats bruts inchangés.

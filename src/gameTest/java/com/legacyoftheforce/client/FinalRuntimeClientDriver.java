@@ -45,6 +45,8 @@ public final class FinalRuntimeClientDriver {
     private static final Map<UUID,CompoundTag> vehicleDesigns=new HashMap<>();
     private static java.util.concurrent.CompletableFuture<Void> vehicleReload;
     private static ClientConfig.Profile vehicleProfile;
+    private static final ListTag systemsSnapshots=new ListTag(),systemsSamples=new ListTag();
+    private static long systemsStarted;
     private static final ListTag groupFlights = new ListTag();
     private static CompoundTag groupFlight;
     private static Set<UUID> flightIds;
@@ -121,6 +123,7 @@ public final class FinalRuntimeClientDriver {
             if(current.kind().equals("workshop_action")){workshopAction(mc);return;}
             if(current.kind().equals("workshop_snapshot")){workshopSnapshot(mc);return;}
             if(current.kind().startsWith("vehicle_")){vehicleAction(mc);return;}
+            if(current.kind().startsWith("systems_")){systemsAction(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -265,7 +268,77 @@ public final class FinalRuntimeClientDriver {
                 ||Set.of("lotf force grab","lotf force cancel","lotf force power debris_shield","lotf force status","lotf diagnostics").contains(command)
                 ||Boolean.getBoolean("lotf.validation.finalLoad")&&command.equals("lotf force group")
                 ||Boolean.getBoolean("lotf.validation.finalGroups")&&Set.of("lotf force group","lotf force rotate","lotf force nearer","lotf force farther","lotf force drop","lotf force throw_blocks").contains(command)
-                ||Boolean.getBoolean("lotf.validation.finalVehicle")&&command.matches("lotf_vehicle_maintain (paint[0-4]|repair|recharge)");
+                ||Boolean.getBoolean("lotf.validation.finalVehicle")&&command.matches("lotf_vehicle_maintain (paint[0-4]|repair|recharge)")
+                ||Boolean.getBoolean("lotf.validation.finalSystems")&&command.matches("lotf saber (form (basic|precision|ward|momentum|twin)|ignite main)");
+    }
+    private static net.minecraft.world.entity.Entity systemsEntity(Minecraft mc,String id){
+        UUID identity=UUID.fromString(id);if(mc.player.getUUID().equals(identity))return mc.player;
+        for(var entity:mc.level.entitiesForRendering())if(entity.getUUID().equals(identity))return entity;return null;
+    }
+    private static CompoundTag systemsStack(Minecraft mc,net.minecraft.world.item.ItemStack stack){return stack.isEmpty()?new CompoundTag():(CompoundTag)stack.save(mc.level.registryAccess());}
+    private static void systemsSnapshot(Minecraft mc,String label){
+        var row=new CompoundTag();row.putString("label",label);row.putUUID("owner",mc.player.getUUID());row.putLong("gameTime",mc.level.getGameTime());row.putBoolean("renderReady",mc.screen==null&&mc.getOverlay()==null);
+        row.put("Inventory",mc.player.getInventory().save(new ListTag()));row.putInt("selected",mc.player.getInventory().selected);row.putFloat("health",mc.player.getHealth());row.putFloat("absorption",mc.player.getAbsorptionAmount());row.putBoolean("speed",mc.player.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED));row.putBoolean("resistance",mc.player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE));
+        var players=new ListTag();for(var actor:mc.level.players()){
+            var p=new CompoundTag();p.putUUID("owner",actor.getUUID());p.putDouble("x",actor.getX());p.putDouble("y",actor.getY());p.putDouble("z",actor.getZ());p.put("main",systemsStack(mc,actor.getMainHandItem()));p.put("offhand",systemsStack(mc,actor.getOffhandItem()));players.add(p);
+        }row.put("players",players);var mobs=new ListTag();
+        for(var entity:mc.level.entitiesForRendering())if(entity instanceof net.minecraft.world.entity.monster.Husk mob){
+            var p=new CompoundTag();p.putUUID("UUID",mob.getUUID());p.putFloat("health",mob.getHealth());p.putDouble("x",mob.getX());p.putDouble("y",mob.getY());p.putDouble("z",mob.getZ());p.putBoolean("glowing",mob.isCurrentlyGlowing());p.putDouble("movementSpeed",mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED));mobs.add(p);
+        }row.put("mobs",mobs);systemsSnapshots.add(row);capture(mc,"systems-"+label);
+    }
+    private static void systemsAction(Minecraft mc)throws Exception{
+        require(Boolean.getBoolean("lotf.validation.finalSystems"),"Exclusive native systems scope required");
+        if(mc.getOverlay()!=null){waitUntil=ticks+10;return;}
+        var fields=current.value().split(" ");String kind=current.kind();
+        if(kind.equals("systems_ritual")){
+            require(fields.length==2&&Set.of("corrupt","purify","focus").contains(fields[0]),"Bounded native ceremony required");
+            if(step==0){require(mc.screen==null,"Actual inventory must be closed before opening the workshop");var pos=new BlockPos(201,65,199);NativeWalkingDriver.face(mc,Vec3.atCenterOf(pos));mc.gameMode.useItemOn(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND,new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));step=1;waitUntil=ticks+16;return;}
+            if(step==1){if(!(mc.screen instanceof SaberWorkshopScreen))return;step=2;waitUntil=ticks+12;return;}
+            if(step==2){require(mc.screen instanceof SaberWorkshopScreen,"Real ritual workshop screen required");var widget=button(mc.screen,"workshop.legacyoftheforce."+fields[0]);clickWidget(mc.screen,widget);if(!fields[1].startsWith("wrong-"))clickWidget(mc.screen,widget);step=3;waitUntil=ticks+24;return;}
+            if(step==3){mc.player.closeContainer();step=4;waitUntil=ticks+12;return;}
+            require(mc.screen==null,"Workshop must close normally");systemsSnapshot(mc,fields[1]);completed(mc);return;
+        }
+        if(mc.screen!=null){waitUntil=ticks+10;return;}
+        if(kind.equals("systems_snapshot")){if(step==0){step=1;waitUntil=ticks+30;return;}systemsSnapshot(mc,current.value());completed(mc);return;}
+        if(kind.equals("systems_use")){
+            int slot=Integer.parseInt(fields[0]);require(slot>=1&&slot<=4&&fields.length==2,"Bounded physical teaching slot required");
+            if(step==0){mc.player.getInventory().selected=slot;mc.getConnection().send(new ServerboundSetCarriedItemPacket(slot));step=1;waitUntil=ticks+12;return;}
+            if(step==1){mc.gameMode.useItem(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND);step=2;waitUntil=ticks+24;return;}
+            if(step==2){mc.player.getInventory().selected=0;mc.getConnection().send(new ServerboundSetCarriedItemPacket(0));step=3;waitUntil=ticks+12;return;}
+            systemsSnapshot(mc,fields[1]);completed(mc);return;
+        }
+        if(kind.equals("systems_drop")){
+            UUID crystal=UUID.fromString(fields[0]);
+            if(step==0){int slot=-1;for(int i=0;i<9;i++){var data=mc.player.getInventory().getItem(i).get(com.legacyoftheforce.lightsaber.SaberContent.ASSEMBLY.get());if(data!=null&&data.crystal().flatMap(com.legacyoftheforce.lightsaber.KyberData::state).map(s->s.id().equals(crystal)).orElse(false))slot=i;}require(slot>=0,"Actual owned crystal must be in the hotbar before the native drop");mc.player.getInventory().selected=slot;mc.getConnection().send(new ServerboundSetCarriedItemPacket(slot));step=1;waitUntil=ticks+12;return;}
+            if(step==1){require(mc.player.drop(false),"Actual native Q drop required");step=2;waitUntil=ticks+16;return;}
+            completed(mc);return;
+        }
+        if(kind.equals("systems_cast")||kind.equals("systems_watch")){
+            require(fields.length==5,"Bounded power observation required");String label=fields[0],power=fields[1];int duration=Integer.parseInt(fields[3]);require(duration>=20&&duration<=140,"Finite observation interval required");
+            var target=systemsEntity(mc,fields[2]);var caster=systemsEntity(mc,fields[4]);if(target==null||caster==null){waitUntil=ticks+10;return;}
+            NativeWalkingDriver.face(mc,target.getBoundingBox().getCenter());
+            if(step==0){if(kind.equals("systems_cast"))mc.getConnection().sendCommand("lotf force cancel");step=1;waitUntil=ticks+10;return;}
+            if(step==1){step=2;waitUntil=ticks+16;return;}
+            if(step==2){if(kind.equals("systems_cast")){require(Set.of("sense","speed","reflexes","freeze","levitate","throw","wave","protect","heal","support","fear","dominate","choke","drain","lightning","chain_lightning").contains(power),"Known real power command required");mc.getConnection().sendCommand("lotf force power "+power);}systemsStarted=ticks;step=3;}
+            long elapsed=ticks-systemsStarted;
+            if(kind.equals("systems_cast")&&power.equals("speed"))mc.options.keyUp.setDown(elapsed<28);
+            var sample=new CompoundTag();sample.putString("label",label);sample.putLong("gameTime",mc.level.getGameTime());sample.putUUID("target",target.getUUID());sample.putDouble("y",target.getY());sample.putDouble("casterX",caster.getX());sample.putDouble("casterZ",caster.getZ());
+            if(target instanceof net.minecraft.world.entity.LivingEntity living){sample.putFloat("health",living.getHealth());sample.putDouble("movementSpeed",living.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED));}systemsSamples.add(sample);
+            if(elapsed<duration)return;mc.options.keyUp.setDown(false);systemsSnapshot(mc,label);completed(mc);return;
+        }
+        if(kind.equals("systems_combat")){
+            require(fields.length==4&&Set.of("attack","offhand","counter").contains(fields[1]),"Bounded native combat action required");var target=systemsEntity(mc,fields[2]);if(target==null){waitUntil=ticks+10;return;}NativeWalkingDriver.face(mc,target.getBoundingBox().getCenter());
+            if(step==0){if(!fields[3].equals("none")){String prepare=fields[3].replace('_',' ');require(Set.of("style defensive","style balanced","style aggressive").contains(prepare),"Bounded combat preparation");mc.getConnection().sendCommand("lotf saber "+prepare);}step=1;waitUntil=ticks+20;return;}
+            if(step==1){if(fields[1].equals("attack")){mc.gameMode.attack(mc.player,target);mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);}else mc.getConnection().sendCommand("lotf saber "+(fields[1].equals("counter")?"guard":"offhand"));step=2;waitUntil=ticks+(fields[1].equals("counter")?2:50);return;}
+            if(step==2&&fields[1].equals("counter")){mc.getConnection().sendCommand("lotf_systems_strike");mc.getConnection().sendCommand("lotf saber counter");step=3;waitUntil=ticks+40;return;}
+            if(step==3){mc.getConnection().sendCommand("lotf saber counter");step=4;waitUntil=ticks+20;return;}
+            systemsSnapshot(mc,fields[0]);completed(mc);return;
+        }
+        if(kind.equals("systems_dodge")){
+            require(fields.length==3&&Set.of("back","left","right").contains(fields[0]),"Bounded native dodge required");var target=systemsEntity(mc,fields[1]);if(target==null){waitUntil=ticks+10;return;}NativeWalkingDriver.face(mc,target.getBoundingBox().getCenter());
+            if(step==0){step=1;waitUntil=ticks+20;return;}if(step==1){mc.getConnection().sendCommand("lotf saber dodge "+fields[0]);step=2;waitUntil=ticks+24;return;}systemsSnapshot(mc,fields[2]);completed(mc);return;
+        }
+        throw new IllegalStateException("Unknown bounded systems action: "+kind);
     }
     private static com.legacyoftheforce.speeder.SpeederEntity nativeVehicle(Minecraft mc,String id){
         UUID identity=UUID.fromString(id);com.legacyoftheforce.speeder.SpeederEntity found=null;
@@ -538,6 +611,7 @@ public final class FinalRuntimeClientDriver {
         if(Boolean.getBoolean("lotf.validation.finalGroups")){proof.put("groupSnapshots",groupSnapshots);proof.put("groupFlights",groupFlights);}
         if(Boolean.getBoolean("lotf.validation.finalWorkshop"))proof.put("workshopSnapshots",workshopSnapshots);
         if(Boolean.getBoolean("lotf.validation.finalVehicle")){proof.put("vehicleSnapshots",vehicleSnapshots);proof.put("vehicleMotion",vehicleMotion);}
+        if(Boolean.getBoolean("lotf.validation.finalSystems")){proof.put("systemsSnapshots",systemsSnapshots);proof.put("systemsSamples",systemsSamples);}
         return proof;
     }
     private static void finish(Minecraft mc)throws Exception {
@@ -547,6 +621,7 @@ public final class FinalRuntimeClientDriver {
         LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_PASS");finished=true;mc.stop();
     }
     private static void fail(Minecraft mc,Exception failure) {
+        mc.options.keyUp.setDown(false);
         if(vehicleProfile!=null)ClientConfig.PROFILE.set(vehicleProfile);
         if(galleryProfile!=null)ClientConfig.PROFILE.set(galleryProfile);
         failed=true;LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILED",failure);

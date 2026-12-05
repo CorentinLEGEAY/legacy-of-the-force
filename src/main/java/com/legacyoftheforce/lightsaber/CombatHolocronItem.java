@@ -2,7 +2,6 @@ package com.legacyoftheforce.lightsaber;
 
 import java.util.List;
 import com.legacyoftheforce.core.api.PlayerInventoryHooks;
-import com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.*;
@@ -22,7 +21,7 @@ public final class CombatHolocronItem extends Item {
         if(knowledge.knows(form)){actor.displayClientMessage(Component.translatable("saber.legacyoftheforce.form_known"),true);return InteractionResultHolder.success(stack);}
         if(!knowledge.learn(form))return InteractionResultHolder.fail(stack);
         stack.shrink(1);actor.getInventory().setChanged();
-        try{new VerifiedPlayerSaveBarrier().persist(actor);}catch(java.io.IOException|RuntimeException failure){
+        try{SaberDisciplineSave.persist(actor);}catch(java.io.IOException|RuntimeException failure){
             com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Combat teaching save uncertain; native aggregate retained",failure);
             actor.connection.disconnect(Component.translatable("saber.legacyoftheforce.menu_recovery"));return InteractionResultHolder.fail(stack);
         }

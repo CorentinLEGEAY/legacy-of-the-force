@@ -33,13 +33,14 @@ public final class SoloAdventureClientDriver {
     private static final Set<String> ACKS=new HashSet<>();private static final ListTag frames=new ListTag(),crafts=new ListTag();
     private static NativeCraftingDriver crafting;private static int crafted,sourceSlot,selected;private static SaberData originalSaber;private static boolean finished;
     private static BlockPos returnTerminal;
+    private static boolean blockDenied;
     private static boolean reload(){return System.getProperty("lotf.validation.soloAdventure.mode","").equals("Reload");}
     private static String mode(){return reload()?"reload":"first";}
     private static void require(boolean valid,String message){if(!valid)throw new IllegalStateException("Solo "+stage+": "+message);}
     private static void next(String value,int delay){stage=value;ready=ticks+delay;LegacyOfTheForce.LOGGER.info("SOLO_ADVENTURE_STAGE {} {}",mode(),value);}
     private static void phase(Minecraft mc,String value){mc.getConnection().sendCommand("lotf_solo_adventure "+value);}
     private static void command(Minecraft mc,String value){mc.getConnection().sendCommand(value);}
-    @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event){if(Boolean.getBoolean("lotf.validation.soloAdventure")){String t=event.getMessage().getString();if(t.startsWith("LOTF_SOLO_"))ACKS.add(t.substring("LOTF_SOLO_".length()));}}
+    @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event){if(Boolean.getBoolean("lotf.validation.soloAdventure")){String t=event.getMessage().getString();if(t.startsWith("LOTF_SOLO_"))ACKS.add(t.substring("LOTF_SOLO_".length()));if(stage.equals("BLOCK_DENIED")&&t.equals(Component.translatable("force.legacyoftheforce.level_required").getString()))blockDenied=true;}}
     private static void press(Minecraft mc,String key){
         String text=Component.translatable(key).getString();var b=mc.screen.children().stream().filter(c->c instanceof Button).map(c->(Button)c).filter(c->c.visible&&c.active&&c.getMessage().getString().equals(text)).findFirst().orElseThrow();
         require(mc.screen.mouseClicked(b.getX()+b.getWidth()/2d,b.getY()+b.getHeight()/2d,0),"Native widget hitbox required");mc.screen.mouseReleased(b.getX()+b.getWidth()/2d,b.getY()+b.getHeight()/2d,0);
@@ -85,12 +86,9 @@ public final class SoloAdventureClientDriver {
                 case "LEAP_CAST"->{command(mc,"lotf force power leap");next("LEAP",8);}
                 case "LEAP"->{frame(mc,"leap");phase(mc,"LEAP");next("BLOCK_FACE",160);}
                 case "BLOCK_FACE"->{if(!ACKS.contains("ACK_LEAP"))return;require(mc.player.onGround(),"Native leap must land safely before carrying");NativeWalkingDriver.face(mc,Vec3.atCenterOf(SoloAdventureValidation.source()).add(0,.501,0));next("BLOCK_GRAB",20);}
-                case "BLOCK_GRAB"->{command(mc,"lotf force grab");next("BLOCK_MOVE",20);}
-                case "BLOCK_MOVE"->{NativeWalkingDriver.face(mc,mc.player.getEyePosition().add(3,2,3));next("HELD",24);}
-                case "HELD"->{frame(mc,"held-stone");phase(mc,"HELD");next("CANCEL",12);}
-                case "CANCEL"->{if(!ACKS.contains("ACK_HELD"))return;command(mc,"lotf force cancel");next("RESTORED",24);}
-                case "RESTORED"->{phase(mc,"RESTORED");next("WALK_GAP",180);}
-                case "WALK_GAP"->{if(!ACKS.contains("ACK_RESTORED"))return;if(walk(mc,new Vec3(201.5,100,201.5)))next("WALK_VEHICLE",4);}
+                case "BLOCK_GRAB"->{blockDenied=false;command(mc,"lotf force grab");next("BLOCK_DENIED",24);}
+                case "BLOCK_DENIED"->{require(blockDenied,"Native level_required refusal must reach the client");frame(mc,"stone-level-refusal");phase(mc,"BLOCK_DENIED");next("WALK_GAP",12);}
+                case "WALK_GAP"->{if(!ACKS.contains("ACK_BLOCK_DENIED"))return;if(walk(mc,new Vec3(201.5,100,201.5)))next("WALK_VEHICLE",4);}
                 case "WALK_VEHICLE"->{if(walk(mc,new Vec3(203.5,100,202)))next("MOUNT",8);}
                 case "MOUNT"->{NativeWalkingDriver.stop(mc);var v=vehicle(mc);NativeWalkingDriver.face(mc,v.getBoundingBox().getCenter());mc.gameMode.interact(mc.player,v,InteractionHand.MAIN_HAND);next("MOUNTED",24);}
                 case "MOUNTED"->{require(mc.player.getVehicle() instanceof SpeederEntity&&vehicle(mc).isPilotPassenger(mc.player),"Native owner must mount real pilot seat");phase(mc,"MOUNTED");next("START_DRIVE",12);}
@@ -114,7 +112,7 @@ public final class SoloAdventureClientDriver {
                 case "HOME"->{if(!mc.level.dimension().equals(Level.OVERWORLD))return;frame(mc,"home");phase(mc,"HOME");next("FINISH",160);}
                 case "RELOAD_TREE"->{if(!(mc.player.containerMenu instanceof SkillMenu menu))return;require(menu.points()==9&&menu.state(SkillMenu.IDS.indexOf("leap"))==3,"Native second-JVM projection must retain learned power and paid point");frame(mc,"reloaded-tree");mc.player.closeContainer();next("FINISH",20);}
                 case "FINISH"->{if(!reload()&&!ACKS.contains("ACK_HOME"))return;phase(mc,"FINISHED");next("PASS",12);}
-                case "PASS"->{if(!ACKS.contains("PASS"))return;var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("mode",mode());proof.putUUID("owner",mc.player.getUUID());proof.putBoolean("passed",true);proof.put("frames",frames);proof.put("crafts",crafts);proof.put("Inventory",mc.player.getInventory().save(new ListTag()));
+                case "PASS"->{if(!ACKS.contains("PASS"))return;var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("mode",mode());proof.putUUID("owner",mc.player.getUUID());proof.putBoolean("passed",true);proof.putBoolean("stoneLevelRefusal",blockDenied);proof.put("frames",frames);proof.put("crafts",crafts);proof.put("Inventory",mc.player.getInventory().save(new ListTag()));
                     AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/solo-adventure-"+mode()+"-client.nbt"),proof,4*1024*1024);LegacyOfTheForce.LOGGER.info("SOLO_ADVENTURE_CLIENT_PASS mode={}",mode());finished=true;mc.stop();}
                 default->throw new IllegalStateException("Unknown native solo stage "+stage);
             }

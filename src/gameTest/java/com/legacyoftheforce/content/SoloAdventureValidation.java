@@ -3,7 +3,7 @@ package com.legacyoftheforce.content;
 import com.legacyoftheforce.LegacyOfTheForce;
 import com.legacyoftheforce.core.api.*;
 import com.legacyoftheforce.core.operation.*;
-import com.legacyoftheforce.force.BlockMoveCoordinator;
+import com.legacyoftheforce.force.ForceConfig;
 import com.legacyoftheforce.lightsaber.*;
 import com.legacyoftheforce.planets.*;
 import com.legacyoftheforce.rpg.*;
@@ -17,11 +17,9 @@ import net.minecraft.nbt.*;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.world.entity.Display;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.storage.LevelResource;
-import net.minecraft.world.phys.AABB;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.RegisterCommandsEvent;
@@ -35,7 +33,7 @@ public final class SoloAdventureValidation {
     private static boolean enabled(){return Boolean.getBoolean("lotf.validation.soloAdventure");}
     private static boolean reload(){return System.getProperty("lotf.validation.soloAdventure.mode","").equals("Reload");}
     private static String mode(){return reload()?"reload":"first";}
-    private static final List<String> FIRST=List.of("LEARNED","SABER_OFF","SABER_ON","LEAP","HELD","RESTORED","MOUNTED","DRIVEN","PARKED","CRAFTED","AWAY","HOME","FINISHED");
+    private static final List<String> FIRST=List.of("LEARNED","SABER_OFF","SABER_ON","LEAP","BLOCK_DENIED","MOUNTED","DRIVEN","PARKED","CRAFTED","AWAY","HOME","FINISHED");
     private static final class Session {
         final MinecraftServer server;final Path root;final UUID owner,vehicleId;final CompoundTag baseline,proof=new CompoundTag();final ListTag snapshots=new ListTag();
         final long started;final List<String> phases=reload()?List.of("FINISHED"):FIRST;ServerPlayer actor;int phase;boolean initialized,finished;double maxY;CompoundTag mounted;
@@ -64,6 +62,8 @@ public final class SoloAdventureValidation {
             require(s.server.overworld().getGameTime()-s.started<12000,"Integrated adventure deadline exceeded");
             if(!s.initialized){
                 s.actor=s.server.getPlayerList().getPlayer(s.owner);if(!PlayerInventoryHooks.ready(s.actor))return;
+                // Player readiness precedes asynchronous entity publication in its already loaded chunk.
+                if(s.server.overworld().getEntity(s.vehicleId)==null)return;
                 require(s.server.getPlayerList().getPlayerCount()==1&&s.server.isSingleplayerOwner(s.actor.getGameProfile())&&s.actor.connection.getConnection().isMemoryConnection()
                         &&s.actor.gameMode.getGameModeForPlayer()==GameType.SURVIVAL,"One real integrated survival owner required");
                 var raw=new VerifiedPlayerSaveBarrier().persist(s.actor);require(NativeOwnedItems.read(raw).equals(NativeOwnedItems.read(s.baseline))&&progress(raw).equals(progress(s.baseline))&&atlas(raw).equals(atlas(s.baseline)),"Native owner load must preserve paid state");
@@ -96,10 +96,8 @@ public final class SoloAdventureValidation {
             case "SABER_OFF"->require(!saber(s).active(),"Native saber use must extinguish owned active saber");
             case "SABER_ON"->require(saber(s).active()&&NativeOwnedItems.read(raw).equals(NativeOwnedItems.read(s.baseline)),"Native ignition must restore actual source items/slots");
             case "LEAP"->{require(s.maxY>s.baseline.getList("Pos",Tag.TAG_DOUBLE).getDouble(1)+.2&&p.getDouble("forceEnergy")<p.getDouble("maxForceEnergy")-PowerCatalog.get("legacyoftheforce:leap").orElseThrow().energy()/2,"Paid native leap impulse must occur");row.putDouble("maxY",s.maxY);}
-            case "HELD"->{require(moving(s)==1&&!actor.serverLevel().getBlockState(source()).is(Blocks.STONE),"One real leased stone source required");
-                var displays=actor.serverLevel().getEntitiesOfClass(Display.BlockDisplay.class,new AABB(AdventureRoute.camp(0)).inflate(9),e->e.getPersistentData().getInt(BlockMoveCoordinator.DISPLAY_MARKER)==1);require(displays.size()==1,"One genuine native block display required");
-                row.put("display",displays.getFirst().saveWithoutId(new CompoundTag()));require(displays.getFirst().position().distanceToSqr(net.minecraft.world.phys.Vec3.atCenterOf(source()))>1,"Real block projection must move from source");}
-            case "RESTORED"->require(moving(s)==0&&actor.serverLevel().getBlockState(source()).is(Blocks.STONE),"Native cancellation must restore original stone and close lease");
+            case "BLOCK_DENIED"->{require(p.getInt("level")<ForceConfig.STONE_LEVEL.get()&&moving(s)==0&&actor.serverLevel().getBlockState(source()).is(Blocks.STONE),"Level11 must not bypass the stone unlock threshold");
+                require(p.getDouble("forceEnergy")==p.getDouble("maxForceEnergy")&&NativeOwnedItems.read(raw).equals(NativeOwnedItems.read(s.baseline)),"Rejected stone grab must not spend energy or alter inventory");row.putInt("requiredStoneLevel",ForceConfig.STONE_LEVEL.get());}
             case "MOUNTED"->{require(actor.getVehicle()==s.vehicle()&&s.vehicle().isPilotPassenger(actor),"Native owned pilot seat required");s.mounted=s.vehicle().saveWithoutId(new CompoundTag());row.put("vehicle",s.mounted.copy());}
             case "DRIVEN"->{var current=s.vehicle().saveWithoutId(new CompoundTag());var a=s.mounted.getList("Pos",Tag.TAG_DOUBLE);var b=current.getList("Pos",Tag.TAG_DOUBLE);
                 double dx=a.getDouble(0)-b.getDouble(0),dz=a.getDouble(2)-b.getDouble(2);require(dx*dx+dz*dz>.0001&&current.getCompound("vehicleState").getDouble("energy")<s.mounted.getCompound("vehicleState").getDouble("energy"),"Native input must move owned speeder horizontally and spend charge");row.put("vehicle",current);}

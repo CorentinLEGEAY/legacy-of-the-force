@@ -52,7 +52,7 @@ def verify(repo,run):
         for frame in cp['frames']:
             with Image.open(profile/'screenshots'/frame['file']) as image:assert image.size==(1280,720);image.verify()
     assert second['jvmStartedEpochMillis']>first['jvmStartedEpochMillis']
-    phases=('LEARNED','SABER_OFF','SABER_ON','LEAP','HELD','RESTORED','MOUNTED','DRIVEN','PARKED','CRAFTED','AWAY','HOME','FINISHED')
+    phases=('LEARNED','SABER_OFF','SABER_ON','LEAP','BLOCK_DENIED','MOUNTED','DRIVEN','PARKED','CRAFTED','AWAY','HOME','FINISHED')
     rows={r['phase']:r for r in first['snapshots']}
     assert [r['phase'] for r in first['snapshots']]==list(phases)
     assert first['baseline']['Inventory']==first['loaded']['Inventory']==original['Inventory']
@@ -67,12 +67,14 @@ def verify(repo,run):
     assert not saber(rows['SABER_OFF']['player'])['active']
     assert saber(rows['SABER_ON']['player'])==saber(original) and rows['SABER_ON']['player']['Inventory']==original['Inventory']
     assert rows['LEAP']['maxY']>original['Pos'][1]+.2 and progress(rows['LEAP']['player'])['forceEnergy']<94
-    assert rows['HELD']['display']['block_state']['Name']=='minecraft:stone'
+    assert rows['BLOCK_DENIED']['requiredStoneLevel']==35
+    assert progress(rows['BLOCK_DENIED']['player'])['forceEnergy']==progress(rows['BLOCK_DENIED']['player'])['maxForceEnergy']
+    assert rows['BLOCK_DENIED']['player']['Inventory']==original['Inventory']
     mounted=rows['MOUNTED']['vehicle'];driven=rows['DRIVEN']['vehicle']
     assert base.ilum.uid(mounted['UUID'])==base.ilum.uid(driven['UUID'])==result['vehicle']
     assert sum((mounted['Pos'][i]-driven['Pos'][i])**2 for i in (0,2))>.0001
     assert driven['vehicleState']['energy']<mounted['vehicleState']['energy']
-    cp=load(profile/'validation/solo-adventure-first-client.nbt');assert len(cp['crafts'])==2
+    cp=load(profile/'validation/solo-adventure-first-client.nbt');assert len(cp['crafts'])==2 and cp['stoneLevelRefusal']
     previous=rows['PARKED']['player']['Inventory']
     for craft in cp['crafts']:
         assert craft['recipe']==MOD+'speeder_energy_cell' and craft['clicks']>0
@@ -104,7 +106,7 @@ def verify(repo,run):
     assert vehicle['vehicleState']==second['snapshots'][0]['vehicle']['vehicleState']
     artifact=base.verify_artifact(repo);assert artifact['jarSha256']==result['jarSha256'].upper()
     return dict(run=run,sourceWorld=source_run,source=result['source'],**artifact,nativeIntegratedJvms=2,
-                originalOwnerUuidRetained=True,earnedLeapPersisted=True,skillPointsSpent=1,actualBlockReturned=True,
+                originalOwnerUuidRetained=True,earnedLeapPersisted=True,skillPointsSpent=1,stoneLevelGateRespected=True,
                 ownedSpeederDriven=True,paidIlumRoundTrip=True,atlasRevision=8,offlinePeerFileUnchanged=True,
                 sourceWorldUnchanged=True,bossCombatOrLoadCertified=False,globalV1Certified=False)
 

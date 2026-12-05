@@ -1,3 +1,11 @@
+## Campagne finale05 ouverte après le dernier développement
+
+Source7051c03, candidat26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950 : build47s/exit0,153JUnit40suites sans échec/erreur/ignoré,153GameTests requis verts10,71s natifs, sauvegardes/arrêt normaux. Audit JAR0 ; installé fg05p1 deux vraies JVM19384/6256 sorties0, oracle0, mixins/Ilum/flux/conteneurs/12guides vérifiés et zéro harnais distribué. Les assertions du cache de projection/peinture passent ; gain FPS et rendu natif non déduits.
+
+Solo fg05s1 rouge avant gameplay : observateur exige le speeder au premier tick joueur prêt, avant publication asynchrone des entités. PID18236 sortie0 non forcée et sauvegardes normales ; aucune réussite, copie/preuves rouges conservées. Corriger l'attente native sans créer de véhicule. La revue du scénario révèle aussi une attente impossible : source niveau11 et pierre35 ; remplacer cette attente erronée par le vrai refus level_required, sans XP gratuit ni seuil modifié. Ce parcours ne certifie pas une nouvelle saisie réussie ; les preuves positives antérieures gardent leurs scopes.
+
+Rapport validation/V1_CAMPAGNE_FINALE_05.md, détails V1_SOLO_AVENTURE.md. Corrections uniquement dans le harnais/oracle, pas en production. Prochaine exécution ciblée après commit/compilation du harnais : fg05s2 depuis fg04o1. Ne pas recommencer les suites et voyages/galeries verts ; continuer ensuite charge/protections/IO pertinentes et livraison dans la même campagne groupée. V1/P0–P7 restent EN COURS.
+
 ## Lot P7 de rendu speeder codé — sans tests intermédiaires
 
 Lecture de SPEED-05/08/10, CLIENT-08/09,06 et05 : le chemin de rendu redécodait le plan NBT et ses limites puis reconstruisait piles/composants à chaque image ; le LOD allouait neuf tableaux de sommets par module. Réutilisation de la projection immuable dans SpeederEntity, invalidée sur DESIGN avant dimensions/sièges ; cache de dispositions/piles visuelles à clés faibles dans SpeederRenderer, santé/charge toujours dynamiques ; sommets LOD partagés dans SpeederLod. Aucun changement de gameplay, sauvegarde ou protocole.

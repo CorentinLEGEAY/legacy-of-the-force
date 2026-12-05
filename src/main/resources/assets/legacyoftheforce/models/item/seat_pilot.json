@@ -1,11 +1,11 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "alloy": "legacyoftheforce:item/precision/alloy",
-    "edge": "legacyoftheforce:item/precision/edge",
-    "gunmetal": "legacyoftheforce:item/precision/gunmetal",
+    "alloy": "legacyoftheforce:item/precision/alloy_surface",
+    "edge": "legacyoftheforce:item/precision/edge_surface",
+    "gunmetal": "legacyoftheforce:item/precision/gunmetal_surface",
     "grip": "legacyoftheforce:item/precision/grip",
-    "copper": "legacyoftheforce:item/precision/copper",
+    "copper": "legacyoftheforce:item/precision/copper_surface",
     "indicator": "legacyoftheforce:item/precision/indicator",
     "button": "legacyoftheforce:item/precision/button",
     "particle": "legacyoftheforce:item/saber/alloy",
@@ -2440,5 +2440,6 @@
       }
     }
   ],
-  "overrides": []
+  "overrides": [],
+  "render_type": "legacyoftheforce:precision_metal"
 }

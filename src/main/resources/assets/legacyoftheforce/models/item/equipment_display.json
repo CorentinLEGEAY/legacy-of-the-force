@@ -1,3 +1,14 @@
 {
-  "parent": "legacyoftheforce:block/equipment_display"
+  "parent": "legacyoftheforce:block/equipment_display",
+  "textures": {
+    "alloy": "legacyoftheforce:item/precision/alloy_surface",
+    "edge": "legacyoftheforce:item/precision/edge_surface",
+    "dark": "legacyoftheforce:item/precision/gunmetal_surface",
+    "rubber": "legacyoftheforce:item/precision/grip",
+    "copper": "legacyoftheforce:item/precision/copper_surface",
+    "screen": "legacyoftheforce:block/stations/equipment_display",
+    "signal": "legacyoftheforce:item/precision/gunmetal_surface",
+    "particle": "legacyoftheforce:item/precision/gunmetal"
+  },
+  "render_type": "legacyoftheforce:precision_metal"
 }

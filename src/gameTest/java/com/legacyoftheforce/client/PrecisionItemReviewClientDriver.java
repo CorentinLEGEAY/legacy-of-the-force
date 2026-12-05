@@ -7,6 +7,8 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.Screenshot;
+import net.minecraft.client.renderer.LightTexture;
+import com.legacyoftheforce.lightsaber.*;
 import net.minecraft.core.*;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ServerboundSetCarriedItemPacket;
@@ -14,6 +16,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.*;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -25,7 +28,9 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 public final class PrecisionItemReviewClientDriver {
     private enum Stage { WARM, OPEN_WORKSHOP, WORKSHOP, START_JOB, JOB, RELOAD, RELOADED,
         SELECT_DROP, DROP, SET_CAMERA, GROUND, PICKUP_BEGIN, PICKUP, IDLE, DONE }
-    private record Job(String name,int page,int view,int turn,int zoom) {}
+    private record Job(String name,int page,int view,int turn,int zoom,int light,ClientConfig.Profile profile) {
+        Job(String name,int page,int view,int turn,int zoom){this(name,page,view,turn,zoom,LightTexture.FULL_BRIGHT,null);}
+    }
     private static Session session;
     private static final class Session {
         Stage stage=Stage.WARM,next;int age,ticks,jobIndex,ownedBefore,selected,fov;
@@ -35,6 +40,7 @@ public final class PrecisionItemReviewClientDriver {
         final JsonArray frames=new JsonArray();final JsonObject proof=new JsonObject();
         PrecisionItemGalleryScreen screen;CompletableFuture<Void> capture,reload;
         Job current;String pendingName;ItemEntity dropped;
+        ClientConfig.Profile profile;
         void go(Stage next){stage=next;ticks=0;}
     }
     private static void require(boolean valid,String message){if(!valid)throw new IllegalStateException(message);}
@@ -58,6 +64,11 @@ public final class PrecisionItemReviewClientDriver {
             s.jobs.add(new Job("detail_kyber_"+color,index.sampleIndex("kyber · "+color),1,1,1));
         s.jobs.add(new Job("engine_rear",index.sampleIndex("engine_high_power"),1,4,1));
         for(int view=2;view<=4;view++)s.jobs.add(new Job("grip_context_"+view,index.sampleIndex("grip_basic"),view,0,1));
+        int hilt=index.sampleIndex("lightsaber");
+        s.jobs.add(new Job("material_vanilla",hilt,0,0,1,LightTexture.FULL_BRIGHT,ClientConfig.Profile.VANILLA));
+        s.jobs.add(new Job("material_cinematic",hilt,0,0,1,LightTexture.FULL_BRIGHT,ClientConfig.Profile.CINEMATIC));
+        s.jobs.add(new Job("material_light",hilt,1,0,1,LightTexture.FULL_BRIGHT,ClientConfig.Profile.CINEMATIC));
+        s.jobs.add(new Job("material_dark",hilt,1,0,1,0,ClientConfig.Profile.CINEMATIC));
         s.proof.addProperty("plannedGalleryFrames",s.jobs.size());
     }
     private static void capture(Minecraft mc,Session s,String name,Stage next){
@@ -91,6 +102,7 @@ public final class PrecisionItemReviewClientDriver {
             session=new Session();session.selected=mc.player.getInventory().selected;
             session.fov=mc.options.fov().get();session.hideGui=mc.options.hideGui;
             session.yaw=mc.player.getYRot();session.pitch=mc.player.getXRot();
+            session.profile=ClientConfig.PROFILE.get();
         }
         var s=session;if(s.finished)return;
         try {
@@ -107,6 +119,14 @@ public final class PrecisionItemReviewClientDriver {
                     if(s.ticks<100)return;
                     require(System.getProperty("lotf.validation.designSource","").matches("[0-9a-f]{40}"),"Missing frozen driver source");
                     require(System.getProperty("lotf.validation.designJar","").matches("[A-Fa-f0-9]{64}"),"Missing artifact identity");
+                    require(PrecisionMaterialRenderTypes.programsReady(),"Native material programs not loaded");
+                    var probe=new ItemStack(BuiltInRegistries.ITEM.get(id("grip_basic")));
+                    require(mc.getItemRenderer().getModel(probe,mc.level,mc.player,0).getRenderTypes(probe,false)
+                            .contains(PrecisionMaterialRenderTypes.metal()),"Metal model uses an unexpected native render pass");
+                    var gem=new ItemStack(SaberContent.KYBER.get());gem.set(SaberContent.KYBER_DATA.get(),KyberData.natural(KyberKind.values()[0],new UUID(0,1234),.9,.9));
+                    require(mc.getItemRenderer().getModel(gem,mc.level,mc.player,0).getRenderTypes(gem,false)
+                            .contains(PrecisionMaterialRenderTypes.crystal()),"Crystal model uses an unexpected native render pass");
+                    s.proof.addProperty("nativeMaterialProgramsAndModelPassesVerified",true);
                     require(mc.player.getInventory().getItem(s.selected).is(BuiltInRegistries.ITEM.get(id("lightsaber"))),"Existing held saber fixture required");
                     plan(s);capture(mc,s,"actual_held_sabers",Stage.OPEN_WORKSHOP);
                 }
@@ -130,7 +150,8 @@ public final class PrecisionItemReviewClientDriver {
                         mc.setScreen(null);s.screen=null;s.reload=mc.reloadResourcePacks();s.go(Stage.RELOAD);return;
                     }
                     s.current=s.jobs.get(s.jobIndex++);var job=s.current;
-                    s.screen=PrecisionItemGalleryScreen.review(job.page(),job.view(),job.turn(),job.zoom());
+                    ClientConfig.PROFILE.set(job.profile()==null?s.profile:job.profile());
+                    s.screen=PrecisionItemGalleryScreen.reviewLighting(job.page(),job.view(),job.turn(),job.zoom(),job.light());
                     mc.setScreen(s.screen);s.go(Stage.JOB);
                 }
                 case JOB -> {
@@ -140,7 +161,8 @@ public final class PrecisionItemReviewClientDriver {
                 }
                 case RELOAD -> {
                     if(!s.reload.isDone()||mc.getOverlay()!=null)return;s.reload.join();
-                    s.proof.addProperty("resourceReloadCompleted",true);
+                    require(PrecisionMaterialRenderTypes.programsReady(),"Material programs not available after native reload");
+                    ClientConfig.PROFILE.set(s.profile);s.proof.addProperty("resourceReloadCompleted",true);
                     var index=PrecisionItemGalleryScreen.review(0,0,0,0);
                     s.screen=PrecisionItemGalleryScreen.review(index.sampleIndex("kyber · white"),1,1,1);
                     mc.setScreen(s.screen);s.go(Stage.RELOADED);
@@ -185,11 +207,11 @@ public final class PrecisionItemReviewClientDriver {
                     capture(mc,s,"actual_after_pickup",Stage.DONE);
                 }
                 case DONE -> {
-                    write(mc,s,true,null);s.finished=true;LegacyOfTheForce.LOGGER.info("PRECISION_NATIVE_REVIEW_PASS");mc.stop();
+                    ClientConfig.PROFILE.set(s.profile);write(mc,s,true,null);s.finished=true;LegacyOfTheForce.LOGGER.info("PRECISION_NATIVE_REVIEW_PASS");mc.stop();
                 }
             }
         } catch(Throwable error){
-            s.finished=true;mc.options.keyUp.setDown(false);mc.options.fov().set(s.fov);mc.options.hideGui=s.hideGui;
+            s.finished=true;mc.options.keyUp.setDown(false);mc.options.fov().set(s.fov);mc.options.hideGui=s.hideGui;ClientConfig.PROFILE.set(s.profile);
             LegacyOfTheForce.LOGGER.error("PRECISION_NATIVE_REVIEW_FAILED",error);write(mc,s,false,error);mc.stop();
         }
     }

@@ -43,5 +43,6 @@
       },
       "model": "legacyoftheforce:item/crystal_white"
     }
-  ]
+  ],
+  "render_type": "legacyoftheforce:precision_crystal"
 }

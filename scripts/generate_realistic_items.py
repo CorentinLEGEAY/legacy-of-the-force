@@ -1,6 +1,7 @@
 """Original hard-surface item design, baked through the pinned NeoForge OBJ loader.
 
-No renderer, gameplay definition, component, recipe or downloaded asset is changed.
+Runtime material programs/registration live under client. No gameplay definition,
+component, recipe or downloaded asset is changed by this generator.
 Run after the historical asset generators: this file owns the final visual pass.
 OBJ/MTL tint indices follow NeoForge 21.1.265 ObjMaterialLibrary, not a shader pack.
 """
@@ -35,6 +36,10 @@ MATERIALS = {
     'stone': (154, 142, 116), 'bark': (71, 51, 35),
 }
 CRYSTALS=('blue','yellow','green','orange','cyan','purple','red','white')
+SURFACES={'alloy':(.48,True),'edge':(.22,True),'gunmetal':(.82,True),
+          'copper':(.45,True),'etch':(.5,True),'satin':(.4,True),
+          'polished':(.14,True),'oxide':(.9,True),'enamel':(.3,False),
+          'ceramic':(.38,False),'resin':(.2,False)}
 
 
 def write(path, value):
@@ -56,14 +61,16 @@ class Mesh:
         self.count = 0
         self.faces = 0
 
-    def face(self, points, material, outward):
+    def face(self, points, material, outward, vertex_normals=None):
         points = list(points)
+        if vertex_normals is not None:vertex_normals=list(vertex_normals)
         a = [points[1][k]-points[0][k] for k in range(3)]
         b = [points[2][k]-points[0][k] for k in range(3)]
         n = [a[1]*b[2]-a[2]*b[1], a[2]*b[0]-a[0]*b[2], a[0]*b[1]-a[1]*b[0]]
         if sum(n[k]*outward[k] for k in range(3)) < 0:
             points.reverse()
             n = [-v for v in n]
+            if vertex_normals is not None:vertex_normals.reverse()
         length = math.sqrt(sum(v*v for v in n))
         if length < 1e-8:
             raise ValueError('Degenerate authored face')
@@ -72,11 +79,14 @@ class Mesh:
         axis = max(range(3), key=lambda k: abs(n[k]))
         uv_axes = [k for k in range(3) if k != axis]
         start = self.count+1
-        for p in points:
+        for index,p in enumerate(points):
             self.lines.append('v '+' '.join(f'{v/16:.7f}' for v in p))
             # Keep each face inside its stitched sprite (UV wrap is not an atlas wrap).
             self.lines.append(f'vt {p[uv_axes[0]]/32+.25:.7f} {p[uv_axes[1]]/32+.25:.7f}')
-            self.lines.append('vn '+' '.join(f'{v/length:.7f}' for v in n))
+            normal=n if vertex_normals is None else vertex_normals[index]
+            magnitude=math.sqrt(sum(v*v for v in normal))
+            if magnitude<1e-8:raise ValueError('Degenerate authored vertex normal')
+            self.lines.append('vn '+' '.join(f'{v/magnitude:.7f}' for v in normal))
         self.lines.extend(('usemtl '+material,
                            'f '+' '.join(f'{start+i}/{start+i}/{start+i}' for i in range(len(points)))))
         self.count += len(points)
@@ -128,8 +138,10 @@ class Mesh:
             dr=profile[index+1][1]-profile[index][1]
             for j in range(sides):
                 nxt=(j+1)%sides;angle=math.tau*(j+.5)/sides
+                def normal(k):return (math.cos(math.tau*k/sides)*dy,-dr,math.sin(math.tau*k/sides)*dy)
+                smooth=None if sides<=8 or material in ('slag','stone','resin','sand','bark','frost') else [normal(j),normal(nxt),normal(nxt),normal(j)]
                 self.face((first[j],first[nxt],second[nxt],second[j]),material,
-                          (math.cos(angle)*dy,-dr,math.sin(angle)*dy))
+                          (math.cos(angle)*dy,-dr,math.sin(angle)*dy),smooth)
         for index,ny in ((0,-1),(-1,1)):
             y=profile[index][0];outer=rings[index]
             for j in range(sides):
@@ -210,6 +222,15 @@ def materials():
                 rgb=tuple(max(0,min(255,round(c+grain))) for c in base)
                 image.putpixel((x,y),rgb+(round(222+12*math.sin(x*.105+y*.037)),) if name in CRYSTALS else rgb)
         image.save(directory/(name+'.png'))
+        if name in SURFACES:
+            roughness,metal=SURFACES[name];surface=image.convert('RGBA')
+            for y in range(128):
+                for x in range(128):
+                    # The custom opaque pass decodes this alpha as roughness,
+                    # not transparency. Plain block/particle maps remain RGB.
+                    marker=(.8 if metal else .4)+.19*roughness+.0015*math.sin(y*1.9)
+                    surface.putpixel((x,y),surface.getpixel((x,y))[:3]+(round(255*marker),))
+            surface.save(directory/(name+'_surface.png'))
     # Material keys remain per-model texture references: existing finish overrides
     # can use silver/gold/enamel maps without copying a mesh per finish.
     lines=['# Original LOTF materials. NeoForge 21.1.265 tint-index extension.']
@@ -540,8 +561,15 @@ def model(name,mesh,source,mesh_name=None):
             surface='oxide' if finish=='2' else 'enamel' if finish=='5' else 'satin'
             for key in ('alloy','copper','grip'):textures[key]='legacyoftheforce:item/precision/'+surface
             textures['edge']='legacyoftheforce:item/precision/polished'
-    textures['particle']=textures['alloy']
-    if name.startswith('crystal_'):textures['particle']=textures[name.removeprefix('crystal_')]
+    particle=textures['alloy']
+    crystal_color=name.removeprefix('crystal_')
+    is_crystal=crystal_color in CRYSTALS
+    if is_crystal:particle=textures[crystal_color]
+    elif name in ('ilum_frost_fragment','endor_resin','mustafar_slag','tatooine_silica'):
+        particle=textures[{'ilum_frost_fragment':'frost','endor_resin':'resin','mustafar_slag':'slag','tatooine_silica':'sand'}[name]]
+    for key,value in textures.items():
+        if value.rsplit('/',1)[1] in SURFACES:textures[key]=value+'_surface'
+    textures['particle']=particle
     display=source.get('display',{})
     utility_view=(name in ('speeder_energy_cell','speeder_repair_kit','ilum_frost_fragment','ilum_frost_alloy',
                           'tatooine_silica','dagobah_essence','jedha_relic_dust','endor_resin','mustafar_slag')
@@ -571,7 +599,7 @@ def model(name,mesh,source,mesh_name=None):
     result={'loader':'neoforge:obj','model':f'legacyoftheforce:models/item/precision/{mesh_name}.obj',
             'automatic_culling':False,'shade_quads':True,'flip_v':True,'emissive_ambient':False,
             'ambientocclusion':False,'gui_light':'side','textures':textures,'display':display}
-    if name.startswith('crystal_'):result['render_type']='minecraft:translucent'
+    result['render_type']='legacyoftheforce:precision_crystal' if is_crystal or name=='ilum_frost_fragment' else 'legacyoftheforce:precision_metal'
     if source.get('overrides'):result['overrides']=source['overrides']
     write(MODELS/(name+'.json'),result)
     return mesh.faces
@@ -630,12 +658,49 @@ def generate():
             if texture.startswith('legacyoftheforce:item/saber/') and texture.rsplit('/',1)[1] in MATERIALS:
                 value['textures'][key]='legacyoftheforce:item/precision/'+texture.rsplit('/',1)[1]
         write(path,value)
+    # Cuboid seats/lamps and block-items use the same material response without
+    # replacing their fitted geometry or changing the placed block render layer.
+    for path in sorted(MODELS.rglob('*.json')):
+        value=json.loads(path.read_text(encoding='utf-8'));parent=value.get('parent','')
+        if value.get('loader')=='neoforge:obj':continue
+        if parent.startswith('legacyoftheforce:item/crystal_'):
+            value['render_type']='legacyoftheforce:precision_crystal';write(path,value);continue
+        if parent.startswith('legacyoftheforce:block/'):
+            block_path=ASSETS/'models'/('block/'+parent.rsplit('/',1)[1]+'.json')
+            if not block_path.exists():continue
+            parent_value=json.loads(block_path.read_text(encoding='utf-8'))
+            if not any('/precision/' in texture for texture in parent_value.get('textures',{}).values()):continue
+            textures=dict(parent_value.get('textures',{}));textures.update(value.get('textures',{}))
+        elif value.get('elements') and any('/precision/' in texture for texture in value.get('textures',{}).values()):
+            textures=dict(value['textures'])
+        else:continue
+        for key,texture in textures.items():
+            base=texture.rsplit('/',1)[1].removesuffix('_surface')
+            if key!='particle' and '/precision/' in texture and base in SURFACES:
+                textures[key]='legacyoftheforce:item/precision/'+base+'_surface'
+        value['textures']=textures;value['render_type']='legacyoftheforce:precision_metal';write(path,value)
+    shader_definitions()
     # Keep authoring reports outside the runtime model namespace.
     (OUT/'design_manifest.json').unlink(missing_ok=True)
     write(ROOT/'docs/validation/ITEMS_REDESIGN_DEVELOPMENT.json',{'schemaVersion':1,'generator':'scripts/generate_realistic_items.py',
           'purpose':'Geometry inventory, not native visual validation','sides':SIDES,
-          'materialCount':len(MATERIALS),'meshCount':len(WRITTEN),'facesByModel':report})
+          'materialCount':len(MATERIALS),'roughnessSurfaceTextures':len(SURFACES),
+          'meshCount':len(WRITTEN),'facesByModel':report})
     print(f'Authored {len(report)} detailed item/finish models; native visual verification pending.')
+
+
+def shader_definitions():
+    identity=[1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1]
+    uniforms=[{'name':name,'type':kind,'count':len(values),'values':values} for name,kind,values in (
+        ('ModelViewMat','matrix4x4',identity),('ProjMat','matrix4x4',identity),
+        ('ColorModulator','float',[1,1,1,1]),('Light0_Direction','float',[0,0,1]),
+        ('Light1_Direction','float',[0,1,0]),('FogStart','float',[0]),('FogEnd','float',[1]),
+        ('FogColor','float',[0,0,0,0]),('FogShape','int',[0]),('MaterialHighlights','float',[.65]))]
+    for name in ('metal','crystal'):
+        write(ASSETS/f'shaders/core/precision_{name}.json',{
+            'vertex':'legacyoftheforce:precision_item','fragment':'legacyoftheforce:precision_'+name,
+            'attributes':['Position','Color','UV0','UV1','UV2','Normal'],
+            'samplers':[{'name':'Sampler'+str(i)} for i in range(3)],'uniforms':uniforms})
 
 
 if __name__=='__main__':generate()

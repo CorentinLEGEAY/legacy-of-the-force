@@ -39,3 +39,6 @@ Stations mécaniques : huit modèles originaux et sept schémas32px créés par 
 
 
 Refonte precision1.1 : scripts/generate_realistic_items.py, geometres de revolution24segments, boitiers chanfreines, mecanique/PCB/artefacts et24materiaux proceduraux128px originaux. Aucun modele, photo ou texture tiers importe ; generation deterministe. OBJ/MTL et teintes utilises par le loader fourni avec NeoForge21.1.265, sans bibliotheque graphique ajoutee. Les mentions historiques de validation differee ci-dessus gardent leur date ; etat actuel de cette nouvelle passe dans13_REFONTE_VISUELLE_ITEMS.md, rendu natif encore non observe.
+
+
+ART-02 : programmes GLSL precision_item/precision_metal/precision_crystal originaux, réponse spéculaire GGX bornée et Fresnel sous les lumières Minecraft. Références aux helpers fog/light du runtime Minecraft, sans extraction ni redistribution de leurs assets. Cartes de rugosité, normales de révolution et supports de véhicule créés par le projet ; aucune texture photographique, modèle commercial ou ressource de film/jeu importée. État de vérification de cette nouvelle passe dans13_REFONTE_VISUELLE_ITEMS.md.

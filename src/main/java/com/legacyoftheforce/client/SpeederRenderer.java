@@ -13,14 +13,14 @@ import java.util.List;
 import java.util.Map;
 import java.util.WeakHashMap;
 
-/** Renders the actual placed modules, using their original cuboid models; no client performance calculation. */
+/** Renders actual placed modules and cosmetic supports; no client performance calculation. */
 public final class SpeederRenderer extends EntityRenderer<SpeederEntity> {
     private final ItemRenderer items;
     // Values never reference the key: removed vehicles/worlds can be collected normally.
     private final Map<SpeederEntity, RenderLayout> layouts = new WeakHashMap<>();
     private record RenderModule(int index, String kind, double x, double y, double z, int rotation,
             ItemStack powered, ItemStack unpowered) {}
-    private record RenderLayout(SpeederBlueprint.Plan plan, List<RenderModule> modules) {
+    private record RenderLayout(SpeederBlueprint.Plan plan, List<RenderModule> modules,List<SpeederFrameRenderer.Box> frame) {
         private static RenderLayout create(SpeederBlueprint.Plan plan) {
             int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
             int minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE, floor = Integer.MAX_VALUE;
@@ -40,7 +40,8 @@ public final class SpeederRenderer extends EntityRenderer<SpeederEntity> {
                         SpeederColors.module(index, plan.primary(), plan.secondary(), plan.accent(), plan.lighting(), plan.pattern(), true),
                         SpeederColors.module(index, plan.primary(), plan.secondary(), plan.accent(), plan.lighting(), plan.pattern(), false)));
             }
-            return new RenderLayout(plan, List.copyOf(modules));
+            var points=modules.stream().map(part->new SpeederFrameRenderer.Point((float)part.x(),(float)part.y()-.135f,(float)part.z())).toList();
+            return new RenderLayout(plan,List.copyOf(modules),SpeederFrameRenderer.layout(points));
         }
     }
     public SpeederRenderer(EntityRendererProvider.Context context) { super(context); items = context.getItemRenderer(); shadowRadius = .8f; }
@@ -55,6 +56,7 @@ public final class SpeederRenderer extends EntityRenderer<SpeederEntity> {
             }
             double detail=VisualQuality.detailDistance();boolean simplified=net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(entity.position())>detail*detail;
             poses.pushPose(); poses.mulPose(Axis.YP.rotationDegrees(180 - yaw));
+            if(!simplified)SpeederFrameRenderer.render(layout.frame(),poses,buffers,light);
             for (var part : layout.modules()) {
                 int health = entity.moduleHealth(part.index());
                 poses.pushPose(); poses.translate(part.x(), part.y(), part.z());

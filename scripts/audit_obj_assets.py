@@ -80,3 +80,30 @@ def audit_obj_models(package,parsed):
     assert model_count and cache,'No referenced OBJ models'
     return {'referencedObjModels':model_count,'uniqueReferencedObjMeshes':len(cache),
             'uniqueMeshFaces':sum(value[0] for value in cache.values()),'resolvedTextureSlots':slots_checked}
+
+
+def audit_material_programs(package,parsed):
+    model_types={model.get('render_type') for path,model in parsed.items()
+                 if path.startswith('assets/legacyoftheforce/models/')}
+    custom={name for name in model_types if isinstance(name,str) and name.startswith('legacyoftheforce:')}
+    expected={'legacyoftheforce:precision_metal','legacyoftheforce:precision_crystal'}
+    assert custom<=expected,('Unregistered material pass',custom-expected)
+    if not custom:return {'nativeMaterialPrograms':0,'roughnessSurfaceTextures':0}
+    assert 'com/legacyoftheforce/client/PrecisionMaterialRenderTypes.class' in package.namelist()
+    for kind in ('metal','crystal'):
+        path=f'assets/legacyoftheforce/shaders/core/precision_{kind}.json'
+        program=parsed[path]
+        assert program['vertex']=='legacyoftheforce:precision_item' and program['fragment']==f'legacyoftheforce:precision_{kind}'
+        assert {entry['name'] for entry in program['samplers']}=={'Sampler0','Sampler1','Sampler2'}
+        uniforms={entry['name']:entry for entry in program['uniforms']}
+        assert uniforms['MaterialHighlights']['type']=='float' and uniforms['MaterialHighlights']['count']==1
+        for key,suffix in (('vertex','vsh'),('fragment','fsh')):
+            shader=resource(program[key].replace(':',':shaders/core/',1))+'.'+suffix
+            code=package.read(shader).decode('utf-8');assert code.startswith('#version 150') and 'void main()' in code,shader
+    surfaces=[name for name in package.namelist() if name.startswith('assets/legacyoftheforce/textures/item/precision/') and name.endswith('_surface.png')]
+    assert surfaces,'No material surface maps packaged'
+    for name in surfaces:
+        raw=package.read(name)
+        assert raw[:8]==b'\x89PNG\r\n\x1a\n' and raw[24]==8 and raw[25]==6,(name,'Expected8-bitRGBA roughness marker')
+        assert int.from_bytes(raw[16:20],'big')==int.from_bytes(raw[20:24],'big')==128
+    return {'nativeMaterialPrograms':2,'roughnessSurfaceTextures':len(surfaces)}

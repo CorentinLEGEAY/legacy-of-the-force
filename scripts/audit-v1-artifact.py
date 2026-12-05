@@ -1,7 +1,7 @@
 """Static production artifact audit. Does not claim runtime, gameplay or client rendering validation."""
 import argparse,hashlib,json,re,tomllib,zipfile
 from pathlib import Path
-from audit_obj_assets import audit_obj_models
+from audit_obj_assets import audit_obj_models,audit_material_programs
 ROOT=Path(__file__).resolve().parents[1]
 def audit(path):
     with zipfile.ZipFile(path) as archive:
@@ -53,7 +53,7 @@ def audit(path):
         for particle in ['force_arc','speeder_wake']:
             assert f'assets/legacyoftheforce/particles/{particle}.json' in parsed
             assert archive.read(f'assets/legacyoftheforce/textures/particle/{particle}.png').startswith(b'\x89PNG\r\n\x1a\n')
-        mesh_audit=audit_obj_models(archive,parsed)
+        mesh_audit=audit_obj_models(archive,parsed)|audit_material_programs(archive,parsed)
         for color in ['blue','yellow','green','orange','cyan','purple','red','white']:
             model=parsed[f'assets/legacyoftheforce/models/item/crystal_{color}.json']
             assert model.get('loader')=='neoforge:obj',f'Missing faceted mesh loader: {color}'

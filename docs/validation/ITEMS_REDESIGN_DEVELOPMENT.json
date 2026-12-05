@@ -4,6 +4,7 @@
   "purpose": "Geometry inventory, not native visual validation",
   "sides": 24,
   "materialCount": 30,
+  "roughnessSurfaceTextures": 11,
   "meshCount": 130,
   "facesByModel": {
     "circuit_basic": 382,

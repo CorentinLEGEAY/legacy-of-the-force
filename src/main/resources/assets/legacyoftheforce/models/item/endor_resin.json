@@ -8,15 +8,15 @@
   "ambientocclusion": false,
   "gui_light": "side",
   "textures": {
-    "alloy": "legacyoftheforce:item/precision/alloy",
-    "edge": "legacyoftheforce:item/precision/edge",
-    "gunmetal": "legacyoftheforce:item/precision/gunmetal",
+    "alloy": "legacyoftheforce:item/precision/alloy_surface",
+    "edge": "legacyoftheforce:item/precision/edge_surface",
+    "gunmetal": "legacyoftheforce:item/precision/gunmetal_surface",
     "grip": "legacyoftheforce:item/precision/grip",
-    "copper": "legacyoftheforce:item/precision/copper",
+    "copper": "legacyoftheforce:item/precision/copper_surface",
     "indicator": "legacyoftheforce:item/precision/indicator",
     "button": "legacyoftheforce:item/precision/button",
-    "etch": "legacyoftheforce:item/precision/etch",
-    "ceramic": "legacyoftheforce:item/precision/ceramic",
+    "etch": "legacyoftheforce:item/precision/etch_surface",
+    "ceramic": "legacyoftheforce:item/precision/ceramic_surface",
     "pcb": "legacyoftheforce:item/precision/pcb",
     "paper": "legacyoftheforce:item/precision/paper",
     "ink": "legacyoftheforce:item/precision/ink",
@@ -28,17 +28,17 @@
     "purple": "legacyoftheforce:item/precision/purple",
     "red": "legacyoftheforce:item/precision/red",
     "white": "legacyoftheforce:item/precision/white",
-    "satin": "legacyoftheforce:item/precision/satin",
-    "polished": "legacyoftheforce:item/precision/polished",
-    "oxide": "legacyoftheforce:item/precision/oxide",
-    "enamel": "legacyoftheforce:item/precision/enamel",
+    "satin": "legacyoftheforce:item/precision/satin_surface",
+    "polished": "legacyoftheforce:item/precision/polished_surface",
+    "oxide": "legacyoftheforce:item/precision/oxide_surface",
+    "enamel": "legacyoftheforce:item/precision/enamel_surface",
     "frost": "legacyoftheforce:item/precision/frost",
-    "resin": "legacyoftheforce:item/precision/resin",
+    "resin": "legacyoftheforce:item/precision/resin_surface",
     "slag": "legacyoftheforce:item/precision/slag",
     "sand": "legacyoftheforce:item/precision/sand",
     "stone": "legacyoftheforce:item/precision/stone",
     "bark": "legacyoftheforce:item/precision/bark",
-    "particle": "legacyoftheforce:item/precision/alloy"
+    "particle": "legacyoftheforce:item/precision/resin"
   },
   "display": {
     "gui": {
@@ -150,5 +150,6 @@
         0.45
       ]
     }
-  }
+  },
+  "render_type": "legacyoftheforce:precision_metal"
 }

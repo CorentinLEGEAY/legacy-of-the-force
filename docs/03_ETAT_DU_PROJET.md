@@ -1,3 +1,13 @@
+## ART-02 — lot matière/structure figé avant vérification groupée
+
+Baseline56562ce poussée :40captures natives et oracle0 de dg02s3, jeu arrêté normalement. Nouveau lot développé : PrecisionMaterialRenderTypes.java/GLSL2programmes originaux, normales lissées/rugosité, cadres et supports visuels du speeder mis en cache. Couleurs/gravures conservées, données gameplay non modifiées ; trois familles de classes client seulement autorisées par le delta. Génération293modèles/30matières+11surfaces effectuée. Aucun build/GLSL natif de ce lot anticipé.
+
+Mini-plan et fichiers détaillés dans13. Collecteur gameTest étendu aux passes réellement utilisées, profils Vanilla/Cinematic et lumières studio/noir ; oracle compare les vrais pixels. Quatre photos réelles du véhicule préparées par récepteur client après cadrage console. Aucun screenshot synthétique, fabrication ou stats inventés. Les précédents incidents GLFW/spam restent conservés ; la collecte isolée antérieure a terminé0 sans prouver une réparation générale.
+
+Prochaine commande : geler/committer puis .tools/design-dg03.ps1 (build/audit/delta/preflight/installé-deux boots/oracle), et collecte native sur écran3. Toutes instances antérieures arrêtées. Ne pas rejouer RPG/boss/Force si la comparaison confirme classes communes et données identiques. Objectif de réalisme toujours EN COURS jusqu'aux vues finales du nouveau lot.
+
+---
+
 ## Refonte items — collecte native40PNG validée, finition des matières restante
 
 Client automatique2496/driver0d8510c terminé0,4203ticks ; serveur9880/console10703 arrêté0. JAR50EEE979… constant.40PNG natifs,35galeries+5contextes réels/reload,36mesures240frames ; oracle indépendant14048/OS0. Inventaires/Ender/composants conservés, seule scorie unique reprise de5 vers1, aucun crédit/grant ;49fichiers du monde source inchangés. FPS138–145 et maximum des moyennes CPU de soumission2,11244ms dans ce scénario. Rapports/images docs/validation/items-dg02/auto. Pas de réparation générale GLFW revendiquée.

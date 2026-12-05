@@ -32,7 +32,7 @@ public final class PrecisionItemGalleryScreen extends Screen {
             ItemDisplayContext.FIXED,ItemDisplayContext.GROUND,
             ItemDisplayContext.FIRST_PERSON_RIGHT_HAND,ItemDisplayContext.FIRST_PERSON_LEFT_HAND);
     private final List<Sample> samples;
-    private final int page,view,turn,zoom;
+    private final int page,view,turn,zoom,packedLight;
     private int frames,minFps=Integer.MAX_VALUE,maxFps;
     private long drawNanos;
 
@@ -40,8 +40,11 @@ public final class PrecisionItemGalleryScreen extends Screen {
         this(page,view,0,0);
     }
     private PrecisionItemGalleryScreen(int page,int view,int turn,int zoom) {
+        this(page,view,turn,zoom,LightTexture.FULL_BRIGHT);
+    }
+    private PrecisionItemGalleryScreen(int page,int view,int turn,int zoom,int packedLight) {
         super(Component.literal("LOTF · precision item review"));
-        this.view=view;this.turn=turn;this.zoom=zoom; samples=new ArrayList<>();
+        this.view=view;this.turn=turn;this.zoom=zoom;this.packedLight=packedLight;samples=new ArrayList<>();
         BuiltInRegistries.ITEM.stream().filter(item->BuiltInRegistries.ITEM.getKey(item).getNamespace().equals("legacyoftheforce"))
                 .sorted(Comparator.comparing(item->BuiltInRegistries.ITEM.getKey(item).getPath()))
                 .forEach(item->samples.add(new Sample(BuiltInRegistries.ITEM.getKey(item).getPath(),new ItemStack(item))));
@@ -81,6 +84,7 @@ public final class PrecisionItemGalleryScreen extends Screen {
     }
     private int perPage(){return zoom==0?6:1;}
     static PrecisionItemGalleryScreen review(int page,int view,int turn,int zoom){return new PrecisionItemGalleryScreen(page,view,turn,zoom);}
+    static PrecisionItemGalleryScreen reviewLighting(int page,int view,int turn,int zoom,int light){return new PrecisionItemGalleryScreen(page,view,turn,zoom,light);}
     int totalPages(){return (samples.size()+5)/6;}
     int renderedFrames(){return frames;}
     int sampleIndex(String label){
@@ -134,7 +138,7 @@ public final class PrecisionItemGalleryScreen extends Screen {
                     pose.mulPose(Axis.XP.rotationDegrees(20));pose.mulPose(Axis.YP.rotationDegrees(-25));
                     Minecraft.getInstance().getItemRenderer().renderStatic(Minecraft.getInstance().player,sample.stack(),context,
                             context==ItemDisplayContext.FIRST_PERSON_LEFT_HAND,pose,graphics.bufferSource(),Minecraft.getInstance().level,
-                            LightTexture.FULL_BRIGHT,OverlayTexture.NO_OVERLAY,0);
+                            packedLight,OverlayTexture.NO_OVERLAY,0);
                     graphics.flush();
                 }
             } finally {pose.popPose();}
@@ -149,6 +153,7 @@ public final class PrecisionItemGalleryScreen extends Screen {
         var report=new JsonObject();report.addProperty("scope","240 native gallery frames; CPU submission, not GPU benchmark or gameplay validation");
         report.addProperty("page",page);report.addProperty("context",CONTEXTS.get(view).name());report.addProperty("orbitDegrees",turn*45);
         report.addProperty("detail",zoom!=0);report.addProperty("frames",frames);report.addProperty("minDisplayedFps",minFps);report.addProperty("maxDisplayedFps",maxFps);
+        report.addProperty("packedLight",packedLight);report.addProperty("profile",ClientConfig.PROFILE.get().name());
         report.addProperty("meanCpuSubmissionMs",drawNanos/1e6/frames);
         try {
             var path=Minecraft.getInstance().gameDirectory.toPath().resolve("validation/item-review-metrics.jsonl");

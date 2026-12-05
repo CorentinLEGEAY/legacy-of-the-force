@@ -40,6 +40,11 @@ public final class FinalRuntimeClientDriver {
     private static Set<UUID> loadIds;
     private static final ListTag groupSnapshots = new ListTag();
     private static final ListTag workshopSnapshots = new ListTag();
+    private static final ListTag vehicleSnapshots=new ListTag(),vehicleMotion=new ListTag();
+    private static final Map<UUID,Object> vehicleCachedPlans=new HashMap<>(),vehicleCachedLayouts=new HashMap<>(),vehicleCachedRenderers=new HashMap<>();
+    private static final Map<UUID,CompoundTag> vehicleDesigns=new HashMap<>();
+    private static java.util.concurrent.CompletableFuture<Void> vehicleReload;
+    private static ClientConfig.Profile vehicleProfile;
     private static final ListTag groupFlights = new ListTag();
     private static CompoundTag groupFlight;
     private static Set<UUID> flightIds;
@@ -115,6 +120,7 @@ public final class FinalRuntimeClientDriver {
             if(current.kind().equals("group_flight")){observeGroupFlight(mc);return;}
             if(current.kind().equals("workshop_action")){workshopAction(mc);return;}
             if(current.kind().equals("workshop_snapshot")){workshopSnapshot(mc);return;}
+            if(current.kind().startsWith("vehicle_")){vehicleAction(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -258,7 +264,80 @@ public final class FinalRuntimeClientDriver {
         return command.startsWith("lotf speeder plans ")||command.startsWith("lotf skill learn ")
                 ||Set.of("lotf force grab","lotf force cancel","lotf force power debris_shield","lotf force status","lotf diagnostics").contains(command)
                 ||Boolean.getBoolean("lotf.validation.finalLoad")&&command.equals("lotf force group")
-                ||Boolean.getBoolean("lotf.validation.finalGroups")&&Set.of("lotf force group","lotf force rotate","lotf force nearer","lotf force farther","lotf force drop","lotf force throw_blocks").contains(command);
+                ||Boolean.getBoolean("lotf.validation.finalGroups")&&Set.of("lotf force group","lotf force rotate","lotf force nearer","lotf force farther","lotf force drop","lotf force throw_blocks").contains(command)
+                ||Boolean.getBoolean("lotf.validation.finalVehicle")&&command.matches("lotf_vehicle_maintain (paint[0-4]|repair|recharge)");
+    }
+    private static com.legacyoftheforce.speeder.SpeederEntity nativeVehicle(Minecraft mc,String id){
+        UUID identity=UUID.fromString(id);com.legacyoftheforce.speeder.SpeederEntity found=null;
+        for(var entity:mc.level.entitiesForRendering())if(entity.getUUID().equals(identity)){
+            require(entity instanceof com.legacyoftheforce.speeder.SpeederEntity,"Expected actual native vehicle entity");found=(com.legacyoftheforce.speeder.SpeederEntity)entity;
+        }
+        return found;
+    }
+    private static Object recordValue(Object record,String name)throws ReflectiveOperationException{
+        var method=record.getClass().getDeclaredMethod(name);method.setAccessible(true);return method.invoke(record);
+    }
+    private static void vehicleAction(Minecraft mc)throws Exception{
+        require(Boolean.getBoolean("lotf.validation.finalVehicle"),"Exclusive native vehicle scope required");
+        var fields=current.value().split(" ");String kind=current.kind();
+        String identity=kind.equals("vehicle_snapshot")||kind.equals("vehicle_profile")?fields[1]:fields[0];
+        var vehicle=nativeVehicle(mc,identity);
+        if(vehicle==null||mc.getOverlay()!=null||mc.screen!=null){waitUntil=ticks+10;return;}
+        NativeWalkingDriver.face(mc,vehicle.getBoundingBox().getCenter());
+        if(kind.equals("vehicle_force")){
+            require(fields.length==2&&Set.of("brake","stabilize","lift_vehicle").contains(fields[1]),"Bounded real Force command required");
+            if(step==0){step=1;waitUntil=ticks+20;return;}
+            if(step==1){mc.getConnection().sendCommand("lotf force "+fields[1]);step=2;waitUntil=ticks+16;return;}
+            completed(mc);return;
+        }
+        if(kind.equals("vehicle_attack")){
+            if(step==0){step=1;waitUntil=ticks+20;return;}
+            if(step==1){require(mc.player.distanceTo(vehicle)<4,"Actual attack reach fixture required");mc.gameMode.attack(mc.player,vehicle);mc.player.swing(net.minecraft.world.InteractionHand.MAIN_HAND);step=2;waitUntil=ticks+20;return;}
+            completed(mc);return;
+        }
+        if(kind.equals("vehicle_watch")){
+            if(step==0){step=1;loadStarted=mc.level.getGameTime();}
+            var sample=new CompoundTag();sample.putUUID("UUID",vehicle.getUUID());sample.putLong("gameTime",mc.level.getGameTime());sample.putDouble("y",vehicle.getY());vehicleMotion.add(sample);
+            if(mc.level.getGameTime()-loadStarted<85)return;
+            capture(mc,"vehicle-lift-finished");completed(mc);return;
+        }
+        if(kind.equals("vehicle_reload")){
+            if(step==0){vehicleReload=mc.reloadResourcePacks();step=1;waitUntil=ticks+20;return;}
+            if(!vehicleReload.isDone())return;vehicleReload.join();vehicleReload=null;completed(mc);return;
+        }
+        if(kind.equals("vehicle_profile")){
+            require(Set.of("vanilla","cinematic").contains(fields[0]),"Bounded graphics profile required");
+            if(step==0){if(vehicleProfile==null)vehicleProfile=ClientConfig.PROFILE.get();ClientConfig.PROFILE.set(fields[0].equals("vanilla")?ClientConfig.Profile.VANILLA:ClientConfig.Profile.CINEMATIC);step=1;waitUntil=ticks+30;return;}
+        }else{
+            require(kind.equals("vehicle_snapshot")&&fields.length==2,"Bounded vehicle snapshot required");
+            if(step==0){step=1;waitUntil=ticks+30;return;}
+        }
+        // Inspect only after the actual dispatcher has rendered this same tracked entity.
+        var renderer=mc.getEntityRenderDispatcher().getRenderer(vehicle);require(renderer instanceof SpeederRenderer,"Actual production vehicle renderer required");
+        var cache=SpeederRenderer.class.getDeclaredField("layouts");cache.setAccessible(true);Object layout=((Map<?,?>)cache.get(renderer)).get(vehicle);
+        if(layout==null){waitUntil=ticks+10;return;}
+        Object plan=vehicle.visualPlan().orElseThrow();require(recordValue(layout,"plan")==plan,"Renderer layout must use the current native visual plan");
+        var oldDesign=vehicleDesigns.get(vehicle.getUUID());boolean changed=oldDesign!=null&&!oldDesign.equals(vehicle.design().tag());
+        boolean rendererChanged=oldDesign!=null&&vehicleCachedRenderers.get(vehicle.getUUID())!=renderer;
+        if(oldDesign!=null){
+            require((vehicleCachedPlans.get(vehicle.getUUID())!=plan)==changed,"Native visual plan cache must invalidate exactly when the design changes");
+            require((vehicleCachedLayouts.get(vehicle.getUUID())!=layout)==(changed||rendererChanged),"Rendered layout must update for a changed design or recreated renderer");
+        }
+        var palette=vehicle.visualPlan().orElseThrow();var cached=new ListTag();
+        for(Object module:(List<?>)recordValue(layout,"modules")){
+            int index=(Integer)recordValue(module,"index");String id=(String)recordValue(module,"kind");
+            int part=com.legacyoftheforce.speeder.SpeederContent.index(net.minecraft.resources.ResourceLocation.parse("legacyoftheforce:"+id));
+            var powered=(net.minecraft.world.item.ItemStack)recordValue(module,"powered");var off=(net.minecraft.world.item.ItemStack)recordValue(module,"unpowered");
+            require(net.minecraft.world.item.ItemStack.isSameItemSameComponents(powered,SpeederColors.module(part,palette.primary(),palette.secondary(),palette.accent(),palette.lighting(),palette.pattern(),true))
+                    &&net.minecraft.world.item.ItemStack.isSameItemSameComponents(off,SpeederColors.module(part,palette.primary(),palette.secondary(),palette.accent(),palette.lighting(),palette.pattern(),false)),"Actual cached stacks must match all native paint zones and powered variants");
+            var row=new CompoundTag();row.putInt("index",index);row.put("powered",powered.save(mc.level.registryAccess()));row.put("unpowered",off.save(mc.level.registryAccess()));cached.add(row);
+        }
+        var row=new CompoundTag();row.putString("label",fields[0]);row.putUUID("UUID",vehicle.getUUID());row.put("design",vehicle.design().tag());row.putBoolean("rendererRecreated",rendererChanged);
+        row.put("cachedModules",cached);row.putBoolean("renderReady",mc.getOverlay()==null&&mc.screen==null);row.putBoolean("cacheChanged",changed);
+        row.putIntArray("health",java.util.stream.IntStream.range(0,palette.modules().size()).map(vehicle::moduleHealth).toArray());row.putFloat("charge",vehicle.charge());row.putString("profile",ClientConfig.PROFILE.get().name());
+        row.putDouble("x",vehicle.getX());row.putDouble("y",vehicle.getY());row.putDouble("z",vehicle.getZ());row.put("Inventory",mc.player.getInventory().save(new ListTag()));vehicleSnapshots.add(row);
+        vehicleDesigns.put(vehicle.getUUID(),vehicle.design().tag());vehicleCachedPlans.put(vehicle.getUUID(),plan);vehicleCachedLayouts.put(vehicle.getUUID(),layout);vehicleCachedRenderers.put(vehicle.getUUID(),renderer);
+        capture(mc,"vehicle-"+row.getString("label"));completed(mc);
     }
     private static void observeGroup(Minecraft mc){
         require(Boolean.getBoolean("lotf.validation.finalGroups"),"Explicit native group fixture flag required");
@@ -458,14 +537,17 @@ public final class FinalRuntimeClientDriver {
         if(Boolean.getBoolean("lotf.validation.finalLoad"))proof.put("loadSamples",loadSamples);
         if(Boolean.getBoolean("lotf.validation.finalGroups")){proof.put("groupSnapshots",groupSnapshots);proof.put("groupFlights",groupFlights);}
         if(Boolean.getBoolean("lotf.validation.finalWorkshop"))proof.put("workshopSnapshots",workshopSnapshots);
+        if(Boolean.getBoolean("lotf.validation.finalVehicle")){proof.put("vehicleSnapshots",vehicleSnapshots);proof.put("vehicleMotion",vehicleMotion);}
         return proof;
     }
     private static void finish(Minecraft mc)throws Exception {
+        if(vehicleProfile!=null)ClientConfig.PROFILE.set(vehicleProfile);
         var proof=clientProof(mc);
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client.nbt"),proof,2*1024*1024);
         LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_PASS");finished=true;mc.stop();
     }
     private static void fail(Minecraft mc,Exception failure) {
+        if(vehicleProfile!=null)ClientConfig.PROFILE.set(vehicleProfile);
         if(galleryProfile!=null)ClientConfig.PROFILE.set(galleryProfile);
         failed=true;LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILED",failure);
         try {

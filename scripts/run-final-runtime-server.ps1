@@ -2,12 +2,15 @@ param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
       [ValidatePattern('^[0-9a-f]{40}$')][string]$Source,
       [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile,
       [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun,
-      [ValidateSet('assemble','exchange','awaken')][string]$WorkshopCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$WorkshopRecoverFromRun)
+      [ValidateSet('assemble','exchange','awaken')][string]$WorkshopCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$WorkshopRecoverFromRun,
+      [switch]$VehicleProfile,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$VehicleRecoverFromRun)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 if(-not $Run -or -not $Source){throw 'A fresh run identifier and exact source commit are required.'}
 $groupScope=$GroupCut -or [bool]$GroupRecoverFromRun
 $workshopScope=[bool]$WorkshopCut -or [bool]$WorkshopRecoverFromRun
+$vehicleScope=$VehicleProfile -or [bool]$VehicleRecoverFromRun
+if($vehicleScope -and ($GroupCut -or $GroupRecoverFromRun -or $RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or $workshopScope -or ($VehicleProfile -and $VehicleRecoverFromRun))){throw 'Vehicle validation requires its own exclusive scope.'}
 if($workshopScope -and ($GroupCut -or $GroupRecoverFromRun -or $RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or ($WorkshopCut -and $WorkshopRecoverFromRun))){throw 'Workshop cut/recovery requires its own exclusive scope.'}
 if($groupScope -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or ($GroupCut -and $GroupRecoverFromRun))){throw 'Group cut/recovery requires its own exclusive scope.'}
 if($LoadProfile -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery)){throw 'Load profiling requires its own fresh world and scope.'}
@@ -17,9 +20,10 @@ $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $runPath=Join-Path $repoPath "run-final-$Run"
 if(Test-Path -LiteralPath $runPath){throw 'Fresh final world required; existing evidence is preserved.'}
 New-Item -ItemType Directory -Path (Join-Path $runPath 'world/serverconfig') | Out-Null
-$copyFrom=if($WorkshopRecoverFromRun){$WorkshopRecoverFromRun}elseif($GroupRecoverFromRun){$GroupRecoverFromRun}else{$RecoverFromRun}
+$copyFrom=if($VehicleRecoverFromRun){$VehicleRecoverFromRun}elseif($WorkshopRecoverFromRun){$WorkshopRecoverFromRun}elseif($GroupRecoverFromRun){$GroupRecoverFromRun}else{$RecoverFromRun}
 if($copyFrom){
     $previous=Get-Content -LiteralPath (Join-Path $repoPath ".tools/final-$copyFrom-result.json") -Raw | ConvertFrom-Json
+    if($VehicleRecoverFromRun -and (-not $previous.vehicleProfile -or $previous.vehicleRecoveryFromRun)){throw 'Vehicle recovery requires its completed original vehicle scope.'}
     $jarHash=(Get-FileHash -LiteralPath (Get-LotfArtifactPath -RepositoryRoot $repoPath) -Algorithm SHA256).Hash
     if(-not $previous.observed -or $previous.failure -or $previous.serverStillLive -or $previous.jarSha256 -ne $jarHash -or @($previous.clients | Where-Object {$_.forced -or $_.exitCode -ne 0}).Count){throw 'Recovery requires a fully observed stopped source run of this production artifact.'}
     if($GroupRecoverFromRun -or $WorkshopRecoverFromRun){
@@ -78,13 +82,14 @@ maxEnergy=10000.0
 energyRegenPerSecond=0.0
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'world/serverconfig/legacyoftheforce-server.toml') -Encoding ascii
 }
-$campaign=if($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or $groupScope -or $workshopScope){'false'}else{'true'}
+$campaign=if($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or $groupScope -or $workshopScope -or $vehicleScope){'false'}else{'true'}
 $recovery=if($RecoverFromRun){'true'}else{'false'}
 $voyages=if($PlanetVoyages){'true'}else{'false'}
 $assets=if($AssetGallery){'true'}else{'false'}
 $load=if($LoadProfile){'true'}else{'false'}
 $groups=if($groupScope){'true'}else{'false'}
 $workshop=if($workshopScope){'true'}else{'false'}
+$vehicle=if($vehicleScope){'true'}else{'false'}
 $initPath=Join-Path $repoPath ".tools/final-$Run-server.init.gradle"
 @"
 gradle.projectsEvaluated {
@@ -97,6 +102,8 @@ gradle.projectsEvaluated {
         systemProperty 'lotf.validation.finalLoad', '$load'
         systemProperty 'lotf.validation.finalGroups', '$groups'
         systemProperty 'lotf.validation.finalWorkshop', '$workshop'
+        systemProperty 'lotf.validation.finalVehicle', '$vehicle'
+        systemProperty 'lotf.validation.vehicleRecoveryFrom', '$VehicleRecoverFromRun'
         systemProperty 'lotf.validation.workshopOperation', '$WorkshopCut'
         systemProperty 'lotf.validation.workshopRecoveryFrom', '$WorkshopRecoverFromRun'
         systemProperty 'lotf.validation.groupRecoveryFrom', '$GroupRecoverFromRun'

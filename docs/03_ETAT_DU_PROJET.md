@@ -2451,3 +2451,5 @@ Reprise du22novembre2026 : tour précédent = progrès (fonctionnalité/seuils e
 - Prochain ticket restant P2-01 : menus externes et transferts coffres/hoppers, cycle de mort et crash d'assemblage ; valider aussi la fermeture pleine graphique à deux clients et le solo intégré avec la nouvelle image. Ne pas transformer les GameTests de fermeture en parcours graphique prétendu. Design approfondi à poursuivre, écran3 imposé aux lancements de développement. P2-01/P2/V1.0 toujours EN COURS ; cinq autres planètes et dix boss non implémentés.
 
 Reprise fg04r1 : refus final du harnais sur deux noms de compteurs sans préfixe force., états/consultations précédents sans divergence. Trois sorties0 non forcées ; preuves rouges conservées. Correction ciblée des clés et collecte des compteurs, production inchangée. Procédure et limites dans V1_REPRISE_ETATS_ACQUIS.md.
+
+ART-02 : compilation dg03 réussie, audit de texture échoué et corrigé dans le générateur (chemins de finitions historiques). Répertoire de preuve conservé ; prochaine campagne dg03b, puis observation native des matières.

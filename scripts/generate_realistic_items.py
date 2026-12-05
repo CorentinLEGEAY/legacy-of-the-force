@@ -554,7 +554,9 @@ def model(name,mesh,source,mesh_name=None):
     # Preserve the selected original finish, using monochrome finish maps for
     # tint multiplication. Non-finish source materials receive the new library.
     for key,value in source.get('textures',{}).items():
-        if '/finish/' in value:textures[key]=value
+        if '/finish/' in value:
+            finish_material=value.rsplit('/',1)[1].removesuffix('_surface')
+            textures[key]='legacyoftheforce:item/precision/'+finish_material
     if name.startswith('saber_finish/'):
         _,finish,_=name.rsplit('_',2)
         if int(finish):

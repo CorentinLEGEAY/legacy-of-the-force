@@ -1,3 +1,13 @@
+## Refonte items — première revue native finie, corrections regroupées préparées
+
+73c9d70 poussé, dg01s2 clients5100/16332 terminés0, console serveur51477 arrêtée0 ;49fichiers source byte-identiques.19pages GUI et quatre contextes supplémentaires réellement observés, six PNG F2 bruts et native-review.json exportés.112–118FPS ponctuels dans la scène de cadrage, pas un benchmark. Les previews ne prouvent pas de vrais objets tenus ni un nouvel assemblage.
+
+Lot correctif unique dans generate_realistic_items.py : pommeau sans surfaces superposées, moteurs raccordés/distincts, capot formé/châssis forestier/gyro différenciés, métaux/PCB/naturels/reliques/holocrons/carnets affinés. Cristaux en translucidité native préparés (pas de shader requis). Galerie test avec huit couleurs, détail/orbite et mesures240frames.293modèles générés,30matières128px ; aucun résultat de compilation/rendu de ce lot anticipé. OSError22 ponctuel conservé, écriture de meshes mutualisée/atomique puis génération achevée, cause système non inventée.
+
+Prochaine action : figer ces corrections et collecte dg02 build/audit/delta/dédié, puis nouvelle revue sur écran3 des changements, objets réels/contextes/reload/atelier et liaisons visuelles du véhicule. Garder94585C59… et ses erreurs visuelles comme baseline ; objectif de réalisme toujours EN COURS. Aucun blocage ni intervention humaine requise.
+
+---
+
 ## Refonte items — collecte dg01 réussie, galerie corrigée, objectif actif
 
 3de1195 poussé :293modèles détaillés et matériaux128px. Build26s/156JUnit41suites sans échec, six contrôles OS0 et deux boots installés8936/16788. JAR94585C59…1.1.0-dev,534classes de production et données non visuelles inchangées depuis1.0. Pas de nouvelle campagne de gameplay. Preuves docs/validation/items-dg01 et rapport13.

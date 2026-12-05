@@ -671,6 +671,174 @@ map_Kd #enamel
 neoforge_TintIndex 2
 d 1
 
+newmtl frost
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #frost
+neoforge_TintIndex -1
+d 1
+
+newmtl frost_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #frost
+neoforge_TintIndex 0
+d 1
+
+newmtl frost_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #frost
+neoforge_TintIndex 1
+d 1
+
+newmtl frost_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #frost
+neoforge_TintIndex 2
+d 1
+
+newmtl resin
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #resin
+neoforge_TintIndex -1
+d 1
+
+newmtl resin_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #resin
+neoforge_TintIndex 0
+d 1
+
+newmtl resin_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #resin
+neoforge_TintIndex 1
+d 1
+
+newmtl resin_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #resin
+neoforge_TintIndex 2
+d 1
+
+newmtl slag
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #slag
+neoforge_TintIndex -1
+d 1
+
+newmtl slag_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #slag
+neoforge_TintIndex 0
+d 1
+
+newmtl slag_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #slag
+neoforge_TintIndex 1
+d 1
+
+newmtl slag_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #slag
+neoforge_TintIndex 2
+d 1
+
+newmtl sand
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #sand
+neoforge_TintIndex -1
+d 1
+
+newmtl sand_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #sand
+neoforge_TintIndex 0
+d 1
+
+newmtl sand_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #sand
+neoforge_TintIndex 1
+d 1
+
+newmtl sand_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #sand
+neoforge_TintIndex 2
+d 1
+
+newmtl stone
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #stone
+neoforge_TintIndex -1
+d 1
+
+newmtl stone_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #stone
+neoforge_TintIndex 0
+d 1
+
+newmtl stone_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #stone
+neoforge_TintIndex 1
+d 1
+
+newmtl stone_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #stone
+neoforge_TintIndex 2
+d 1
+
+newmtl bark
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #bark
+neoforge_TintIndex -1
+d 1
+
+newmtl bark_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #bark
+neoforge_TintIndex 0
+d 1
+
+newmtl bark_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #bark
+neoforge_TintIndex 1
+d 1
+
+newmtl bark_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #bark
+neoforge_TintIndex 2
+d 1
+
 newmtl blue_light
 Kd 1 1 1
 Ka 0 0 0

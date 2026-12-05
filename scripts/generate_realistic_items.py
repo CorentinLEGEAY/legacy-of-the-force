@@ -28,15 +28,25 @@ MATERIALS = {
     'green': (77, 171, 113), 'orange': (218, 117, 58),
     'cyan': (79, 181, 194), 'purple': (151, 110, 206),
     'red': (192, 69, 63), 'white': (212, 230, 235),
-    'satin': (187, 187, 187), 'polished': (224, 224, 224),
+    'satin': (232, 232, 232), 'polished': (237, 237, 237),
     'oxide': (139, 139, 139), 'enamel': (226, 226, 226),
+    'frost': (154, 199, 218), 'resin': (161, 91, 29),
+    'slag': (47, 43, 42), 'sand': (176, 147, 100),
+    'stone': (154, 142, 116), 'bark': (71, 51, 35),
 }
 CRYSTALS=('blue','yellow','green','orange','cyan','purple','red','white')
 
 
 def write(path, value):
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+    text(path,json.dumps(value, ensure_ascii=False, indent=2)+'\n')
+
+
+def text(path,value):
+    if path.exists() and path.read_text(encoding='utf-8')==value:return
+    temporary=path.with_name(path.name+'.tmp')
+    temporary.write_text(value,encoding='utf-8')
+    temporary.replace(path)
 
 
 class Mesh:
@@ -144,6 +154,17 @@ class Mesh:
         self.collar(y,.12,.17,'edge',x=x,z=z,sides=6)
         self.box((x-.1,y+.12,z-.025),(x+.1,y+.135,z+.025),'gunmetal',.007)
 
+    def extrude_x(self,outline,left,right,material):
+        # Convex Y/Z contour: a continuous formed cowl instead of stacked slabs.
+        center=(sum(p[0] for p in outline)/len(outline),sum(p[1] for p in outline)/len(outline))
+        for j,(y,z) in enumerate(outline):
+            u,w=outline[(j+1)%len(outline)]
+            self.face(((left,y,z),(right,y,z),(right,u,w),(left,u,w)),material,
+                      (0,(y+u)/2-center[0],(z+w)/2-center[1]))
+        for x,nx in ((left,-1),(right,1)):
+            for j in range(1,len(outline)-1):
+                self.face(((x,*outline[0]),(x,*outline[j]),(x,*outline[j+1])),material,(nx,0,0))
+
     def along_z(self):
         # Rotate the authored Y-axis motor into a rear-facing Z-axis nozzle.
         result=[]
@@ -160,7 +181,7 @@ def materials():
     directory=ASSETS/'textures/item/precision';directory.mkdir(parents=True,exist_ok=True)
     for index,(name,base) in enumerate(MATERIALS.items()):
         rng=random.Random(92031+index)
-        image=Image.new('RGB',(128,128))
+        image=Image.new('RGBA' if name in CRYSTALS else 'RGB',(128,128))
         for y in range(128):
             for x in range(128):
                 grain=rng.uniform(-1.4,1.4)
@@ -178,9 +199,16 @@ def materials():
                     vein=math.sin(x*.105+y*.037+math.sin(y*.043)*1.3)
                     grain+=8*vein+2*math.cos(y*.16)
                     if abs(vein)<.035 and (x*7+y*3)%23<14:grain+=16
+                elif name in ('frost','resin','slag','sand','stone','bark'):
+                    grain+=rng.uniform(-5,5)+3*math.sin(x*.31)*math.cos(y*.17)
+                    if name=='resin':grain+=8*math.sin(x*.061+y*.047+math.sin(y*.08))
+                    elif name=='bark':grain+=6*math.sin(x*.45+math.sin(y*.06))
+                    elif name=='slag' and rng.random()<.05:grain-=15
+                    elif name=='frost' and (x+y*3)%47==0:grain+=18
                 elif name in ('indicator','button'):grain+=3*math.cos(x*.06)
                 else:grain+=1.2*math.sin(x*.4)*math.cos(y*.3)
-                image.putpixel((x,y),tuple(max(0,min(255,round(c+grain))) for c in base))
+                rgb=tuple(max(0,min(255,round(c+grain))) for c in base)
+                image.putpixel((x,y),rgb+(round(222+12*math.sin(x*.105+y*.037)),) if name in CRYSTALS else rgb)
         image.save(directory/(name+'.png'))
     # Material keys remain per-model texture references: existing finish overrides
     # can use silver/gold/enamel maps without copying a mesh per finish.
@@ -192,7 +220,7 @@ def materials():
     for name in CRYSTALS:
         for tone,value in (('light',1),('mid',.88),('dark',.69)):
             lines += [f'newmtl {name}_{tone}',f'Kd {value} {value} {value}','Ka 0 0 0',f'map_Kd #{name}','d 1','']
-    (OUT/'precision.mtl').write_text('\n'.join(lines),encoding='utf-8')
+    text(OUT/'precision.mtl','\n'.join(lines))
 
 
 def saber(name, engraving=0):
@@ -200,9 +228,10 @@ def saber(name, engraving=0):
     metal='alloy_t0';edge='edge_t0';dark='gunmetal';copper='copper_t0'
     if family=='pommel':
         r=2.05 if name=='pommel_balanced' else 1.85
-        mesh.collar(.25,.36,r,edge);mesh.collar(.61,.74,r-.13,dark)
+        if name=='pommel_cone':mesh.lathe([(.25,.85),(.6,1.35),(1.35,1.75)],metal)
+        else:
+            mesh.collar(.25,.36,r,edge);mesh.collar(.61,.74,r-.13,dark)
         mesh.collar(1.35,.25,1.65,copper if name=='pommel_connector' else edge)
-        if name=='pommel_cone':mesh.lathe([(.25,.85),(.6,1.35),(1.35,1.75),(1.6,1.65)],metal)
         for j in range(8):
             a=math.tau*j/8
             mesh.collar(.16,.12,.11,dark,x=8+1.15*math.cos(a),z=8+1.15*math.sin(a),sides=6)
@@ -216,7 +245,7 @@ def saber(name, engraving=0):
         # A real recessed spine and separate inset rails, rather than a square tube.
         for x in (6.98,8.76):mesh.box((x,2.1,6.37),(x+.26,6.82,6.55),dark,.045)
         if name=='grip_engraved' or engraving:
-            for y in (2.65,4.35,6.05):mesh.collar(y,.045,1.7,'etch_t1')
+            for y in (2.65,4.35,6.05):mesh.collar(y,.075,1.72,'copper_t0' if name=='grip_engraved' else 'etch_t1')
         if engraving==2:
             for i in range(5):mesh.box((7.7,2.5+i*.72,6.3),(7.81,2.75+i*.72,6.42),'etch_t1',.018)
         if engraving==3:
@@ -264,6 +293,9 @@ def saber(name, engraving=0):
         for y in (5.3,7.5,9.7):
             mesh.box((7.12,y,7.15),(8.88,y+1.12,7.7),'ceramic' if name=='circuit_efficient' else dark,.1)
             mesh.box((7.4,y+.22,7.05),(8.6,y+.37,7.15),'ink',.02)
+            for x in (6.6,8.85):
+                mesh.box((x,y+.26,7.53),(x+.55,y+.32,7.6),'copper',.01)
+                mesh.box((x,y+.3,7.53),(x+.07,y+1.6,7.6),'copper',.01)
         if name=='circuit_power':
             for y in (5,6.1,7.2,8.3,9.4,10.5):mesh.box((5.65,y,7.18),(6.1,y+.45,8.5),'copper',.06)
     else:raise ValueError(name)
@@ -290,9 +322,14 @@ def utility(name):
         notes=name.endswith('field_notes')
         mesh.box((2.3,3.8,3),(13.7,4.35,13),'grip' if notes else 'gunmetal',.18)
         for i in range(3):mesh.box((2.65,4.35+i*.09,3.3),(13.35,4.42+i*.09,12.7),'paper',.015)
-        for x in (3.3,5.1,6.9,8.7,10.5,12.3):
-            mesh.box((x,4.63,4),(x+.035,4.65,12),'ink',.005)
-        for z in (4,5.6,7.2,8.8,10.4,12):mesh.box((3.3,4.63,z),(12.3,4.65,z+.035),'ink',.005)
+        if notes:
+            mesh.box((2.3,4.62,3),(3.1,4.9,13),'bark',.08)
+            for z in (4.1,4.8,5.5,6.2,7.8,8.5,9.2,10.6,11.3):
+                mesh.box((3.7,4.63,z),(10.5 if z<8 else 12,4.65,z+.055),'ink',.005)
+        else:
+            for x in (3.3,5.1,6.9,8.7,10.5,12.3):
+                mesh.box((x,4.63,4),(x+.035,4.65,12),'ink',.005)
+            for z in (4,5.6,7.2,8.8,10.4,12):mesh.box((3.3,4.63,z),(12.3,4.65,z+.035),'ink',.005)
         if name=='speeder_blueprint':
             for x in (5,9.5):mesh.box((x,4.66,6),(x+1.6,4.69,10.5),'ink',.005)
             mesh.box((6.6,4.66,7),(9.5,4.69,9.8),'ink',.005)
@@ -312,20 +349,38 @@ def utility(name):
         for y in (2.8,10.4):
             for z in (3.8,11.35):mesh.box((3.8,y,z),(12.2,y+.8,z+.85),'copper',.18)
             for x in (3.8,11.35):mesh.box((x,y,4.65),(x+.85,y+.8,11.35),'copper',.18)
-        for x in (5.1,7.55,10):
-            mesh.box((x,4,3.9),(x+.9,10,4.15),'indicator',.08)
+        symbol=0 if name=='ilum_holocron' else ('holocron_ward','holocron_twin','holocron_precision','holocron_momentum').index(name)+1
+        for side in (-1,1):
+            z=3.92 if side<0 else 11.92
+            if symbol==1:
+                glyphs=[(5.5,8.9,5,.3),(5.5,5.7,.3,3.2),(10.2,5.7,.3,3.2),(6.1,5,3.8,.3),(7.7,4.5,.6,.7)]
+            elif symbol==2:glyphs=[(6.2,4.8,.6,4.5),(9.2,4.8,.6,4.5),(5.5,6.8,5,.3)]
+            elif symbol==3:glyphs=[(5.5,6.7,5,.35),(7.8,4.6,.35,4.6),(6.8,5.7,2.4,.3),(6.8,8,2.4,.3)]
+            elif symbol==4:glyphs=[(5.5+j*.7,5+j*.65,2.8,.3) for j in range(4)]
+            else:glyphs=[(7.7,4.8,.6,4.6),(5.5,6.6,5,.6)]
+            for x,y,w,h in glyphs:mesh.box((x,y,z),(x+w,y+h,z+.1),'indicator',.02)
         mesh.collar(11.2,.3,1.3,'edge');mesh.collar(11.5,.4,.7,'indicator')
     elif name.endswith('boss_relic'):
         planet=name.split('_')[0]
         index=('ilum','tatooine','endor','mustafar','dagobah','jedha').index(planet)
+        surface=('frost','sand','bark','slag','green','stone')[index]
+        metal=('edge','copper','copper','gunmetal','copper','edge')[index]
         mesh.collar(2,.7,3.35,'gunmetal',sides=12)
-        mesh.collar(2.7,.5,3.05,'copper',sides=12)
-        mesh.lathe([(3.2,2.3),(5.4,1.1),(8.8,1.35),(10.9,.4)],'ceramic',sides=6+index)
+        mesh.collar(2.7,.5,3.05,metal,sides=12)
+        if planet=='endor':mesh.lathe([(3.2,1.9),(4.1,1.4),(8.2,1.6),(11.3,.8)],surface,sides=8)
+        elif planet=='mustafar':mesh.lathe([(3.2,2.4),(5.4,2.1),(7.2,2.4),(10.1,.45)],surface,sides=5)
+        elif planet=='dagobah':mesh.collar(3.2,6.8,1.65,surface,sides=16)
+        elif planet=='tatooine':mesh.lathe([(3.2,2.4),(5.6,2.7),(7.8,1.2),(9.5,1.5)],surface,sides=7)
+        else:mesh.lathe([(3.2,2.3),(5.4,1.1),(8.8,1.35),(10.9,.4)],surface,sides=6+index)
         for j in range(3):
             a=math.tau*j/3; x=8+2.2*math.cos(a);z=8+2.2*math.sin(a)
-            mesh.collar(3.2,3.4,.4,'copper',x=x,z=z,sides=6)
+            mesh.collar(3.2,3.4,.4,metal,x=x,z=z,sides=6)
+        if planet=='mustafar':
+            for y in (4,6.4,8):mesh.box((7.5,y,6.35),(7.7,y+1.1,6.65),'orange',.025)
+        elif planet=='jedha':
+            for y in (5,6.1,7.2):mesh.box((7.5,y,6.6),(8.5,y+.13,6.8),'copper',.02)
     elif name=='ilum_frost_fragment':
-        mesh.lathe([(3,.8),(4.5,2.35),(8.7,2.0),(12.2,.15)],'ceramic',sides=7)
+        mesh.lathe([(3,.8),(4.5,2.35),(8.7,2.0),(12.2,.15)],'frost',sides=7)
     elif name=='ilum_frost_alloy':
         mesh.box((2.3,4,4.7),(13.7,7.2,11.3),'alloy',.55)
         mesh.box((4,7.2,6.8),(12,7.24,9.2),'ink',.01)
@@ -334,7 +389,7 @@ def utility(name):
         tall=name=='dagobah_essence';height=8.5 if tall else 6.2
         radius=2 if tall else 3
         mesh.collar(2,.65,radius+.35,'gunmetal')
-        mesh.collar(2.65,height,radius,'ceramic' if name=='tatooine_silica' else 'indicator' if tall else 'paper')
+        mesh.collar(2.65,height,radius,'sand' if name=='tatooine_silica' else 'cyan' if tall else 'stone')
         for x in (8-radius-.25,8+radius-.15):
             mesh.box((x,2.65,7.7),(x+.4,2.65+height,8.3),'alloy',.06)
         mesh.collar(2.65+height,.5,radius+.3,'edge')
@@ -342,7 +397,7 @@ def utility(name):
         mesh.collar(3.9+height,.25,radius*.7,'copper')
         for y in (4,5.1,6.2):mesh.box((7.2,y,7.9-radius),(7.7,y+.1,8.1-radius),'ink',.01)
     elif name in ('endor_resin','mustafar_slag'):
-        mesh.lathe([(2,1.3),(3,3.8),(6.1,3.3),(8.6,1.7),(9,.5)],'copper' if name=='endor_resin' else 'gunmetal',sides=7)
+        mesh.lathe([(2,1.3),(3,3.8),(6.1,3.3),(8.6,1.7),(9,.5)],'resin' if name=='endor_resin' else 'slag',sides=7)
         mesh.lathe([(2.2,.4),(3.3,1.5),(5.5,.7),(5.9,.15)],'grip',x=11.2,z=9.6,sides=5)
     else:raise ValueError(name)
     return mesh
@@ -354,13 +409,23 @@ def module(name,pattern=0):
         high=name in ('engine_high_power','thruster_cryo')
         radius=3.9 if high else 3.2
         m.collar(2,1.1,radius+.35,'gunmetal');m.collar(3.1,6.4,radius,paint)
-        for y in (3.5,4.6,5.7,6.8,7.9):m.collar(y,.42,radius+.48,'copper')
+        fins=(3.5,5.4,7.3) if name=='engine_racer' else (3.5,4.25,5,5.75,6.5,7.25,8) if high else (3.5,4.6,5.7,6.8,7.9)
+        fin_material='edge_t1' if name=='thruster_cryo' else 'copper'
+        for y in fins:m.collar(y,.32,radius+.48,fin_material)
         m.collar(9.5,1.25,radius+.35,edge)
         m.lathe([(10.75,radius),(12.2,radius-.6),(14.6,radius-.3)],'gunmetal',bore=radius-1.1)
         m.collar(14.6,.35,radius-.3,edge,bore=radius-1.1)
         m.collar(12.5,.25,radius-1.2,light,bore=radius-1.65)
+        if name=='thruster_vector':
+            for x in (4.4,11):m.box((x,10.7,7.45),(x+.6,14.4,8.55),edge,.1)
+        if name=='engine_high_power':
+            for x in (3.4,11.9):m.box((x,4.1,7),(x+.7,8.7,9),paint,.15)
         m.along_z()
         for x in (3.1,11.7):m.box((x,2.2,3),(x+1.2,4.1,13),edge,.18)
+        # Two bolted saddles actually meet the lowest cylindrical housing.
+        for z in (4,10.5):
+            m.box((3.1,4.1,z),(12.9,5.15,z+1),edge,.16)
+            for x in (3.7,12.3):m.screw(x,5.15,z+.5)
     elif name=='battery_small':
         m.box((3.6,2.2,3.6),(12.4,11.8,12.4),'gunmetal',.45)
         for x in (5.4,10.6):
@@ -376,6 +441,18 @@ def module(name,pattern=0):
         m.collar(6.5,1.3,2.6,'gunmetal',bore=1.6)
         m.collar(7.8,.5,2.7,light,bore=2)
         for x in (2.8,11.9):m.box((x,2.3,6.4),(x+1.3,8.8,9.6),paint,.16)
+        if name=='stabilizer_gyro':
+            ring=Mesh();ring.collar(6.7,.6,3.8,edge,bore=3.1);ring.along_z()
+            # Merge indices through authored faces, not a second render pass.
+            offset=m.count
+            for line in ring.lines:
+                if line.startswith(('v ','vt ','vn ','usemtl ')):m.lines.append(line)
+                elif line.startswith('f '):
+                    refs=['/'.join(str(int(v)+offset) for v in ref.split('/')) for ref in line.split()[1:]]
+                    m.lines.append('f '+' '.join(refs))
+            m.count+=ring.count;m.faces+=ring.faces
+        else:
+            for y in (4.5,5.05,5.6):m.collar(y,.23,3.6,'copper',bore=2)
     elif name=='circuit_energy':
         m.box((2.5,3.2,2.5),(13.5,3.8,13.5),'pcb',.25)
         for x in (4,7.3,10.6):
@@ -392,8 +469,15 @@ def module(name,pattern=0):
         else:
             m.box((.7,4,.7),(15.3,6.8,15.3),paint,.45)
             for x in (1.1,13.8):m.box((x,3.3,1.3),(x+1.1,7.4,14.7),'gunmetal',.2)
-            if name in ('chassis_forest','body_cowling'):
+            if name=='chassis_forest':
                 m.box((2,6.8,2),(14,8.4,14),paint,.5)
+                for x in (1.3,13.7):
+                    for z in (2.3,12.7):m.box((x,7.4,z),(x+1,11.3,z+1),edge,.16)
+                    m.box((x,10.4,2.3),(x+1,11.3,13.7),edge,.16)
+            if name=='body_cowling':
+                m.extrude_x([(6.8,1.8),(7.7,1.8),(10,5.4),(8.2,14.2),(6.8,14.2)],2,14,paint)
+                for x in (4.5,6.3,8.1,9.9):
+                    m.extrude_x([(9.15,9.7),(9.27,9.7),(8.7,12.5),(8.58,12.5)],x,x+.65,'gunmetal')
             for x in (2.8,13.2):
                 for z in (2.8,13.2):m.screw(x,8.4 if name in ('chassis_forest','body_cowling') else 6.8,z)
             if pattern:
@@ -440,10 +524,11 @@ def model(name,mesh,source,mesh_name=None):
     mesh_name=(mesh_name or name).replace('/','_')
     path=OUT/(mesh_name+'.obj')
     data='\n'.join(mesh.lines)+'\n'
-    if mesh_name in WRITTEN and WRITTEN[mesh_name]!=data:
-        raise ValueError('Two different geometries share a mesh name: '+mesh_name)
-    WRITTEN[mesh_name]=data
-    path.write_text(data,encoding='utf-8')
+    if mesh_name in WRITTEN:
+        if WRITTEN[mesh_name]!=data:raise ValueError('Two different geometries share a mesh name: '+mesh_name)
+    else:
+        text(path,data)
+        WRITTEN[mesh_name]=data
     textures={k:'legacyoftheforce:item/precision/'+k for k in MATERIALS}
     # Preserve the selected original finish, using monochrome finish maps for
     # tint multiplication. Non-finish source materials receive the new library.
@@ -456,6 +541,7 @@ def model(name,mesh,source,mesh_name=None):
             for key in ('alloy','copper','grip'):textures[key]='legacyoftheforce:item/precision/'+surface
             textures['edge']='legacyoftheforce:item/precision/polished'
     textures['particle']=textures['alloy']
+    if name.startswith('crystal_'):textures['particle']=textures[name.removeprefix('crystal_')]
     display=source.get('display',{})
     utility_view=(name in ('speeder_energy_cell','speeder_repair_kit','ilum_frost_fragment','ilum_frost_alloy',
                           'tatooine_silica','dagobah_essence','jedha_relic_dust','endor_resin','mustafar_slag')
@@ -485,6 +571,7 @@ def model(name,mesh,source,mesh_name=None):
     result={'loader':'neoforge:obj','model':f'legacyoftheforce:models/item/precision/{mesh_name}.obj',
             'automatic_culling':False,'shade_quads':True,'flip_v':True,'emissive_ambient':False,
             'ambientocclusion':False,'gui_light':'side','textures':textures,'display':display}
+    if name.startswith('crystal_'):result['render_type']='minecraft:translucent'
     if source.get('overrides'):result['overrides']=source['overrides']
     write(MODELS/(name+'.json'),result)
     return mesh.faces
@@ -546,7 +633,8 @@ def generate():
     # Keep authoring reports outside the runtime model namespace.
     (OUT/'design_manifest.json').unlink(missing_ok=True)
     write(ROOT/'docs/validation/ITEMS_REDESIGN_DEVELOPMENT.json',{'schemaVersion':1,'generator':'scripts/generate_realistic_items.py',
-          'purpose':'Geometry inventory, not native visual validation','sides':SIDES,'facesByModel':report})
+          'purpose':'Geometry inventory, not native visual validation','sides':SIDES,
+          'materialCount':len(MATERIALS),'meshCount':len(WRITTEN),'facesByModel':report})
     print(f'Authored {len(report)} detailed item/finish models; native visual verification pending.')
 
 

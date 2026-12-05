@@ -32,7 +32,13 @@
     "polished": "legacyoftheforce:item/precision/polished",
     "oxide": "legacyoftheforce:item/precision/oxide",
     "enamel": "legacyoftheforce:item/precision/enamel",
-    "particle": "legacyoftheforce:item/precision/alloy"
+    "frost": "legacyoftheforce:item/precision/frost",
+    "resin": "legacyoftheforce:item/precision/resin",
+    "slag": "legacyoftheforce:item/precision/slag",
+    "sand": "legacyoftheforce:item/precision/sand",
+    "stone": "legacyoftheforce:item/precision/stone",
+    "bark": "legacyoftheforce:item/precision/bark",
+    "particle": "legacyoftheforce:item/precision/cyan"
   },
   "display": {
     "gui": {
@@ -144,5 +150,6 @@
         0.5
       ]
     }
-  }
+  },
+  "render_type": "minecraft:translucent"
 }

@@ -1,0 +1,66 @@
+{
+  "scope": "native visual review, declared preview/camera fixtures; not new gameplay validation",
+  "jarSha256": "94585C5905C651350C4205223D6D615BEDDC0BF6FCD2495ADEFC5ADC95EE131C",
+  "clientPids": [
+    5100,
+    16332
+  ],
+  "clientExitCodes": [
+    0,
+    0
+  ],
+  "clientClose": "Native Alt+F4, exec sessions4983/31131 completed0",
+  "serverConsoleSession": 51477,
+  "serverConsoleExitCode": 0,
+  "nativeServerPid": null,
+  "nativeServerPidReason": "Not captured before stop; no invented PID",
+  "sourceWorldFilesByteIdentical": 49,
+  "display": 3,
+  "observedGalleryGuiPages": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18
+  ],
+  "observedAdditionalContextsOnPage4": [
+    "FIXED",
+    "GROUND",
+    "FIRST_PERSON_RIGHT_HAND",
+    "FIRST_PERSON_LEFT_HAND"
+  ],
+  "contextsAreGalleryModelTransformsNotActualHeldHands": true,
+  "normalWorldCamera": "Spectator and teleport of FinalOne for framing only; same fixture vehicle, no new paid assembly",
+  "fpsObservation": "F3 instantaneous112 then118, cap120/VSync,1280x720,Ryzen5600X/RX6700XT, one client left; not a benchmark",
+  "nativeImages": [
+    "one-2026-12-05_20.46.03.png",
+    "two-2026-12-05_20.36.33.png",
+    "two-2026-12-05_20.38.29.png",
+    "two-2026-12-05_20.38.53.png",
+    "two-2026-12-05_20.39.16.png",
+    "two-2026-12-05_20.44.09.png"
+  ],
+  "requiresCorrections": [
+    "cone pommel overlapping caps",
+    "motor saddle attachment",
+    "planet material/relic differentiation",
+    "holocron identities",
+    "silver finish contrast",
+    "cowling/forest chassis and gyro differentiation"
+  ],
+  "subjectiveQualityCertified": false
+}

@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Cadence active — 5décembre2026
+
+Développer les manques confirmés avant toute nouvelle campagne : le lot de distance de maintien FORCE-09/CLIENT-07 est codé, non compilé/non testé (validation/V1_LOT_CONTROLES_DISTANCE.md). Aucun test/build/oracle/nouveau processus lancé à cette reprise. Figer les derniers développements, puis collecter les résultats d'une campagne groupée et corriger les échecs ensemble ; ne pas relancer des cas verts entre deux changements. Les plans de micro-campagne historiques ci-dessous ne sont pas la prochaine action automatique.
+
 ## Charge32 et correctif de publication — résultat courant
 
 4877b8a/JARDB2E… : défaut réel de projections de groupe publiées à l'origine corrigé,153JUnit/154GameTests et audit verts. fg05l2 à deux sockets :32UUID de terre réellement mobiles et concordants,1200ticks/~20ticks/s, p95pré/post1,6326ms,29–30FPS avec limite30, restitution native32sources/zéroprojection. Oracle0 et relecture renforcée de centroïdes0 ; installé fg05p2 deux JVM/reprise/oracle0. Rapport et limites V1_CHARGE_32.md, preuve portable/images originales associées. fg05l1 rouge et tous les anciens binaires conservés. Prochaine gate : audit final P0–P7 et exigences encore non prouvées, dont parcours/cycle de vie des groupes à réconcilier, puis livraison. Ne pas relancer charge, solo, voyages, galeries ou suites vertes sans changement pertinent. Aucun gain relatif speeder, équilibre par défaut100 ou certification V1 globale déduit.

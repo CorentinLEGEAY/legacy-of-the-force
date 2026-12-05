@@ -1088,5 +1088,10 @@
   "library.legacyoftheforce.pending": "Enregistrement incertain : reconnectez-vous pour charger le profil sauvegardé.",
   "speeder.legacyoftheforce.library_full": "Limite de stockage des plans atteinte. Oubliez un modèle archivé avant d’en enregistrer un nouveau.",
   "speeder.legacyoftheforce.library_unavailable": "Archive en lecture seule ou inventaire occupé.",
-  "speeder.legacyoftheforce.library_confirm": "Brouillon non enregistré : cliquez encore sur Plans pour l’abandonner et ouvrir l’archive."
+  "speeder.legacyoftheforce.library_confirm": "Brouillon non enregistré : cliquez encore sur Plans pour l’abandonner et ouvrir l’archive.",
+  "key.legacyoftheforce.block_nearer": "Rapprocher le bloc ou groupe maintenu",
+  "key.legacyoftheforce.block_farther": "Éloigner le bloc ou groupe maintenu",
+  "force.legacyoftheforce.distance_nearer": "Distance de maintien réduite",
+  "force.legacyoftheforce.distance_farther": "Distance de maintien augmentée",
+  "force.legacyoftheforce.distance_limit": "Limite de distance de maintien atteinte"
 }

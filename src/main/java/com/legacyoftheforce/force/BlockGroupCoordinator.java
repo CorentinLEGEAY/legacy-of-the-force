@@ -34,6 +34,21 @@ final class BlockGroupCoordinator {
         this.progress = progress; this.protection = protection; this.anchors = anchors; this.barrier = barrier;
     }
     boolean holding(UUID actor) { return sessions.containsKey(actor); }
+    ForceResult adjustDistance(ServerPlayer actor, boolean farther) {
+        if (!server.isSameThread() || recoveryPending) return ForceResult.no("recovery_pending");
+        var session = sessions.get(actor.getUUID());
+        if (session == null) return ForceResult.no("not_holding");
+        if (session.velocity != null) return ForceResult.no("cooldown");
+        if (!actor.isAlive() || actor.isSpectator() || !actor.level().dimension().equals(session.record.dimension())
+                || !PlayerInventoryHooks.ready(actor) || actor.containerMenu != actor.inventoryMenu)
+            return ForceResult.no("invalid_target");
+        double reach = range(actor);
+        if (reach <= 0) return ForceResult.no("progress_unavailable");
+        double next = HoldDistance.adjust(session.distance, farther, ForceConfig.HOLD_DISTANCE_STEP.get(), reach);
+        if (next == HoldDistance.bound(session.distance, reach)) return ForceResult.no("distance_limit");
+        session.distance = next;
+        return ForceResult.yes(farther ? "distance_farther" : "distance_nearer");
+    }
     int diagnosticBlocks() { return (int)sessions.values().stream().flatMap(session -> session.displays.stream()).filter(display -> !display.isRemoved()).count(); }
     int diagnosticSessions() { return sessions.size(); }
     List<AABB> coverVolumes(ServerPlayer actor) {
@@ -227,7 +242,8 @@ final class BlockGroupCoordinator {
         if (session.record.members().size()>capacity(level(actor)) || level(actor)<session.required || session.record.mass()>ForceRules.massBudget(level(actor)) || !inRange(actor, session.position)) { cancel(actor.getUUID()); return; }
         Vec3 next;
         if (session.velocity == null) {
-            var target = actor.getEyePosition().add(actor.getLookAngle().scale(Math.min(ForceConfig.HOLD_DISTANCE.get(), range(actor) - .5)));
+            session.distance = HoldDistance.bound(session.distance, range(actor));
+            var target = actor.getEyePosition().add(actor.getLookAngle().scale(session.distance));
             var delta = target.subtract(session.position); double limit = ForceRules.moveStep(session.record.mass());
             next = delta.length() <= limit ? target : session.position.add(delta.normalize().scale(limit));
         } else {
@@ -358,6 +374,7 @@ final class BlockGroupCoordinator {
     private void release(UUID actor) { var session = sessions.remove(actor); if (session != null) session.displays.forEach(Entity::discard); progress.setChanneling(actor, false); }
     private static final class Session {
         final double paid; final int required;
+        double distance = ForceConfig.HOLD_DISTANCE.get();
         BlockGroupRecord record; Vec3 position; Vec3 velocity; int flightTicks; int renderedTurns = -1;
         final List<Display.BlockDisplay> displays = new ArrayList<>(); final Set<UUID> hit = new HashSet<>();
         Session(BlockGroupRecord record, double paid, int required) { this.required = required; this.paid = paid; this.record = record; position = record.pivot().getCenter(); }

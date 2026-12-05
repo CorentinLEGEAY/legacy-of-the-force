@@ -123,7 +123,7 @@ public final class ForceModule {
     @SubscribeEvent public void commands(RegisterCommandsEvent event) {
         advanced.commands(event);
         var force = Commands.literal("force");
-        for (String action : new String[]{"grab", "group", "rotate", "throw_blocks", "drop", "toggle", "cancel", "recover", "push", "pull", "stabilize", "brake", "lift_vehicle", "item", "status"}) {
+        for (String action : new String[]{"grab", "group", "rotate", "throw_blocks", "nearer", "farther", "drop", "toggle", "cancel", "recover", "push", "pull", "stabilize", "brake", "lift_vehicle", "item", "status"}) {
             var command = Commands.literal(action);
             if (action.equals("recover")) command.requires(source -> source.hasPermission(2));
             command.executes(context -> {
@@ -152,6 +152,8 @@ public final class ForceModule {
                     case "item" -> coordinator != null && coordinator.holding(player.getUUID()) ? ForceResult.no("already_holding") : items.grab(player);
                     case "group" -> coordinator.holding(player.getUUID()) ? ForceResult.no("already_holding") : groups == null ? ForceResult.no("recovery_pending") : groups.grab(player, coordinator.blockCount(player.level().dimension()));
                     case "rotate" -> groups == null ? ForceResult.no("not_holding") : groups.rotate(player);
+                    case "nearer", "farther" -> groupHeld ? groups.adjustDistance(player, action.equals("farther"))
+                            : coordinator == null ? ForceResult.no("not_holding") : coordinator.adjustDistance(player, action.equals("farther"));
                     case "throw_blocks" -> groups == null ? ForceResult.no("not_holding") : groups.throwGroup(player);
                     case "drop" -> channelHeld ? releasePower(player) : itemHeld ? items.cancel(player.getUUID()) : vehicleHeld ? vehicles.cancel(player.getUUID()) : groupHeld ? groups.drop(player) : coordinator.drop(player);
                     case "toggle" -> channelHeld ? releasePower(player) : itemHeld ? items.cancel(player.getUUID()) : vehicleHeld ? vehicles.cancel(player.getUUID()) : groupHeld ? groups.drop(player) : coordinator != null && coordinator.holding(player.getUUID()) ? coordinator.drop(player) : grabItemOrBlock(player);

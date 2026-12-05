@@ -1088,5 +1088,10 @@
   "library.legacyoftheforce.pending": "Save uncertain: reconnect to load the saved profile.",
   "speeder.legacyoftheforce.library_full": "Blueprint storage limit reached. Forget an archived design before saving a new one.",
   "speeder.legacyoftheforce.library_unavailable": "Archive is read only or inventory is busy.",
-  "speeder.legacyoftheforce.library_confirm": "Unsaved draft: click Plans again to discard it and open the archive."
+  "speeder.legacyoftheforce.library_confirm": "Unsaved draft: click Plans again to discard it and open the archive.",
+  "key.legacyoftheforce.block_nearer": "Bring held block or group closer",
+  "key.legacyoftheforce.block_farther": "Move held block or group farther",
+  "force.legacyoftheforce.distance_nearer": "Hold distance reduced",
+  "force.legacyoftheforce.distance_farther": "Hold distance increased",
+  "force.legacyoftheforce.distance_limit": "Hold distance limit reached"
 }

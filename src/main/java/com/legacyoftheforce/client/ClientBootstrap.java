@@ -22,6 +22,8 @@ public final class ClientBootstrap {
         NeoForge.EVENT_BUS.addListener(hud::onLogout);
         NeoForge.EVENT_BUS.addListener(new DiagnosticCommands()::register);
         var forceKeys = new ForceKeys();
+        modBus.addListener(forceKeys::registerDistance);
+        NeoForge.EVENT_BUS.addListener(forceKeys::scroll);
         var forceHud = new ForceHud();
         com.legacyoftheforce.core.network.ForceViewProjection.install(forceHud::receive);
         NeoForge.EVENT_BUS.addListener(forceHud::tick);

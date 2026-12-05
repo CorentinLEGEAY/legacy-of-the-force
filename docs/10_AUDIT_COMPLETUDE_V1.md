@@ -1,5 +1,11 @@
 # Audit de complétude V1 — revue en cours
 
+## Reprise du5décembre — développement avant vérifications
+
+Le concepteur demande à nouveau de finir les développements avant les campagnes finales et corrections. Écart de code FORCE-09/CLIENT-07 confirmé : distance de maintien fixe. Consigne serveur par session, commandes bornées nearer/farther, raccourcis et molette avec Inspecter codés ; détail, fichiers et acceptation dans validation/V1_LOT_CONTROLES_DISTANCE.md. NON COMPILÉ/NON EXÉCUTÉ ; DB2E… reste le candidat antérieur. Aucun nouveau test/oracle/JVM lancé pendant cette reprise. Les mentions de prochaine micro-campagne ci-dessous sont historiques et ne remplacent pas cette cadence.
+
+Les14cas embarqués de groupes ont maintenant été observés positifs sur deux collectes différentes, après les erreurs de fixture conservées ;13cas relus indépendamment et dernier lancer fg06g5/sourcebf05aec observé avec arrêt0. L'oracle agrégé final reste différé et aucune validation des nouveaux contrôles, sockets de rotation/projection ou interruption de JVM de groupe n'en découle. Continuer les développements confirmés puis geler l'ensemble avant la campagne finale ; conserver les preuves antérieures avec leurs binaires et leurs limites.
+
 ## État courant — groupes partagés et charge32
 
 4877b8a/JARDB2E… corrige la publication des projections de groupe avant leur positionnement. Le défaut a été reproduit dans fg05l1 : serveur mobile/deux clients figés malgré32UUID. fg05l2 et oracle indépendant0 prouvent maintenant les32terres mobiles partagées puis leur restitution,1200ticks, centroïdes rapprochés par gameTime et coût payé ;153JUnit/154GameTests, audit et installé/reprise verts. Rapport et limites : validation/V1_CHARGE_32.md. Les anciennes affirmations non compilé/non observé ci-dessous sont historiques, pas le statut de ce correctif.

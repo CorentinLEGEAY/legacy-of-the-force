@@ -30,6 +30,8 @@ Le réticule et le panneau distinguent [+] et [!], quantité, masse, portée et 
 
 Pour la télékinésie, visez sans obstacle puis utilisez **V** pour prendre/déposer ; **G** annule et restitue. Les objets lâchés peuvent être attirés dès le début. Les classes de blocs, portées, groupes, coûts et masses dépendent de la progression et de la configuration. Les conteneurs et blocs interdits ne deviennent pas transportables avec un niveau plus élevé. Une prise conserve les règles de protection et ne donne pas un nouvel exemplaire du bloc.
 
+Nouveau lot de contrôles, en attente de la campagne finale : assignez **Rapprocher** et **Éloigner** pour régler la distance d'un bloc ou groupe maintenu. Vous pouvez aussi maintenir **Inspecter avec la Force** et utiliser la molette : haut éloigne, bas rapproche, sans changer de case de hotbar. Les commandes `/lotf force nearer` et `/lotf force farther` font la même demande. La portée et les obstacles restent contraignants ; une distance demandée peut être inaccessible. Ces actions ne règlent pas la distance des mobs ou véhicules et ne redirigent pas un groupe déjà projeté.
+
 | Action | Raccourci initial |
 |---|---|
 | Prendre/déposer, annuler | V, G |

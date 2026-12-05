@@ -83,6 +83,11 @@ for locale,french in [('fr_fr',True),('en_us',False)]:
     for key,value in messages.items():strings['workshop.legacyoftheforce.'+key]=value
     strings['saber.legacyoftheforce.needs_awakening']='Éveillez le cristal à l’atelier avant d’activer la lame.' if french else 'Awaken the crystal at a workshop before igniting the blade.'
     strings['saber.legacyoftheforce.needs_maintenance']='Circuit usé : réparez le sabre à l’atelier avant d’activer la lame.' if french else 'Worn circuit: repair the saber at a workshop before igniting the blade.'
+    strings['key.legacyoftheforce.block_nearer']='Rapprocher le bloc ou groupe maintenu' if french else 'Bring held block or group closer'
+    strings['key.legacyoftheforce.block_farther']='Éloigner le bloc ou groupe maintenu' if french else 'Move held block or group farther'
+    strings['force.legacyoftheforce.distance_nearer']='Distance de maintien réduite' if french else 'Hold distance reduced'
+    strings['force.legacyoftheforce.distance_farther']='Distance de maintien augmentée' if french else 'Hold distance increased'
+    strings['force.legacyoftheforce.distance_limit']='Limite de distance de maintien atteinte' if french else 'Hold distance limit reached'
     write(path,strings)
 
 # Keep the differentiated material silhouettes when regenerating crystal assets.

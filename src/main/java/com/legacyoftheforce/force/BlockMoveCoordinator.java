@@ -43,6 +43,20 @@ public final class BlockMoveCoordinator {
     }
 
     public boolean holding(UUID actor) { return sessions.containsKey(actor); }
+    ForceResult adjustDistance(ServerPlayer actor, boolean farther) {
+        if (!server.isSameThread() || recoveryPending) return ForceResult.no("recovery_pending");
+        var session = sessions.get(actor.getUUID());
+        if (session == null) return ForceResult.no("not_holding");
+        if (!actor.isAlive() || actor.isSpectator() || !actor.level().dimension().equals(session.record.dimension())
+                || !PlayerInventoryHooks.ready(actor) || actor.containerMenu != actor.inventoryMenu)
+            return ForceResult.no("invalid_target");
+        double reach = ForceRules.range(progress, actor);
+        if (reach <= 0) return ForceResult.no("progress_unavailable");
+        double next = HoldDistance.adjust(session.distance, farther, ForceConfig.HOLD_DISTANCE_STEP.get(), reach);
+        if (next == HoldDistance.bound(session.distance, reach)) return ForceResult.no("distance_limit");
+        session.distance = next;
+        return ForceResult.yes(farther ? "distance_farther" : "distance_nearer");
+    }
     int diagnosticBlocks() { return (int)sessions.values().stream().filter(session -> !session.display.isRemoved()).count(); }
     int diagnosticSessions() { return sessions.size(); }
     List<AABB> coverVolumes(ServerPlayer actor) {
@@ -206,7 +220,8 @@ public final class BlockMoveCoordinator {
         if (actor.tickCount % 20 == 0 && !progress.trySpendForceEnergy(actor.getUUID(), record.mass()*ForceConfig.HOLD_COST.get()*ForceRules.distanceCost(actor,session.position)*CrystalAffinityAccess.get(actor).telekinesisCost()*PrimitivePractice.multiplier(progress, actor, POWER_ID))) {
             interrupt(actor, "not_enough_force"); return;
         }
-        var target = actor.getEyePosition().add(actor.getLookAngle().scale(Math.min(ForceConfig.HOLD_DISTANCE.get(), ForceRules.range(progress,actor) - 0.5)));
+        session.distance = HoldDistance.bound(session.distance, ForceRules.range(progress,actor));
+        var target = actor.getEyePosition().add(actor.getLookAngle().scale(session.distance));
         var difference = target.subtract(session.position);
         double length = difference.length();
         double step = ForceRules.moveStep(record.mass());
@@ -340,6 +355,7 @@ public final class BlockMoveCoordinator {
     private static final class Session {
         private BlockMoveRecord record;
         private Vec3 position;
+        private double distance = ForceConfig.HOLD_DISTANCE.get();
         private final Display.BlockDisplay display;
         private final double paid;
         private final int required;

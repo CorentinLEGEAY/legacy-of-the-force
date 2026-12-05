@@ -3,6 +3,7 @@ package com.legacyoftheforce.force;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class ForceConfig {
+    public static final ModConfigSpec.DoubleValue HOLD_DISTANCE_STEP;
     public static final ModConfigSpec.IntValue HUD_INTERVAL, HUD_REQUEST_INTERVAL, HUD_LEASE_TICKS, HUD_PER_TICK, HUD_FEEDBACK_TICKS;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends Integer>> GROUP_LEVELS, GROUP_COUNTS, GROUP_RANGES;
     public static final ModConfigSpec.IntValue GROUP_RADIUS, GROUP_PATH_CELLS, GROUP_THROW_LEVEL, GROUP_FLIGHT_TICKS;
@@ -61,6 +62,7 @@ public final class ForceConfig {
         JOURNAL_BUDGET = builder.worldRestart().defineInRange("journalBudget", 128, 1, 1024);
         RANGE = builder.defineInRange("range", 6.0, 2.0, 24.0);
         HOLD_DISTANCE = builder.defineInRange("holdDistance", 3.0, 1.0, 6.0);
+        HOLD_DISTANCE_STEP = builder.defineInRange("holdDistanceStep", .5, .1, 2.0);
         MOVE_STEP = builder.defineInRange("moveStepPerTick", 0.25, 0.01, 0.5);
         DROP_SNAP = builder.defineInRange("dropSnapDistance", 1.75, 1.0, 2.0);
         BASE_COST = builder.defineInRange("grabBaseCost", 4.0, 0.0, 1000.0);

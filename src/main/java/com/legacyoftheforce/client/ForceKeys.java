@@ -8,6 +8,56 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import org.lwjgl.glfw.GLFW;
 
 public final class ForceKeys {
+    private static final KeyMapping NEARER = new KeyMapping("key.legacyoftheforce.block_nearer", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.legacyoftheforce");
+    private static final KeyMapping FARTHER = new KeyMapping("key.legacyoftheforce.block_farther", InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_UNKNOWN, "key.categories.legacyoftheforce");
+    private int distanceDirection, distanceCooldown;
+    private boolean distanceFromWheel;
+    private net.minecraft.client.multiplayer.ClientPacketListener distanceConnection;
+    private net.minecraft.client.multiplayer.ClientLevel distanceWorld;
+
+    public void registerDistance(RegisterKeyMappingsEvent event) {
+        event.register(NEARER);
+        event.register(FARTHER);
+    }
+
+    public void scroll(net.neoforged.neoforge.client.event.InputEvent.MouseScrollingEvent event) {
+        var minecraft = Minecraft.getInstance();
+        if (!canAdjustDistance(minecraft) || !INSPECT.isDown() || event.getScrollDeltaY() == 0
+                || !Double.isFinite(event.getScrollDeltaY())) return;
+        event.setCanceled(true);
+        // Coalesce trackpad/wheel bursts instead of queuing unbounded command steps.
+        distanceDirection = event.getScrollDeltaY() > 0 ? 1 : -1;
+        distanceFromWheel = true;
+    }
+
+    private static boolean canAdjustDistance(Minecraft minecraft) {
+        return minecraft.screen == null && minecraft.isWindowActive() && minecraft.player != null
+                && minecraft.player.isAlive() && !minecraft.player.isSpectator() && minecraft.getConnection() != null;
+    }
+
+    private void distanceTick(Minecraft minecraft) {
+        boolean nearer = false, farther = false;
+        while (NEARER.consumeClick()) nearer = true;
+        while (FARTHER.consumeClick()) farther = true;
+        if (distanceConnection != minecraft.getConnection() || distanceWorld != minecraft.level || !canAdjustDistance(minecraft)) {
+            distanceConnection = minecraft.getConnection();
+            distanceWorld = minecraft.level;
+            distanceDirection = 0;
+            distanceCooldown = 0;
+            return;
+        }
+        if (distanceFromWheel && !INSPECT.isDown()) distanceDirection = 0;
+        if (nearer != farther) {
+            distanceDirection = farther ? 1 : -1;
+            distanceFromWheel = false;
+        }
+        if (distanceCooldown > 0) distanceCooldown--;
+        if (distanceDirection != 0 && distanceCooldown == 0) {
+            send(minecraft, distanceDirection > 0 ? "farther" : "nearer");
+            distanceDirection = 0;
+            distanceCooldown = 10;
+        }
+    }
     private static final KeyMapping INSPECT = new KeyMapping("key.legacyoftheforce.force_inspect",InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"key.categories.legacyoftheforce");
     static int inspectionMode(){return !INSPECT.isDown()?0:Minecraft.getInstance().options.keyShift.isDown()?2:1;}
     static net.minecraft.network.chat.Component selectedPowerHint(){
@@ -42,6 +92,7 @@ public final class ForceKeys {
     public void register(RegisterKeyMappingsEvent event) { event.register(SABER_STYLE);event.register(INSPECT);event.register(PROFILE);event.register(SABER_FORM);event.register(SABER_OFFHAND);event.register(SABER_COUNTER);event.register(DODGE_BACK);event.register(DODGE_LEFT);event.register(DODGE_RIGHT);event.register(GROUP); event.register(ROTATE); event.register(THROW_BLOCKS); event.register(TOGGLE); event.register(CANCEL); event.register(PUSH); event.register(ITEM_PULL); event.register(PULL); event.register(GUARD); event.register(STABILIZE); event.register(BRAKE); event.register(VEHICLE_LIFT); event.register(POWER_NEXT);event.register(POWER_CAST);event.register(SKILLS); }
     public void tick(ClientTickEvent.Post event) {
         var minecraft = Minecraft.getInstance();
+        distanceTick(minecraft);
         while(SABER_FORM.consumeClick())sendSaber(minecraft,"form");
         while(SABER_OFFHAND.consumeClick())sendSaber(minecraft,"offhand");
         while(SABER_STYLE.consumeClick())sendSaber(minecraft,"style");

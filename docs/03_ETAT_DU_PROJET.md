@@ -1,3 +1,11 @@
+## Cadence renouvelée — développements regroupés, tests différés
+
+Consigne du concepteur : arrêter les micro-tests, terminer les développements puis exécuter une campagne finale et corriger les défauts collectés. Aucun lancement de Minecraft ni suite de tests après cette consigne. Les écarts fonctionnels déjà identifiés dans l'audit sont codés ; les lignes historiques « à implémenter » ne doivent pas rouvrir des travaux déjà intégrés. Cela ne vaut pas validation exhaustive des spécifications.
+
+Préparation solo sauvegardée : SoloAdventureValidation, SoloAdventureClientDriver, test-adventure-solo.ps1, check-adventure-solo.py et validation/V1_SOLO_AVENTURE.md. Deux démarrages intégrés prévus depuis une copie complète fg04o1, propriétaire/UUID conservés, apprentissage payé, sabre, saut, pierre réelle, pilotage, fabrication/voyage payés et reprise. Aucun changement de production ni d'assets. Compilation ciblée déjà réalisée avant la consigne : .tools/solo-adventure-prepare-03.log, BUILD SUCCESSFUL2s ; aucune exécution du parcours et aucune réussite anticipée.
+
+Prochaine étape : consolider seulement les développements manquants confirmés ; réserver solo, sécurité/IO/claims, charge et livraison à la campagne finale groupée. Conserver les preuves vertes inchangées sans les rejouer. Tous les lancements graphiques restent sur écran3. V1/P0–P7 EN COURS ; JAR2A62… toujours un candidat de développement, aucune release publiée.
+
 ## Reprise fg04o1 validée dans sa portée — sols corrigés et atlas avancés conservés
 
 Une seule exécution depuis fg04c1 arrêté, source0815904/JAR2A621F53BB2821097EF6DD7C1D672E0825CA7421B7AFFCF008DD8A2A70F7E59A. Serveur15020, clients8116/17356 non-OP FR/EN1280×720 sur écran3. Wrapper0/oracle indépendant0 : deux atlas Ilum+Tatooine révision6 rechargés nativement sans mutation, mêmes objets/UUID/positions/RPG/reçus et journaux de voyage inchangés octet pour octet ; source hashée et anciennes preuves conservées. Relecture supplémentaire du même corpus : connaissances/maîtrise/archive conservées aussi, aucune nouvelle exécution. Deux speeders peints identiques, trois sorties0 sans forçage, sauvegarde/arrêt normaux, PID absents/port25586 libre. Aucun craft, voyage, placement ou récompense rejoué.

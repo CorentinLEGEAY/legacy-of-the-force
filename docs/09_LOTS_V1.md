@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Consigne courante : finir le développement avant nouveaux tests
+
+Le concepteur renouvelle l'arrêt des micro-tests. Le parcours solo est codé et conservé pour la campagne finale, sans lancement ; voir V1_SOLO_AVENTURE.md et le journal03. Les écarts de code recensés sont intégrés ; ne pas inventer d'extension pour remplir une phase de développement. Consolider les manques confirmés, puis collecter les défauts dans une campagne finale groupée et corriger ensemble. Ne pas répéter les campagnes vertes sans changement pertinent. Les sections antérieures proposant une exécution immédiate du solo décrivent l'ordre historique, pas la cadence courante. V1 toujours non validée.
+
 ## Correctif et reprise observés — fg04o1
 
 0815904/JAR2A62… : wrapper0/oracle0, deux atlas6 rechargés, objets/RPG/connaissances/maîtrise/archive et reçus conservés, source inchangée. Six faces de pierre nativement visibles, sept instruments non occultants, quatre collisions préexistantes conservées ;12PNG réels, atelier/lame ON main gauche inspectés. Trois arrêts normaux, aucun craft/voyage rejoué. Rapport V1_REPRISE_ATLAS_SOL.md et preuve/images associées. Les mentions non compilé/non observé du correctif ci-dessous sont historiques. Prochaine gate : solo intégré, sans répéter les campagnes vertes. Mission P0–P7 toujours non validée globalement.

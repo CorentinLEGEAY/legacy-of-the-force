@@ -40,4 +40,7 @@ def main():
         for key,pair in texts.items():values[key]=pair[index]
         write(path,values)
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    main()
+    import runpy
+    runpy.run_path(str(Path(__file__).with_name('generate_station_design.py')),run_name='__main__')

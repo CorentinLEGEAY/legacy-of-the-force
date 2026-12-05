@@ -32,3 +32,5 @@ Matériaux planétaires : six géométries originales dans generate_planet_mater
 
 
 Cristaux facettés : huit meshes OBJ et bibliothèque MTL originaux créés par generate_faceted_kyber_models.py. Prismes/terminaisons/satellites et normales calculés par le projet, textures originales kyber existantes réutilisées. Loader OBJ fourni par NeoForge21.1.265, aucune bibliothèque ajoutée au mod. Aucun asset officiel ou tiers extrait ; rendu/performance encore à valider.
+
+Stations mécaniques : huit modèles originaux et sept schémas32px créés par scripts/generate_station_design.py, matériaux originaux sabre réutilisés. Aucun asset externe extrait. Écrans géométriques sans texte, surfaces usinées, assemblages et fixations dessinés dans le dépôt. Les cinq générateurs historiques concernés appellent cette finition en dernier. Appréciation et rendu natif encore à valider dans la campagne groupée ; V1_DESIGN_STATIONS.md.

@@ -124,3 +124,4 @@ print("Generated 4 module definitions, 6 recipes, original garage/module geometr
 # Keep the historical entry point from replacing the current module designs with prototypes.
 import runpy
 runpy.run_path(str(Path(__file__).with_name("generate_speeder_expansion.py")), run_name="__main__")
+runpy.run_path(str(Path(__file__).with_name("generate_station_design.py")), run_name="__main__")

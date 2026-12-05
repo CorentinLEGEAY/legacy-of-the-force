@@ -35,3 +35,5 @@ Exigence renforcée du concepteur,23 novembre2026 : réaliser un travail de desi
 
 ## Propriété intellectuelle
 Le projet est un fan-mod inspiré de Star Wars. Les noms des planètes et des concepts sont utilisés ici **comme références de design**, sans autorisation présumée de Disney/Lucasfilm. Avant toute publication, distribution commerciale ou usage de logos/musiques/visuels, évaluer les droits et politiques applicables. Ne pas recopier ni extraire des assets officiels ou d'autres mods ; des références ne sont pas des permissions de réutilisation.
+
+Lot du05 décembre2026 : famille de sept stations mécaniques et huit modèles off/on, détails et matériaux originaux cohérents avec les sabres. Aucun bloc de fer/lampe vanilla comme matière de ces instruments. Design codé/généré uniquement ; rendu, contextes/éclairages et qualité non validés. Détails et procédure V1_DESIGN_STATIONS.md.

@@ -1,5 +1,10 @@
 # Audit de complétude V1 — revue en cours
 
+## Design stations — nouveau lot, non validé
+
+Sept instruments refaits en une famille mécanique originale ; huit modèles, sept schémas32 et intégration dans les générateurs. Ancien manque confirmé par modèles/capture fg04v1. Génération et intégrité statique seulement, aucun build/lancement. Ancien JAR9EC… archivé, les preuves antérieures ne couvrent pas ce rendu. Rapport validation/V1_DESIGN_STATIONS.md. Préparer la galerie native des stations/cristaux/matériaux/boss avant une seule campagne groupée ; ne pas répéter les suites/voyages verts inchangés.
+
+
 ## Six voyages payés : parcours réseau validé — fg04v1
 
 Source122d385/JAR9EC… : une seule campagne,12allers-retours/36reçus distincts,12terminaux posés/72PNG, deux sockets non-OP FR/EN sur écran3, wrapper0/oracle0 et trois sorties0 sans forçage. Fournitures initiales déclarées, aucun nouveau niveau/objet pendant les voyages. Rapport et limites : validation/V1_SIX_VOYAGES_PAYES.md. Ne pas rejouer ce parcours ni les suites vertes inchangées. Acquisition survie continue, reprise native des atlas, solo/IO/claims/charge et observations des nouveaux assets/audio restent à couvrir ; pas de certification P0–P7 globale.

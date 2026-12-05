@@ -48,3 +48,6 @@ if 'legacyoftheforce:'+name not in tag['values']:tag['values'].append('legacyoft
 save(path,tag)
 for locale in ['fr_fr','en_us']:
     path=ASSETS/'lang'/f'{locale}.json';values=json.loads(path.read_text(encoding='utf-8'));values['block.legacyoftheforce.kinetic_receiver']='Récepteur cinétique' if locale=='fr_fr' else 'Kinetic receiver';save(path,values)
+
+import runpy
+runpy.run_path(str(Path(__file__).with_name('generate_station_design.py')), run_name='__main__')

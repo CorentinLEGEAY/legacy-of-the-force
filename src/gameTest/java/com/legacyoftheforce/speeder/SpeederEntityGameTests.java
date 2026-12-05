@@ -58,9 +58,9 @@ public final class SpeederEntityGameTests {
         helper.assertTrue(vehicle.passengerSeatFacing(actor,Float.NaN).isEmpty(),"Reject an invalid interpolation projection");
         actor.stopRiding();helper.assertTrue(vehicle.passengerSeatFacing(actor,1).isEmpty(),"An unmounted actor must keep its ordinary rendering");
         vehicle.discard();parts.set(3,new SpeederBlueprint.PlacedModule(SpeederContent.id("seat_pilot"),new SpeederBlueprint.Cell(3,2,1),1));
-        var rotated=new SpeederEntity(SpeederContent.VEHICLE.get(),helper.getLevel());rotated.initialize(VehicleState.create(UUID.randomUUID(),actor.getUUID(),snapshot.blueprint().withModules(parts),snapshot.pose(),1000));helper.getLevel().addFreshEntity(rotated);helper.assertTrue(actor.startRiding(rotated,true),"Force only the fixture remount past vanilla's dismount delay");
-        rotated.yRotO=90;rotated.setYRot(90);
-        helper.assertTrue(Math.abs(rotated.passengerSeatFacing(actor,1).orElseThrow()-180)<1e-6,"Module rotation must add to vehicle rotation for the physical seat");helper.succeed();
+        var sideways=snapshot.blueprint().withModules(parts);
+        helper.assertTrue(BlueprintValidator.inspect(sideways,SpeederCatalog.definitions(),SpeederConfig.limits()).error()==BlueprintValidator.Error.PROPULSION,
+                "Keep the existing requirement that the cockpit aligns with propulsion; a render test must not invent a playable sideways pilot seat");helper.succeed();
     }
     @GameTest(template = "empty_large", timeoutTicks = 100)
     public static void protectedCellInsideTheFootprintStopsTheWholeVehicle(GameTestHelper helper) {

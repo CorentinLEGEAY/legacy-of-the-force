@@ -1,3 +1,9 @@
+## P7 — correctif compilé, fixture de rotation latérale corrigée
+
+5f096ae poussé, fg11c1 a compilé Java/GameTest/JAR ;169/170GameTests verts. Le nouveau cas passe les rotations0/90/180/270, interpolation, non-passager et NaN puis échoue en tentant de créer un cockpit tourné dans le plan. Cause relue : BlueprintValidator impose déjà pilot.rotation()==0 et refuse1 comme PROPULSION (passager également0). Aucun changement de règle demandé ; fixture corrigée pour tester ce refus au lieu d'inventer une variante jouable. Le rendu suit la rotation du véhicule, celle du module reste le contrat physique existant.
+
+Les audits/installé/nouveaux clients de fg11c1 n'ont pas été exécutés après ce garde-fou. Prochaine commande : compiler seulement gameTest et reprendre la régression native/gates sur une nouvelle identité fg11c2, puis vues des deux clients et isolation du mixin côté serveur. Pas de nouveau build/JUnit ni anciennes campagnes P5/voyages/boss/groupes/charge à refaire. Nouveau JAR compilé mais non certifié,70E764… demeure le dernier candidat vérifié. P7/V1 encore EN COURS ; défaut et incidents d'observation conservés plus bas.
+
 ## P7 — siège réellement observé, défaut d'orientation corrigé dans les sources
 
 Tour précédent = progrès, d49b89a poussé/propre, P5/P6 réconciliées. Source/candidat70E764… repris sans nouveau build/tests globaux. Copie sous verrou/hash du monde fg09v1-r vers run-seat-fg11s1 ; deux points de vue natifs sur écran3. Montage normal K et F5 du premier client observés ; vues de profil/face avec pilote monté par cadrage ride, témoin spectateur et positions/jour de fixture montrent le contact bassin/coussin des nouveaux volumes. Aucun nouveau paiement/fabrication/conduite revendiqué.

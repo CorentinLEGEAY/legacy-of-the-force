@@ -35,7 +35,7 @@ gradle.projectsEvaluated {
 }
 "@ | Set-Content -LiteralPath $init -Encoding ascii
 $allCases=@('grouptierbudgets','grouprotationdeposit','groupprotectedsweep','groupoccupieddeposit','groupenergyrefusal','grouppermissionrevocation','groupthrow','grouppreparedrecovery','groupheldrecovery','groupstagedrecovery','groupcommittedrecovery','grouplateedit','groupopaquerecovery','groupforeignsource')
-$selectedCases=if($Cases.Count){@($Cases)}else{@($allCases)}
+[string[]]$selectedCases=if($Cases.Count){$Cases}else{$allCases}
 if(@($selectedCases | Where-Object {$_ -notin $allCases}).Count -or @($selectedCases | Select-Object -Unique).Count -ne $selectedCases.Count){throw 'Only distinct registered group case names are allowed.'}
 $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=(Get-Process -Id $PID).Path
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'gradle.ps1'),'runServer','--init-script',$init,'--console=plain')){$info.ArgumentList.Add($arg)}

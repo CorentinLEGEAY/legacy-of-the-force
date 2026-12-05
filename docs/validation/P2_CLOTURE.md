@@ -1,5 +1,25 @@
 # P2 — réconciliation et dernier lot ciblé
 
+## Résultat courant — fg08p1, 5 décembre 2026
+
+Le gel2d0832a a été exécuté une seule fois après tous les développements identifiés : sortie globale0,15contrôles OS0, aucune correction entre les collectes. Build50s,156JUnit/41suites sans échec/erreur/skip,169GameTests requis verts11,48s, y compris les deux altérations Inventory/EnderItems du nouveau test. Les erreurs attendues des injecteurs de panne ne sont pas des échecs de suite. Nouveau JAR B1D343B161E99A40AD52D421DABA5B07865B36CCCFA5D82504DAD721366F3013,0.1.0-dev, archivé par hash.
+
+| Opération | Coupure et reprise | Serveurs natifs | Clients coupure puis reprise |
+|---|---|---|---|
+| Assemblage | fg08p1-a-c → a-r |2496→11148|4100/18772 puis4780/4404|
+| Remplacement plein | fg08p1-x-c → x-r |5684→14048|408/19088 puis8632/8004|
+| Éveil | fg08p1-w-c → w-r |12300→15400|19352/18632 puis7520/4824|
+
+Trois véritables clics de boutons d'atelier, deux sockets survie non-OP FR/EN par cas,1280×720/écran3. Les serveurs sont terminés par leur handle après remplacement natif du fichier joueur et avant retour de la barrière : code natif−1/wrapper1 attendu, checkpoint passed=false conservé. Les deux clients constatent chaque perte de socket et sortent0 sans forçage. Chaque nouvelle JVM recharge les mêmes propriétaires, sans objet donné pendant la reprise. Oracle indépendant propre à chaque paire puis agrégat3opérations : codes0, playerdata/components/UUID/Ender/RPG/sources copiées recoupés. Même cristal bleu dormant0→éveillé1, mêmes UUID, paiement unique ; échange en36slots pleins et retour exact de l'ancien cristal dans le slot consommé ; six stacks de pièces2→1 et une poignée à l'assemblage. Cristaux Ender distincts et trois diamants par propriétaire inchangés.
+
+Les captures ont une portée limitée : le menu FR avant action d'assemblage et le monde FR après reprise de l'échange ont été inspectés. La capture EN de cette reprise montre encore «Loading terrain», malgré un inventaire client correctement projeté et recoupé : **elle ne prouve pas le rendu du monde EN après reprise**. L'oracle valide le format des PNG et les données, pas leur lisibilité. Aucune nouvelle validation graphique globale ou appréciation des assets déduite de ce lot. Les messages vanilla de connexion hors ligne et Connection reset sont attendus dans ce banc ; les arrêts clients0 ne sont pas des crashes prétendus.
+
+Audit statique réel avec argument JAR :715JSON, six dimensions,25mixins communs/2client, zéro harnais distribué,29sons/huit meshes. Préflight1374fichiers principaux/220classes de harnais exclues. Delta ZIP réellement comparé à D361… : cinq fichiers de classes seulement (CrystalExchange, KyberRitual et ses deux enums, SaberWorkshopActions),1369autres fichiers identiques ; aucun rendu, ressource, speeder, boss ou voyage changé. Preuve portable P2_CLOTURE_DELTA.json ; la comparaison tentée avec un ancien72523… n'a pas trouvé cet ancien JAR dans candidates : aucune identité binaire avec celui-ci n'est revendiquée.
+
+JAR installé fg08p1-p : nouvelles JVM10852/7480, sorties0 non forcées, oracle0/Ilum/flux natif et conteneurs conservés/12guides/mixins/zéroharnais. Ancienne copieD361… conservée et désactivée par l'installation, pas effacée. À15:30:35UTC : vingt PID natifs absents et port25589 libre. Preuves portables P2_CLOTURE_NATIVE.json et P2_CLOTURE_PROCESSUS.json ; traces brutes .tools/p2-closure-fg08p1 et mondes/profils run-final-fg08p1-*. Aucune campagne verte antérieure de voyage, galerie, duel, solo ou charge répétée.
+
+Les paragraphes «NON COMPILÉ/NON EXÉCUTÉ» ci-dessous décrivent la préparation historique. Ils ne décrivent plus ce lot. Le socle P2 est réconcilié dans P2_PHASE.md ; les portées P5/P7 et la V1 entière restent distinctes.
+
 ## Revue des exigences
 
 Les tickets P2-01..04 demandent poignée composée, cristal bleu/échange/activation, combat/parade/XP et modèle de lien0–4 avec premier bonus plafonné. Les rapports P2 originaux restent partiels, mais leurs limites de transfert ont depuis des preuves DROP/PICKUP, curseur, stockage, Ender et décès. Ne pas rejouer ces cas verts ni confondre leurs frontières avec une coupure pendant l'écriture d'un assemblage, échange ou rituel.

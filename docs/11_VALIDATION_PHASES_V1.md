@@ -4,7 +4,7 @@
 
 Objectif inchangé : l'intégralité de CODEX_MISSION_AUTONOME.md, décisions00, architecture01 et SPEC. Une fonctionnalité implémentée n'est pas une phase validée. Les rapports historiques gardent leurs versions/fixtures ; un test unitaire, une image ou une compilation ne remplace pas un parcours réseau. Les statuts «à réconcilier» demandent d'abord la lecture des preuves existantes, pas une nouvelle campagne automatique.
 
-Candidat jouable actuel : source Java/ressources9b7bcf7, JAR D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581, version0.1.0-dev/protocole6.156JUnit/168GameTests et parcours natifs de campagne06 disponibles. L'audit statique initial avait été omis et faussement enregistré vert ; il a été réellement exécuté ensuite dans fg07t1, avec son chemin explicite/code OS0. Le manifeste fg07b1 original n'est pas corrigé rétroactivement. Outillage versionné c4d384e : aucun changement de src/main ou gradle.properties.
+Candidat jouable actuel : gel2d0832a, JAR B1D343B161E99A40AD52D421DABA5B07865B36CCCFA5D82504DAD721366F3013, version0.1.0-dev/protocole6. fg08p1 :156JUnit/169GameTests,15contrôles0, trois opérations atelier/coupures/reprises à deux sockets et deux boots installés. Delta depuisD361… limité à cinq fichiers de classes des trois producteurs d'atelier ;1369autres fichiers identiques. Détails et bornes dans P2_CLOTURE/P2_PHASE. Les parcours natifs06 et autres historiques gardent leurs propres versions. L'audit statique initial fg07b1 avait été omis et faussement enregistré vert ; fg07t1 l'a exécuté réellement, sans réécriture rétroactive du manifeste.
 
 ## P0 — socle technique consolidé
 
@@ -26,18 +26,18 @@ La phase est formellement réconciliée dans [P1_PHASE.md](validation/P1_PHASE.m
 | P1-04 | fb2/bk1→br1 et P1-04_* : vrai bloc, refus/permissions, deux sockets, restitution, coupure/reprise/inter-chunks/solo. |
 | P1-05 | mi2/mic1→mir1/miu1 et P1-05_* : impulsions/résistance/coûts/contention, deux sockets et interruptions/rechargement. |
 
-## P2–P4 — clôtures de phase à réconcilier
+## P2 — socle réconcilié ; P3–P4 à clôturer
 
-Lot P2 en source : confirmation native/mémoire de l'inventaire des rituels, régression de checkpoint valide avec inventaire altéré, trois parcours de coupure/reprise atelier préparés. Voir [P2_CLOTURE.md](validation/P2_CLOTURE.md). Non compilé/non exécuté ; D361… ne contient pas ce correctif. Sur instruction renouvelée du concepteur, finir les développements avant de lancer les vérifications regroupées. Aucun nouveau test pour cette reprise.
+Le lot P2 a été figé puis exécuté dans une seule campagne, après les développements identifiés : [P2_CLOTURE.md](validation/P2_CLOTURE.md). Aucune correction intermédiaire et aucune répétition des campagnes vertes. Le socle MVP P2 est validé par réconciliation explicite dans [P2_PHASE.md](validation/P2_PHASE.md) ; cela ne valide pas les approfondissements P5 ou la V1 entière.
 
-Les en-têtes de plusieurs rapports P2 restent PARTIEL/EN COURS et précèdent de nombreux correctifs/transferts natifs. Ne pas les remplacer silencieusement par une validation, ni prendre une ancienne ligne d'échec pour un défaut encore actuel. La prochaine tâche de clôture est P2-01, en recoupant ses rapports ultérieurs et l'implémentation actuelle, puis P2-02 à04. Pas de nouveau test sans manque confirmé.
+Les anciens en-têtes P2 PARTIEL/EN COURS sont conservés comme historique, avec renvoi vers P2_PHASE. Ils précèdent les preuves ultérieures de transferts et de reprise. Prochaine tâche : clôture P3, en distinguant ses preuves moteur/solo/réseau et les manques précis. Pas de nouveau test sans manque confirmé.
 
 | Ticket | Preuves déjà localisées | État de clôture |
 |---|---|---|
-| P2-01 | P2-01_NATIVE, TRANSFERS, CHECKPOINTS, WINDOWS_IO, PERSONAL_MENU, STORAGE*, campagnes Ender/mort ; atelier payé d'ap4 et conservation fg04r2/fg05s6. | À réconcilier : fabrication/transferts et anciennes limitations. |
-| P2-02 | P2-02, KYBER/stockage rares, extraction/insertion ad4, conservation/arènes et solo acquis. | À réconcilier : échange/identités/activation selon acceptation du ticket. |
-| P2-03 | P2-03, P4-03_NETWORK/SOLO et douze combats réconciliés fg07a1. | À réconcilier : combat/parade/XP ; garder les préparations des duels explicites. |
-| P2-04 | P2-04 et ses compléments ultérieurs, tests des bornes/lien et rituel réel. | À réconcilier : premier bonus observé distinct du modèle0–4. |
+| P2-01 | P2-01_NATIVE, TRANSFERS, CHECKPOINTS, WINDOWS_IO, PERSONAL_MENU, STORAGE*, Ender/mort ; atelier payé d'ap4 ; fg08p1-a-c→r. | Socle validé, paiements et reprises réconciliés dans P2_PHASE. |
+| P2-02 | P2-02, stockage rares, extraction/insertion ad4, solo ; fg08p1-x-c→r. | Socle validé ; identités/échange plein/reprise, pas de registre global universel. |
+| P2-03 | P2-03, P4-03_NETWORK/SOLO et douze combats réconciliés fg07a1. | Socle validé ; fournitures et versions des duels explicites. |
+| P2-04 | P2-04 complément17:48, bornes/lien/bonus et fg08p1-w-c→r. | Socle validé ; seuils accélérés déclarés, modèle0–4 distinct du parcours légendaire P5. |
 | P3-01 | P3-01, garage v1gg3/4, archive fg04n5→r2. | À réconcilier : grilles/plans et refus sans consommation. |
 | P3-02 | P3-02_ASSEMBLY/CRASH/ENTITY/GARAGE/RECHARGE*, pilotage solo fg05s6. | À réconcilier : construction, conduite, énergie et reprise. |
 | P3-03 | P3-03_NATIVE/PAINT/SEAT/RECYCLE, deux véhicules payés/peints conservés et fg05s6. | À réconcilier : stats/peintures/dégâts/réparation/persistance. |

@@ -2,6 +2,8 @@
 
 ## Cadence active — 5décembre2026
 
+Le gel atelier2d0832a a ensuite été exécuté dans fg08p1 :15contrôles0,156JUnit/169GameTests, trois opérations/coupures/reprises à deux sockets, deux boots du JAR installé B1D343… et aucune correction intermédiaire. P2_PHASE.md réconcilie le socle MVP. Tous les processus sont fermés, anciennes campagnes vertes conservées sans répétition. La préparation NON EXÉCUTÉE ci-dessous est historique. Suite : clôture P3–P7 sur preuves et regroupement des seules validations encore absentes, notamment Force sur véhicule/deux sockets et actualisation visuelle du même véhicule. Pas de nouveau build/suites globaux pour de simples modifications de harnais ; ne pas relancer fg08p1 ni les campagnes inchangées.
+
 Consigne renouvelée : développements avant toute nouvelle vérification. Lot atelier521c395 puis complément NativeOwnedItems : confirmation des objets d'inventaire/Ender/menu pour fabrication, échange et rituels ; parcours de coupure/reprise et régressions préparés, NON EXÉCUTÉS. Détails P2_CLOTURE.md ; D361… reste l'ancien candidat vérifié. Continuer la revue des manques de développement P3–P7 avant gel/campagne finale ; ne pas lancer automatiquement les commandes de tests historiques ci-dessous.
 
 Rectification ultérieure : l'audit statique de fg07b1 avait été omis et faussement enregistré0. fg07t1/sourcec4d384e vérifie la remontée OS des échecs et exécute réellement cet audit sur D361…, sans Minecraft ; preuve V1_PACKAGING_VERSIONNE.md. Les douze combats historiques sont réconciliés par fg07a1, sans relance. La suite est la matrice docs/11_VALIDATION_PHASES_V1.md et P2-01 d'abord ; ne pas repartir automatiquement dans une campagne verte ou une extension.

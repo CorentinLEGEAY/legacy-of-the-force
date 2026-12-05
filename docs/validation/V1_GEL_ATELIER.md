@@ -1,5 +1,7 @@
 # Gel du lot atelier et reprise de clôture V1
 
+Actualisation après exécution : fg08p1 a terminé sortie0/15contrôles0, sans correction intermédiaire ;156JUnit/169GameTests, trois coupures/reprises/deux sockets et deux boots installés. P2_CLOTURE.md décrit le candidat B1D343…, les preuves et limites, P2_PHASE.md réconcilie le socle. Le plan ci-dessous est historique : ne pas le relancer pour cette actualisation documentaire. Reprendre P3–P7 depuis les preuves acquises.
+
 ## Développement figé avant vérification
 
 Sources c2970a6 : fabrication, échange et cérémonies comparent maintenant les objets possédés natifs et en mémoire, avec le lecteur core existant. Les derniers écarts de code identifiés sont intégrés. Pas de nouveau writer, format, protocole, recette ou extension. Ces sources ne sont pas encore compilées ni validées par D361….

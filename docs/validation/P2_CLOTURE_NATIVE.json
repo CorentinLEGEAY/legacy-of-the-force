@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "operation": "assemble",
+      "cut": "fg08p1-a-c",
+      "recovery": "fg08p1-a-r",
+      "jarSha256": "B1D343B161E99A40AD52D421DABA5B07865B36CCCFA5D82504DAD721366F3013",
+      "packagedFilesCompared": 1373,
+      "harnessClassesExcluded": 220,
+      "nativeServerPids": [
+        2496,
+        11148
+      ],
+      "nativeSocketClients": 4,
+      "ownNativeMenuClick": true,
+      "actualProcessCut": true,
+      "oneNativePlayerAggregatePreserved": true,
+      "sourceWorldUnchanged": true,
+      "allP2Certified": false,
+      "globalV1Certified": false
+    },
+    {
+      "operation": "exchange",
+      "cut": "fg08p1-x-c",
+      "recovery": "fg08p1-x-r",
+      "jarSha256": "B1D343B161E99A40AD52D421DABA5B07865B36CCCFA5D82504DAD721366F3013",
+      "packagedFilesCompared": 1373,
+      "harnessClassesExcluded": 220,
+      "nativeServerPids": [
+        5684,
+        14048
+      ],
+      "nativeSocketClients": 4,
+      "ownNativeMenuClick": true,
+      "actualProcessCut": true,
+      "oneNativePlayerAggregatePreserved": true,
+      "sourceWorldUnchanged": true,
+      "allP2Certified": false,
+      "globalV1Certified": false
+    },
+    {
+      "operation": "awaken",
+      "cut": "fg08p1-w-c",
+      "recovery": "fg08p1-w-r",
+      "jarSha256": "B1D343B161E99A40AD52D421DABA5B07865B36CCCFA5D82504DAD721366F3013",
+      "packagedFilesCompared": 1373,
+      "harnessClassesExcluded": 220,
+      "nativeServerPids": [
+        12300,
+        15400
+      ],
+      "nativeSocketClients": 4,
+      "ownNativeMenuClick": true,
+      "actualProcessCut": true,
+      "oneNativePlayerAggregatePreserved": true,
+      "sourceWorldUnchanged": true,
+      "allP2Certified": false,
+      "globalV1Certified": false
+    }
+  ],
+  "allThreeOperations": true,
+  "globalV1Certified": false
+}
+

@@ -1,5 +1,7 @@
 # P2-01 — ateliers natifs, deux variantes et conservation
 
+Actualisation5décembre2026 : socle MVP réconcilié avec les preuves ultérieures de transferts et de coupure d'assemblage dans [P2_PHASE.md](P2_PHASE.md). Le statut partiel ci-dessous décrit la portée historique de sw2/sr1.
+
 Tranche réseau du23 novembre2026 : sw2 et reprise sr1 réussis. P2-01 reste partiel pour le crash et les transferts ; aucune garantie de durabilité inter-fichiers déduite de l'essai ci-dessous.
 
 ## Parcours et fixtures

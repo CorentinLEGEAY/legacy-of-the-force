@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Socle P2 réconcilié après le gel des développements
+
+fg08p1/gel2d0832a/JARB1D343… : une campagne regroupée,15contrôles0,156JUnit/169GameTests, trois vrais clics d'atelier/coupures/reprises à deux sockets, deux boots installés. Correctifs limités aux confirmations d'objets possédés de fabrication/échange/rituel ; cinq fichiers de classes changés,1369autres fichiers du JAR identiques àD361…. Rapports et limites dans validation/P2_CLOTURE.md ; P2_PHASE.md clôt les quatre tickets MVP en conservant versions/fixtures/portées historiques et les approfondissements P5 distincts. Aucune campagne verte antérieure rejouée. Prochaine clôture P3 et les manques réseau précis, pas une nouvelle extension ni des suites globales automatiques pour du seul code de harnais. P0–P7/V1 reste EN COURS.
+
 ## Rectification à la clôture du lanceur06
 
 fg07t1 a ensuite passé11vérifications d'outillage et l'audit statique réel du même D361…/code OS0, sans relancer Minecraft ; preuve V1_PACKAGING_VERSIONNE_EVIDENCE.txt. L'agrégat des douze combats historiques a aussi été réellement relu : fg07a1/code OS0, six paires/72images et aucun reliquat de victoire, rapport V1_BOSS_SIX_PLANETES_AGGREGATE.json. La matrice docs/11_VALIDATION_PHASES_V1.md trace les preuves et les clôtures encore non formalisées ; prochaine réconciliation P2-01, sans refaire les cas verts ni déclarer toutes les phases validées par cet inventaire.

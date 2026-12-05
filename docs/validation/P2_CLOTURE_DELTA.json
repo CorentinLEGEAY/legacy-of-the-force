@@ -1,0 +1,13 @@
+{
+  "comparison": "actual uncompressed ZIP bytes",
+  "oldSha256": "D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581",
+  "newSha256": "B1D343B161E99A40AD52D421DABA5B07865B36CCCFA5D82504DAD721366F3013",
+  "changed": [
+    "com/legacyoftheforce/lightsaber/CrystalExchange.class",
+    "com/legacyoftheforce/lightsaber/KyberRitual$Ceremony.class",
+    "com/legacyoftheforce/lightsaber/KyberRitual$Result.class",
+    "com/legacyoftheforce/lightsaber/KyberRitual.class",
+    "com/legacyoftheforce/lightsaber/SaberWorkshopActions.class"
+  ],
+  "identicalFiles": 1369
+}

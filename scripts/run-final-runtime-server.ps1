@@ -1,8 +1,9 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
       [ValidatePattern('^[0-9a-f]{40}$')][string]$Source,
-      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery)
+      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile)
 $ErrorActionPreference='Stop'
 if(-not $Run -or -not $Source){throw 'A fresh run identifier and exact source commit are required.'}
+if($LoadProfile -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery)){throw 'Load profiling requires its own fresh world and scope.'}
 if($RecoverFromRun -and $PlanetVoyages){throw 'Read-only recovery and supplied travel are separate scopes.'}
 if($AssetGallery -and ($RecoverFromRun -or $PlanetVoyages)){throw 'Native asset review requires its own fresh world and scope.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
@@ -56,10 +57,18 @@ maximumSavedPerPlayer=2
 energyRegenPerSecond=0.0
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'world/serverconfig/legacyoftheforce-server.toml') -Encoding ascii
 }
-$campaign=if($RecoverFromRun -or $PlanetVoyages -or $AssetGallery){'false'}else{'true'}
+if($LoadProfile){
+@'
+[rpg]
+maxEnergy=10000.0
+energyRegenPerSecond=0.0
+'@ | Set-Content -LiteralPath (Join-Path $runPath 'world/serverconfig/legacyoftheforce-server.toml') -Encoding ascii
+}
+$campaign=if($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile){'false'}else{'true'}
 $recovery=if($RecoverFromRun){'true'}else{'false'}
 $voyages=if($PlanetVoyages){'true'}else{'false'}
 $assets=if($AssetGallery){'true'}else{'false'}
+$load=if($LoadProfile){'true'}else{'false'}
 $initPath=Join-Path $repoPath ".tools/final-$Run-server.init.gradle"
 @"
 gradle.projectsEvaluated {
@@ -69,6 +78,7 @@ gradle.projectsEvaluated {
         systemProperty 'lotf.validation.finalRecovery', '$recovery'
         systemProperty 'lotf.validation.finalVoyages', '$voyages'
         systemProperty 'lotf.validation.finalAssets', '$assets'
+        systemProperty 'lotf.validation.finalLoad', '$load'
         systemProperty 'lotf.validation.recoveryFrom', '$RecoverFromRun'
         systemProperty 'lotf.validation.source', '$Source'
     }

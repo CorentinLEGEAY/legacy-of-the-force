@@ -35,6 +35,9 @@ public final class FinalRuntimeClientDriver {
     private static ListTag galleryInventory;
     private static ClientConfig.Profile galleryProfile;
     private static java.util.concurrent.CompletableFuture<Void> galleryReload;
+    private static final ListTag loadSamples=new ListTag();
+    private static long loadStarted;
+    private static Set<UUID> loadIds;
 
     private static boolean eligible(Minecraft mc) {
         return Boolean.getBoolean("lotf.validation.finalCampaign")
@@ -46,6 +49,7 @@ public final class FinalRuntimeClientDriver {
     @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event) {
         var mc=Minecraft.getInstance();if(!eligible(mc)||failed)return;
         String text=event.getMessage().getString();
+        if(text.equals("LOTF_FINAL_ABORT")){fail(mc,new IllegalStateException("Native load observer aborted; retain server proof"));return;}
         if(messages.size()<256) {var row=new CompoundTag();row.putLong("tick",ticks);row.putString("text",text.substring(0,Math.min(2048,text.length())));messages.add(row);}
         if(text.equals("LOTF_FINAL_PASS"))passed=true;
         if(!text.startsWith("LOTF_FINAL_ACTION "))return;
@@ -84,6 +88,7 @@ public final class FinalRuntimeClientDriver {
             if(current.kind().equals("review_state")){reviewState(mc);return;}
             if(current.kind().startsWith("travel_")){travel(mc);return;}
             if(current.kind().equals("asset_gallery")){assetGallery(mc);return;}
+            if(current.kind().equals("load_observe")){observeLoad(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -213,7 +218,29 @@ public final class FinalRuntimeClientDriver {
     private static boolean allowedCommand(String command) {
         if(command.length()>256||!command.matches("[a-z0-9_:. -]+"))return false;
         return command.startsWith("lotf speeder plans ")||command.startsWith("lotf skill learn ")
-                ||Set.of("lotf force grab","lotf force cancel","lotf force power debris_shield","lotf force status","lotf diagnostics").contains(command);
+                ||Set.of("lotf force grab","lotf force cancel","lotf force power debris_shield","lotf force status","lotf diagnostics").contains(command)
+                ||Boolean.getBoolean("lotf.validation.finalLoad")&&command.equals("lotf force group");
+    }
+    private static void observeLoad(Minecraft mc){
+        require(Boolean.getBoolean("lotf.validation.finalLoad"),"Explicit native load fixture flag required");
+        int role=Integer.parseInt(current.value());require(role==0||role==1,"Bounded load role required");
+        if(step==0){loadStarted=ticks+40;loadIds=null;step=1;waitUntil=loadStarted;return;}
+        var displays=new ArrayList<net.minecraft.world.entity.Display.BlockDisplay>();
+        for(var entity:mc.level.entitiesForRendering())if(entity instanceof net.minecraft.world.entity.Display.BlockDisplay display)displays.add(display);
+        require(displays.size()==32,"Each native client must continuously see32 real block displays");
+        var ids=new TreeSet<UUID>();double x=0,y=0,z=0;
+        for(var display:displays){require(display.blockRenderState()!=null&&display.blockRenderState().blockState().is(net.minecraft.world.level.block.Blocks.DIRT),"Every observed projection must render actual dirt");ids.add(display.getUUID());x+=display.getX();y+=display.getY();z+=display.getZ();}
+        if(loadIds==null)loadIds=Set.copyOf(ids);else require(loadIds.equals(ids),"The32 native display identities must remain stable");
+        long elapsed=ticks-loadStarted;
+        if(elapsed%20==0){
+            var sample=new CompoundTag();sample.putLong("clientTick",ticks);sample.putLong("elapsedTicks",elapsed);sample.putLong("gameTime",mc.level.getGameTime());sample.putInt("fps",mc.getFps());sample.putInt("count",displays.size());
+            sample.putDouble("centerX",x/32);sample.putDouble("centerY",y/32);sample.putDouble("centerZ",z/32);
+            if(loadSamples.isEmpty()){var values=new ListTag();for(var id:ids){var raw=new CompoundTag();raw.putUUID("id",id);values.add(raw);}sample.put("ids",values);}
+            loadSamples.add(sample);
+            if(role==0)NativeWalkingDriver.face(mc,new Vec3(200.5+Math.sin(elapsed*.01)*1.2,68,207));else NativeWalkingDriver.face(mc,new Vec3(x/32+.5,y/32+.5,z/32+.5));
+            if(elapsed==0||elapsed==600)capture(mc,"load-"+elapsed);
+        }
+        if(elapsed>=1280){capture(mc,"load-complete");completed(mc);}
     }
     private static void learnShield(Minecraft mc) {
         // Closing the server menu removes SkillScreen; acknowledge before requiring that screen again.
@@ -308,6 +335,7 @@ public final class FinalRuntimeClientDriver {
         proof.putString("language",mc.getLanguageManager().getSelected());proof.putInt("guiWidth",mc.getWindow().getGuiScaledWidth());proof.putInt("guiHeight",mc.getWindow().getGuiScaledHeight());
         proof.putBoolean("forcedSmallGui",smallGuiApplied);
         proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.putString("dimension",mc.level.dimension().location().toString());
+        if(Boolean.getBoolean("lotf.validation.finalLoad"))proof.put("loadSamples",loadSamples);
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client.nbt"),proof,2*1024*1024);
         LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_PASS");finished=true;mc.stop();
     }

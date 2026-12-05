@@ -1,5 +1,10 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Six voyages payés : parcours réseau validé — fg04v1
+
+Source122d385/JAR9EC… : une seule campagne,12allers-retours/36reçus distincts,12terminaux posés/72PNG, deux sockets non-OP FR/EN sur écran3, wrapper0/oracle0 et trois sorties0 sans forçage. Fournitures initiales déclarées, aucun nouveau niveau/objet pendant les voyages. Rapport et limites : validation/V1_SIX_VOYAGES_PAYES.md. Ne pas rejouer ce parcours ni les suites vertes inchangées. Acquisition survie continue, reprise native des atlas, solo/IO/claims/charge et observations des nouveaux assets/audio restent à couvrir ; pas de certification P0–P7 globale.
+
+
 ## Reprise acquise validée — fg04r2
 
 Suite de la collecte04 : reprise sans nouvelles attributions dans une nouvelle JVM et deux nouvelles connexions, comparaison des objets/archive/RPG/maîtrise/énergie/santé, UI FR/EN écran3 et source inchangée. Wrapper0/oracle0, trois arrêts normaux, six PNG ; JAR9EC… inchangé. Rapport et limites : validation/V1_REPRISE_ETATS_ACQUIS.md. Ne pas répéter les suites vertes inchangées. Prochaine gate : six voyages payés et aventure continue ; solo/IO/claims/charge et visuels/audio restent requis. V1/P0–P7 non validés globalement.

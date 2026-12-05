@@ -1,0 +1,577 @@
+{
+  "oracle": {
+    "run": "fg04v1",
+    "source": "122d385db23caf9d851b31608e109870c9f9333c",
+    "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+    "packagedFilesCompared": 1363,
+    "harnessClassesExcluded": 196,
+    "nativeClients": 2,
+    "planets": 6,
+    "paidRoundTrips": 12,
+    "uniqueDurableTransactions": 36,
+    "portableTerminalsPlaced": 12,
+    "framebufferPngs": 72,
+    "suppliesAreFixtures": true,
+    "naturalSurvivalAcquisitionCertified": false,
+    "globalV1Certified": false
+  },
+  "run": "fg04v1",
+  "source": "122d385db23caf9d851b31608e109870c9f9333c",
+  "jarSha256": "9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3",
+  "serverPid": 6492,
+  "startedUtc": "2026-12-05T09:21:28.4630198Z",
+  "finishedUtc": "2026-12-05T09:24:24.8214250Z",
+  "serverExitCode": 0,
+  "serverStillLive": false,
+  "clients": [
+    {
+      "name": "FinalOne",
+      "pid": 13224,
+      "exitCode": 0,
+      "forced": false
+    },
+    {
+      "name": "FinalTwo",
+      "pid": 11436,
+      "exitCode": 0,
+      "forced": false
+    }
+  ],
+  "roundTrips": [
+    {
+      "role": 0,
+      "planet": "legacyoftheforce:ilum",
+      "arrival": [
+        0.5,
+        63.0,
+        0.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            2081506524,
+            -667795321,
+            -1264583968,
+            -191529405
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            375535355,
+            -483766295,
+            -1450870147,
+            1845724596
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            -1818630490,
+            -898023312,
+            -2074036804,
+            -1360814366
+          ]
+        }
+      ]
+    },
+    {
+      "role": 1,
+      "planet": "legacyoftheforce:ilum",
+      "arrival": [
+        0.5,
+        63.0,
+        0.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            983156885,
+            -187871799,
+            -2106986865,
+            -701283530
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            365164184,
+            1234717043,
+            -1673906605,
+            -287480337
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            -1982334359,
+            1852260892,
+            -1886836630,
+            1210039944
+          ]
+        }
+      ]
+    },
+    {
+      "role": 0,
+      "planet": "legacyoftheforce:tatooine",
+      "arrival": [
+        8.5,
+        83.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            -1586146816,
+            298336605,
+            -1880807805,
+            -894446784
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            -1539792175,
+            2085831379,
+            -1209103312,
+            -428273161
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            519382404,
+            -1576188803,
+            -2069314291,
+            -311733551
+          ]
+        }
+      ]
+    },
+    {
+      "role": 1,
+      "planet": "legacyoftheforce:tatooine",
+      "arrival": [
+        8.5,
+        83.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            -944237146,
+            792805732,
+            -2124296582,
+            -1545993735
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            322488667,
+            -395883711,
+            -1360630759,
+            1864797166
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            45162810,
+            496717553,
+            -2127562001,
+            -781222726
+          ]
+        }
+      ]
+    },
+    {
+      "role": 0,
+      "planet": "legacyoftheforce:endor",
+      "arrival": [
+        8.5,
+        94.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            553313116,
+            -1705950898,
+            -1273287753,
+            -2058473284
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            679532282,
+            -2115613554,
+            -1989187814,
+            -1858585029
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            224307128,
+            -1363328541,
+            -1614049834,
+            -74148814
+          ]
+        }
+      ]
+    },
+    {
+      "role": 1,
+      "planet": "legacyoftheforce:endor",
+      "arrival": [
+        8.5,
+        94.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            -1010808918,
+            -2003219782,
+            -1637100600,
+            -691747
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            1849699337,
+            614944433,
+            -1768983456,
+            1562340465
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            393607418,
+            877609542,
+            -1524532718,
+            -437747893
+          ]
+        }
+      ]
+    },
+    {
+      "role": 0,
+      "planet": "legacyoftheforce:mustafar",
+      "arrival": [
+        8.5,
+        86.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            710114579,
+            200361872,
+            -1134337969,
+            263899435
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            -2005788509,
+            -2083896328,
+            -1360998053,
+            1593807277
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            141453638,
+            -710717625,
+            -1176999315,
+            317216209
+          ]
+        }
+      ]
+    },
+    {
+      "role": 1,
+      "planet": "legacyoftheforce:mustafar",
+      "arrival": [
+        8.5,
+        86.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            -617631559,
+            -2064496939,
+            -1636910336,
+            -247722427
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            -1600391750,
+            -1370012971,
+            -1586142013,
+            -1221011031
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            950225104,
+            1632192288,
+            -1661670150,
+            753704766
+          ]
+        }
+      ]
+    },
+    {
+      "role": 0,
+      "planet": "legacyoftheforce:dagobah",
+      "arrival": [
+        8.5,
+        66.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            949759500,
+            1648247967,
+            -1085722387,
+            -572947159
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            -1578816830,
+            -614971800,
+            -1960164304,
+            182317218
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            -2074958238,
+            1295008678,
+            -1577212044,
+            1472890814
+          ]
+        }
+      ]
+    },
+    {
+      "role": 1,
+      "planet": "legacyoftheforce:dagobah",
+      "arrival": [
+        8.5,
+        66.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            -748246373,
+            1407139953,
+            -1737917129,
+            432159443
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            -1279684892,
+            1991394946,
+            -1293579190,
+            -899523323
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            -412978575,
+            699091346,
+            -1842358682,
+            -590516278
+          ]
+        }
+      ]
+    },
+    {
+      "role": 0,
+      "planet": "legacyoftheforce:jedha",
+      "arrival": [
+        8.5,
+        83.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            111607210,
+            1085490098,
+            -1389413372,
+            -595261330
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            802180582,
+            326648521,
+            -1357011790,
+            -465100337
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            1738452654,
+            1100104750,
+            -1911916323,
+            -2015852103
+          ]
+        }
+      ]
+    },
+    {
+      "role": 1,
+      "planet": "legacyoftheforce:jedha",
+      "arrival": [
+        8.5,
+        83.0,
+        8.5
+      ],
+      "receipts": [
+        {
+          "kind": "DISCOVER",
+          "cost": 1,
+          "phase": "DONE",
+          "operation": [
+            2073996632,
+            1995720680,
+            -1673119073,
+            2028946888
+          ]
+        },
+        {
+          "kind": "OUTBOUND",
+          "cost": 2,
+          "phase": "DONE",
+          "operation": [
+            1989675708,
+            637685453,
+            -1939814004,
+            -1144864276
+          ]
+        },
+        {
+          "kind": "RETURN",
+          "cost": 0,
+          "phase": "DONE",
+          "operation": [
+            -1407933418,
+            -1701034592,
+            -1817857152,
+            1204361883
+          ]
+        }
+      ]
+    }
+  ],
+  "scope": "six_planets_twelve_paid_round_trips_supplied_charts_fuel_portable_terminals",
+  "notes": [
+    "Supplied charts/fuel/portable terminals; not natural survival acquisition.",
+    "72 framebuffer PNGs are traces, not artistic/audio certification.",
+    "One server overload warning:2917ms/58ticks behind during initial generation; not a load benchmark."
+  ],
+  "globalV1Certified": false
+}

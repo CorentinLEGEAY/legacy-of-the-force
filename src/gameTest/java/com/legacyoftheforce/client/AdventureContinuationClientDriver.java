@@ -37,6 +37,8 @@ public final class AdventureContinuationClientDriver {
     private static String stage="START";private static long ticks,ready;private static int role,selected,equippedSource;
     private static ListTag before;private static SaberData originalSaber;private static CameraType camera;private static HumanoidArm arm;
     private static NativeCraftingDriver crafting;private static final ArrayDeque<ResourceLocation> recipes=new ArrayDeque<>();private static BlockPos portable;
+    private static boolean observation(){return Boolean.getBoolean("lotf.validation.adventureObservation");}
+    private static String proofName(){return observation()?"adventure-observation-client":"adventure-continuation-client";}
     @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event){if(Boolean.getBoolean("lotf.validation.adventureContinuation")){String text=event.getMessage().getString();if(text.startsWith("LOTF_CONTINUATION_"))ACKS.add(text.substring("LOTF_CONTINUATION_".length()));}}
     @SubscribeEvent public static void sound(PlaySoundSourceEvent event){
         if(!Boolean.getBoolean("lotf.validation.adventureContinuation"))return;var sound=event.getSound();
@@ -80,7 +82,7 @@ public final class AdventureContinuationClientDriver {
     static void failure(Minecraft mc,Exception failure){
         try{var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putBoolean("passed",false);proof.putString("stage",stage);proof.putString("error",failure.toString());proof.put("frames",frames);proof.put("crafts",crafts);proof.put("soundChannels",sounds);
             if(before!=null)proof.put("before",before);if(mc.player!=null){proof.putUUID("owner",mc.player.getUUID());proof.put("Inventory",mc.player.getInventory().save(new ListTag()));}
-            AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/adventure-continuation-client-failed.nbt"),proof,4*1024*1024);
+            AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/"+proofName()+"-failed.nbt"),proof,4*1024*1024);
         }catch(Exception evidenceFailure){LegacyOfTheForce.LOGGER.error("ADVENTURE_CONTINUATION_FAILURE_PROOF_UNAVAILABLE",evidenceFailure);}
     }
     public static boolean step(Minecraft mc)throws Exception{
@@ -95,17 +97,18 @@ public final class AdventureContinuationClientDriver {
             case "WORKSHOP"->{originalSaber=mc.player.getMainHandItem().get(SaberContent.ASSEMBLY.get());require(originalSaber!=null&&originalSaber.supported(),"Actual identified paid saber required");NativeWalkingDriver.face(mc,Vec3.atCenterOf(AdventureRoute.workshop(role)));next("WORKSHOP_FRAME",24);}
             case "WORKSHOP_FRAME"->{frame(mc,"world-workshop");NativeWalkingDriver.face(mc,Vec3.atCenterOf(AdventureRoute.garage(role)));next("GARAGE_FRAME",24);}
             case "GARAGE_FRAME"->{frame(mc,"world-garage");NativeWalkingDriver.face(mc,Vec3.atCenterOf(AdventureRoute.terminal(role)));next("TERMINAL_FRAME",24);}
-            case "TERMINAL_FRAME"->{frame(mc,"world-terminal");mc.options.mainHand().set(HumanoidArm.RIGHT);mc.options.broadcastOptions();mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND);next("RIGHT",30);}
+            case "TERMINAL_FRAME"->{frame(mc,"world-terminal");mc.options.mainHand().set(HumanoidArm.RIGHT);mc.options.broadcastOptions();
+                if(!observation()||originalSaber.crystal().isPresent()&&!originalSaber.active())mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND);next("RIGHT",30);}
             case "RIGHT"->{
-                var actual=mc.player.getMainHandItem().get(SaberContent.ASSEMBLY.get());require(actual!=null&&actual.active()==(originalSaber.crystal().isPresent()?!originalSaber.active():originalSaber.active()),"Native activation/refusal must match the actually owned crystal");
+                var actual=mc.player.getMainHandItem().get(SaberContent.ASSEMBLY.get());boolean expected=originalSaber.crystal().isPresent()?(observation()||!originalSaber.active()):originalSaber.active();require(actual!=null&&actual.active()==expected,"Native activation/refusal must match the actually owned crystal");
                 frame(mc,"saber-right");mc.options.mainHand().set(HumanoidArm.LEFT);mc.options.broadcastOptions();next("LEFT",30);
             }
             case "LEFT"->{require(mc.player.getMainArm()==HumanoidArm.LEFT,"Actual left arm must synchronize");frame(mc,"saber-left");mc.options.setCameraType(CameraType.THIRD_PERSON_FRONT);next("THIRD",30);}
-            case "THIRD"->{frame(mc,"saber-third");if(originalSaber.crystal().isPresent())mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND);next("RESTORE_VIEW",30);}
+            case "THIRD"->{frame(mc,"saber-third");if(originalSaber.crystal().isPresent()&&(!observation()||!originalSaber.active()))mc.gameMode.useItem(mc.player,InteractionHand.MAIN_HAND);next("RESTORE_VIEW",30);}
             case "RESTORE_VIEW"->{
                 require(originalSaber.equals(mc.player.getMainHandItem().get(SaberContent.ASSEMBLY.get())),"Ignite/extinguish must restore exact paid saber data");mc.options.mainHand().set(arm);mc.options.broadcastOptions();mc.options.setCameraType(CameraType.FIRST_PERSON);restore(mc);next("VIEWED",20);
             }
-            case "VIEWED"->{require(before.equals(mc.player.getInventory().save(new ListTag())),"World views must preserve all original slots/components");checkpoint(mc,"VIEWED");next("OPEN_CRAFT",10);}
+            case "VIEWED"->{require(before.equals(mc.player.getInventory().save(new ListTag())),"World views must preserve all original slots/components");checkpoint(mc,"VIEWED");next(observation()?"FINISH":"OPEN_CRAFT",10);}
             case "OPEN_CRAFT"->{
                 if(!ACKS.contains("ACK_VIEWED"))return false;
                 if(mc.player.getInventory().countItem(PlanetContent.coordinates(PlanetId.TATOOINE))==0){recipes.add(ResourceLocation.parse("minecraft:compass"));recipes.add(ResourceLocation.parse("legacyoftheforce:tatooine_coordinates"));}
@@ -135,12 +138,12 @@ public final class AdventureContinuationClientDriver {
             case "RETURN"->{require(terminal(mc).atPlanet()&&terminal(mc).credit(),"Actual prepaid return required");press(mc,"travel.legacyoftheforce.return");next("RETURN_CONFIRM",16);}
             case "RETURN_CONFIRM"->{press(mc,"travel.legacyoftheforce.confirm_return");next("HOME",60);}
             case "HOME"->{if(!mc.level.dimension().equals(Level.OVERWORLD))return false;frame(mc,"home-returned");checkpoint(mc,"RETURNED");next("FINISH",12);}
-            case "FINISH"->{if(!ACKS.contains("ACK_RETURNED"))return false;mc.options.setCameraType(camera);mc.options.mainHand().set(arm);mc.options.broadcastOptions();checkpoint(mc,"FINISHED");next("WAIT_PASS",12);}
+            case "FINISH"->{if(!ACKS.contains(observation()?"ACK_VIEWED":"ACK_RETURNED"))return false;mc.options.setCameraType(camera);mc.options.mainHand().set(arm);mc.options.broadcastOptions();checkpoint(mc,"FINISHED");next("WAIT_PASS",12);}
             case "WAIT_PASS"->{
                 if(!ACKS.contains("PASS"))return false;
-                if(originalSaber.crystal().isPresent()){var ids=new HashSet<String>();for(var raw:sounds)ids.add(((CompoundTag)raw).getString("id"));require(ids.contains("legacyoftheforce:saber_ignite")&&ids.contains("legacyoftheforce:saber_extinguish"),"Native audio channels must play both real saber cues; no hearing quality claim");}
-                var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putUUID("owner",mc.player.getUUID());proof.putBoolean("passed",true);proof.put("before",before);proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.put("frames",frames);proof.put("crafts",crafts);proof.put("soundChannels",sounds);proof.putIntArray("terminal",new int[]{portable.getX(),portable.getY(),portable.getZ()});proof.putString("language",mc.getLanguageManager().getSelected());
-                AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/adventure-continuation-client.nbt"),proof,4*1024*1024);LegacyOfTheForce.LOGGER.info("ADVENTURE_CONTINUATION_CLIENT_PASS role={}",role);next("DONE",0);return true;
+                if(!observation()&&originalSaber.crystal().isPresent()){var ids=new HashSet<String>();for(var raw:sounds)ids.add(((CompoundTag)raw).getString("id"));require(ids.contains("legacyoftheforce:saber_ignite")&&ids.contains("legacyoftheforce:saber_extinguish"),"Native audio channels must play both real saber cues; no hearing quality claim");}
+                var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putUUID("owner",mc.player.getUUID());proof.putBoolean("passed",true);proof.put("before",before);proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.put("frames",frames);proof.put("crafts",crafts);proof.put("soundChannels",sounds);if(portable!=null)proof.putIntArray("terminal",new int[]{portable.getX(),portable.getY(),portable.getZ()});proof.putString("language",mc.getLanguageManager().getSelected());
+                proof.putBoolean("observeOnly",observation());AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/"+proofName()+".nbt"),proof,4*1024*1024);LegacyOfTheForce.LOGGER.info(observation()?"ADVENTURE_OBSERVATION_CLIENT_PASS role={}":"ADVENTURE_CONTINUATION_CLIENT_PASS role={}",role);next("DONE",0);return true;
             }
             case "DONE"->{return true;}
             default->throw new IllegalStateException("Unknown native continuation stage "+stage);

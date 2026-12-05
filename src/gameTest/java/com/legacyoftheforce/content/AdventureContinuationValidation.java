@@ -26,18 +26,24 @@ import net.neoforged.neoforge.event.server.ServerStoppedEvent;
 public final class AdventureContinuationValidation {
     private static final List<String> PHASES=List.of("VIEWED","CRAFTED","DECODED","ARRIVED","PLACED","RETURNED","FINISHED");
     private static final Map<MinecraftServer,Session> SESSIONS=new IdentityHashMap<>();
+    private static boolean observation(){return Boolean.getBoolean("lotf.validation.adventureObservation");}
+    private static String proofName(){return observation()?"adventure-observation-server.nbt":"adventure-continuation-server.nbt";}
     private static final class Session {
         final MinecraftServer server;final Path root;final ListTag before=new ListTag(),snapshots=new ListTag(),sockets=new ListTag();final int[] stages={0,0};
+        final List<String> phases=observation()?List.of("VIEWED","FINISHED"):PHASES;
+        final ListTag floors=new ListTag(),properties=new ListTag();
         Session(MinecraftServer server,Path root){this.server=server;this.root=root;}
     }
     private static void require(boolean valid,String message){if(!valid)throw new IllegalStateException(message);}
     public static void prepare(MinecraftServer server)throws Exception{
         if(!Boolean.getBoolean("lotf.validation.adventureContinuation"))return;
         require(Boolean.getBoolean("lotf.validation.adventureRecovery")&&server.isDedicatedServer()&&server.getPort()==25586&&!SESSIONS.containsKey(server),"Paid isolated recovery required");
-        var root=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();require(!Files.exists(root.resolve("validation/adventure-continuation-server.nbt")),"Preserve previous continuation proof");
+        var root=server.getWorldPath(LevelResource.ROOT).toAbsolutePath().normalize();require(!Files.exists(root.resolve("validation/"+proofName())),"Preserve previous continuation proof");
         var s=new Session(server,root);for(var name:AdventureRoute.NAMES){var actor=server.getPlayerList().getPlayerByName(name);s.before.add(new VerifiedPlayerSaveBarrier().persist(actor));
             var socket=new CompoundTag();socket.putUUID("owner",actor.getUUID());socket.putString("name",name);socket.putString("remote",actor.connection.getConnection().getRemoteAddress().toString());socket.putBoolean("memory",actor.connection.getConnection().isMemoryConnection());socket.putBoolean("operator",actor.hasPermissions(2));s.sockets.add(socket);
-        }SESSIONS.put(server,s);
+        }
+        if(observation())verifyFloorFaces(s);
+        SESSIONS.put(server,s);
     }
     @SubscribeEvent public static void commands(RegisterCommandsEvent event){
         if(!Boolean.getBoolean("lotf.validation.adventureContinuation"))return;
@@ -51,7 +57,7 @@ public final class AdventureContinuationValidation {
         var s=SESSIONS.get(actor.server);int role=AdventureRoute.NAMES.indexOf(actor.getGameProfile().getName());
         try{
             require(s!=null&&role>=0&&actor.isAlive()&&!actor.isFakePlayer()&&!actor.hasPermissions(2)&&!actor.connection.getConnection().isMemoryConnection(),"Original non-OP native actor required");
-            require(s.stages[role]<PHASES.size()&&PHASES.get(s.stages[role]).equals(phase),"Bounded continuation phase order required");
+            require(s.stages[role]<s.phases.size()&&s.phases.get(s.stages[role]).equals(phase),"Bounded continuation phase order required");
             var raw=new VerifiedPlayerSaveBarrier().persist(actor);var original=s.before.getCompound(role);var row=new CompoundTag();row.putInt("role",role);row.putString("phase",phase);row.put("player",raw);
             require(raw.getUUID("UUID").equals(original.getUUID("UUID")),"Original owner required");
             var old=original.getCompound("neoforge:attachments");var now=raw.getCompound("neoforge:attachments");
@@ -76,23 +82,43 @@ public final class AdventureContinuationValidation {
             if(phase.equals("RETURNED")||phase.equals("FINISHED")){
                 var atlas=actor.getData(PlanetContent.ATLAS.get()).view().orElseThrow();
                 require(atlas.known(PlanetId.ILUM)&&atlas.known(PlanetId.TATOOINE)&&atlas.revision()==6&&!atlas.returnCredit()&&atlas.pending()==null,"Paid Ilum state must extend to Tatooine without reset");
-                require(actor.getInventory().countItem(SpeederContent.ENERGY_CELL.get())==count(original,SpeederContent.ENERGY_CELL.get())-2,"Exactly two original cells must fund the round trip");
+                require(actor.getInventory().countItem(SpeederContent.ENERGY_CELL.get())==count(original,SpeederContent.ENERGY_CELL.get())-(observation()?0:2),"Native cell balance must match paid/observation scope");
             }
+            if(observation())require(original.get("Inventory").equals(raw.get("Inventory"))&&original.get("Pos").equals(raw.get("Pos"))
+                    &&Objects.equals(old.get("legacyoftheforce:travel_state"),now.get("legacyoftheforce:travel_state")),"Observation must retain exact items, position and paid atlas");
             s.snapshots.add(row);s.stages[role]++;write(s,false);feedback(actor,"ACK_"+phase);
             if(phase.equals("DECODED")&&s.stages[0]>=3&&s.stages[1]>=3)both(s,"TRAVEL_0");
             if(phase.equals("RETURNED")&&role==0)both(s,"TRAVEL_1");
-            if(s.stages[0]==PHASES.size()&&s.stages[1]==PHASES.size()){write(s,true);both(s,"PASS");LegacyOfTheForce.LOGGER.info("ADVENTURE_CONTINUATION_SERVER_PASS");}
+            if(s.stages[0]==s.phases.size()&&s.stages[1]==s.phases.size()){write(s,true);both(s,"PASS");LegacyOfTheForce.LOGGER.info(observation()?"ADVENTURE_OBSERVATION_SERVER_PASS":"ADVENTURE_CONTINUATION_SERVER_PASS");}
             return 1;
         }catch(Exception failure){
             if(s!=null){try{write(s,false);}catch(Exception secondary){failure.addSuppressed(secondary);}both(s,"FAILED");}
-            LegacyOfTheForce.LOGGER.error("ADVENTURE_CONTINUATION_SERVER_FAILED",failure);return 0;
+            LegacyOfTheForce.LOGGER.error(observation()?"ADVENTURE_OBSERVATION_SERVER_FAILED":"ADVENTURE_CONTINUATION_SERVER_FAILED",failure);return 0;
         }
     }
     private static int count(CompoundTag raw,net.minecraft.world.item.Item item){int count=0;String id=net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(item).toString();for(var entry:raw.getList("Inventory",Tag.TAG_COMPOUND)){var stack=(CompoundTag)entry;if(stack.getString("id").equals(id))count+=stack.getInt("count");}return count;}
     private static void write(Session s,boolean passed)throws Exception{
-        var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("scope","paid_adventure_real_owned_equipment_native_crafting_tatooine_round_trip");
+        var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("scope",observation()?"paid_atlas_reload_real_equipment_observation_no_crafting":"paid_adventure_real_owned_equipment_native_crafting_tatooine_round_trip");
+        proof.putLong("jvmStartedEpochMillis",java.lang.management.ManagementFactory.getRuntimeMXBean().getStartTime());
         proof.putString("source",System.getProperty("lotf.validation.source",""));proof.put("before",s.before);proof.put("snapshots",s.snapshots);proof.put("sockets",s.sockets);proof.putBoolean("passed",passed);
-        AtomicNbtFile.write(s.root.resolve("validation/adventure-continuation-server.nbt"),proof,4*1024*1024);
+        proof.put("floorFaces",s.floors);proof.put("stationProperties",s.properties);
+        AtomicNbtFile.write(s.root.resolve("validation/"+proofName()),proof,4*1024*1024);
+    }
+    private static void verifyFloorFaces(Session s){
+        var world=s.server.overworld();
+        for(var name:List.of("saber_workshop","speeder_garage","galactic_terminal","kinetic_receiver","crystal_inspector","speeder_charger","equipment_display")){
+            var block=net.minecraft.core.registries.BuiltInRegistries.BLOCK.get(net.minecraft.resources.ResourceLocation.fromNamespaceAndPath("legacyoftheforce",name));
+            var state=block.defaultBlockState();require(!state.canOcclude(),"Open station must not occlude native neighbors: "+name);
+            boolean touched=Set.of("saber_workshop","speeder_garage","galactic_terminal","kinetic_receiver").contains(name);
+            boolean full=state.isCollisionShapeFullBlock(world,AdventureRoute.camp(0));if(touched)require(full,"Existing full collision must remain unchanged: "+name);
+            var row=new CompoundTag();row.putString("station",name);row.putBoolean("canOcclude",state.canOcclude());row.putBoolean("fullCollision",full);s.properties.add(row);
+            if(name.equals("kinetic_receiver")){boolean powered=state.setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.POWERED,true).canOcclude();require(!powered,"Powered receiver must keep open occlusion");row.putBoolean("poweredCanOcclude",powered);}
+        }
+        for(int role=0;role<2;role++)for(var pos:List.of(AdventureRoute.workshop(role),AdventureRoute.garage(role),AdventureRoute.terminal(role))){
+            var below=pos.below();var state=world.getBlockState(below);require(state.is(net.minecraft.world.level.block.Blocks.STONE),"Actual saved stone floor required");
+            boolean visible=net.minecraft.world.level.block.Block.shouldRenderFace(state,world,below,net.minecraft.core.Direction.UP,pos);require(visible,"Native stone surface must render below open station");
+            var row=new CompoundTag();row.putInt("role",role);row.putIntArray("position",new int[]{below.getX(),below.getY(),below.getZ()});row.putBoolean("visible",visible);s.floors.add(row);
+        }
     }
     @SubscribeEvent public static void stop(ServerStoppedEvent event){SESSIONS.remove(event.getServer());}
 }

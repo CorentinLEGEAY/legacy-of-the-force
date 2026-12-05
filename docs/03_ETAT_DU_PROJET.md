@@ -1,3 +1,9 @@
+## Gel des derniers développements identifiés
+
+1b2ebe7 poussé/propre après la finition des sièges et les documents de livraison. Développements b8d4126/1b2ebe7 encore NON COMPILÉS/NON OBSERVÉS ; aucun test/build/oracle/nouveau Minecraft lancé pendant cette passe. V1_GEL_FINAL.md réunit sources, preuves à conserver, limites P5–P7 et suite : aucun nouveau manque de code concret établi par la revue, pas d'extension pour prolonger le développement. La génération ciblée des deux sièges est la seule exécution de développement de ressources.
+
+Prochaine action maintenant autorisée par la cadence développements→campagne→corrections : collecte unique `./scripts/test-p5-closure.ps1 -Run fg10s1`. Conserver vrais codes/erreurs et cas dépendants non exécutés ; corriger après collecte. Observer ensuite les nouveaux sièges, formaliser P5/P6/P7, identifier le JAR final et synchroniser le rapport, sans rejouer les anciennes campagnes vertes. Écran3 obligatoire pour tous clients. Version0.1.0-dev conservée avant résultats ; P0–P7/V1 encore EN COURS, pas d'obstacle humain avéré.
+
 ## Dernier lot visuel — sièges et documentation de livraison
 
 Tour précédent = progrès : b8d4126 poussé, confirmation durable des formes et parcours avancé préparés. Reprise depuis ce commit propre ; aucune campagne active présumée. Consigne développements d'abord maintenue : aucun test/build/oracle/nouveau Minecraft lancé.

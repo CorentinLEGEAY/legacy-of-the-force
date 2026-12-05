@@ -1,5 +1,7 @@
 # Matrice de clôture P0–P7
 
+Dernier gel de développement : [V1_GEL_FINAL.md](validation/V1_GEL_FINAL.md). Depuis le dernier candidat vérifié B1D343…, les sources ajoutent la confirmation durable des formes et les sièges détaillés ; aucun résultat antérieur ne les certifie. Le lot avancé et son collecteur sont préparés, non exécutés. P0–P4 conservent leurs validations, P5–P7 restent à clôturer. Les tableaux ci-dessous conservent les versions/fixtures des preuves ; ils ne demandent pas de rejouer automatiquement leurs cas verts.
+
 ## Règles de lecture
 
 Objectif inchangé : l'intégralité de CODEX_MISSION_AUTONOME.md, décisions00, architecture01 et SPEC. Une fonctionnalité implémentée n'est pas une phase validée. Les rapports historiques gardent leurs versions/fixtures ; un test unitaire, une image ou une compilation ne remplace pas un parcours réseau. Les statuts «à réconcilier» demandent d'abord la lecture des preuves existantes, pas une nouvelle campagne automatique.

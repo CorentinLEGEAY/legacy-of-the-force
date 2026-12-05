@@ -38,6 +38,14 @@ public final class FinalRuntimeClientDriver {
     private static final ListTag loadSamples=new ListTag();
     private static long loadStarted;
     private static Set<UUID> loadIds;
+    private static final ListTag groupSnapshots = new ListTag();
+    private static final ListTag groupFlights = new ListTag();
+    private static CompoundTag groupFlight;
+    private static Set<UUID> flightIds;
+    private static long flightStarted;
+    private static net.minecraft.network.Connection groupCutConnection;
+    private static CompoundTag groupCutProof;
+    private static long groupCutArmedAt;
 
     private static boolean eligible(Minecraft mc) {
         return Boolean.getBoolean("lotf.validation.finalCampaign")
@@ -64,6 +72,19 @@ public final class FinalRuntimeClientDriver {
 
     @SubscribeEvent public static void tick(ClientTickEvent.Post event) {
         var mc=Minecraft.getInstance();if(failed||finished)return;
+        if(groupCutConnection!=null){
+            try {
+                if(!groupCutConnection.isConnected()&&groupCutConnection.getDisconnectionDetails()!=null){
+                    groupCutProof.putBoolean("expectedDisconnect",true);
+                    groupCutProof.putLong("disconnectedEpochMillis",System.currentTimeMillis());
+                    groupCutProof.putString("reason",groupCutConnection.getDisconnectionDetails().reason().getString());
+                    AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client.nbt"),groupCutProof,2*1024*1024);
+                    LegacyOfTheForce.LOGGER.info("FINAL_GROUP_CLIENT_DISCONNECTED");finished=true;mc.stop();return;
+                }
+                require(System.nanoTime()-groupCutArmedAt<60_000_000_000L,"Expected owned group-server cut did not arrive");
+                if(!eligible(mc))return;
+            }catch(Exception failure){fail(mc,failure);return;}
+        }
         if(active&&!eligible(mc)){fail(mc,new IllegalStateException("Original native connection ended before completion"));return;}
         if(!eligible(mc))return;ticks++;
         try {
@@ -89,6 +110,8 @@ public final class FinalRuntimeClientDriver {
             if(current.kind().startsWith("travel_")){travel(mc);return;}
             if(current.kind().equals("asset_gallery")){assetGallery(mc);return;}
             if(current.kind().equals("load_observe")){observeLoad(mc);return;}
+            if(current.kind().equals("group_snapshot")){observeGroup(mc);return;}
+            if(current.kind().equals("group_flight")){observeGroupFlight(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -109,6 +132,12 @@ public final class FinalRuntimeClientDriver {
                     }
                     case "close" -> mc.player.closeContainer();
                     case "capture" -> capture(mc,current.value());
+                    case "group_arm_cut" -> {
+                        require(Boolean.getBoolean("lotf.validation.finalGroups")&&!groupSnapshots.isEmpty(),"Group scope and prior held snapshot required");
+                        groupCutProof=clientProof(mc);groupCutProof.putString("scope","native_group_socket_disconnection_after_held_snapshot");
+                        groupCutProof.putBoolean("expectedDisconnect",false);groupCutProof.putLong("armedEpochMillis",System.currentTimeMillis());
+                        groupCutConnection=mc.getConnection().getConnection();groupCutArmedAt=System.nanoTime();
+                    }
                     case "finish" -> {
                         require(passed,"Server must verify the campaign before client completion");finish(mc);return;
                     }
@@ -219,7 +248,62 @@ public final class FinalRuntimeClientDriver {
         if(command.length()>256||!command.matches("[a-z0-9_:. -]+"))return false;
         return command.startsWith("lotf speeder plans ")||command.startsWith("lotf skill learn ")
                 ||Set.of("lotf force grab","lotf force cancel","lotf force power debris_shield","lotf force status","lotf diagnostics").contains(command)
-                ||Boolean.getBoolean("lotf.validation.finalLoad")&&command.equals("lotf force group");
+                ||Boolean.getBoolean("lotf.validation.finalLoad")&&command.equals("lotf force group")
+                ||Boolean.getBoolean("lotf.validation.finalGroups")&&Set.of("lotf force group","lotf force rotate","lotf force nearer","lotf force farther","lotf force drop","lotf force throw_blocks").contains(command);
+    }
+    private static void observeGroup(Minecraft mc){
+        require(Boolean.getBoolean("lotf.validation.finalGroups"),"Explicit native group fixture flag required");
+        if(step==0){step=1;waitUntil=ticks+20;return;}
+        var fields=current.value().split(" ");require(fields.length==2&&fields[0].matches("[a-z0-9_]{1,24}"),"Bounded snapshot label/count required");
+        int expected=Integer.parseInt(fields[1]);require(expected==0||expected==3||expected==32,"Bounded native group size required");
+        var entities=new ListTag();var ids=new HashSet<UUID>();
+        for(var entity:mc.level.entitiesForRendering()){
+            if(!(entity instanceof net.minecraft.world.entity.Display.BlockDisplay display))continue;
+            require(display.getX()>=188&&display.getX()<220&&display.getY()>=65&&display.getY()<80&&display.getZ()>=188&&display.getZ()<220,"Observed native group must stay in the fixture volume");
+            require(display.blockRenderState()!=null&&ids.add(display.getUUID()),"Real render state and unique display identity required");
+            var row=new CompoundTag();row.putUUID("UUID",display.getUUID());row.putDouble("x",display.getX());row.putDouble("y",display.getY());row.putDouble("z",display.getZ());
+            row.put("block_state",NbtUtils.writeBlockState(display.blockRenderState().blockState()));entities.add(row);
+        }
+        require(entities.size()==expected,"Native client projection count differs from the declared stage");
+        var sample=new CompoundTag();sample.putString("label",fields[0]);sample.putLong("gameTime",mc.level.getGameTime());sample.put("displays",entities);
+        sample.put("settled",groupWorld(mc,false));sample.put("sources32",groupWorld(mc,true));
+        groupSnapshots.add(sample);capture(mc,"groups-"+fields[0]);completed(mc);
+    }
+    private static boolean source32(BlockPos p){return p.getX()>=208&&p.getX()<212&&p.getY()>=67&&p.getY()<69&&p.getZ()>=200&&p.getZ()<204;}
+    private static ListTag groupWorld(Minecraft mc,boolean sources){
+        var rows=new ListTag();
+        for(int x=188;x<220;x++)for(int y=65;y<80;y++)for(int z=188;z<220;z++){
+            var p=new BlockPos(x,y,z);if(source32(p)!=sources)continue;
+            var state=mc.level.getBlockState(p);if(!sources&&state.isAir())continue;
+            var row=new CompoundTag();row.putIntArray("pos",new int[]{x,y,z});row.put("state",NbtUtils.writeBlockState(state));rows.add(row);
+        }
+        return rows;
+    }
+    private static ListTag flightDisplays(Minecraft mc){
+        var rows=new ListTag();
+        for(var entity:mc.level.entitiesForRendering())if(entity instanceof net.minecraft.world.entity.Display.BlockDisplay display){
+            require(display.blockRenderState()!=null,"Actual native group render state required");
+            var row=new CompoundTag();row.putUUID("UUID",display.getUUID());row.putDouble("x",display.getX());row.putDouble("y",display.getY());row.putDouble("z",display.getZ());
+            row.put("block_state",NbtUtils.writeBlockState(display.blockRenderState().blockState()));rows.add(row);
+        }
+        return rows;
+    }
+    private static void observeGroupFlight(Minecraft mc){
+        require(Boolean.getBoolean("lotf.validation.finalGroups"),"Explicit native group fixture flag required");
+        int role=Integer.parseInt(current.value());require(role==0||role==1,"Bounded group flight role required");
+        if(step==0){
+            var initial=flightDisplays(mc);require(initial.size()==3,"Both clients must see the regrabbed group before projection");
+            flightIds=new HashSet<>();for(var tag:initial)require(flightIds.add(((CompoundTag)tag).getUUID("UUID")),"Three distinct initial flight UUIDs required");
+            groupFlight=new CompoundTag();groupFlight.putInt("role",role);groupFlight.put("initial",initial);groupFlight.put("samples",new ListTag());
+            groupFlights.add(groupFlight);flightStarted=ticks;step=1;capture(mc,"groups-before-flight");
+        }
+        long elapsed=ticks-flightStarted;
+        if(elapsed==20&&role==0){mc.getConnection().sendCommand("lotf force throw_blocks");groupFlight.putBoolean("commandSent",true);groupFlight.putLong("commandGameTime",mc.level.getGameTime());}
+        var displays=flightDisplays(mc);for(var tag:displays)require(flightIds.contains(((CompoundTag)tag).getUUID("UUID")),"Projection must retain its original native identities");
+        var sample=new CompoundTag();sample.putLong("elapsed",elapsed);sample.putLong("gameTime",mc.level.getGameTime());sample.put("displays",displays);
+        groupFlight.getList("samples",Tag.TAG_COMPOUND).add(sample);
+        if(elapsed<140)return;
+        require(displays.isEmpty(),"Native projection must end within its bounded flight window");capture(mc,"groups-after-flight");completed(mc);
     }
     private static void observeLoad(Minecraft mc){
         require(Boolean.getBoolean("lotf.validation.finalLoad"),"Explicit native load fixture flag required");
@@ -329,13 +413,18 @@ public final class FinalRuntimeClientDriver {
         LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_ACTION {} {}",current.sequence(),current.kind());current=null;
         mc.getConnection().sendCommand("lotf_final_ack "+row.getLong("sequence"));
     }
-    private static void finish(Minecraft mc)throws Exception {
+    private static CompoundTag clientProof(Minecraft mc) {
         var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putUUID("owner",mc.player.getUUID());
         proof.putBoolean("passed",true);proof.putString("server",mc.getCurrentServer().ip);proof.put("actions",actions);proof.put("messages",messages);proof.put("frames",frames);
         proof.putString("language",mc.getLanguageManager().getSelected());proof.putInt("guiWidth",mc.getWindow().getGuiScaledWidth());proof.putInt("guiHeight",mc.getWindow().getGuiScaledHeight());
         proof.putBoolean("forcedSmallGui",smallGuiApplied);
         proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.putString("dimension",mc.level.dimension().location().toString());
         if(Boolean.getBoolean("lotf.validation.finalLoad"))proof.put("loadSamples",loadSamples);
+        if(Boolean.getBoolean("lotf.validation.finalGroups")){proof.put("groupSnapshots",groupSnapshots);proof.put("groupFlights",groupFlights);}
+        return proof;
+    }
+    private static void finish(Minecraft mc)throws Exception {
+        var proof=clientProof(mc);
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client.nbt"),proof,2*1024*1024);
         LegacyOfTheForce.LOGGER.info("FINAL_NATIVE_CLIENT_PASS");finished=true;mc.stop();
     }

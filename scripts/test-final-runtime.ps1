@@ -1,7 +1,10 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,[string]$PythonPath,
-      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile)
+      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile,
+      [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun)
 $ErrorActionPreference='Stop'
 if(-not $Run){throw 'Choose a fresh run identifier.'}
+$groupScope=$GroupCut -or [bool]$GroupRecoverFromRun
+if($groupScope -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or ($GroupCut -and $GroupRecoverFromRun))){throw 'Group cut/recovery requires its own exclusive scope.'}
 if($LoadProfile -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery)){throw 'Load profiling requires its own fresh world and scope.'}
 if($RecoverFromRun -and $PlanetVoyages){throw 'Read-only recovery and supplied travel are separate scopes.'}
 if($AssetGallery -and ($RecoverFromRun -or $PlanetVoyages)){throw 'Native asset review requires its own fresh world and scope.'}
@@ -32,7 +35,9 @@ if($RecoverFromRun){$serverInfo.ArgumentList.Add('-RecoverFromRun');$serverInfo.
 if($PlanetVoyages){$serverInfo.ArgumentList.Add('-PlanetVoyages')}
 if($AssetGallery){$serverInfo.ArgumentList.Add('-AssetGallery')}
 if($LoadProfile){$serverInfo.ArgumentList.Add('-LoadProfile')}
-$serverMarker=if($RecoverFromRun){'FINAL_RECOVERY_SERVER'}elseif($PlanetVoyages){'FINAL_VOYAGES_SERVER'}elseif($AssetGallery){'FINAL_ASSETS_SERVER'}elseif($LoadProfile){'FINAL_LOAD_SERVER'}else{'FINAL_NATIVE_SERVER'}
+if($GroupCut){$serverInfo.ArgumentList.Add('-GroupCut')}
+if($GroupRecoverFromRun){$serverInfo.ArgumentList.Add('-GroupRecoverFromRun');$serverInfo.ArgumentList.Add($GroupRecoverFromRun)}
+$serverMarker=if($groupScope){'FINAL_GROUP_SERVER'}elseif($RecoverFromRun){'FINAL_RECOVERY_SERVER'}elseif($PlanetVoyages){'FINAL_VOYAGES_SERVER'}elseif($AssetGallery){'FINAL_ASSETS_SERVER'}elseif($LoadProfile){'FINAL_LOAD_SERVER'}else{'FINAL_NATIVE_SERVER'}
 $serverInfo.WorkingDirectory=$repoPath;$serverInfo.UseShellExecute=$false;$serverInfo.CreateNoWindow=$true
 $serverInfo.RedirectStandardInput=$true;$serverInfo.RedirectStandardOutput=$true;$serverInfo.RedirectStandardError=$true
 $runner=[Diagnostics.Process]::new();$runner.StartInfo=$serverInfo
@@ -41,6 +46,7 @@ $serverOut=$runner.StandardOutput.ReadToEndAsync();$serverErr=$runner.StandardEr
 $log=Join-Path (Split-Path -Parent $world) 'logs/latest.log'
 $clients=[Collections.Generic.List[object]]::new();$results=[Collections.Generic.List[object]]::new()
 $observed=$false;$failureText=$null;$serverExit=$null;$serverStillLive=$false
+$nativeKill=$null
 function Server-Text {if((Test-Path -LiteralPath $log) -and (Get-Item -LiteralPath $log).LastWriteTime -ge $started){return Get-Content -LiteralPath $log -Raw};return ''}
 try {
     $deadline=(Get-Date).AddSeconds(180)
@@ -55,7 +61,7 @@ try {
     foreach($index in 1,2){
         $suffix=if($index -eq 1){'one'}else{'two'};$name=if($index -eq 1){'FinalOne'}else{'FinalTwo'}
         $profile=Join-Path $repoPath "run-final-client-$suffix-$Run";New-Item -ItemType Directory -Path $profile | Out-Null
-        $language=if($index -eq 1){'fr_fr'}else{'en_us'};$height=if($AssetGallery -or $LoadProfile){720}elseif($index -eq 1){360}else{480};$width=if($AssetGallery -or $LoadProfile){1280}else{640}
+        $language=if($index -eq 1){'fr_fr'}else{'en_us'};$height=if($AssetGallery -or $LoadProfile -or $groupScope){720}elseif($index -eq 1){360}else{480};$width=if($AssetGallery -or $LoadProfile -or $groupScope){1280}else{640}
         @"
 version:3955
 onboardAccessibility:false
@@ -76,7 +82,8 @@ tutorialStep:none
         foreach($arg in @('-Xms256M','-Xmx1536M','-Dlotf.validation.finalCampaign=true','-Dlotf.dev.display=3')){$arguments.Insert($main,$arg)}
         if($AssetGallery){$arguments.Insert($main,'-Dlotf.validation.finalAssets=true')}
         if($LoadProfile){$arguments.Insert($main,'-Dlotf.validation.finalLoad=true')}
-        if($index -eq 1 -and -not $AssetGallery -and -not $LoadProfile){$arguments.Insert($main,'-Dlotf.validation.smallGui=true')}
+        if($groupScope){$arguments.Insert($main,'-Dlotf.validation.finalGroups=true')}
+        if($index -eq 1 -and -not $AssetGallery -and -not $LoadProfile -and -not $groupScope){$arguments.Insert($main,'-Dlotf.validation.smallGui=true')}
         $arguments[$arguments.Count-1]='@'+$program.Replace('\','\\')
         $clientInfo=[Diagnostics.ProcessStartInfo]::new();$clientInfo.FileName=Join-Path $repoPath ".tools/java-client-$suffix/bin/java.exe"
         if(-not (Test-Path -LiteralPath $clientInfo.FileName)){throw 'Existing isolated Java21 client runtime required.'}
@@ -89,9 +96,32 @@ tutorialStep:none
         Write-Output "STARTED: $name PID=$($client.Id), display3, $language, ${width}x$height"
     }
     $deadline=(Get-Date).AddSeconds(660)
-    while(-not $runner.HasExited -and (Get-Date) -lt $deadline){
+    while((Get-Date) -lt $deadline){
         $text=Server-Text
         if($text -match ($serverMarker+'_FAILED')){throw 'Final server recorded a failed or incomplete case; preserve its proof.'}
+        if($GroupCut -and -not $nativeKill -and $text -match 'FINAL_GROUP_CUT_READY pid=([0-9]+)'){
+            $ownedServerId=[int]$Matches[1]
+            $checkpoint=Join-Path $world 'validation/final-group-cut.nbt'
+            $pidFile=Join-Path $world 'validation/final-group-cut-pid.txt'
+            if(-not (Test-Path -LiteralPath $checkpoint) -or [int](Get-Content -LiteralPath $pidFile -Raw) -ne $ownedServerId){throw 'Owned native checkpoint/PID mismatch.'}
+            $native=Get-Process -Id $ownedServerId
+            try {
+                $null=$native.Handle
+                $metadata=Get-CimInstance Win32_Process -Filter "ProcessId = $ownedServerId"
+                $listener=Get-NetTCPConnection -State Listen -LocalPort 25589 -ErrorAction Stop | Where-Object {$_.LocalAddress -eq '127.0.0.1' -and $_.OwningProcess -eq $ownedServerId}
+                $nativePath=[IO.Path]::GetFullPath($native.Path)
+                $jdkRoot=[IO.Path]::GetFullPath((Join-Path $repoPath '.tools/java'))+[IO.Path]::DirectorySeparatorChar
+                if($metadata.Name -ne 'java.exe' -or -not $nativePath.StartsWith($jdkRoot,[StringComparison]::OrdinalIgnoreCase) -or $metadata.CommandLine -notmatch 'serverRunProgramArgs.txt' -or $native.StartTime -lt $started.AddSeconds(-1) -or -not $listener){throw 'PID/start/path/command/loopback listener do not identify this owned native server.'}
+                $nativeStarted=$native.StartTime.ToUniversalTime().ToString('O');$issued=[DateTime]::UtcNow.ToString('O')
+                Stop-Process -Id $ownedServerId
+                if(-not $native.WaitForExit(5000)){throw 'Owned native server survived forced termination.'}
+                if($native.ExitCode -eq 0){throw 'A normal exit does not prove a process interruption.'}
+                $nativeKill=@{run=$Run;pid=$ownedServerId;nativeExitCode=$native.ExitCode;nativeStartedUtc=$nativeStarted;issuedUtc=$issued;exitedUtc=[DateTime]::UtcNow.ToString('O');executable=$nativePath;checkpointSha256=(Get-FileHash -LiteralPath $checkpoint -Algorithm SHA256).Hash;listenerPort=25589;world=$world}
+                $nativeKill | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$prefix-native-kill.json"
+                Write-Output "KILLED: owned native group server PID=$ownedServerId, abnormal exit recorded."
+            } finally {$native.Dispose()}
+        }
+        if($runner.HasExited -and (-not $GroupCut -or -not $nativeKill)){throw 'Native server runner ended before the required final observation.'}
         $finished=0
         foreach($item in $clients){
             $clientLog=Join-Path $item.Profile 'logs/latest.log'
@@ -101,13 +131,13 @@ tutorialStep:none
                 $finished++
             }
         }
-        if($finished -eq 2 -and $text -match ($serverMarker+'_PASS')){$observed=$true;break}
+        if($finished -eq 2 -and (($GroupCut -and $nativeKill) -or $text -match ($serverMarker+'_PASS'))){$observed=$true;break}
         Start-Sleep -Milliseconds 250
     }
     if(-not $observed){throw 'Final grouped scenario did not finish within its bound.'}
 }catch{$failureText=$_.ToString()}
 finally {
-    if(-not $runner.HasExited){$runner.StandardInput.WriteLine('stop');$runner.StandardInput.Flush()}
+    if(-not $runner.HasExited -and -not $nativeKill){$runner.StandardInput.WriteLine('stop');$runner.StandardInput.Flush()}
     if($runner.WaitForExit(30000)){
         $serverExit=$runner.ExitCode
         ($serverOut.GetAwaiter().GetResult()+$serverErr.GetAwaiter().GetResult()) | Set-Content -LiteralPath "$prefix-server.log"
@@ -120,9 +150,14 @@ finally {
             $results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$item.Process.ExitCode;forced=$forced;profile=$item.Profile});$item.Process.Dispose()
         }else{$results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$null;forced=$true;profile=$item.Profile})}
     }
-    @{run=$Run;source=$source;recoveryFromRun=$RecoverFromRun;planetVoyages=[bool]$PlanetVoyages;assetGallery=[bool]$AssetGallery;loadProfile=[bool]$LoadProfile;startedUtc=$started.ToUniversalTime().ToString('O');jarSha256=$jarHash;observed=$observed;failure=$failureText;serverExitCode=$serverExit;serverStillLive=$serverStillLive;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$prefix-result.json"
+    @{run=$Run;source=$source;recoveryFromRun=$RecoverFromRun;planetVoyages=[bool]$PlanetVoyages;assetGallery=[bool]$AssetGallery;loadProfile=[bool]$LoadProfile;groupCut=[bool]$GroupCut;groupRecoveryFromRun=$GroupRecoverFromRun;nativeKill=$nativeKill;startedUtc=$started.ToUniversalTime().ToString('O');jarSha256=$jarHash;observed=$observed;failure=$failureText;serverExitCode=$serverExit;serverStillLive=$serverStillLive;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath "$prefix-result.json"
 }
 if($failureText){throw $failureText}
+if($GroupCut){
+    if(-not $observed -or $serverStillLive -or -not $nativeKill -or $serverExit -eq 0 -or @($results|Where-Object {$_.exitCode -ne 0 -or $_.forced}).Count -ne 0){throw 'Expected native interruption and both socket disconnects are not verified.'}
+    Write-Output 'OBSERVED: owned native process cut and two client exits. Recovery and check-final-groups.py are still required.'
+    exit 0
+}
 if(-not $observed -or $serverStillLive -or $serverExit -ne 0 -or (Server-Text) -notmatch 'All dimensions are saved' -or @($results|Where-Object {$_.exitCode -ne 0 -or $_.forced}).Count -ne 0){throw 'Final native shutdown is not verified clean.'}
 if($LoadProfile){Write-Output 'OBSERVED: native server/two-client load artifacts. Run check-final-load.py before any validation claim.'}
 else{Write-Output 'OBSERVED: native server/two-client artifacts. Run check-final-runtime.py before any validation claim.'}

@@ -1,0 +1,34 @@
+# Campagne finale06 — lot consolidé, résultats non collectés
+
+## Gel et cadence
+
+Le lot de développement confirmé est intégré avant cette campagne, conformément à la consigne du5décembre : finir les développements puis collecter les erreurs et corriger ensemble. Cette préparation n'annonce aucune validation supplémentaire. Le dernier JAR vérifié DB2E… précède ces sources ; ne pas l'attribuer aux nouveaux comportements.
+
+Production ajoutée au lot : distance de maintien par session, commandes nearer/farther, raccourcis/molette et FR/EN (dadabb9), puis portée vérifiée pour toutes les cellules balayées par un groupe. La portée et la position des yeux sont calculées une fois par balayage ; pas de relecture de progression à chaque cellule. Les autres validations de mouvement restent actives. Aucun nouveau protocole ni schéma persistant.
+
+Fichiers préparés ensemble : FinalGroupValidation.java, FinalRuntimeClientDriver.java, test-final-runtime.ps1, run-final-runtime-server.ps1, check-final-groups.py et test-v1-final-batch.ps1. Aucun de ces parcours ni le nouveau build exécuté à cette écriture. Les14cas de moteur entrent dans la prochaine suite native complète ; ne pas rejouer maintenant les anciennes copies fg06g1–5.
+
+## Une collecte groupée
+
+Commande après commit/push et gel des sources :
+
+```powershell
+./scripts/test-v1-final-batch.ps1 -Run fg07b1
+```
+
+Le lanceur préserve les anciens mondes/logs, exige des sources commises et une nouvelle identité de lot. Les résultats restent dans .tools/final-batch-fg07b1/result.json et chaque contrôle a son propre log.
+
+1. Build, JUnit, compilation des harnais et suite GameTest complète avec --continue, pour collecter les échecs indépendants avant correction. Un échec de ce prérequis bloque les JVM suivantes ; aucun ancien binaire lancé comme s'il couvrait les nouvelles sources.
+2. Audit statique et comparaison des octets distribués aux classes/ressources principales ; absence de toutes les classes gameTest dans le JAR, y compris les nouveaux pilotes. Archive du candidat par SHA256.
+3. Deux démarrages du serveur installé, sauvegarde/reprise et oracle natif, sur monde neuf fg07b1-p.
+4. Deux sockets natives non-OP FR/EN1280×720 sur écran3, monde neuf fg07b1-g : trois vrais blocs enL, log axeX→Z, mêmes UUID observés pendant rotation/distance, dépôt disjoint réel et nouvelle saisie. Deux pilotes enregistrent141échantillons natifs du vol ; seul le premier envoie l'intention de projection à20ticks. Impacts natifs plafonnés/attribués au joueur, un log et deux terres conservés. Ensuite32terres sélectionnées et sauvegardées en HELD, deux vues/observations armées, véritable coupure de la seule JVM serveur possédée. PID, chemin du Java isolé, date de démarrage, commande, port loopback, monde et checkpoint contrôlés avant Stop-Process ; code de sortie anormal et déconnexions originales requis. Pause de15secondes uniquement dans gameTest, jamais dans le mod distribué ; une expiration est un échec.
+5. Monde interrompu copié intégralement sous verrou et hashé, nouveau serveur/nouveaux clients fg07b1-r. Aucun nouvel objet/niveau/énergie/soin/placement de fixture. Les32sources sont restituées, les trois blocs précédents et la santé du golem conservés, progression/inventaires/maîtrise identiques à la frontière durable. Oracle indépendant recoupe régions/BlockStates complets/ancres/journal, données joueur, six PID natifs distincts, preuves de déconnexion et PNG ; le monde source doit rester inchangé.
+6. Nouvelle mesure32 du seul candidat courant, fg07b1-l et oracle existant : le nouveau contrôle d'enveloppe change le travail par tick des groupes, ce qui justifie cette mesure dans la même campagne. Les voyages, galeries, combats et solo verts sans changement de production pertinent ne sont pas répétés.
+
+Les contrôles indépendants continuent après un échec de scénario ; seules les reprises dépendantes sont sautées sans source valide. Aucun correctif entre les sous-campagnes de collecte. En fin de lot, corriger les causes constatées puis répéter uniquement les vérifications affectées/non abouties. Un changement purement de pilote ne justifie pas une nouvelle campagne solo/voyages/galerie.
+
+## Portée et limites explicites
+
+Fixtures initiales déclarées : plateforme de bedrock dégagée,3blocs+32terres, golem100PV immobile NoAI, deux joueurs survie niveau100/réserve10000/regénération0. Il s'agit d'intégration réseau/physique/persistance, pas d'acquisition naturelle ni de réglage par défaut au niveau100. Aucun grant après cette préparation. Les volontés de distance testées par commandes ne certifient pas un geste physique de molette ; le parcours clavier/molette/focus reste à observer séparément dans l'instance finale.
+
+Les captures sont des framebuffers natifs ; leur existence ne prouve pas seule la lisibilité ou la qualité artistique. L'écoute réelle, le confort des contrôles et les contextes visuels non observés restent à documenter explicitement. Les contraintes P0–P7 et tous les livrables de CODEX_MISSION_AUTONOME restent requis : ce lanceur ne produit pas une certification V1 automatique et ne publie aucune release.

@@ -1,5 +1,13 @@
 # P5 — Validation regroupée des groupes avancés
 
+## Dernier lot en préparation — pas de nouvelle exécution
+
+Cadence active du5décembre : développements avant campagne finale/corrections. Préparer ensemble FinalGroupValidation.java, l'observation groupe dans FinalRuntimeClientDriver.java, modes GroupCut/GroupRecoverFromRun de test-final-runtime.ps1 et run-final-runtime-server.ps1, puis check-final-groups.py. Aucun lancement avant clôture de ce lot. Le réglage de distance dadabb9 reste non compilé/non testé.
+
+Parcours prévu : monde isolé neuf/deux sockets non-OP FR/EN sur écran3, attribution initiale déclarée niveau100/réserve10000/regénération0 ; trois vrais blocs enL dont log axeX, rotation/distance/dépôt disjoint/projection réelle avec dégâts bornés attribués, vues natives des deux clients. Ensuite saisir32terres distinctes, sauvegarder l'état HELD, armer l'observation de déconnexion puis tuer uniquement la JVM serveur native possédée après contrôle PID/start/commande/port/monde. Copie intégrale du monde interrompu sous verrou, nouvelle JVM/deux nouvelles sockets, aucune réattribution, restitution des32sources et conservation des résultats précédents. Images de journaux et vraies coupures restent des preuves distinctes. Les callbacks et la pause bornée éventuelle appartiennent uniquement à gameTest, jamais au JAR distribué.
+
+Revue du nouveau réglage : le balayage de groupe doit aussi borner la portée de son enveloppe complète ; une distance de pivot proche du plafond ne doit pas permettre d'allonger les offsets au-delà de la portée. Ajouter cette garde à BlockGroupCoordinator.clear avant la campagne, garder les autres contrôles et les preuves antérieures rattachées à leurs binaires. Aucun défaut natif déjà reproduit revendiqué pour ce point de revue.
+
 ## Écart de couverture confirmé
 
 Les preuves fg05l2 couvrent32blocs partagés en maintien/mouvement/annulation, pas les rotations, dépôts orientés, projections ou reprises de journal. La recherche dans les scripts et tests du dépôt ne retrouve pas de campagne dédiée à ces parcours ; ne pas convertir le profil de charge en leur validation. Références : FORCE-03/04/05, roadmapP5,05 et contrats BlockGroupCoordinator/BlockGroupRecord/DurableOperationStore.

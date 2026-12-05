@@ -2,6 +2,8 @@
 
 ## Reprise du5décembre — développement avant vérifications
 
+Lot06 consolidé et prêt pour une collecte groupée, non exécutée : garde de portée de l'enveloppe complète des groupes, parcours à deux sockets rotation/distance/dépôt/vol puis vraie coupure32/reprise dans une autre JVM, oracle et orchestration finale intégrés avant lancement. Références, fichiers, commande et limitations : validation/V1_CAMPAGNE_FINALE_06.md. Ne pas traiter les préparations comme des réussites ni relancer entre-temps des micro-tests isolés.
+
 Le concepteur demande à nouveau de finir les développements avant les campagnes finales et corrections. Écart de code FORCE-09/CLIENT-07 confirmé : distance de maintien fixe. Consigne serveur par session, commandes bornées nearer/farther, raccourcis et molette avec Inspecter codés ; détail, fichiers et acceptation dans validation/V1_LOT_CONTROLES_DISTANCE.md. NON COMPILÉ/NON EXÉCUTÉ ; DB2E… reste le candidat antérieur. Aucun nouveau test/oracle/JVM lancé pendant cette reprise. Les mentions de prochaine micro-campagne ci-dessous sont historiques et ne remplacent pas cette cadence.
 
 Les14cas embarqués de groupes ont maintenant été observés positifs sur deux collectes différentes, après les erreurs de fixture conservées ;13cas relus indépendamment et dernier lancer fg06g5/sourcebf05aec observé avec arrêt0. L'oracle agrégé final reste différé et aucune validation des nouveaux contrôles, sockets de rotation/projection ou interruption de JVM de groupe n'en découle. Continuer les développements confirmés puis geler l'ensemble avant la campagne finale ; conserver les preuves antérieures avec leurs binaires et leurs limites.

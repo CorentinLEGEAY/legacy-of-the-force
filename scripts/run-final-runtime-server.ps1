@@ -1,8 +1,11 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
       [ValidatePattern('^[0-9a-f]{40}$')][string]$Source,
-      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile)
+      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile,
+      [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun)
 $ErrorActionPreference='Stop'
 if(-not $Run -or -not $Source){throw 'A fresh run identifier and exact source commit are required.'}
+$groupScope=$GroupCut -or [bool]$GroupRecoverFromRun
+if($groupScope -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or ($GroupCut -and $GroupRecoverFromRun))){throw 'Group cut/recovery requires its own exclusive scope.'}
 if($LoadProfile -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery)){throw 'Load profiling requires its own fresh world and scope.'}
 if($RecoverFromRun -and $PlanetVoyages){throw 'Read-only recovery and supplied travel are separate scopes.'}
 if($AssetGallery -and ($RecoverFromRun -or $PlanetVoyages)){throw 'Native asset review requires its own fresh world and scope.'}
@@ -10,11 +13,16 @@ $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $runPath=Join-Path $repoPath "run-final-$Run"
 if(Test-Path -LiteralPath $runPath){throw 'Fresh final world required; existing evidence is preserved.'}
 New-Item -ItemType Directory -Path (Join-Path $runPath 'world/serverconfig') | Out-Null
-if($RecoverFromRun){
-    $previous=Get-Content -LiteralPath (Join-Path $repoPath ".tools/final-$RecoverFromRun-result.json") -Raw | ConvertFrom-Json
+$copyFrom=if($GroupRecoverFromRun){$GroupRecoverFromRun}else{$RecoverFromRun}
+if($copyFrom){
+    $previous=Get-Content -LiteralPath (Join-Path $repoPath ".tools/final-$copyFrom-result.json") -Raw | ConvertFrom-Json
     $jarHash=(Get-FileHash -LiteralPath (Join-Path $repoPath 'build/libs/legacyoftheforce-0.1.0-dev.jar') -Algorithm SHA256).Hash
-    if(-not $previous.observed -or $previous.failure -or $previous.serverStillLive -or $previous.serverExitCode -ne 0 -or $previous.jarSha256 -ne $jarHash -or @($previous.clients | Where-Object {$_.forced -or $_.exitCode -ne 0}).Count){throw 'Recovery requires a cleanly stopped source run of this production artifact.'}
-    $sourceWorld=Join-Path $repoPath "run-final-$RecoverFromRun/world"
+    if(-not $previous.observed -or $previous.failure -or $previous.serverStillLive -or $previous.jarSha256 -ne $jarHash -or @($previous.clients | Where-Object {$_.forced -or $_.exitCode -ne 0}).Count){throw 'Recovery requires a fully observed stopped source run of this production artifact.'}
+    if($GroupRecoverFromRun){
+        if(-not $previous.groupCut -or -not $previous.nativeKill -or $previous.nativeKill.nativeExitCode -eq 0 -or $previous.serverExitCode -eq 0 -or $previous.nativeKill.run -ne $copyFrom){throw 'Group recovery requires the owned abnormal process-cut manifest.'}
+    }elseif($previous.serverExitCode -ne 0){throw 'Ordinary recovery requires a clean server shutdown.'}
+    $sourceWorld=Join-Path $repoPath "run-final-$copyFrom/world"
+    if($GroupRecoverFromRun -and -not (Test-Path -LiteralPath (Join-Path $sourceWorld 'validation/final-group-cut.nbt'))){throw 'Group cut checkpoint is missing.'}
     if((Get-Item -LiteralPath $sourceWorld).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Recovery refuses a linked source world.'}
     if(Get-ChildItem -LiteralPath $sourceWorld -Recurse -Attributes ReparsePoint){throw 'Recovery refuses linked source entries.'}
     $sourceLock=[IO.File]::Open((Join-Path $sourceWorld 'session.lock'),[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
@@ -27,7 +35,7 @@ if($RecoverFromRun){
             New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
             Copy-Item -LiteralPath $file.FullName -Destination $target
         }
-        @{sourceRun=$RecoverFromRun;files=$hashes} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoPath ".tools/final-$Run-recovery-source.json")
+        @{sourceRun=$copyFrom;expectedAbnormalCut=[bool]$GroupRecoverFromRun;files=$hashes} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoPath ".tools/final-$Run-recovery-source.json")
     } finally {$sourceLock.Dispose()}
 }
 @'
@@ -47,7 +55,7 @@ max-players=2
 view-distance=3
 simulation-distance=3
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'server.properties') -Encoding ascii
-if(-not $RecoverFromRun){
+if(-not $copyFrom){
 @'
 [plans]
 maximumSavedPerPlayer=2
@@ -57,18 +65,19 @@ maximumSavedPerPlayer=2
 energyRegenPerSecond=0.0
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'world/serverconfig/legacyoftheforce-server.toml') -Encoding ascii
 }
-if($LoadProfile){
+if($LoadProfile -or $GroupCut){
 @'
 [rpg]
 maxEnergy=10000.0
 energyRegenPerSecond=0.0
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'world/serverconfig/legacyoftheforce-server.toml') -Encoding ascii
 }
-$campaign=if($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile){'false'}else{'true'}
+$campaign=if($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or $groupScope){'false'}else{'true'}
 $recovery=if($RecoverFromRun){'true'}else{'false'}
 $voyages=if($PlanetVoyages){'true'}else{'false'}
 $assets=if($AssetGallery){'true'}else{'false'}
 $load=if($LoadProfile){'true'}else{'false'}
+$groups=if($groupScope){'true'}else{'false'}
 $initPath=Join-Path $repoPath ".tools/final-$Run-server.init.gradle"
 @"
 gradle.projectsEvaluated {
@@ -79,6 +88,8 @@ gradle.projectsEvaluated {
         systemProperty 'lotf.validation.finalVoyages', '$voyages'
         systemProperty 'lotf.validation.finalAssets', '$assets'
         systemProperty 'lotf.validation.finalLoad', '$load'
+        systemProperty 'lotf.validation.finalGroups', '$groups'
+        systemProperty 'lotf.validation.groupRecoveryFrom', '$GroupRecoverFromRun'
         systemProperty 'lotf.validation.recoveryFrom', '$RecoverFromRun'
         systemProperty 'lotf.validation.source', '$Source'
     }

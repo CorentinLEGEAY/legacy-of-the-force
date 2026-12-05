@@ -2,6 +2,8 @@
 
 ## Cadence active — 5décembre2026
 
+Lot06 désormais consolidé avant exécution : distance/enveloppe de groupe et parcours natif rotation/dépôt/vol/coupure/reprise préparés ensemble. Prochaine action après gel/commit : scripts/test-v1-final-batch.ps1 -Run fg07b1. Build/suites/audits/installé/groupes/charge dans une seule collecte, puis corrections groupées ; détails validation/V1_CAMPAGNE_FINALE_06.md. Aucun nouveau résultat à cette écriture, aucune certification globale.
+
 Développer les manques confirmés avant toute nouvelle campagne : le lot de distance de maintien FORCE-09/CLIENT-07 est codé, non compilé/non testé (validation/V1_LOT_CONTROLES_DISTANCE.md). Aucun test/build/oracle/nouveau processus lancé à cette reprise. Figer les derniers développements, puis collecter les résultats d'une campagne groupée et corriger les échecs ensemble ; ne pas relancer des cas verts entre deux changements. Les plans de micro-campagne historiques ci-dessous ne sont pas la prochaine action automatique.
 
 ## Charge32 et correctif de publication — résultat courant

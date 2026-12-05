@@ -280,7 +280,8 @@ final class BlockGroupCoordinator {
         return box;
     }
     private boolean clear(ServerPlayer actor, BlockGroupRecord record, Vec3 from, Vec3 to) {
-        if (!inRange(actor, to)) return false;
+        var eye = actor.getEyePosition(); double reach = range(actor), reachSquared = reach * reach;
+        if (eye.distanceToSqr(to) > reachSquared) return false;
         int steps = Math.max(1, (int) Math.ceil(from.distanceTo(to) / .2)); var world = actor.serverLevel(); var sources = record.sources();
         int cells = 0;
         for (int i = 0; i <= steps; i++) {
@@ -288,7 +289,8 @@ final class BlockGroupCoordinator {
             while (positions.hasNext()) {
                 if (++cells > ForceConfig.GROUP_PATH_CELLS.get()) return false;
                 var pos = positions.next();
-                if (!world.isInWorldBounds(pos) || !world.hasChunkAt(pos) || !protection.mayModify(actor, world, pos, ModificationKind.MOVE_THROUGH)) return false;
+                if (eye.distanceToSqr(pos.getCenter()) > reachSquared || !world.isInWorldBounds(pos) || !world.hasChunkAt(pos)
+                        || !protection.mayModify(actor, world, pos, ModificationKind.MOVE_THROUGH)) return false;
                 if (sources.contains(pos) && anchors.matches(world, pos, record.id())) continue;
                 if (!world.getBlockState(pos).isAir() || !world.getFluidState(pos).isEmpty()) return false;
             }

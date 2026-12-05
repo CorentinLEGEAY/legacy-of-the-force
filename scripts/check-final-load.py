@@ -68,6 +68,15 @@ def verify(repo,run):
         rows=cp['loadSamples'];assert len(rows)==65 and [r['elapsedTicks'] for r in rows]==list(range(0,1281,20))
         assert all(r['count']==32 and 0<r['fps']<=1000 for r in rows) and moved(rows)
         assert {base.ilum.uid(e['id']) for e in rows[0]['ids']}==held
+        matched=[]
+        for row in rows:
+            if samples[0]['gameTime']<=row['gameTime']<=samples[-1]['gameTime']:
+                nearest=min(samples,key=lambda s:abs(s['gameTime']-row['gameTime']))
+                tick_delta=abs(nearest['gameTime']-row['gameTime'])
+                distance=math.sqrt(sum((row['center'+axis]-nearest['center'+axis])**2 for axis in 'XYZ'))
+                assert tick_delta<=10 and distance<=.15, 'Native client group center must match the server at the sampled game time'
+                matched.append(distance)
+        assert len(matched)>=58,'Both clients must overlap almost the entire measured server interval'
         assert len(cp['frames'])==4
         for frame in cp['frames']:
             with Image.open(profile/'screenshots'/frame['file']) as image:assert image.size==(1280,720);image.verify()
@@ -81,7 +90,7 @@ def verify(repo,run):
         assert progress(final)['forceEnergy']==progress(saved)['forceEnergy']
         log=(profile/'logs/latest.log').read_text(encoding='utf-8',errors='replace')
         assert 'FINAL_NATIVE_CLIENT_PASS' in log and 'FINAL_NATIVE_CLIENT_FAILED' not in log and 'display=3' in log
-        client_reports.append(dict(name=client['name'],pid=client['pid'],samples=len(rows),minimumFps=min(r['fps'] for r in rows),meanFps=sum(r['fps'] for r in rows)/len(rows),maximumFps=max(r['fps'] for r in rows)))
+        client_reports.append(dict(name=client['name'],pid=client['pid'],samples=len(rows),matchedServerSamples=len(matched),maximumGroupCenterErrorBlocks=max(matched),minimumFps=min(r['fps'] for r in rows),meanFps=sum(r['fps'] for r in rows)/len(rows),maximumFps=max(r['fps'] for r in rows)))
     log=(repo/f'run-final-{run}/logs/latest.log').read_text(encoding='utf-8',errors='replace')
     assert 'FINAL_LOAD_SERVER_PASS' in log and 'FINAL_LOAD_SERVER_FAILED' not in log and 'All dimensions are saved' in log
     return dict(run=run,source=result['source'],**artifact,nativeServerPid=proof['pid'],nativeSocketClients=client_reports,

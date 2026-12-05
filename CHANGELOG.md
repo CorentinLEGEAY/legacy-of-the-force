@@ -4,7 +4,9 @@
 
 Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est pas une annonce de release1.0, et les anciens JAR/preuves ne valident pas les développements ajoutés ensuite. Les validations précises et leurs limites figurent dans [le journal](docs/03_ETAT_DU_PROJET.md) et [l’audit](docs/10_AUDIT_COMPLETUDE_V1.md).
 
-État courant : candidat26A75E3B…/source7051c03, protocole6 ; réutilisation des projections et piles de rendu speeder, invalidation sur changement de conception et sommets LOD partagés.153JUnit/153GameTests et serveur installé sauvegarde/reprise réussis ; solo avancé fg05s6 et reprise du point/compétence/atlas vérifiés dans deux JVM. Campagne finale05 encore en cours pour la charge et les exigences restantes, gain de performance non mesuré. Les mentions « non compilé/non exécuté » des anciennes entrées décrivent l'état lors de leur ajout, pas ce résultat courant.
+Candidat courantDB2E6683…/source4877b8a : corrige la position initiale des projections de groupe avant publication au tracking natif, qui pouvait figer les vues clientes loin du joueur. Régression153JUnit/154GameTests, deux vrais clients avec32blocs mobiles/restitution et serveur installé avec reprise vérifiés ; portée/chiffres dans V1_CHARGE_32.md. La collecte initiale rouge est conservée. Ce résultat ne clôture pas à lui seul tous les critères V1.
+
+Collecte antérieure : candidat26A75E3B…/source7051c03, protocole6 ; réutilisation des projections et piles de rendu speeder, invalidation sur changement de conception et sommets LOD partagés.153JUnit/153GameTests et serveur installé sauvegarde/reprise réussis ; solo avancé fg05s6 et reprise du point/compétence/atlas vérifiés dans deux JVM. Le gain de performance relatif du cache speeder n'est pas mesuré. Les mentions « non compilé/non exécuté » des anciennes entrées décrivent l'état lors de leur ajout, pas les résultats acquis ensuite.
 
 ### Gameplay intégré au développement
 

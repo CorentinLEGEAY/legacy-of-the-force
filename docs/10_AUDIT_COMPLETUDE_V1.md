@@ -1,5 +1,11 @@
 # Audit de complétude V1 — revue en cours
 
+## État courant — groupes partagés et charge32
+
+4877b8a/JARDB2E… corrige la publication des projections de groupe avant leur positionnement. Le défaut a été reproduit dans fg05l1 : serveur mobile/deux clients figés malgré32UUID. fg05l2 et oracle indépendant0 prouvent maintenant les32terres mobiles partagées puis leur restitution,1200ticks, centroïdes rapprochés par gameTime et coût payé ;153JUnit/154GameTests, audit et installé/reprise verts. Rapport et limites : validation/V1_CHARGE_32.md. Les anciennes affirmations non compilé/non observé ci-dessous sont historiques, pas le statut de ce correctif.
+
+Cet essai de charge/restauration ne remplace pas la preuve des rotations/projections/crash/dimension/déconnexion des groupes avancés ni celle de toutes les autres exigences P0–P7. Prochaine revue : réconcilier la couverture de ces parcours avec les preuves réelles, conserver les cas verts sans répétition et préparer un lot groupé pour les manques confirmés ; ensuite finaliser la livraison. Aucun gain relatif speeder, équilibre100par défaut ou V1 globalement validée déduit de ce seul relevé. Les autres fichiers principaux sont byte identiques à26A75… ; seulement BlockGroupCoordinator et son$Session diffèrent.
+
 ## Correctif et reprise observés — fg04o1
 
 0815904/JAR2A62… : wrapper0/oracle0, deux atlas6 rechargés, objets/RPG/connaissances/maîtrise/archive et reçus conservés, source inchangée. Six faces de pierre nativement visibles, sept instruments non occultants, quatre collisions préexistantes conservées ;12PNG réels, atelier/lame ON main gauche inspectés. Trois arrêts normaux, aucun craft/voyage rejoué. Rapport V1_REPRISE_ATLAS_SOL.md et preuve/images associées. Les mentions non compilé/non observé du correctif ci-dessous sont historiques. Prochaine gate : solo intégré, sans répéter les campagnes vertes. Mission P0–P7 toujours non validée globalement.

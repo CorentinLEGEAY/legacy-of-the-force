@@ -63,6 +63,8 @@ Tester le gameplay **sur un serveur dédié**, même si le développement se dé
 - Fixer un budget de blocs mobiles actifs global et par joueur ; profiler un scénario avec deux joueurs et 32 blocs mobiles.
 - Le rendu de tous les effets doit être désactivable/simplifiable côté client.
 
+Relevé natif des deux joueurs/32blocs : `test-final-runtime.ps1 -Run <neuf> -LoadProfile`, puis `check-final-load.py <neuf>`. fg05l1 a révélé des vues clientes figées malgré le bon comptage serveur ; cette preuve rouge reste conservée. Après positionnement avant publication, fg05l2 passe :32UUID de terre partagés en mouvement,1200ticks/~20ticks/s, p95pré/post1,6326ms,29–30FPS limités30, restitution native32sources et zéro projection/bail. Réserve10000/niveau100 de fixture pour financer une minute aux coûts normaux, pas un équilibrage par défaut ; pas de garantie GPU/100joueurs ou de nombreux véhicules. Rapprocher les centroïdes par gameTime et relire régions/profils, pas seulement la présence de32entités. Rapport/paramètres/preuves : `validation/V1_CHARGE_32.md` et `V1_CHARGE_32_EVIDENCE.txt`.
+
 ## Critères d'arrêt de release
 ### Reprise d'une arrivée déjà sauvegardée — P4-02
 Après ARRIVED et ACTIVE_DURABLE, changer les droits ou placer un danger de fixture avant reprise : refuser de clore sans site autorisé, préserver fichier joueur/journal si rien n'est possible, sinon relocaliser sans modifier le danger ni repayer. Refuser home et voisinage pour vérifier le secours au spawn avec bookmark conservé. Cas reproduits sur dédié et contrôlés indépendamment ; vingt checkpoints Error et six kills Java du transfert réel après correction. Harnais/scripts et limites dans validation/P4-02_CRASH.md ; ces tests ne valident pas deux connexions réseau réelles.

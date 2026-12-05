@@ -1,5 +1,26 @@
 # P7 — Mesure de charge à deux sockets et32blocs mobiles
 
+## Résultat courant : fg05l2
+
+Source4877b8a/JARDB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2 : wrapper0, oracle indépendant initial inchangé0. Serveur7536 et clients14384/8264 FR/EN sur écran3,1280×720 ; trois sorties0 non forcées, sauvegardes normales.32UUID/dirt partagés et réellement déplacés pendant1200ticks serveur,60échantillons serveur et65par client ; restitution des32terres relue dans les régions, zéro projection/bail et inventaires/XP/alignement conservés. Réserve10000→8110,081007736475, sans refill. Les deux clients voient maintenant le groupe près du joueur, au lieu du centroïde figé vers l'origine du premier essai.
+
+| Mesure dans ce scénario | Résultat |
+|---|---:|
+| Intervalle mural entre premier et dernier des1200ticks |59,9496192s|
+| Débit correspondant,1199intervalles |20,000127ticks/s|
+| p95 natif Minecraft |1,3776ms|
+| p95 du tick observé entre événements pré/post |1,6326ms|
+| Maximum de ce tick observé |2,3353ms|
+| FPS natifs, chaque client, limite30 |29–30 ; moyenne29,9231|
+
+Relecture supplémentaire du même corpus, sans nouveau lancement :60positions de centroïde rapprochées par gameTime pour chaque client, différence temporelle0–1tick et écart maximal0,002526bloc. L'oracle est renforcé pour exiger cette correspondance (au moins58points, écart≤0,15bloc) ; seconde relecture0, aucune assertion existante affaiblie. Cela mesure les centroïdes du groupe, pas une erreur individuelle calculée pour chacun des32membres. Leurs32UUID et états de terre restent contrôlés séparément.
+
+Machine : Ryzen5 5600X/12processeurs logiques,17062952960octets de mémoire physique, Java21.0.13+9/NeoForge21.1.265/Minecraft1.21.1. Deux clients heap1536MiB/profilENHANCED/limite30FPS ; rendu3chunks/simulation demandée5, serveur vue/simulation3. Les paramètres sont relus dans les fichiers natifs, pas déduits d'un profil théorique. Serveur de développement natif avec harnais : les mesures ne certifient ni un GPU/serveur arbitraire, ni des dizaines de joueurs, ni de nombreux véhicules, ni un gain relatif du cache speeder. Les durées natives Minecraft et pré/post sont rapportées séparément ; le débit mural inclut leur exécution réelle. L'équilibre100énergie par défaut n'est pas mesuré par cette réserve de fixture.
+
+JAR installé fg05p2 : deux nouvelles JVM19268/7376 sorties0 sans forçage, oracle0, Ilum/flux/conteneurs/12guides et absence de harnais distribués vérifiés avec le même DB2E…. Différence zip avec26A75… : uniquement BlockGroupCoordinator.class et son$Session.class ; ressources et tous les autres fichiers identiques, anciens binaires archivés. Ce delta borne les reprises de preuves précédentes, sans certification globale implicite.
+
+Vues natives en maintien et après annulation réellement inspectées ; huit PNG vérifiés, deux exportés sans retouche sous images/V1_CHARGE32_EN_HELD.png et V1_CHARGE32_FR_RESTORED.png. Preuve portable V1_CHARGE_32_EVIDENCE.txt et fichiers locaux .tools/load-profile-fg05l2-* ; fg05l1 rouge préservé. PID7536/14384/8264/19268/7376 absents et port25589 libre au contrôle. L'avertissement de mouvement trop rapide à la téléportation initiale de fixture est conservé, hors mesure. Les sections suivantes gardent la préparation et l'échec historiques. Ne pas répéter cette mesure verte sans changement pertinent ; audit P0–P7/livraison et exigences encore non prouvées restent à clôturer.
+
 ## Mini-plan et fichiers
 
 Références : FORCE-03/04/09, CLIENT-09, CORE-08 et objectif indicatif de performance05 : profiler deux joueurs et32blocs mobiles. Réutiliser les lanceurs natifs finaux et leur pilote de commandes/captures, sans rejouer leurs anciennes campagnes. Fichiers prévus : force/FinalLoadValidation.java, client/FinalRuntimeClientDriver.java, scripts/test-final-runtime.ps1 et run-final-runtime-server.ps1, oracle scripts/check-final-load.py, présent rapport et journal03.

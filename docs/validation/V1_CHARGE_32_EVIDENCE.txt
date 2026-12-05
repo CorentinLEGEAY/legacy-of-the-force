@@ -1,0 +1,285 @@
+P7-CHARGE32: scoped native evidence, not global V1 certification
+
+.tools/final-fg05l1-result.json
+{
+  "loadProfile": true,
+  "recoveryFromRun": "",
+  "planetVoyages": false,
+  "observed": true,
+  "clients": [
+    {
+      "exitCode": 0,
+      "name": "FinalOne",
+      "pid": 10988,
+      "forced": false,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-one-fg05l1"
+    },
+    {
+      "exitCode": 0,
+      "name": "FinalTwo",
+      "pid": 19412,
+      "forced": false,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-two-fg05l1"
+    }
+  ],
+  "finishedUtc": "2026-12-05T12:02:00.0939623Z",
+  "source": "cbf74369d33b84b3fd9f2a768788aca7f26a937e",
+  "jarSha256": "26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950",
+  "assetGallery": false,
+  "startedUtc": "2026-12-05T12:00:07.7592935Z",
+  "serverExitCode": 0,
+  "run": "fg05l1",
+  "serverStillLive": false,
+  "failure": null
+}
+
+.tools/load-profile-fg05l1-oracle.log
+Traceback (most recent call last):
+  File "C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\check-final-load.py", line 96, in <module>
+    print(json.dumps(verify(Path(__file__).resolve().parents[1],args.run),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\check-final-load.py", line 69, in verify
+    assert all(r['count']==32 and 0<r['fps']<=1000 for r in rows) and moved(rows)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+
+.tools/final-fg05l2-result.json
+{
+  "recoveryFromRun": "",
+  "source": "4877b8a8c207bb7ff67c6baeadac5ae1b99715ac",
+  "clients": [
+    {
+      "forced": false,
+      "exitCode": 0,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-one-fg05l2",
+      "pid": 14384,
+      "name": "FinalOne"
+    },
+    {
+      "forced": false,
+      "exitCode": 0,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-two-fg05l2",
+      "pid": 8264,
+      "name": "FinalTwo"
+    }
+  ],
+  "assetGallery": false,
+  "serverExitCode": 0,
+  "loadProfile": true,
+  "run": "fg05l2",
+  "jarSha256": "DB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2",
+  "observed": true,
+  "failure": null,
+  "planetVoyages": false,
+  "finishedUtc": "2026-12-05T12:13:21.2815129Z",
+  "serverStillLive": false,
+  "startedUtc": "2026-12-05T12:11:28.7022263Z"
+}
+
+.tools/load-profile-fg05l2-oracle.log
+{
+  "run": "fg05l2",
+  "source": "4877b8a8c207bb7ff67c6baeadac5ae1b99715ac",
+  "jarSha256": "DB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2",
+  "packagedFilesCompared": 1372,
+  "harnessClassesExcluded": 210,
+  "nativeServerPid": 7536,
+  "nativeSocketClients": [
+    {
+      "name": "FinalOne",
+      "pid": 14384,
+      "samples": 65,
+      "minimumFps": 29,
+      "meanFps": 29.923076923076923,
+      "maximumFps": 30
+    },
+    {
+      "name": "FinalTwo",
+      "pid": 8264,
+      "samples": 65,
+      "minimumFps": 29,
+      "meanFps": 29.923076923076923,
+      "maximumFps": 30
+    }
+  ],
+  "blocks": 32,
+  "serverSamples": 1200,
+  "wallSeconds": 59.9496192,
+  "effectiveTps": 20.000127040006287,
+  "nativeP95Ms": 1.3776,
+  "observedP95Ms": 1.6326,
+  "observedMaximumMs": 2.3353,
+  "energyBefore": 10000.0,
+  "energyAfter": 8110.081007736475,
+  "originalBlocksRestored": true,
+  "defaultBalanceCertified": false,
+  "speederRenderingGainCertified": false,
+  "globalV1Certified": false
+}
+
+.tools/load-profile-fg05l2-oracle-position-match.json
+{
+  "run": "fg05l2",
+  "source": "4877b8a8c207bb7ff67c6baeadac5ae1b99715ac",
+  "jarSha256": "DB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2",
+  "packagedFilesCompared": 1372,
+  "harnessClassesExcluded": 210,
+  "nativeServerPid": 7536,
+  "nativeSocketClients": [
+    {
+      "name": "FinalOne",
+      "pid": 14384,
+      "samples": 65,
+      "matchedServerSamples": 60,
+      "maximumGroupCenterErrorBlocks": 0.0025256040460765283,
+      "minimumFps": 29,
+      "meanFps": 29.923076923076923,
+      "maximumFps": 30
+    },
+    {
+      "name": "FinalTwo",
+      "pid": 8264,
+      "samples": 65,
+      "matchedServerSamples": 60,
+      "maximumGroupCenterErrorBlocks": 0.0025256040460765283,
+      "minimumFps": 29,
+      "meanFps": 29.923076923076923,
+      "maximumFps": 30
+    }
+  ],
+  "blocks": 32,
+  "serverSamples": 1200,
+  "wallSeconds": 59.9496192,
+  "effectiveTps": 20.000127040006287,
+  "nativeP95Ms": 1.3776,
+  "observedP95Ms": 1.6326,
+  "observedMaximumMs": 2.3353,
+  "energyBefore": 10000.0,
+  "energyAfter": 8110.081007736475,
+  "originalBlocksRestored": true,
+  "defaultBalanceCertified": false,
+  "speederRenderingGainCertified": false,
+  "globalV1Certified": false
+}
+
+.tools/load-profile-fg05l2-environment.json
+{
+  "clientHeapMiB": 1536,
+  "framebuffer": "1280x720",
+  "neoForge": "21.1.265",
+  "logicalProcessors": 12,
+  "minecraft": "1.21.1",
+  "java": "21.0.13+9",
+  "clientFpsCap": 30,
+  "cpu": "AMD Ryzen 5 5600X 6-Core Processor",
+  "memoryBytes": 17062952960,
+  "serverSettings": {
+    "simulation-distance": 3,
+    "view-distance": 3
+  },
+  "clientSettings": [
+    {
+      "maxFps": 30,
+      "renderDistance": 3,
+      "simulationDistance": 5,
+      "graphicsProfile": "ENHANCED",
+      "role": "one"
+    },
+    {
+      "maxFps": 30,
+      "renderDistance": 3,
+      "simulationDistance": 5,
+      "graphicsProfile": "ENHANCED",
+      "role": "two"
+    }
+  ]
+}
+
+.tools/campaign-final-v1-7051c03-05/group-position-junit.json
+{
+  "errors": 0,
+  "tests": 153,
+  "failures": 0,
+  "suites": 40,
+  "skipped": 0
+}
+
+.tools/campaign-final-v1-7051c03-05/group-position-artifact.json
+{
+  "scope": "static artifact only; no runtime claim",
+  "jarSha256": "db2e66838ea15ca2d725e377a0a80200122fb90addf6126a89e422e10b5213f2",
+  "jsonDocuments": 715,
+  "declaredCommonMixinClasses": 25,
+  "declaredClientMixinClasses": 2,
+  "harnessClassesDistributed": 0,
+  "planetDimensionResources": [
+    "dagobah",
+    "endor",
+    "ilum",
+    "jedha",
+    "mustafar",
+    "tatooine"
+  ],
+  "originalSoundEvents": 29,
+  "audioBytes": 139167,
+  "facetedCrystalMeshes": 8
+}
+
+.tools/campaign-final-v1-7051c03-05/group-position-byte-delta.json
+{
+  "oldJar": "26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950",
+  "newJar": "DB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2",
+  "changedEntries": [
+    "com/legacyoftheforce/force/BlockGroupCoordinator$Session.class",
+    "com/legacyoftheforce/force/BlockGroupCoordinator.class"
+  ]
+}
+
+.tools/packaged-fg05p2-result.json
+{
+  "serverRoot": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265",
+  "jarSha256": "DB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2",
+  "mixinVerbose": true,
+  "sourceJar": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\build\\libs\\legacyoftheforce-0.1.0-dev.jar",
+  "run": "fg05p2",
+  "phases": [
+    {
+      "phase": 1,
+      "forced": false,
+      "exitCode": 0,
+      "pid": 19268
+    },
+    {
+      "phase": 2,
+      "forced": false,
+      "exitCode": 0,
+      "pid": 7376
+    }
+  ],
+  "world": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265\\jar-smoke-fg05p2"
+}
+
+.tools/campaign-final-v1-7051c03-05/group-position-packaged-oracle.json
+{
+  "jarSha256": "DB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2",
+  "standaloneServerPids": [
+    19268,
+    7376
+  ],
+  "distributedHarnessClasses": 0,
+  "declaredRequiredCommonMixins": 25,
+  "declaredClientOnlyMixins": 2,
+  "questGuides": 12,
+  "nativeFlowSavedAcrossRestart": true,
+  "ilumLoaded": true
+}
+
+Native regression log:
+[13:09:59] [Server thread/INFO] [minecraft/GameTestServer]: ========= 154 GAME TESTS COMPLETE IN 10.82 s ======================
+[13:09:59] [Server thread/INFO] [minecraft/GameTestServer]: All 154 required tests passed :)
+BUILD SUCCESSFUL in 44s
+{"run": "fg05l1", "nativeServerPid": 10320, "scope": "two_native_sockets_level100_capacity10000_32dirt_60second_load", "serverSamples": 1200, "energyBefore": 10000.0, "energyAfter": 8136.757704887732, "serverPassed": 1, "independentOraclePassed": false}
+{"run": "fg05l2", "nativeServerPid": 7536, "scope": "two_native_sockets_level100_capacity10000_32dirt_60second_load", "serverSamples": 1200, "energyBefore": 10000.0, "energyAfter": 8110.081007736475, "serverPassed": 1, "independentOraclePassed": true}
+V1_CHARGE32_EN_HELD.png SHA256 d9720f1e9430a441b74439598bd276f155c1dd8e130e16c01d7b54fc78b786d6 — native frame copied without edits
+V1_CHARGE32_FR_RESTORED.png SHA256 85b2beb6dde67c0d46eff4e8966f5ae9e87773c0f070bcad49eb4bbca54b46eb — native frame copied without edits
+Cleanup observed: native load PIDs7536/14384/8264 and installed PIDs19268/7376 absent; port25589 free. First failed copy fg05l1 remains preserved.

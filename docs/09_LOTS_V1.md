@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Charge32 et correctif de publication — résultat courant
+
+4877b8a/JARDB2E… : défaut réel de projections de groupe publiées à l'origine corrigé,153JUnit/154GameTests et audit verts. fg05l2 à deux sockets :32UUID de terre réellement mobiles et concordants,1200ticks/~20ticks/s, p95pré/post1,6326ms,29–30FPS avec limite30, restitution native32sources/zéroprojection. Oracle0 et relecture renforcée de centroïdes0 ; installé fg05p2 deux JVM/reprise/oracle0. Rapport et limites V1_CHARGE_32.md, preuve portable/images originales associées. fg05l1 rouge et tous les anciens binaires conservés. Prochaine gate : audit final P0–P7 et exigences encore non prouvées, dont parcours/cycle de vie des groupes à réconcilier, puis livraison. Ne pas relancer charge, solo, voyages, galeries ou suites vertes sans changement pertinent. Aucun gain relatif speeder, équilibre par défaut100 ou certification V1 globale déduit.
+
 ## Campagne05 — état courant
 
 Après le dernier développement7051c03 : JAR26A75E3B…,153JUnit/153GameTests verts, audit et serveur installé à deux démarrages/reprise verts. Solo avancé fg05s6/source7448c10 également vérifié par oracle indépendant : deux JVM, apprentissage payé/persistance, sabre/saut/refus de niveau/pilotage/crafts/voyage Ilum/pose de terminal possédé/retour et atlas8, source et pair hors ligne inchangés. Rapport et preuves V1_CAMPAGNE_FINALE_05.md ; anciennes consignes de gel et préparations ci-dessous historiques. Prochaine gate précise : P7-CHARGE32 avec deux vrais clients et32blocs mobiles, puis audit final/livraison/exigences non couvertes. Aucun nouveau visualiseur/extension ; ne pas répéter les campagnes vertes sans changement pertinent. V1/P0–P7 restent EN COURS.

@@ -11,7 +11,7 @@
 | Mod | legacyoftheforce,0.1.0-dev |
 | Protocole mod obligatoire | 6 pour les sources actuelles |
 
-Ces numéros décrivent la branche. Le candidat courant est le JAR SHA256 `26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950`, source de production7051c03 :153JUnit et153GameTests requis réussis, audit du JAR et deux démarrages/arrêts de serveur installé avec reprise vérifiés. Le solo avancé fg05s6 a aussi passé son parcours payé et la conservation des progrès après nouvelle JVM. Charge et dernières validations restent en cours : voir [la campagne05](validation/V1_CAMPAGNE_FINALE_05.md). Ce candidat ne constitue pas une release1.0 validée. Le nom0.1.0-dev ne suffit pas à identifier un binaire ; comparez son hash et son commit.
+Ces numéros décrivent la branche. Le candidat courant est le JAR SHA256 `DB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2`, source de production4877b8a :153JUnit et154GameTests requis réussis, audit du JAR et deux démarrages/arrêts de serveur installé avec reprise vérifiés. Le défaut de publication des groupes est corrigé ; deux vrais clients voient les mêmes32blocs mobiles puis leur restitution, avec mesure de charge documentée dans [le rapport](validation/V1_CHARGE_32.md). Le solo avancé fg05s6 reste une preuve du précédent26A75… ; seuls le coordinateur de groupes et sa classe interne diffèrent. Audit final/livraison encore en cours, ce candidat ne constitue pas une release1.0 validée. Le nom0.1.0-dev ne suffit pas à identifier un binaire ; comparez son hash et son commit.
 
 ## Construire depuis les sources
 

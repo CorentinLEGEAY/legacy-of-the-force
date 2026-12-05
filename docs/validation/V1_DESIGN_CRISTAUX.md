@@ -1,5 +1,10 @@
 # Cristaux facettés — lot de développement, validation différée
 
+## Galerie native observée — fg04a1
+
+Source4982791/JAR14097007… :42PNG, deux sockets FR/EN sur écran3, modèles/sprites natifs et reload vérifiés, wrapper0/oracle0, trois arrêts normaux. Vues de stations/cristaux/matériaux/sabres/boss effectivement inspectées ; cinq PNG et preuve portable dans V1_GALERIE_ASSETS_NATIVE.md. Les mentions non observé ci-dessous sont historiques. Galerie zoomée/fullbright uniquement : contextes réellement joués/solo, éclairages/performances, écoute et qualité artistique finale restent distincts. Ne pas répéter cette collecte verte ni les suites9EC… inchangées. Prochaine gate : continuation de l'aventure payée existante et objets réels, puis les autres validations P0–P7.
+
+
 ## Écart de rendu et solution
 
 LIGHT-05/09, CLIENT-08 et direction06 demandent des formes de cristaux différenciées et soignées. Les huit rendus précédents combinaient cinq cuboïdes étagés par fragment ; les pointes conservaient des marches. `generate_faceted_kyber_models.py` produit désormais des prismes hexagonaux à vraies terminaisons pyramidales, avec normales par face, section elliptique et fragments secondaires inclinés.

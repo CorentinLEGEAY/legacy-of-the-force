@@ -1,5 +1,10 @@
 # Famille mécanique des stations — développement groupé
 
+## Galerie native observée — fg04a1
+
+Source4982791/JAR14097007… :42PNG, deux sockets FR/EN sur écran3, modèles/sprites natifs et reload vérifiés, wrapper0/oracle0, trois arrêts normaux. Vues de stations/cristaux/matériaux/sabres/boss effectivement inspectées ; cinq PNG et preuve portable dans V1_GALERIE_ASSETS_NATIVE.md. Les mentions non observé ci-dessous sont historiques. Galerie zoomée/fullbright uniquement : contextes réellement joués/solo, éclairages/performances, écoute et qualité artistique finale restent distincts. Ne pas répéter cette collecte verte ni les suites9EC… inchangées. Prochaine gate : continuation de l'aventure payée existante et objets réels, puis les autres validations P0–P7.
+
+
 ## Écart confirmé et mini-plan
 
 CONTENT-02/04, CLIENT-08, direction06 et demande de réalisme du concepteur : le terminal, l'atelier et le garage conservaient fer/cuivre/béton vanilla ; quatre autres instruments employaient encore une sea_lantern comme matériau graphique. La capture native `run-final-client-one-fg04v1/screenshots/final-3-travel-ilum-portable.png` et les modèles JSON ont motivé cette passe. La capture est affectée par le chargement du terrain et le protocole de banc ; ce n'est pas une certification de qualité.

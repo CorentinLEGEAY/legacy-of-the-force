@@ -1,0 +1,2167 @@
+{
+  "oracle": {
+    "run": "fg04a1",
+    "source": "498279163cf86cd55f6ae4cea09e4822337d4871",
+    "jarSha256": "14097007458806A7B77EADE5221A107D397CA9E7D2FED30E7A9101455EF6FD1D",
+    "packagedFilesCompared": 1370,
+    "harnessClassesExcluded": 200,
+    "nativeClients": 2,
+    "framebufferPngs": 42,
+    "galleryPagesPerClient": 21,
+    "nativeResourceReloads": 2,
+    "stations": 7,
+    "crystals": 8,
+    "materials": 6,
+    "saberTypes": 5,
+    "bossPreviewKinds": 2,
+    "actualWorldHeldOrPlacedContextsCertified": false,
+    "artisticOrAudioQualityCertified": false,
+    "soloCertified": false,
+    "globalV1Certified": false
+  },
+  "run": "fg04a1",
+  "source": "498279163cf86cd55f6ae4cea09e4822337d4871",
+  "jarSha256": "14097007458806A7B77EADE5221A107D397CA9E7D2FED30E7A9101455EF6FD1D",
+  "serverPid": 6388,
+  "startedUtc": "2026-12-05T09:42:35.4029770Z",
+  "finishedUtc": "2026-12-05T09:43:52.1737101Z",
+  "serverExitCode": 0,
+  "serverStillLive": false,
+  "clients": [
+    {
+      "name": "FinalOne",
+      "pid": 5944,
+      "exitCode": 0,
+      "forced": false,
+      "language": "fr_fr",
+      "pages": [
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:galactic_terminal",
+              "quads": 162,
+              "key": "galactic_terminal"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:saber_workshop",
+              "quads": 180,
+              "key": "saber_workshop"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_garage",
+              "quads": 186,
+              "key": "speeder_garage"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:crystal_inspector",
+              "quads": 120,
+              "key": "crystal_inspector"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_charger",
+              "quads": 156,
+              "key": "speeder_charger"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:equipment_display",
+              "quads": 132,
+              "key": "equipment_display"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:kinetic_receiver",
+              "quads": 114,
+              "key": "kinetic_receiver"
+            }
+          ],
+          "page": 0,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 1,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_frost_alloy",
+              "quads": 54,
+              "key": "ilum_frost_alloy"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:tatooine_silica",
+              "quads": 108,
+              "key": "tatooine_silica"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:endor_resin",
+              "quads": 36,
+              "key": "endor_resin"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:mustafar_slag",
+              "quads": 36,
+              "key": "mustafar_slag"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:dagobah_essence",
+              "quads": 144,
+              "key": "dagobah_essence"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:jedha_relic_dust",
+              "quads": 60,
+              "key": "jedha_relic_dust"
+            }
+          ],
+          "page": 2,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 3,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:galactic_terminal",
+              "quads": 162,
+              "key": "galactic_terminal"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:saber_workshop",
+              "quads": 180,
+              "key": "saber_workshop"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_garage",
+              "quads": 186,
+              "key": "speeder_garage"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:crystal_inspector",
+              "quads": 120,
+              "key": "crystal_inspector"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_charger",
+              "quads": 156,
+              "key": "speeder_charger"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:equipment_display",
+              "quads": 132,
+              "key": "equipment_display"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:kinetic_receiver",
+              "quads": 114,
+              "key": "kinetic_receiver"
+            }
+          ],
+          "page": 4,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 5,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GROUND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_frost_alloy",
+              "quads": 54,
+              "key": "ilum_frost_alloy"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:tatooine_silica",
+              "quads": 108,
+              "key": "tatooine_silica"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:endor_resin",
+              "quads": 36,
+              "key": "endor_resin"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:mustafar_slag",
+              "quads": 36,
+              "key": "mustafar_slag"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:dagobah_essence",
+              "quads": 144,
+              "key": "dagobah_essence"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:jedha_relic_dust",
+              "quads": 60,
+              "key": "jedha_relic_dust"
+            }
+          ],
+          "page": 6,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIRST_PERSON_LEFT_HAND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 7,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIRST_PERSON_RIGHT_HAND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 8,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GROUND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 9,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIRST_PERSON_LEFT_HAND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 10,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIRST_PERSON_RIGHT_HAND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 11,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [],
+          "page": 12,
+          "afterReload": 0,
+          "bosses": 2,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [],
+          "page": 13,
+          "afterReload": 0,
+          "bosses": 2,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 14,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "VANILLA"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 15,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 16,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "CINEMATIC"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:galactic_terminal",
+              "quads": 162,
+              "key": "galactic_terminal"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:saber_workshop",
+              "quads": 180,
+              "key": "saber_workshop"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_garage",
+              "quads": 186,
+              "key": "speeder_garage"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:crystal_inspector",
+              "quads": 120,
+              "key": "crystal_inspector"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_charger",
+              "quads": 156,
+              "key": "speeder_charger"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:equipment_display",
+              "quads": 132,
+              "key": "equipment_display"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:kinetic_receiver",
+              "quads": 114,
+              "key": "kinetic_receiver"
+            }
+          ],
+          "page": 0,
+          "afterReload": 1,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 1,
+          "afterReload": 1,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_frost_alloy",
+              "quads": 54,
+              "key": "ilum_frost_alloy"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:tatooine_silica",
+              "quads": 108,
+              "key": "tatooine_silica"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:endor_resin",
+              "quads": 36,
+              "key": "endor_resin"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:mustafar_slag",
+              "quads": 36,
+              "key": "mustafar_slag"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:dagobah_essence",
+              "quads": 144,
+              "key": "dagobah_essence"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:jedha_relic_dust",
+              "quads": 60,
+              "key": "jedha_relic_dust"
+            }
+          ],
+          "page": 2,
+          "afterReload": 1,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 3,
+          "afterReload": 1,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        }
+      ]
+    },
+    {
+      "name": "FinalTwo",
+      "pid": 10256,
+      "exitCode": 0,
+      "forced": false,
+      "language": "en_us",
+      "pages": [
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:galactic_terminal",
+              "quads": 162,
+              "key": "galactic_terminal"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:saber_workshop",
+              "quads": 180,
+              "key": "saber_workshop"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_garage",
+              "quads": 186,
+              "key": "speeder_garage"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:crystal_inspector",
+              "quads": 120,
+              "key": "crystal_inspector"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_charger",
+              "quads": 156,
+              "key": "speeder_charger"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:equipment_display",
+              "quads": 132,
+              "key": "equipment_display"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:kinetic_receiver",
+              "quads": 114,
+              "key": "kinetic_receiver"
+            }
+          ],
+          "page": 0,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 1,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_frost_alloy",
+              "quads": 54,
+              "key": "ilum_frost_alloy"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:tatooine_silica",
+              "quads": 108,
+              "key": "tatooine_silica"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:endor_resin",
+              "quads": 36,
+              "key": "endor_resin"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:mustafar_slag",
+              "quads": 36,
+              "key": "mustafar_slag"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:dagobah_essence",
+              "quads": 144,
+              "key": "dagobah_essence"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:jedha_relic_dust",
+              "quads": 60,
+              "key": "jedha_relic_dust"
+            }
+          ],
+          "page": 2,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 3,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:galactic_terminal",
+              "quads": 162,
+              "key": "galactic_terminal"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:saber_workshop",
+              "quads": 180,
+              "key": "saber_workshop"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_garage",
+              "quads": 186,
+              "key": "speeder_garage"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:crystal_inspector",
+              "quads": 120,
+              "key": "crystal_inspector"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_charger",
+              "quads": 156,
+              "key": "speeder_charger"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:equipment_display",
+              "quads": 132,
+              "key": "equipment_display"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:kinetic_receiver",
+              "quads": 114,
+              "key": "kinetic_receiver"
+            }
+          ],
+          "page": 4,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 5,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GROUND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_frost_alloy",
+              "quads": 54,
+              "key": "ilum_frost_alloy"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:tatooine_silica",
+              "quads": 108,
+              "key": "tatooine_silica"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:endor_resin",
+              "quads": 36,
+              "key": "endor_resin"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:mustafar_slag",
+              "quads": 36,
+              "key": "mustafar_slag"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:dagobah_essence",
+              "quads": 144,
+              "key": "dagobah_essence"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:jedha_relic_dust",
+              "quads": 60,
+              "key": "jedha_relic_dust"
+            }
+          ],
+          "page": 6,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIRST_PERSON_LEFT_HAND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 7,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIRST_PERSON_RIGHT_HAND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 8,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GROUND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 9,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIRST_PERSON_LEFT_HAND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 10,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIRST_PERSON_RIGHT_HAND",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 11,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [],
+          "page": 12,
+          "afterReload": 0,
+          "bosses": 2,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [],
+          "page": 13,
+          "afterReload": 0,
+          "bosses": 2,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 14,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "VANILLA"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 15,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 16,
+          "afterReload": 0,
+          "bosses": 0,
+          "profile": "CINEMATIC"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:galactic_terminal",
+              "quads": 162,
+              "key": "galactic_terminal"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:saber_workshop",
+              "quads": 180,
+              "key": "saber_workshop"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_garage",
+              "quads": 186,
+              "key": "speeder_garage"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:crystal_inspector",
+              "quads": 120,
+              "key": "crystal_inspector"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:speeder_charger",
+              "quads": 156,
+              "key": "speeder_charger"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:equipment_display",
+              "quads": 132,
+              "key": "equipment_display"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:kinetic_receiver",
+              "quads": 114,
+              "key": "kinetic_receiver"
+            }
+          ],
+          "page": 0,
+          "afterReload": 1,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "blue"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "yellow"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "green"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "orange"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "cyan"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 54,
+              "key": "purple"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 36,
+              "key": "red"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_crystal",
+              "quads": 18,
+              "key": "white"
+            }
+          ],
+          "page": 1,
+          "afterReload": 1,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "GUI",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:ilum_frost_alloy",
+              "quads": 54,
+              "key": "ilum_frost_alloy"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:tatooine_silica",
+              "quads": 108,
+              "key": "tatooine_silica"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:endor_resin",
+              "quads": 36,
+              "key": "endor_resin"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:mustafar_slag",
+              "quads": 36,
+              "key": "mustafar_slag"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:dagobah_essence",
+              "quads": 144,
+              "key": "dagobah_essence"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.SimpleBakedModel",
+              "customRenderer": 0,
+              "item": "legacyoftheforce:jedha_relic_dust",
+              "quads": 60,
+              "key": "jedha_relic_dust"
+            }
+          ],
+          "page": 2,
+          "afterReload": 1,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        },
+        {
+          "context": "FIXED",
+          "models": [
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "single"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "short"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "curved"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "double"
+            },
+            {
+              "bakedClass": "net.minecraft.client.resources.model.BuiltInModel",
+              "customRenderer": 1,
+              "item": "legacyoftheforce:lightsaber",
+              "quads": 0,
+              "key": "crossguard"
+            }
+          ],
+          "page": 3,
+          "afterReload": 1,
+          "bosses": 0,
+          "profile": "ENHANCED"
+        }
+      ]
+    }
+  ],
+  "exportedNativeFrames": [
+    {
+      "file": "docs/validation/images/V1_ASSETS_STATIONS_GUI.png",
+      "source": "run-final-client-one-fg04a1/screenshots/final-1-assets-reload-0.png",
+      "sha256": "F86FC77BC0AF8FB7AACBBCEEEE9EF398518D169283E5B5BC941FDAFA2314F624"
+    },
+    {
+      "file": "docs/validation/images/V1_ASSETS_KYBER_GUI.png",
+      "source": "run-final-client-one-fg04a1/screenshots/final-1-assets-reload-1.png",
+      "sha256": "612668B8ABC5E09EB4DE29A97BAE0676F4C7AC3B0275E11EFF415F741A4B1E5A"
+    },
+    {
+      "file": "docs/validation/images/V1_ASSETS_MATERIALS_GUI.png",
+      "source": "run-final-client-one-fg04a1/screenshots/final-1-assets-reload-2.png",
+      "sha256": "DB7EADFC20AF59D040BA545E743734E2AA17FD1B6CA7BB8F14532EE8CC034BE4"
+    },
+    {
+      "file": "docs/validation/images/V1_ASSETS_SABERS_FIXED.png",
+      "source": "run-final-client-one-fg04a1/screenshots/final-1-assets-reload-3.png",
+      "sha256": "85232C7F768AABC67FECAE86EDE170D0B1BD8F754614B8D716169F24DF10B557"
+    },
+    {
+      "file": "docs/validation/images/V1_ASSETS_BOSS_ILUM.png",
+      "source": "run-final-client-one-fg04a1/screenshots/final-1-assets-page-12.png",
+      "sha256": "CBE8479704D29CD3916D449581E5CC26A1EF234814DA4F1701E176E601D9A241"
+    }
+  ],
+  "scope": "native_client_preview_fixtures_no_gameplay_items_or_boss_fights",
+  "notes": [
+    "Pillow getdata deprecation warning retained in original oracle output; exit0.",
+    "Initial GUI frame has vanilla unsigned-chat toast; exported station frame is after resource reload.",
+    "Gallery uses zoomed preview contexts/fullbright; not actual held/placed-world or combat certification.",
+    "Native quads/models and eight distinct crystal overrides observed; artistic approval and audio remain separate."
+  ],
+  "globalV1Certified": false
+}

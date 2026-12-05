@@ -1,5 +1,10 @@
 # Finition des deux boss d'Ilum — développement, pas validation graphique
 
+## Galerie native observée — fg04a1
+
+Source4982791/JAR14097007… :42PNG, deux sockets FR/EN sur écran3, modèles/sprites natifs et reload vérifiés, wrapper0/oracle0, trois arrêts normaux. Vues de stations/cristaux/matériaux/sabres/boss effectivement inspectées ; cinq PNG et preuve portable dans V1_GALERIE_ASSETS_NATIVE.md. Les mentions non observé ci-dessous sont historiques. Galerie zoomée/fullbright uniquement : contextes réellement joués/solo, éclairages/performances, écoute et qualité artistique finale restent distincts. Ne pas répéter cette collecte verte ni les suites9EC… inchangées. Prochaine gate : continuation de l'aventure payée existante et objets réels, puis les autres validations P0–P7.
+
+
 ## Écart et références
 
 BOSS-04 exige des modèles originaux, CLIENT-08 des phases et télégraphes lisibles, direction06 des matériaux cohérents. Les deux premiers boss étaient restés sur la texture white_concrete teintée, avec des accessoires peu différenciés. Les dix autres disposent déjà de matériaux spécifiques. Cette tranche complète le premier duo sans modifier leur gameplay.

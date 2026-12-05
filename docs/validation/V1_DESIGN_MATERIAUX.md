@@ -1,5 +1,10 @@
 # Finition des six matériaux planétaires — développement, non validé
 
+## Galerie native observée — fg04a1
+
+Source4982791/JAR14097007… :42PNG, deux sockets FR/EN sur écran3, modèles/sprites natifs et reload vérifiés, wrapper0/oracle0, trois arrêts normaux. Vues de stations/cristaux/matériaux/sabres/boss effectivement inspectées ; cinq PNG et preuve portable dans V1_GALERIE_ASSETS_NATIVE.md. Les mentions non observé ci-dessous sont historiques. Galerie zoomée/fullbright uniquement : contextes réellement joués/solo, éclairages/performances, écoute et qualité artistique finale restent distincts. Ne pas répéter cette collecte verte ni les suites9EC… inchangées. Prochaine gate : continuation de l'aventure payée existante et objets réels, puis les autres validations P0–P7.
+
+
 ## Écart et lot intégré
 
 La revue de CONTENT-04/06 et de la direction artistique06 a confirmé que les six matériaux de fabrication utilisaient la même silhouette de fragment que les cristaux. Ce lot différencie les matières obtenues en exploration, en conservant les identifiants existants.

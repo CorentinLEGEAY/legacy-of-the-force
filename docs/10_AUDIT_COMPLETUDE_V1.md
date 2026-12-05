@@ -1,5 +1,10 @@
 # Audit de complétude V1 — revue en cours
 
+## Galerie native observée — fg04a1
+
+Source4982791/JAR14097007… :42PNG, deux sockets FR/EN sur écran3, modèles/sprites natifs et reload vérifiés, wrapper0/oracle0, trois arrêts normaux. Vues de stations/cristaux/matériaux/sabres/boss effectivement inspectées ; cinq PNG et preuve portable dans V1_GALERIE_ASSETS_NATIVE.md. Les mentions non observé ci-dessous sont historiques. Galerie zoomée/fullbright uniquement : contextes réellement joués/solo, éclairages/performances, écoute et qualité artistique finale restent distincts. Ne pas répéter cette collecte verte ni les suites9EC… inchangées. Prochaine gate : continuation de l'aventure payée existante et objets réels, puis les autres validations P0–P7.
+
+
 ## Design stations — nouveau lot, non validé
 
 Sept instruments refaits en une famille mécanique originale ; huit modèles, sept schémas32 et intégration dans les générateurs. Ancien manque confirmé par modèles/capture fg04v1. Génération et intégrité statique seulement, aucun build/lancement. Ancien JAR9EC… archivé, les preuves antérieures ne couvrent pas ce rendu. Rapport validation/V1_DESIGN_STATIONS.md. Préparer la galerie native des stations/cristaux/matériaux/boss avant une seule campagne groupée ; ne pas répéter les suites/voyages verts inchangés.

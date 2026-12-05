@@ -1,14 +1,14 @@
 {
   "parent": "minecraft:block/block",
   "textures": {
-    "alloy": "legacyoftheforce:item/saber/alloy",
-    "edge": "legacyoftheforce:item/saber/edge",
-    "gunmetal": "legacyoftheforce:item/saber/gunmetal",
-    "grip": "legacyoftheforce:item/saber/grip",
-    "copper": "legacyoftheforce:item/saber/copper",
-    "indicator": "legacyoftheforce:item/saber/indicator",
-    "button": "legacyoftheforce:item/saber/button",
-    "particle": "legacyoftheforce:item/saber/alloy",
+    "alloy": "legacyoftheforce:item/precision/alloy",
+    "edge": "legacyoftheforce:item/precision/edge",
+    "gunmetal": "legacyoftheforce:item/precision/gunmetal",
+    "grip": "legacyoftheforce:item/precision/grip",
+    "copper": "legacyoftheforce:item/precision/copper",
+    "indicator": "legacyoftheforce:item/precision/indicator",
+    "button": "legacyoftheforce:item/precision/button",
+    "particle": "legacyoftheforce:item/precision/alloy",
     "lighting": "legacyoftheforce:item/speeder_lens",
     "motif": "minecraft:block/white_concrete"
   },

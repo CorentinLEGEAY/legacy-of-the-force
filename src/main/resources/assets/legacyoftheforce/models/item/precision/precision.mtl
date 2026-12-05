@@ -1,0 +1,816 @@
+# Original LOTF materials. NeoForge 21.1.265 tint-index extension.
+newmtl alloy
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #alloy
+neoforge_TintIndex -1
+d 1
+
+newmtl alloy_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #alloy
+neoforge_TintIndex 0
+d 1
+
+newmtl alloy_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #alloy
+neoforge_TintIndex 1
+d 1
+
+newmtl alloy_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #alloy
+neoforge_TintIndex 2
+d 1
+
+newmtl edge
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #edge
+neoforge_TintIndex -1
+d 1
+
+newmtl edge_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #edge
+neoforge_TintIndex 0
+d 1
+
+newmtl edge_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #edge
+neoforge_TintIndex 1
+d 1
+
+newmtl edge_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #edge
+neoforge_TintIndex 2
+d 1
+
+newmtl gunmetal
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #gunmetal
+neoforge_TintIndex -1
+d 1
+
+newmtl gunmetal_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #gunmetal
+neoforge_TintIndex 0
+d 1
+
+newmtl gunmetal_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #gunmetal
+neoforge_TintIndex 1
+d 1
+
+newmtl gunmetal_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #gunmetal
+neoforge_TintIndex 2
+d 1
+
+newmtl grip
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #grip
+neoforge_TintIndex -1
+d 1
+
+newmtl grip_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #grip
+neoforge_TintIndex 0
+d 1
+
+newmtl grip_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #grip
+neoforge_TintIndex 1
+d 1
+
+newmtl grip_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #grip
+neoforge_TintIndex 2
+d 1
+
+newmtl copper
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #copper
+neoforge_TintIndex -1
+d 1
+
+newmtl copper_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #copper
+neoforge_TintIndex 0
+d 1
+
+newmtl copper_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #copper
+neoforge_TintIndex 1
+d 1
+
+newmtl copper_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #copper
+neoforge_TintIndex 2
+d 1
+
+newmtl indicator
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #indicator
+neoforge_TintIndex -1
+d 1
+
+newmtl indicator_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #indicator
+neoforge_TintIndex 0
+d 1
+
+newmtl indicator_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #indicator
+neoforge_TintIndex 1
+d 1
+
+newmtl indicator_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #indicator
+neoforge_TintIndex 2
+d 1
+
+newmtl button
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #button
+neoforge_TintIndex -1
+d 1
+
+newmtl button_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #button
+neoforge_TintIndex 0
+d 1
+
+newmtl button_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #button
+neoforge_TintIndex 1
+d 1
+
+newmtl button_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #button
+neoforge_TintIndex 2
+d 1
+
+newmtl etch
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #etch
+neoforge_TintIndex -1
+d 1
+
+newmtl etch_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #etch
+neoforge_TintIndex 0
+d 1
+
+newmtl etch_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #etch
+neoforge_TintIndex 1
+d 1
+
+newmtl etch_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #etch
+neoforge_TintIndex 2
+d 1
+
+newmtl ceramic
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #ceramic
+neoforge_TintIndex -1
+d 1
+
+newmtl ceramic_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #ceramic
+neoforge_TintIndex 0
+d 1
+
+newmtl ceramic_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #ceramic
+neoforge_TintIndex 1
+d 1
+
+newmtl ceramic_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #ceramic
+neoforge_TintIndex 2
+d 1
+
+newmtl pcb
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #pcb
+neoforge_TintIndex -1
+d 1
+
+newmtl pcb_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #pcb
+neoforge_TintIndex 0
+d 1
+
+newmtl pcb_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #pcb
+neoforge_TintIndex 1
+d 1
+
+newmtl pcb_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #pcb
+neoforge_TintIndex 2
+d 1
+
+newmtl paper
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #paper
+neoforge_TintIndex -1
+d 1
+
+newmtl paper_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #paper
+neoforge_TintIndex 0
+d 1
+
+newmtl paper_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #paper
+neoforge_TintIndex 1
+d 1
+
+newmtl paper_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #paper
+neoforge_TintIndex 2
+d 1
+
+newmtl ink
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #ink
+neoforge_TintIndex -1
+d 1
+
+newmtl ink_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #ink
+neoforge_TintIndex 0
+d 1
+
+newmtl ink_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #ink
+neoforge_TintIndex 1
+d 1
+
+newmtl ink_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #ink
+neoforge_TintIndex 2
+d 1
+
+newmtl blue
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #blue
+neoforge_TintIndex -1
+d 1
+
+newmtl blue_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #blue
+neoforge_TintIndex 0
+d 1
+
+newmtl blue_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #blue
+neoforge_TintIndex 1
+d 1
+
+newmtl blue_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #blue
+neoforge_TintIndex 2
+d 1
+
+newmtl yellow
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #yellow
+neoforge_TintIndex -1
+d 1
+
+newmtl yellow_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #yellow
+neoforge_TintIndex 0
+d 1
+
+newmtl yellow_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #yellow
+neoforge_TintIndex 1
+d 1
+
+newmtl yellow_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #yellow
+neoforge_TintIndex 2
+d 1
+
+newmtl green
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #green
+neoforge_TintIndex -1
+d 1
+
+newmtl green_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #green
+neoforge_TintIndex 0
+d 1
+
+newmtl green_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #green
+neoforge_TintIndex 1
+d 1
+
+newmtl green_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #green
+neoforge_TintIndex 2
+d 1
+
+newmtl orange
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #orange
+neoforge_TintIndex -1
+d 1
+
+newmtl orange_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #orange
+neoforge_TintIndex 0
+d 1
+
+newmtl orange_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #orange
+neoforge_TintIndex 1
+d 1
+
+newmtl orange_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #orange
+neoforge_TintIndex 2
+d 1
+
+newmtl cyan
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #cyan
+neoforge_TintIndex -1
+d 1
+
+newmtl cyan_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #cyan
+neoforge_TintIndex 0
+d 1
+
+newmtl cyan_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #cyan
+neoforge_TintIndex 1
+d 1
+
+newmtl cyan_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #cyan
+neoforge_TintIndex 2
+d 1
+
+newmtl purple
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #purple
+neoforge_TintIndex -1
+d 1
+
+newmtl purple_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #purple
+neoforge_TintIndex 0
+d 1
+
+newmtl purple_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #purple
+neoforge_TintIndex 1
+d 1
+
+newmtl purple_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #purple
+neoforge_TintIndex 2
+d 1
+
+newmtl red
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #red
+neoforge_TintIndex -1
+d 1
+
+newmtl red_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #red
+neoforge_TintIndex 0
+d 1
+
+newmtl red_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #red
+neoforge_TintIndex 1
+d 1
+
+newmtl red_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #red
+neoforge_TintIndex 2
+d 1
+
+newmtl white
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #white
+neoforge_TintIndex -1
+d 1
+
+newmtl white_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #white
+neoforge_TintIndex 0
+d 1
+
+newmtl white_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #white
+neoforge_TintIndex 1
+d 1
+
+newmtl white_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #white
+neoforge_TintIndex 2
+d 1
+
+newmtl satin
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #satin
+neoforge_TintIndex -1
+d 1
+
+newmtl satin_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #satin
+neoforge_TintIndex 0
+d 1
+
+newmtl satin_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #satin
+neoforge_TintIndex 1
+d 1
+
+newmtl satin_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #satin
+neoforge_TintIndex 2
+d 1
+
+newmtl polished
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #polished
+neoforge_TintIndex -1
+d 1
+
+newmtl polished_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #polished
+neoforge_TintIndex 0
+d 1
+
+newmtl polished_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #polished
+neoforge_TintIndex 1
+d 1
+
+newmtl polished_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #polished
+neoforge_TintIndex 2
+d 1
+
+newmtl oxide
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #oxide
+neoforge_TintIndex -1
+d 1
+
+newmtl oxide_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #oxide
+neoforge_TintIndex 0
+d 1
+
+newmtl oxide_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #oxide
+neoforge_TintIndex 1
+d 1
+
+newmtl oxide_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #oxide
+neoforge_TintIndex 2
+d 1
+
+newmtl enamel
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #enamel
+neoforge_TintIndex -1
+d 1
+
+newmtl enamel_t0
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #enamel
+neoforge_TintIndex 0
+d 1
+
+newmtl enamel_t1
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #enamel
+neoforge_TintIndex 1
+d 1
+
+newmtl enamel_t2
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #enamel
+neoforge_TintIndex 2
+d 1
+
+newmtl blue_light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #blue
+d 1
+
+newmtl blue_mid
+Kd 0.88 0.88 0.88
+Ka 0 0 0
+map_Kd #blue
+d 1
+
+newmtl blue_dark
+Kd 0.69 0.69 0.69
+Ka 0 0 0
+map_Kd #blue
+d 1
+
+newmtl yellow_light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #yellow
+d 1
+
+newmtl yellow_mid
+Kd 0.88 0.88 0.88
+Ka 0 0 0
+map_Kd #yellow
+d 1
+
+newmtl yellow_dark
+Kd 0.69 0.69 0.69
+Ka 0 0 0
+map_Kd #yellow
+d 1
+
+newmtl green_light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #green
+d 1
+
+newmtl green_mid
+Kd 0.88 0.88 0.88
+Ka 0 0 0
+map_Kd #green
+d 1
+
+newmtl green_dark
+Kd 0.69 0.69 0.69
+Ka 0 0 0
+map_Kd #green
+d 1
+
+newmtl orange_light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #orange
+d 1
+
+newmtl orange_mid
+Kd 0.88 0.88 0.88
+Ka 0 0 0
+map_Kd #orange
+d 1
+
+newmtl orange_dark
+Kd 0.69 0.69 0.69
+Ka 0 0 0
+map_Kd #orange
+d 1
+
+newmtl cyan_light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #cyan
+d 1
+
+newmtl cyan_mid
+Kd 0.88 0.88 0.88
+Ka 0 0 0
+map_Kd #cyan
+d 1
+
+newmtl cyan_dark
+Kd 0.69 0.69 0.69
+Ka 0 0 0
+map_Kd #cyan
+d 1
+
+newmtl purple_light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #purple
+d 1
+
+newmtl purple_mid
+Kd 0.88 0.88 0.88
+Ka 0 0 0
+map_Kd #purple
+d 1
+
+newmtl purple_dark
+Kd 0.69 0.69 0.69
+Ka 0 0 0
+map_Kd #purple
+d 1
+
+newmtl red_light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #red
+d 1
+
+newmtl red_mid
+Kd 0.88 0.88 0.88
+Ka 0 0 0
+map_Kd #red
+d 1
+
+newmtl red_dark
+Kd 0.69 0.69 0.69
+Ka 0 0 0
+map_Kd #red
+d 1
+
+newmtl white_light
+Kd 1 1 1
+Ka 0 0 0
+map_Kd #white
+d 1
+
+newmtl white_mid
+Kd 0.88 0.88 0.88
+Ka 0 0 0
+map_Kd #white
+d 1
+
+newmtl white_dark
+Kd 0.69 0.69 0.69
+Ka 0 0 0
+map_Kd #white
+d 1

@@ -1,140 +1,67 @@
 {
+  "loader": "neoforge:obj",
+  "model": "legacyoftheforce:models/item/precision/ilum_frost_fragment.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "ambientocclusion": false,
+  "gui_light": "side",
   "textures": {
-    "ore": "legacyoftheforce:block/ilum_frost_ore",
-    "metal": "legacyoftheforce:item/saber/alloy",
-    "particle": "legacyoftheforce:block/ilum_frost_ore"
+    "alloy": "legacyoftheforce:item/precision/alloy",
+    "edge": "legacyoftheforce:item/precision/edge",
+    "gunmetal": "legacyoftheforce:item/precision/gunmetal",
+    "grip": "legacyoftheforce:item/precision/grip",
+    "copper": "legacyoftheforce:item/precision/copper",
+    "indicator": "legacyoftheforce:item/precision/indicator",
+    "button": "legacyoftheforce:item/precision/button",
+    "etch": "legacyoftheforce:item/precision/etch",
+    "ceramic": "legacyoftheforce:item/precision/ceramic",
+    "pcb": "legacyoftheforce:item/precision/pcb",
+    "paper": "legacyoftheforce:item/precision/paper",
+    "ink": "legacyoftheforce:item/precision/ink",
+    "blue": "legacyoftheforce:item/precision/blue",
+    "yellow": "legacyoftheforce:item/precision/yellow",
+    "green": "legacyoftheforce:item/precision/green",
+    "orange": "legacyoftheforce:item/precision/orange",
+    "cyan": "legacyoftheforce:item/precision/cyan",
+    "purple": "legacyoftheforce:item/precision/purple",
+    "red": "legacyoftheforce:item/precision/red",
+    "white": "legacyoftheforce:item/precision/white",
+    "satin": "legacyoftheforce:item/precision/satin",
+    "polished": "legacyoftheforce:item/precision/polished",
+    "oxide": "legacyoftheforce:item/precision/oxide",
+    "enamel": "legacyoftheforce:item/precision/enamel",
+    "particle": "legacyoftheforce:item/precision/alloy"
   },
-  "elements": [
-    {
-      "from": [
-        3,
-        1,
-        4
-      ],
-      "to": [
-        10,
-        5,
-        10
-      ],
-      "faces": {
-        "up": {
-          "texture": "#ore"
-        },
-        "down": {
-          "texture": "#ore"
-        },
-        "north": {
-          "texture": "#ore"
-        },
-        "south": {
-          "texture": "#ore"
-        },
-        "east": {
-          "texture": "#ore"
-        },
-        "west": {
-          "texture": "#ore"
-        }
-      }
-    },
-    {
-      "from": [
-        8,
-        2,
-        7
-      ],
-      "to": [
-        13,
-        7,
-        12
-      ],
-      "faces": {
-        "up": {
-          "texture": "#metal"
-        },
-        "down": {
-          "texture": "#metal"
-        },
-        "north": {
-          "texture": "#metal"
-        },
-        "south": {
-          "texture": "#metal"
-        },
-        "east": {
-          "texture": "#metal"
-        },
-        "west": {
-          "texture": "#metal"
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        5,
-        5
-      ],
-      "to": [
-        8,
-        8,
-        8
-      ],
-      "faces": {
-        "up": {
-          "texture": "#ore"
-        },
-        "down": {
-          "texture": "#ore"
-        },
-        "north": {
-          "texture": "#ore"
-        },
-        "south": {
-          "texture": "#ore"
-        },
-        "east": {
-          "texture": "#ore"
-        },
-        "west": {
-          "texture": "#ore"
-        }
-      }
-    }
-  ],
   "display": {
     "gui": {
       "rotation": [
-        25,
+        22,
         225,
-        0
+        -12
       ],
       "translation": [
         0,
-        -0.5,
+        -0.7,
         0
       ],
       "scale": [
-        0.8,
-        0.8,
-        0.8
+        1.05,
+        1.05,
+        1.05
       ]
     },
     "ground": {
-      "rotation": [
-        0,
-        0,
-        0
-      ],
       "translation": [
         0,
         2,
         0
       ],
       "scale": [
-        0.4,
-        0.4,
-        0.4
+        0.45,
+        0.45,
+        0.45
       ]
     },
     "fixed": {
@@ -144,9 +71,77 @@
         0
       ],
       "scale": [
-        0.7,
-        0.7,
-        0.7
+        0.8,
+        0.8,
+        0.8
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        -12
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        0,
+        90,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -45,
+        12
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        0,
+        -90,
+        0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
       ]
     }
   }

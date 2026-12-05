@@ -1,0 +1,24 @@
+# Refonte réaliste des items — objectif actif
+
+Demande du concepteur : amélioration drastique, rendu hyper réaliste des objets. Cette refonte approfondit la direction06 ; elle dépasse la finition fonctionnelle de la première livraison1.0. Aucun rendu encore non observé n'est qualifié de réussi. Le JAR1.0 dans dist/ reste la livraison précédente, pas un aperçu des nouvelles sources.
+
+## Mini-plan et fichiers
+
+1. Remplacer les silhouettes cubiques des pièces mécaniques par des profils tournés et chanfreinés, des buses creuses et des assemblages crédibles. Conserver les ancrages de montage, types et finitions du sabre. `scripts/generate_realistic_items.py`, `assets/legacyoftheforce/models/item/precision`, modèles de pièces et variantes de finition.
+2. Créer une bibliothèque de matériaux cohérente : grain du métal, cuivre, polymère/cuir, céramique, PCB et papier. Textures originales procédurales128px sous `textures/item/precision`. Les couleurs/gravures choisies restent fonctionnelles via les indices de teinte du loader OBJ NeoForge21.1.265.
+3. Donner une silhouette dédiée aux consommables et outils actuellement représentés par des icônes vanilla ; approfondir cristaux, artefacts/cartes/holocrons et modules de speeder. Chaque famille doit être reconnaissable à petite taille comme en vue rapprochée. Les stations gardent leur silhouette de bloc cohérente avec Minecraft.
+4. Une fois les développements du lot terminés, campagne groupée : ressources/compilation, génération reproductible, rendu natif inventaire/main/sol/atelier pour toutes les familles, finitions et rechargement, dédié sans classe client, contrôle du coût de rendu. Corriger ensuite les défauts constatés. Les clients de développement ciblent l'écran3.
+
+Le matériau vanilla standard n'offre pas de réflexion physique dynamique/PBR. La qualité demandée sera recherchée par la géométrie, les normales, les vrais reliefs et les matériaux ; aucune promesse de photoréalisme par un simple changement de résolution. La comparaison native avant/après et les vues rapprochées sont indispensables à la clôture.
+
+## Développement initial
+
+Nouveau pipeline OBJ/MTL original, sans dépendance de rendu ajoutée. Lecture de ObjModel/ObjMaterialLibrary du source JAR NeoForge21.1.265 : faces triangulaires/quadrilatérales, normales explicites, extension `neoforge_TintIndex`. Profils tournés24segments, bords usinés, canons évidés, vis à tête fendue, carte électronique et coffret d'entretien/cellule énergétique dédiés. Les données de gameplay et les points d'ancrage des six familles du sabre restent indépendants des meshes.
+
+Le générateur a maintenant produit293modèles d'items/finitions : six familles de pièces de sabre et leurs variantes, huit cristaux à facettes de croissance, modules mécaniques de speeder, consommables, cartes/plans/carnets, holocrons, reliques et six matériaux planétaires. Les sièges déjà ajustés et les lampes conservent leurs enveloppes/métadonnées d'émission ; les matières des stations sont harmonisées. Les meshes sont mutualisés entre finitions ; leur coût natif reste à mesurer (130fichiers OBJ, environ39Mo non compressés au stade initial, avant optimisation éventuelle).
+
+Les vues des pièces détachées GUI/sol/main gauche/main droite/fixe sont définies séparément des ancrages d'assemblage NONE. Les engravures, motifs et couleurs restent distincts ; les montages et rayons de gameplay ne sont pas recalculés d'après les meshes. Les matériaux24×128px sont entièrement originaux, sans bitmap extrait, normal map externe ni shader requis.
+
+Sources identifiées1.1.0-dev pour éviter toute confusion avec le JAR1.0 immuable dans dist/. Nouveau contrôle `audit_obj_assets.py` : ressources réellement référencées dans le JAR, bibliothèques/matériaux/textures, indices de faces, UV d'atlas, normales finies/unitaires et winding. `check-visual-only-delta.py` doit prouver l'identité des classes de production et des données non visuelles avec la livraison1.0 ; cette preuve ne remplacera pas le rendu. Galerie locale `PrecisionItemGalleryScreen` uniquement sous gameTest, activée par `-Dlotf.validation.itemDesign=true`, commande client `/lotf_item_review`, boutons pages/contextes. Les objets affichés ne sont jamais introduits dans un inventaire serveur.
+
+Échec d'auteur corrigé pendant le développement : largeur de chanfrein bornée trop près du quart de l'épaisseur, créant des faces dégénérées sur un PCB mince ; borne réduite au sixième. Second échec de chemin pour les motifs de speeder, noms OBJ aplatis pour garder une bibliothèque MTL voisine. Ce ne sont ni des tests Minecraft ni des succès graphiques. Génération finale293modèles effectuée ; compilation, audit du JAR, comparaison des bytes, observation native/éclairage/reload et performance toujours **NON EXÉCUTÉS** à ce point. Objectif actif, aucune qualité hyper réaliste déclarée sur la seule présence des fichiers.

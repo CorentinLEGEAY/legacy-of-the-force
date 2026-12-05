@@ -1,486 +1,49 @@
 {
+  "loader": "neoforge:obj",
+  "model": "legacyoftheforce:models/item/precision/endor_resin.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "ambientocclusion": false,
   "gui_light": "side",
   "textures": {
-    "copper": "legacyoftheforce:item/saber/copper",
-    "endor_resin": "legacyoftheforce:item/kyber/endor_resin",
-    "green": "legacyoftheforce:item/kyber/green",
-    "grip": "legacyoftheforce:item/saber/grip",
-    "particle": "legacyoftheforce:item/kyber/endor_resin"
+    "alloy": "legacyoftheforce:item/precision/alloy",
+    "edge": "legacyoftheforce:item/precision/edge",
+    "gunmetal": "legacyoftheforce:item/precision/gunmetal",
+    "grip": "legacyoftheforce:item/precision/grip",
+    "copper": "legacyoftheforce:item/precision/copper",
+    "indicator": "legacyoftheforce:item/precision/indicator",
+    "button": "legacyoftheforce:item/precision/button",
+    "etch": "legacyoftheforce:item/precision/etch",
+    "ceramic": "legacyoftheforce:item/precision/ceramic",
+    "pcb": "legacyoftheforce:item/precision/pcb",
+    "paper": "legacyoftheforce:item/precision/paper",
+    "ink": "legacyoftheforce:item/precision/ink",
+    "blue": "legacyoftheforce:item/precision/blue",
+    "yellow": "legacyoftheforce:item/precision/yellow",
+    "green": "legacyoftheforce:item/precision/green",
+    "orange": "legacyoftheforce:item/precision/orange",
+    "cyan": "legacyoftheforce:item/precision/cyan",
+    "purple": "legacyoftheforce:item/precision/purple",
+    "red": "legacyoftheforce:item/precision/red",
+    "white": "legacyoftheforce:item/precision/white",
+    "satin": "legacyoftheforce:item/precision/satin",
+    "polished": "legacyoftheforce:item/precision/polished",
+    "oxide": "legacyoftheforce:item/precision/oxide",
+    "enamel": "legacyoftheforce:item/precision/enamel",
+    "particle": "legacyoftheforce:item/precision/alloy"
   },
-  "elements": [
-    {
-      "from": [
-        4,
-        3,
-        5.2
-      ],
-      "to": [
-        10.5,
-        6,
-        10.8
-      ],
-      "faces": {
-        "down": {
-          "texture": "#endor_resin",
-          "uv": [
-            4,
-            5.2,
-            10.5,
-            10.8
-          ]
-        },
-        "up": {
-          "texture": "#endor_resin",
-          "uv": [
-            4,
-            5.2,
-            10.5,
-            10.8
-          ]
-        },
-        "north": {
-          "texture": "#endor_resin",
-          "uv": [
-            4,
-            10,
-            10.5,
-            13
-          ]
-        },
-        "south": {
-          "texture": "#endor_resin",
-          "uv": [
-            4,
-            10,
-            10.5,
-            13
-          ]
-        },
-        "west": {
-          "texture": "#endor_resin",
-          "uv": [
-            5.2,
-            10,
-            10.8,
-            13
-          ]
-        },
-        "east": {
-          "texture": "#endor_resin",
-          "uv": [
-            5.2,
-            10,
-            10.8,
-            13
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    },
-    {
-      "from": [
-        4.7,
-        6,
-        5.9
-      ],
-      "to": [
-        9.6,
-        8.1,
-        10
-      ],
-      "faces": {
-        "down": {
-          "texture": "#green",
-          "uv": [
-            4.7,
-            5.9,
-            9.6,
-            10
-          ]
-        },
-        "up": {
-          "texture": "#green",
-          "uv": [
-            4.7,
-            5.9,
-            9.6,
-            10
-          ]
-        },
-        "north": {
-          "texture": "#green",
-          "uv": [
-            4.7,
-            7.9,
-            9.6,
-            10
-          ]
-        },
-        "south": {
-          "texture": "#green",
-          "uv": [
-            4.7,
-            7.9,
-            9.6,
-            10
-          ]
-        },
-        "west": {
-          "texture": "#green",
-          "uv": [
-            5.9,
-            7.9,
-            10,
-            10
-          ]
-        },
-        "east": {
-          "texture": "#green",
-          "uv": [
-            5.9,
-            7.9,
-            10,
-            10
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    },
-    {
-      "from": [
-        9.1,
-        2.5,
-        7.5
-      ],
-      "to": [
-        12.4,
-        5.6,
-        10.7
-      ],
-      "faces": {
-        "down": {
-          "texture": "#endor_resin",
-          "uv": [
-            9.1,
-            7.5,
-            12.4,
-            10.7
-          ]
-        },
-        "up": {
-          "texture": "#endor_resin",
-          "uv": [
-            9.1,
-            7.5,
-            12.4,
-            10.7
-          ]
-        },
-        "north": {
-          "texture": "#endor_resin",
-          "uv": [
-            9.1,
-            10.4,
-            12.4,
-            13.5
-          ]
-        },
-        "south": {
-          "texture": "#endor_resin",
-          "uv": [
-            9.1,
-            10.4,
-            12.4,
-            13.5
-          ]
-        },
-        "west": {
-          "texture": "#endor_resin",
-          "uv": [
-            7.5,
-            10.4,
-            10.7,
-            13.5
-          ]
-        },
-        "east": {
-          "texture": "#endor_resin",
-          "uv": [
-            7.5,
-            10.4,
-            10.7,
-            13.5
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": -22.5
-      }
-    },
-    {
-      "from": [
-        3.5,
-        2.4,
-        8.5
-      ],
-      "to": [
-        6.8,
-        4,
-        12
-      ],
-      "faces": {
-        "down": {
-          "texture": "#endor_resin",
-          "uv": [
-            3.5,
-            8.5,
-            6.8,
-            12
-          ]
-        },
-        "up": {
-          "texture": "#endor_resin",
-          "uv": [
-            3.5,
-            8.5,
-            6.8,
-            12
-          ]
-        },
-        "north": {
-          "texture": "#endor_resin",
-          "uv": [
-            3.5,
-            12,
-            6.8,
-            13.6
-          ]
-        },
-        "south": {
-          "texture": "#endor_resin",
-          "uv": [
-            3.5,
-            12,
-            6.8,
-            13.6
-          ]
-        },
-        "west": {
-          "texture": "#endor_resin",
-          "uv": [
-            8.5,
-            12,
-            12,
-            13.6
-          ]
-        },
-        "east": {
-          "texture": "#endor_resin",
-          "uv": [
-            8.5,
-            12,
-            12,
-            13.6
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": -22.5
-      }
-    },
-    {
-      "from": [
-        5.5,
-        3.3,
-        4.9
-      ],
-      "to": [
-        6.15,
-        5.5,
-        5.2
-      ],
-      "faces": {
-        "down": {
-          "texture": "#grip",
-          "uv": [
-            5.5,
-            4.9,
-            6.15,
-            5.2
-          ]
-        },
-        "up": {
-          "texture": "#grip",
-          "uv": [
-            5.5,
-            4.9,
-            6.15,
-            5.2
-          ]
-        },
-        "north": {
-          "texture": "#grip",
-          "uv": [
-            5.5,
-            10.5,
-            6.15,
-            12.7
-          ]
-        },
-        "south": {
-          "texture": "#grip",
-          "uv": [
-            5.5,
-            10.5,
-            6.15,
-            12.7
-          ]
-        },
-        "west": {
-          "texture": "#grip",
-          "uv": [
-            4.9,
-            10.5,
-            5.2,
-            12.7
-          ]
-        },
-        "east": {
-          "texture": "#grip",
-          "uv": [
-            4.9,
-            10.5,
-            5.2,
-            12.7
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    },
-    {
-      "from": [
-        8,
-        6.8,
-        7.5
-      ],
-      "to": [
-        8.5,
-        8.25,
-        8.1
-      ],
-      "faces": {
-        "down": {
-          "texture": "#copper",
-          "uv": [
-            8,
-            7.5,
-            8.5,
-            8.1
-          ]
-        },
-        "up": {
-          "texture": "#copper",
-          "uv": [
-            8,
-            7.5,
-            8.5,
-            8.1
-          ]
-        },
-        "north": {
-          "texture": "#copper",
-          "uv": [
-            8,
-            7.75,
-            8.5,
-            9.2
-          ]
-        },
-        "south": {
-          "texture": "#copper",
-          "uv": [
-            8,
-            7.75,
-            8.5,
-            9.2
-          ]
-        },
-        "west": {
-          "texture": "#copper",
-          "uv": [
-            7.5,
-            7.75,
-            8.1,
-            9.2
-          ]
-        },
-        "east": {
-          "texture": "#copper",
-          "uv": [
-            7.5,
-            7.75,
-            8.1,
-            9.2
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    }
-  ],
   "display": {
     "gui": {
       "rotation": [
-        27,
+        22,
         225,
-        -10
+        -12
       ],
       "translation": [
         0,
-        1,
+        -0.7,
         0
       ],
       "scale": [
@@ -508,37 +71,20 @@
         0
       ],
       "scale": [
-        0.75,
-        0.75,
-        0.75
+        0.8,
+        0.8,
+        0.8
       ]
     },
     "firstperson_righthand": {
       "rotation": [
         0,
         45,
-        0
+        -12
       ],
       "translation": [
         0,
-        1.5,
-        0
-      ],
-      "scale": [
-        0.65,
-        0.65,
-        0.65
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
         0,
-        -45,
-        0
-      ],
-      "translation": [
-        0,
-        1.5,
         0
       ],
       "scale": [
@@ -550,12 +96,29 @@
     "thirdperson_righthand": {
       "rotation": [
         0,
-        45,
+        90,
         0
       ],
       "translation": [
         0,
-        1.5,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -45,
+        12
+      ],
+      "translation": [
+        0,
+        0,
         0
       ],
       "scale": [
@@ -567,18 +130,18 @@
     "thirdperson_lefthand": {
       "rotation": [
         0,
-        -45,
+        -90,
         0
       ],
       "translation": [
         0,
-        1.5,
+        2,
         0
       ],
       "scale": [
-        0.65,
-        0.65,
-        0.65
+        0.45,
+        0.45,
+        0.45
       ]
     }
   }

@@ -1,5 +1,7 @@
 # Legacy of the Force
 
+Refonte visuelle en developpement **1.1.0-dev** : [design realiste des items](docs/13_REFONTE_VISUELLE_ITEMS.md). Les nouveaux modeles ne sont pas encore verifies en jeu ; le JAR1.0 ci-dessous reste la livraison precedente.
+
 **Version1.0.0 fonctionnelle livrée** pour Minecraft Java1.21.1, Java21 et NeoForge21.1.265. Force/RPG, sabres modulaires, speeders, six planètes et douze boss. [JAR installable](dist/legacyoftheforce-1.0.0.jar) · [Rapport de livraison](docs/12_RAPPORT_LIVRAISON_V1.md) · [Guide joueur](docs/GUIDE_JOUEUR.md).
 
 P0–P7 réconciliées avec preuves ; build156JUnit,170GameTests du même code et deux démarrages du JAR1.0 installés. Les vérifications humaines d'appréciation, d'écoute et de confort ainsi que les limites de matériel/mods tiers sont explicites dans le rapport. Empreinte SHA256 : `777D277F8607A27E7D385ECF4088D5459A85F569A2578B81C66BBF50309CE689`.

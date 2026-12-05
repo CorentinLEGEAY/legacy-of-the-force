@@ -1,486 +1,49 @@
 {
+  "loader": "neoforge:obj",
+  "model": "legacyoftheforce:models/item/precision/mustafar_slag.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "ambientocclusion": false,
   "gui_light": "side",
   "textures": {
-    "copper": "legacyoftheforce:item/saber/copper",
-    "gunmetal": "legacyoftheforce:item/saber/gunmetal",
-    "mustafar_slag": "legacyoftheforce:item/kyber/mustafar_slag",
-    "orange": "legacyoftheforce:item/kyber/orange",
-    "particle": "legacyoftheforce:item/kyber/mustafar_slag"
+    "alloy": "legacyoftheforce:item/precision/alloy",
+    "edge": "legacyoftheforce:item/precision/edge",
+    "gunmetal": "legacyoftheforce:item/precision/gunmetal",
+    "grip": "legacyoftheforce:item/precision/grip",
+    "copper": "legacyoftheforce:item/precision/copper",
+    "indicator": "legacyoftheforce:item/precision/indicator",
+    "button": "legacyoftheforce:item/precision/button",
+    "etch": "legacyoftheforce:item/precision/etch",
+    "ceramic": "legacyoftheforce:item/precision/ceramic",
+    "pcb": "legacyoftheforce:item/precision/pcb",
+    "paper": "legacyoftheforce:item/precision/paper",
+    "ink": "legacyoftheforce:item/precision/ink",
+    "blue": "legacyoftheforce:item/precision/blue",
+    "yellow": "legacyoftheforce:item/precision/yellow",
+    "green": "legacyoftheforce:item/precision/green",
+    "orange": "legacyoftheforce:item/precision/orange",
+    "cyan": "legacyoftheforce:item/precision/cyan",
+    "purple": "legacyoftheforce:item/precision/purple",
+    "red": "legacyoftheforce:item/precision/red",
+    "white": "legacyoftheforce:item/precision/white",
+    "satin": "legacyoftheforce:item/precision/satin",
+    "polished": "legacyoftheforce:item/precision/polished",
+    "oxide": "legacyoftheforce:item/precision/oxide",
+    "enamel": "legacyoftheforce:item/precision/enamel",
+    "particle": "legacyoftheforce:item/precision/alloy"
   },
-  "elements": [
-    {
-      "from": [
-        3.6,
-        2.8,
-        4.7
-      ],
-      "to": [
-        11.8,
-        6,
-        11.6
-      ],
-      "faces": {
-        "down": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            3.6,
-            4.7,
-            11.8,
-            11.6
-          ]
-        },
-        "up": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            3.6,
-            4.7,
-            11.8,
-            11.6
-          ]
-        },
-        "north": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            3.6,
-            10,
-            11.8,
-            13.2
-          ]
-        },
-        "south": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            3.6,
-            10,
-            11.8,
-            13.2
-          ]
-        },
-        "west": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            4.7,
-            10,
-            11.6,
-            13.2
-          ]
-        },
-        "east": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            4.7,
-            10,
-            11.6,
-            13.2
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    },
-    {
-      "from": [
-        4.8,
-        6,
-        5.7
-      ],
-      "to": [
-        10.4,
-        9.1,
-        10.2
-      ],
-      "faces": {
-        "down": {
-          "texture": "#gunmetal",
-          "uv": [
-            4.8,
-            5.7,
-            10.4,
-            10.2
-          ]
-        },
-        "up": {
-          "texture": "#gunmetal",
-          "uv": [
-            4.8,
-            5.7,
-            10.4,
-            10.2
-          ]
-        },
-        "north": {
-          "texture": "#gunmetal",
-          "uv": [
-            4.8,
-            6.9,
-            10.4,
-            10
-          ]
-        },
-        "south": {
-          "texture": "#gunmetal",
-          "uv": [
-            4.8,
-            6.9,
-            10.4,
-            10
-          ]
-        },
-        "west": {
-          "texture": "#gunmetal",
-          "uv": [
-            5.7,
-            6.9,
-            10.2,
-            10
-          ]
-        },
-        "east": {
-          "texture": "#gunmetal",
-          "uv": [
-            5.7,
-            6.9,
-            10.2,
-            10
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    },
-    {
-      "from": [
-        8.9,
-        3.2,
-        8.1
-      ],
-      "to": [
-        12.5,
-        6.5,
-        11.4
-      ],
-      "faces": {
-        "down": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            8.9,
-            8.1,
-            12.5,
-            11.4
-          ]
-        },
-        "up": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            8.9,
-            8.1,
-            12.5,
-            11.4
-          ]
-        },
-        "north": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            8.9,
-            9.5,
-            12.5,
-            12.8
-          ]
-        },
-        "south": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            8.9,
-            9.5,
-            12.5,
-            12.8
-          ]
-        },
-        "west": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            8.1,
-            9.5,
-            11.4,
-            12.8
-          ]
-        },
-        "east": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            8.1,
-            9.5,
-            11.4,
-            12.8
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": -22.5
-      }
-    },
-    {
-      "from": [
-        5.7,
-        9.1,
-        6.5
-      ],
-      "to": [
-        8.8,
-        10,
-        9
-      ],
-      "faces": {
-        "down": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            5.7,
-            6.5,
-            8.8,
-            9
-          ]
-        },
-        "up": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            5.7,
-            6.5,
-            8.8,
-            9
-          ]
-        },
-        "north": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            5.7,
-            6,
-            8.8,
-            6.9
-          ]
-        },
-        "south": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            5.7,
-            6,
-            8.8,
-            6.9
-          ]
-        },
-        "west": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            6.5,
-            6,
-            9,
-            6.9
-          ]
-        },
-        "east": {
-          "texture": "#mustafar_slag",
-          "uv": [
-            6.5,
-            6,
-            9,
-            6.9
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    },
-    {
-      "from": [
-        5.1,
-        4.1,
-        4.5
-      ],
-      "to": [
-        5.55,
-        6.1,
-        4.72
-      ],
-      "faces": {
-        "down": {
-          "texture": "#copper",
-          "uv": [
-            5.1,
-            4.5,
-            5.55,
-            4.72
-          ]
-        },
-        "up": {
-          "texture": "#copper",
-          "uv": [
-            5.1,
-            4.5,
-            5.55,
-            4.72
-          ]
-        },
-        "north": {
-          "texture": "#copper",
-          "uv": [
-            5.1,
-            9.9,
-            5.55,
-            11.9
-          ]
-        },
-        "south": {
-          "texture": "#copper",
-          "uv": [
-            5.1,
-            9.9,
-            5.55,
-            11.9
-          ]
-        },
-        "west": {
-          "texture": "#copper",
-          "uv": [
-            4.5,
-            9.9,
-            4.72,
-            11.9
-          ]
-        },
-        "east": {
-          "texture": "#copper",
-          "uv": [
-            4.5,
-            9.9,
-            4.72,
-            11.9
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    },
-    {
-      "from": [
-        7,
-        6.05,
-        5.45
-      ],
-      "to": [
-        9.4,
-        6.3,
-        5.72
-      ],
-      "faces": {
-        "down": {
-          "texture": "#orange",
-          "uv": [
-            7,
-            5.45,
-            9.4,
-            5.72
-          ]
-        },
-        "up": {
-          "texture": "#orange",
-          "uv": [
-            7,
-            5.45,
-            9.4,
-            5.72
-          ]
-        },
-        "north": {
-          "texture": "#orange",
-          "uv": [
-            7,
-            9.7,
-            9.4,
-            9.95
-          ]
-        },
-        "south": {
-          "texture": "#orange",
-          "uv": [
-            7,
-            9.7,
-            9.4,
-            9.95
-          ]
-        },
-        "west": {
-          "texture": "#orange",
-          "uv": [
-            5.45,
-            9.7,
-            5.72,
-            9.95
-          ]
-        },
-        "east": {
-          "texture": "#orange",
-          "uv": [
-            5.45,
-            9.7,
-            5.72,
-            9.95
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    }
-  ],
   "display": {
     "gui": {
       "rotation": [
-        27,
+        22,
         225,
-        -10
+        -12
       ],
       "translation": [
         0,
-        1,
+        -0.7,
         0
       ],
       "scale": [
@@ -508,37 +71,20 @@
         0
       ],
       "scale": [
-        0.75,
-        0.75,
-        0.75
+        0.8,
+        0.8,
+        0.8
       ]
     },
     "firstperson_righthand": {
       "rotation": [
         0,
         45,
-        0
+        -12
       ],
       "translation": [
         0,
-        1.5,
-        0
-      ],
-      "scale": [
-        0.65,
-        0.65,
-        0.65
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
         0,
-        -45,
-        0
-      ],
-      "translation": [
-        0,
-        1.5,
         0
       ],
       "scale": [
@@ -550,12 +96,29 @@
     "thirdperson_righthand": {
       "rotation": [
         0,
-        45,
+        90,
         0
       ],
       "translation": [
         0,
-        1.5,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -45,
+        12
+      ],
+      "translation": [
+        0,
+        0,
         0
       ],
       "scale": [
@@ -567,18 +130,18 @@
     "thirdperson_lefthand": {
       "rotation": [
         0,
-        -45,
+        -90,
         0
       ],
       "translation": [
         0,
-        1.5,
+        2,
         0
       ],
       "scale": [
-        0.65,
-        0.65,
-        0.65
+        0.45,
+        0.45,
+        0.45
       ]
     }
   }

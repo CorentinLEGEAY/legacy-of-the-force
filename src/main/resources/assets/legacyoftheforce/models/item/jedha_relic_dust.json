@@ -1,724 +1,49 @@
 {
+  "loader": "neoforge:obj",
+  "model": "legacyoftheforce:models/item/precision/jedha_relic_dust.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "ambientocclusion": false,
   "gui_light": "side",
   "textures": {
-    "alloy": "legacyoftheforce:item/saber/alloy",
-    "copper": "legacyoftheforce:item/saber/copper",
-    "edge": "legacyoftheforce:item/saber/edge",
-    "gunmetal": "legacyoftheforce:item/saber/gunmetal",
-    "jedha_relic_dust": "legacyoftheforce:item/kyber/jedha_relic_dust",
-    "purple": "legacyoftheforce:item/kyber/purple",
-    "particle": "legacyoftheforce:item/kyber/jedha_relic_dust"
+    "alloy": "legacyoftheforce:item/precision/alloy",
+    "edge": "legacyoftheforce:item/precision/edge",
+    "gunmetal": "legacyoftheforce:item/precision/gunmetal",
+    "grip": "legacyoftheforce:item/precision/grip",
+    "copper": "legacyoftheforce:item/precision/copper",
+    "indicator": "legacyoftheforce:item/precision/indicator",
+    "button": "legacyoftheforce:item/precision/button",
+    "etch": "legacyoftheforce:item/precision/etch",
+    "ceramic": "legacyoftheforce:item/precision/ceramic",
+    "pcb": "legacyoftheforce:item/precision/pcb",
+    "paper": "legacyoftheforce:item/precision/paper",
+    "ink": "legacyoftheforce:item/precision/ink",
+    "blue": "legacyoftheforce:item/precision/blue",
+    "yellow": "legacyoftheforce:item/precision/yellow",
+    "green": "legacyoftheforce:item/precision/green",
+    "orange": "legacyoftheforce:item/precision/orange",
+    "cyan": "legacyoftheforce:item/precision/cyan",
+    "purple": "legacyoftheforce:item/precision/purple",
+    "red": "legacyoftheforce:item/precision/red",
+    "white": "legacyoftheforce:item/precision/white",
+    "satin": "legacyoftheforce:item/precision/satin",
+    "polished": "legacyoftheforce:item/precision/polished",
+    "oxide": "legacyoftheforce:item/precision/oxide",
+    "enamel": "legacyoftheforce:item/precision/enamel",
+    "particle": "legacyoftheforce:item/precision/alloy"
   },
-  "elements": [
-    {
-      "from": [
-        3.5,
-        2.5,
-        4.5
-      ],
-      "to": [
-        12.5,
-        3.2,
-        11.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#gunmetal",
-          "uv": [
-            3.5,
-            4.5,
-            12.5,
-            11.5
-          ]
-        },
-        "up": {
-          "texture": "#gunmetal",
-          "uv": [
-            3.5,
-            4.5,
-            12.5,
-            11.5
-          ]
-        },
-        "north": {
-          "texture": "#gunmetal",
-          "uv": [
-            3.5,
-            12.8,
-            12.5,
-            13.5
-          ]
-        },
-        "south": {
-          "texture": "#gunmetal",
-          "uv": [
-            3.5,
-            12.8,
-            12.5,
-            13.5
-          ]
-        },
-        "west": {
-          "texture": "#gunmetal",
-          "uv": [
-            4.5,
-            12.8,
-            11.5,
-            13.5
-          ]
-        },
-        "east": {
-          "texture": "#gunmetal",
-          "uv": [
-            4.5,
-            12.8,
-            11.5,
-            13.5
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        3.2,
-        5
-      ],
-      "to": [
-        12,
-        4.3,
-        11
-      ],
-      "faces": {
-        "down": {
-          "texture": "#jedha_relic_dust",
-          "uv": [
-            4,
-            5,
-            12,
-            11
-          ]
-        },
-        "up": {
-          "texture": "#jedha_relic_dust",
-          "uv": [
-            4,
-            5,
-            12,
-            11
-          ]
-        },
-        "north": {
-          "texture": "#jedha_relic_dust",
-          "uv": [
-            4,
-            11.7,
-            12,
-            12.8
-          ]
-        },
-        "south": {
-          "texture": "#jedha_relic_dust",
-          "uv": [
-            4,
-            11.7,
-            12,
-            12.8
-          ]
-        },
-        "west": {
-          "texture": "#jedha_relic_dust",
-          "uv": [
-            5,
-            11.7,
-            11,
-            12.8
-          ]
-        },
-        "east": {
-          "texture": "#jedha_relic_dust",
-          "uv": [
-            5,
-            11.7,
-            11,
-            12.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        3.5,
-        3.2,
-        4.5
-      ],
-      "to": [
-        12.5,
-        5,
-        5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            4.5,
-            12.5,
-            5
-          ]
-        },
-        "up": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            4.5,
-            12.5,
-            5
-          ]
-        },
-        "north": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            11,
-            12.5,
-            12.8
-          ]
-        },
-        "south": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            11,
-            12.5,
-            12.8
-          ]
-        },
-        "west": {
-          "texture": "#alloy",
-          "uv": [
-            4.5,
-            11,
-            5,
-            12.8
-          ]
-        },
-        "east": {
-          "texture": "#alloy",
-          "uv": [
-            4.5,
-            11,
-            5,
-            12.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        3.5,
-        3.2,
-        11
-      ],
-      "to": [
-        12.5,
-        5,
-        11.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            11,
-            12.5,
-            11.5
-          ]
-        },
-        "up": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            11,
-            12.5,
-            11.5
-          ]
-        },
-        "north": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            11,
-            12.5,
-            12.8
-          ]
-        },
-        "south": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            11,
-            12.5,
-            12.8
-          ]
-        },
-        "west": {
-          "texture": "#alloy",
-          "uv": [
-            11,
-            11,
-            11.5,
-            12.8
-          ]
-        },
-        "east": {
-          "texture": "#alloy",
-          "uv": [
-            11,
-            11,
-            11.5,
-            12.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        3.5,
-        3.2,
-        5
-      ],
-      "to": [
-        4,
-        5,
-        11
-      ],
-      "faces": {
-        "down": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            5,
-            4,
-            11
-          ]
-        },
-        "up": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            5,
-            4,
-            11
-          ]
-        },
-        "north": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            11,
-            4,
-            12.8
-          ]
-        },
-        "south": {
-          "texture": "#alloy",
-          "uv": [
-            3.5,
-            11,
-            4,
-            12.8
-          ]
-        },
-        "west": {
-          "texture": "#alloy",
-          "uv": [
-            5,
-            11,
-            11,
-            12.8
-          ]
-        },
-        "east": {
-          "texture": "#alloy",
-          "uv": [
-            5,
-            11,
-            11,
-            12.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        12,
-        3.2,
-        5
-      ],
-      "to": [
-        12.5,
-        5,
-        11
-      ],
-      "faces": {
-        "down": {
-          "texture": "#alloy",
-          "uv": [
-            12,
-            5,
-            12.5,
-            11
-          ]
-        },
-        "up": {
-          "texture": "#alloy",
-          "uv": [
-            12,
-            5,
-            12.5,
-            11
-          ]
-        },
-        "north": {
-          "texture": "#alloy",
-          "uv": [
-            12,
-            11,
-            12.5,
-            12.8
-          ]
-        },
-        "south": {
-          "texture": "#alloy",
-          "uv": [
-            12,
-            11,
-            12.5,
-            12.8
-          ]
-        },
-        "west": {
-          "texture": "#alloy",
-          "uv": [
-            5,
-            11,
-            11,
-            12.8
-          ]
-        },
-        "east": {
-          "texture": "#alloy",
-          "uv": [
-            5,
-            11,
-            11,
-            12.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        4.2,
-        4.2
-      ],
-      "to": [
-        4.9,
-        5.3,
-        5.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#copper",
-          "uv": [
-            4,
-            4.2,
-            4.9,
-            5.5
-          ]
-        },
-        "up": {
-          "texture": "#copper",
-          "uv": [
-            4,
-            4.2,
-            4.9,
-            5.5
-          ]
-        },
-        "north": {
-          "texture": "#copper",
-          "uv": [
-            4,
-            10.7,
-            4.9,
-            11.8
-          ]
-        },
-        "south": {
-          "texture": "#copper",
-          "uv": [
-            4,
-            10.7,
-            4.9,
-            11.8
-          ]
-        },
-        "west": {
-          "texture": "#copper",
-          "uv": [
-            4.2,
-            10.7,
-            5.5,
-            11.8
-          ]
-        },
-        "east": {
-          "texture": "#copper",
-          "uv": [
-            4.2,
-            10.7,
-            5.5,
-            11.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        11.1,
-        4.2,
-        4.2
-      ],
-      "to": [
-        12.0,
-        5.3,
-        5.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#copper",
-          "uv": [
-            11.1,
-            4.2,
-            12.0,
-            5.5
-          ]
-        },
-        "up": {
-          "texture": "#copper",
-          "uv": [
-            11.1,
-            4.2,
-            12.0,
-            5.5
-          ]
-        },
-        "north": {
-          "texture": "#copper",
-          "uv": [
-            11.1,
-            10.7,
-            12.0,
-            11.8
-          ]
-        },
-        "south": {
-          "texture": "#copper",
-          "uv": [
-            11.1,
-            10.7,
-            12.0,
-            11.8
-          ]
-        },
-        "west": {
-          "texture": "#copper",
-          "uv": [
-            4.2,
-            10.7,
-            5.5,
-            11.8
-          ]
-        },
-        "east": {
-          "texture": "#copper",
-          "uv": [
-            4.2,
-            10.7,
-            5.5,
-            11.8
-          ]
-        }
-      }
-    },
-    {
-      "from": [
-        6.7,
-        4.3,
-        6.5
-      ],
-      "to": [
-        8.5,
-        4.7,
-        8
-      ],
-      "faces": {
-        "down": {
-          "texture": "#purple",
-          "uv": [
-            6.7,
-            6.5,
-            8.5,
-            8
-          ]
-        },
-        "up": {
-          "texture": "#purple",
-          "uv": [
-            6.7,
-            6.5,
-            8.5,
-            8
-          ]
-        },
-        "north": {
-          "texture": "#purple",
-          "uv": [
-            6.7,
-            11.3,
-            8.5,
-            11.7
-          ]
-        },
-        "south": {
-          "texture": "#purple",
-          "uv": [
-            6.7,
-            11.3,
-            8.5,
-            11.7
-          ]
-        },
-        "west": {
-          "texture": "#purple",
-          "uv": [
-            6.5,
-            11.3,
-            8,
-            11.7
-          ]
-        },
-        "east": {
-          "texture": "#purple",
-          "uv": [
-            6.5,
-            11.3,
-            8,
-            11.7
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 22.5
-      }
-    },
-    {
-      "from": [
-        8.8,
-        4.3,
-        8.2
-      ],
-      "to": [
-        10.1,
-        4.55,
-        9.5
-      ],
-      "faces": {
-        "down": {
-          "texture": "#edge",
-          "uv": [
-            8.8,
-            8.2,
-            10.1,
-            9.5
-          ]
-        },
-        "up": {
-          "texture": "#edge",
-          "uv": [
-            8.8,
-            8.2,
-            10.1,
-            9.5
-          ]
-        },
-        "north": {
-          "texture": "#edge",
-          "uv": [
-            8.8,
-            11.45,
-            10.1,
-            11.7
-          ]
-        },
-        "south": {
-          "texture": "#edge",
-          "uv": [
-            8.8,
-            11.45,
-            10.1,
-            11.7
-          ]
-        },
-        "west": {
-          "texture": "#edge",
-          "uv": [
-            8.2,
-            11.45,
-            9.5,
-            11.7
-          ]
-        },
-        "east": {
-          "texture": "#edge",
-          "uv": [
-            8.2,
-            11.45,
-            9.5,
-            11.7
-          ]
-        }
-      },
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": -22.5
-      }
-    }
-  ],
   "display": {
     "gui": {
       "rotation": [
-        27,
+        22,
         225,
-        -10
+        -12
       ],
       "translation": [
         0,
-        1,
+        -0.7,
         0
       ],
       "scale": [
@@ -746,37 +71,20 @@
         0
       ],
       "scale": [
-        0.75,
-        0.75,
-        0.75
+        0.8,
+        0.8,
+        0.8
       ]
     },
     "firstperson_righthand": {
       "rotation": [
         0,
         45,
-        0
+        -12
       ],
       "translation": [
         0,
-        1.5,
-        0
-      ],
-      "scale": [
-        0.65,
-        0.65,
-        0.65
-      ]
-    },
-    "firstperson_lefthand": {
-      "rotation": [
         0,
-        -45,
-        0
-      ],
-      "translation": [
-        0,
-        1.5,
         0
       ],
       "scale": [
@@ -788,12 +96,29 @@
     "thirdperson_righthand": {
       "rotation": [
         0,
-        45,
+        90,
         0
       ],
       "translation": [
         0,
-        1.5,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -45,
+        12
+      ],
+      "translation": [
+        0,
+        0,
         0
       ],
       "scale": [
@@ -805,18 +130,18 @@
     "thirdperson_lefthand": {
       "rotation": [
         0,
-        -45,
+        -90,
         0
       ],
       "translation": [
         0,
-        1.5,
+        2,
         0
       ],
       "scale": [
-        0.65,
-        0.65,
-        0.65
+        0.45,
+        0.45,
+        0.45
       ]
     }
   }

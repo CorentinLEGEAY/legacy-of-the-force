@@ -1,3 +1,13 @@
+## Nouvel objectif — refonte drastique des items, EN COURS
+
+Livraison1.0 precedente preservee. Nouveau developpement1.1.0-dev : generate_realistic_items.py,293modeles/variantes remplaces par profils tournes, chanfreins, circuits, buses creuses, fixations et24materiaux128px. Couverture : pieces de sabres/finitions, cristaux, modules de speeders, consommables, cartes/holocrons/reliques et materiaux planetaires. Ancrages d'assemblage NONE distincts des nouvelles vues en main/sol ; aucune classe de production, recette, cout, sauvegarde ou paquet modifie. Les finitions/motifs doivent encore etre observes en natif.
+
+Mini-plan, fichiers, incidents d'auteur et limites :13_REFONTE_VISUELLE_ITEMS.md. Generation d'assets effectuee, manifeste ITEMS_REDESIGN_DEVELOPMENT.json = inventaire d'auteur, pas test. Aucun build, client, serveur ou campagne de tests lance a cette ecriture, selon la cadence demandee (tous les dev du lot avant verifications). Galerie client gameTest et audit OBJ/MTL dans JAR prepares ; audit de delta visuel pour prouver classes/donnees identiques au JAR1.0. Pas de rendu hyper realiste pretendu sans image native.
+
+Prochaine action : figer le lot puis campagne groupee unique build/audit/delta, vues natives de toutes les familles et mains/sol/finitions/reload sur ecran3, controle du cout de rendu et du dedie. Corriger ensuite les erreurs concretes, sans rejouer la progression RPG deja verifiee si les bytes de production restent identiques. Objectif actif, aucune demande humaine en attente.
+
+---
+
 ## Livraison V1.0 — 5 décembre 2026
 
 **V1.0 VALIDÉE dans les périmètres fonctionnels documentés**, P0–P7 réconciliées ; rapport12 et matrice11. JAR dist/legacyoftheforce-1.0.0.jar,2278229octets, SHA256 777D277F8607A27E7D385ECF4088D5459A85F569A2578B81C66BBF50309CE689, production20084ad79994177ab50689bfb6d57eee725630bf/protocole6. Force/RPG, sabres/speeders/sixplanètes/douzeboss et sauvegardes/permissions ont leurs preuves natives dans les bilans. Appréciation visuelle, écoute et confort physique restent À valider par humain, compatibilité/longue aventure bornées explicitement.

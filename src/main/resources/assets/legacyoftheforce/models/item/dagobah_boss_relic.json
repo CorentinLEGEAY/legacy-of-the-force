@@ -1,167 +1,74 @@
 {
+  "loader": "neoforge:obj",
+  "model": "legacyoftheforce:models/item/precision/dagobah_boss_relic.obj",
+  "automatic_culling": false,
+  "shade_quads": true,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "ambientocclusion": false,
+  "gui_light": "side",
   "textures": {
-    "body": "legacyoftheforce:block/dagobah_essence_root",
-    "glyph": "legacyoftheforce:item/navigation/dagobah",
-    "particle": "legacyoftheforce:block/dagobah_essence_root"
+    "alloy": "legacyoftheforce:item/precision/alloy",
+    "edge": "legacyoftheforce:item/precision/edge",
+    "gunmetal": "legacyoftheforce:item/precision/gunmetal",
+    "grip": "legacyoftheforce:item/precision/grip",
+    "copper": "legacyoftheforce:item/precision/copper",
+    "indicator": "legacyoftheforce:item/precision/indicator",
+    "button": "legacyoftheforce:item/precision/button",
+    "etch": "legacyoftheforce:item/precision/etch",
+    "ceramic": "legacyoftheforce:item/precision/ceramic",
+    "pcb": "legacyoftheforce:item/precision/pcb",
+    "paper": "legacyoftheforce:item/precision/paper",
+    "ink": "legacyoftheforce:item/precision/ink",
+    "blue": "legacyoftheforce:item/precision/blue",
+    "yellow": "legacyoftheforce:item/precision/yellow",
+    "green": "legacyoftheforce:item/precision/green",
+    "orange": "legacyoftheforce:item/precision/orange",
+    "cyan": "legacyoftheforce:item/precision/cyan",
+    "purple": "legacyoftheforce:item/precision/purple",
+    "red": "legacyoftheforce:item/precision/red",
+    "white": "legacyoftheforce:item/precision/white",
+    "satin": "legacyoftheforce:item/precision/satin",
+    "polished": "legacyoftheforce:item/precision/polished",
+    "oxide": "legacyoftheforce:item/precision/oxide",
+    "enamel": "legacyoftheforce:item/precision/enamel",
+    "particle": "legacyoftheforce:item/precision/alloy"
   },
-  "elements": [
-    {
-      "from": [
-        4,
-        1,
-        4
-      ],
-      "to": [
-        12,
-        3,
-        12
-      ],
-      "faces": {
-        "up": {
-          "texture": "#body"
-        },
-        "down": {
-          "texture": "#body"
-        },
-        "north": {
-          "texture": "#body"
-        },
-        "south": {
-          "texture": "#body"
-        },
-        "east": {
-          "texture": "#body"
-        },
-        "west": {
-          "texture": "#body"
-        }
-      }
-    },
-    {
-      "from": [
-        5,
-        3,
-        5
-      ],
-      "to": [
-        11,
-        5,
-        11
-      ],
-      "faces": {
-        "up": {
-          "texture": "#body"
-        },
-        "down": {
-          "texture": "#body"
-        },
-        "north": {
-          "texture": "#body"
-        },
-        "south": {
-          "texture": "#body"
-        },
-        "east": {
-          "texture": "#body"
-        },
-        "west": {
-          "texture": "#body"
-        }
-      }
-    },
-    {
-      "from": [
-        6,
-        5,
-        6
-      ],
-      "to": [
-        10,
-        13,
-        10
-      ],
-      "faces": {
-        "up": {
-          "texture": "#glyph"
-        },
-        "down": {
-          "texture": "#glyph"
-        },
-        "north": {
-          "texture": "#glyph"
-        },
-        "south": {
-          "texture": "#glyph"
-        },
-        "east": {
-          "texture": "#glyph"
-        },
-        "west": {
-          "texture": "#glyph"
-        }
-      }
-    },
-    {
-      "from": [
-        4,
-        13,
-        4
-      ],
-      "to": [
-        12,
-        15,
-        12
-      ],
-      "faces": {
-        "up": {
-          "texture": "#body"
-        },
-        "down": {
-          "texture": "#body"
-        },
-        "north": {
-          "texture": "#body"
-        },
-        "south": {
-          "texture": "#body"
-        },
-        "east": {
-          "texture": "#body"
-        },
-        "west": {
-          "texture": "#body"
-        }
-      }
-    }
-  ],
   "display": {
     "gui": {
       "rotation": [
-        35,
-        -25,
+        22,
+        225,
+        -12
+      ],
+      "translation": [
+        0,
+        -0.7,
         0
       ],
+      "scale": [
+        1.05,
+        1.05,
+        1.05
+      ]
+    },
+    "ground": {
       "translation": [
         0,
         2,
         0
       ],
       "scale": [
-        1,
-        1,
-        1
+        0.45,
+        0.45,
+        0.45
       ]
     },
-    "firstperson_righthand": {
+    "fixed": {
       "rotation": [
         0,
-        -25,
-        10
-      ],
-      "translation": [
-        0,
-        4,
-        -1
+        180,
+        0
       ],
       "scale": [
         0.8,
@@ -169,10 +76,27 @@
         0.8
       ]
     },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        45,
+        -12
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.65,
+        0.65,
+        0.65
+      ]
+    },
     "thirdperson_righthand": {
       "rotation": [
-        80,
         0,
+        90,
         0
       ],
       "translation": [
@@ -181,28 +105,43 @@
         0
       ],
       "scale": [
-        0.6,
-        0.6,
-        0.6
+        0.45,
+        0.45,
+        0.45
       ]
     },
-    "ground": {
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        -45,
+        12
+      ],
       "translation": [
         0,
-        3,
+        0,
         0
       ],
       "scale": [
-        0.6,
-        0.6,
-        0.6
+        0.65,
+        0.65,
+        0.65
       ]
     },
-    "fixed": {
+    "thirdperson_lefthand": {
       "rotation": [
-        90,
         0,
+        -90,
         0
+      ],
+      "translation": [
+        0,
+        2,
+        0
+      ],
+      "scale": [
+        0.45,
+        0.45,
+        0.45
       ]
     }
   }

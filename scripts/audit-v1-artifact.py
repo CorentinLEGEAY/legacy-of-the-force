@@ -1,6 +1,7 @@
 """Static production artifact audit. Does not claim runtime, gameplay or client rendering validation."""
 import argparse,hashlib,json,re,tomllib,zipfile
 from pathlib import Path
+from audit_obj_assets import audit_obj_models
 ROOT=Path(__file__).resolve().parents[1]
 def audit(path):
     with zipfile.ZipFile(path) as archive:
@@ -52,24 +53,11 @@ def audit(path):
         for particle in ['force_arc','speeder_wake']:
             assert f'assets/legacyoftheforce/particles/{particle}.json' in parsed
             assert archive.read(f'assets/legacyoftheforce/textures/particle/{particle}.png').startswith(b'\x89PNG\r\n\x1a\n')
-        facets='assets/legacyoftheforce/models/item/kyber/kyber_facets.mtl'
-        assert facets in names,'Missing original kyber material library'
-        material=archive.read(facets).decode('utf-8')
-        material_lines={line.strip() for line in material.splitlines()}
-        for tone in ['clear','natural','shadow']:
-            assert f'newmtl {tone}' in material_lines,f'Missing facet tone: {tone}'
-        assert 'map_Kd #body' in material_lines,'Kyber materials must resolve the item texture'
+        mesh_audit=audit_obj_models(archive,parsed)
         for color in ['blue','yellow','green','orange','cyan','purple','red','white']:
             model=parsed[f'assets/legacyoftheforce/models/item/crystal_{color}.json']
             assert model.get('loader')=='neoforge:obj',f'Missing faceted mesh loader: {color}'
             assert model.get('emissive_ambient') is False,'Facets must not depend on unlit ambient emission'
-            namespace,resource=model['model'].split(':',1)
-            mesh=archive.read(f'assets/{namespace}/{resource}').decode('utf-8')
-            assert 'mtllib kyber_facets.mtl' in {line.strip() for line in mesh.splitlines()},f'Missing mesh material reference: {color}'
-            assert any(line.startswith('f ') for line in mesh.splitlines()),f'Empty crystal mesh: {color}'
-            for key in ['body','particle']:
-                namespace,texture=model['textures'][key].split(':',1)
-                assert f'assets/{namespace}/textures/{texture}.png' in names,f'Missing crystal texture: {texture}'
-        return {'scope':'static artifact only; no runtime claim','modId':'legacyoftheforce','modVersion':mod_version,'jarSha256':hashlib.sha256(path.read_bytes()).hexdigest(),'jsonDocuments':len(parsed),'declaredCommonMixinClasses':len(common),'declaredClientMixinClasses':len(client),'harnessClassesDistributed':0,'planetDimensionResources':sorted(dimensions),'originalSoundEvents':len(expected_sounds),'audioBytes':audio_bytes,'facetedCrystalMeshes':8}
+        return {'scope':'static artifact only; no runtime claim','modId':'legacyoftheforce','modVersion':mod_version,'jarSha256':hashlib.sha256(path.read_bytes()).hexdigest(),'jsonDocuments':len(parsed),'declaredCommonMixinClasses':len(common),'declaredClientMixinClasses':len(client),'harnessClassesDistributed':0,'planetDimensionResources':sorted(dimensions),'originalSoundEvents':len(expected_sounds),'audioBytes':audio_bytes,'facetedCrystalMeshes':8,**mesh_audit}
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('jar',type=Path);args=parser.parse_args();print(json.dumps(audit(args.jar),indent=2))

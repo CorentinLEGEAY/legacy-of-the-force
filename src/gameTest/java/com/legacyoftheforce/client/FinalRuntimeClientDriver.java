@@ -3,6 +3,8 @@ package com.legacyoftheforce.client;
 import com.legacyoftheforce.LegacyOfTheForce;
 import com.legacyoftheforce.core.operation.AtomicNbtFile;
 import com.legacyoftheforce.rpg.SkillMenu;
+import com.legacyoftheforce.planets.*;
+import net.minecraft.core.*;
 import java.util.*;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.Button;
@@ -27,6 +29,8 @@ public final class FinalRuntimeClientDriver {
     private static long ticks,waitUntil,startedAt,lastSequence=-1;
     private static int step,pointsBefore,pointCost;
     private static boolean active,failed,passed,paged,smallGuiApplied,finished;
+    private static BlockPos portable;
+    private static int portableBefore;
 
     private static boolean eligible(Minecraft mc) {
         return Boolean.getBoolean("lotf.validation.finalCampaign")
@@ -74,6 +78,7 @@ public final class FinalRuntimeClientDriver {
             if(current.kind().equals("learn_shield")){learnShield(mc);return;}
             if(current.kind().equals("garage")){garage(mc);return;}
             if(current.kind().equals("review_state")){reviewState(mc);return;}
+            if(current.kind().startsWith("travel_")){travel(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -103,6 +108,65 @@ public final class FinalRuntimeClientDriver {
             }
             completed(mc);
         }catch(Exception failure){fail(mc,failure);}
+    }
+    private static void useTerminal(Minecraft mc,BlockPos pos){
+        require(mc.player.canInteractWithBlock(pos,0),"Terminal must be within native reach");
+        mc.gameMode.useItemOn(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND,
+                new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos),Direction.NORTH,pos,false));
+    }
+    private static net.minecraft.world.phys.BlockHitResult placement(Minecraft mc){
+        for(var mutable:BlockPos.betweenClosed(mc.player.blockPosition().offset(-2,-2,-2),mc.player.blockPosition().offset(2,1,2))){
+            var support=mutable.immutable();if(mc.level.getBlockState(support).getCollisionShape(mc.level,support).isEmpty())continue;
+            for(var face:Direction.values()){
+                var pos=support.relative(face);var state=mc.level.getBlockState(pos);
+                if((!state.isAir()&&!state.is(net.minecraft.world.level.block.Blocks.SNOW))||!mc.player.canInteractWithBlock(pos,0)
+                        ||mc.level.players().stream().anyMatch(player->new net.minecraft.world.phys.AABB(pos).intersects(player.getBoundingBox())))continue;
+                return new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(support).add(Vec3.atLowerCornerOf(face.getNormal()).scale(.5)),face,support,false);
+            }
+        }throw new IllegalStateException("No supported portable terminal placement in native reach");
+    }
+    private static void travel(Minecraft mc){
+        var fields=current.value().split(" ");var planet=PlanetId.valueOf(fields[0].toUpperCase(Locale.ROOT));
+        String kind=current.kind(),key="travel-"+planet.key()+"-";
+        if(kind.equals("travel_decode")){
+            if(step==0){require(fields.length==4,"Home terminal coordinates required");useTerminal(mc,new BlockPos(Integer.parseInt(fields[1]),Integer.parseInt(fields[2]),Integer.parseInt(fields[3])));step=1;waitUntil=ticks+16;return;}
+            if(!(mc.screen instanceof GalacticTerminalScreen screen)||!(mc.player.containerMenu instanceof GalacticTerminalMenu menu))return;
+            if(step==1){
+                String label=Component.translatable("travel.legacyoftheforce.planet_"+planet.key()).getString();
+                var destination=screen.children().stream().filter(child->child instanceof Button).map(child->(Button)child)
+                        .filter(value->value.visible&&value.active&&value.getMessage().getString().contains(label)).findFirst().orElseThrow();
+                clickWidget(screen,destination);step=2;waitUntil=ticks+14;return;
+            }
+            require(menu.selectedPlanet()==planet,"Server must select requested destination");
+            if(step==2){require(!menu.known(),"Fresh undiscovered chart required");clickWidget(screen,button(screen,"travel.legacyoftheforce.decode"));step=3;waitUntil=ticks+60;return;}
+            require(menu.known(),"Native chart payment must discover destination");capture(mc,key+"decoded");completed(mc);return;
+        }
+        if(kind.equals("travel_out")){
+            if(step==2){if(!mc.level.dimension().equals(planet.dimension()))return;require(mc.player.containerMenu==mc.player.inventoryMenu,"Travel must close native terminal menu");capture(mc,key+"arrived");completed(mc);return;}
+            if(!(mc.screen instanceof GalacticTerminalScreen screen)||!(mc.player.containerMenu instanceof GalacticTerminalMenu menu))return;
+            require(menu.selectedPlanet()==planet&&menu.atHome()&&menu.known()&&menu.cost()==2,"Server-projected paid destination/cost required");
+            if(step==0){clickWidget(screen,button(screen,"travel.legacyoftheforce.depart"));step=1;waitUntil=ticks+12;return;}
+            require(mc.level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD),"First click must only request confirmation");capture(mc,key+"out-confirm");
+            clickWidget(screen,button(screen,"travel.legacyoftheforce.confirm"));step=2;waitUntil=ticks+35;return;
+        }
+        require(kind.equals("travel_return"),"Unknown travel action");
+        if(step==4){if(!mc.level.dimension().equals(net.minecraft.world.level.Level.OVERWORLD))return;capture(mc,key+"returned");completed(mc);return;}
+        require(mc.level.dimension().equals(planet.dimension()),"Actual target dimension before paid return required");
+        if(step==0){
+            require(mc.player.containerMenu==mc.player.inventoryMenu&&mc.player.getInventory().getItem(0).is(PlanetContent.TERMINAL_ITEM.get()),"Portable terminal fixture must still be owned");
+            portableBefore=mc.player.getInventory().countItem(PlanetContent.TERMINAL_ITEM.get());mc.player.getInventory().selected=0;
+            mc.getConnection().send(new ServerboundSetCarriedItemPacket(0));var hit=placement(mc);portable=hit.getBlockPos().relative(hit.getDirection());
+            mc.gameMode.useItemOn(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND,hit);step=1;waitUntil=ticks+16;return;
+        }
+        if(step==1){
+            require(mc.level.getBlockState(portable).is(PlanetContent.TERMINAL.get())&&mc.player.getInventory().countItem(PlanetContent.TERMINAL_ITEM.get())==portableBefore-1,"Native placement must spend exactly one portable terminal");
+            var row=new CompoundTag();row.putString("placement",planet.key());row.putIntArray("position",new int[]{portable.getX(),portable.getY(),portable.getZ()});row.putInt("countBefore",portableBefore);row.putInt("countAfter",portableBefore-1);actions.add(row);
+            capture(mc,key+"portable");useTerminal(mc,portable);step=2;waitUntil=ticks+16;return;
+        }
+        if(!(mc.screen instanceof GalacticTerminalScreen screen)||!(mc.player.containerMenu instanceof GalacticTerminalMenu menu))return;
+        require(menu.atPlanet()&&menu.credit(),"Prepaid return credit must be projected from actual planet");
+        if(step==2){clickWidget(screen,button(screen,"travel.legacyoftheforce.return"));step=3;waitUntil=ticks+12;return;}
+        capture(mc,key+"return-confirm");clickWidget(screen,button(screen,"travel.legacyoftheforce.confirm_return"));step=4;waitUntil=ticks+35;
     }
     private static void reviewState(Minecraft mc) {
         if(step==4){completed(mc);return;}

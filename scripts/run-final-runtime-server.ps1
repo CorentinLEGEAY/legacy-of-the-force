@@ -1,8 +1,9 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
       [ValidatePattern('^[0-9a-f]{40}$')][string]$Source,
-      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun)
+      [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages)
 $ErrorActionPreference='Stop'
 if(-not $Run -or -not $Source){throw 'A fresh run identifier and exact source commit are required.'}
+if($RecoverFromRun -and $PlanetVoyages){throw 'Read-only recovery and supplied travel are separate scopes.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $runPath=Join-Path $repoPath "run-final-$Run"
 if(Test-Path -LiteralPath $runPath){throw 'Fresh final world required; existing evidence is preserved.'}
@@ -54,8 +55,9 @@ maximumSavedPerPlayer=2
 energyRegenPerSecond=0.0
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'world/serverconfig/legacyoftheforce-server.toml') -Encoding ascii
 }
-$campaign=if($RecoverFromRun){'false'}else{'true'}
+$campaign=if($RecoverFromRun -or $PlanetVoyages){'false'}else{'true'}
 $recovery=if($RecoverFromRun){'true'}else{'false'}
+$voyages=if($PlanetVoyages){'true'}else{'false'}
 $initPath=Join-Path $repoPath ".tools/final-$Run-server.init.gradle"
 @"
 gradle.projectsEvaluated {
@@ -63,6 +65,7 @@ gradle.projectsEvaluated {
         gameDirectory = rootProject.file('run-final-$Run')
         systemProperty 'lotf.validation.finalCampaign', '$campaign'
         systemProperty 'lotf.validation.finalRecovery', '$recovery'
+        systemProperty 'lotf.validation.finalVoyages', '$voyages'
         systemProperty 'lotf.validation.recoveryFrom', '$RecoverFromRun'
         systemProperty 'lotf.validation.source', '$Source'
     }

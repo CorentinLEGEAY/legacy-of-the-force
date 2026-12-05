@@ -1,0 +1,12 @@
+{
+  "jarSha256": "50EEE979664D54DD1E3878F52FA70F62875584F08ED47B4F602395AF641170C2",
+  "pid": 2496,
+  "finishedUtc": "2026-12-05T20:34:13.3380641Z",
+  "exitCode": 0,
+  "display": 3,
+  "startedUtc": "2026-12-05T20:30:25.8277412Z",
+  "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-design-client-dg02s3",
+  "vsync": true,
+  "maxFps": 260,
+  "source": "0d8510c1e55bdea486fce49b10dcae2a229c9482"
+}

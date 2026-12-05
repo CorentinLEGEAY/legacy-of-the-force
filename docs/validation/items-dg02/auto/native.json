@@ -1,0 +1,214 @@
+{
+  "plannedGalleryFrames": 35,
+  "actualWorkshopOpened": true,
+  "resourceReloadCompleted": true,
+  "slagOwnedBefore": 1,
+  "slagOwnedAfter": 1,
+  "nativeDropPickupCompleted": true,
+  "passed": true,
+  "visualQualityApproved": false,
+  "scope": "Native rendered pixels and declared preview/input fixtures; no natural progression, physical keyboard or subjective quality certification",
+  "pid": 2496,
+  "clientTicks": 4203,
+  "driverSource": "0d8510c1e55bdea486fce49b10dcae2a229c9482",
+  "artifactSha256": "50EEE979664D54DD1E3878F52FA70F62875584F08ED47B4F602395AF641170C2",
+  "display": "3",
+  "frames": [
+    {
+      "file": "precision_actual_held_sabers.png",
+      "tick": 102
+    },
+    {
+      "file": "precision_actual_workshop.png",
+      "tick": 209
+    },
+    {
+      "file": "precision_grid_0.png",
+      "tick": 247,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grid_1.png",
+      "tick": 284,
+      "actualRenderedFrames": 255
+    },
+    {
+      "file": "precision_grid_2.png",
+      "tick": 321,
+      "actualRenderedFrames": 257
+    },
+    {
+      "file": "precision_grid_3.png",
+      "tick": 358,
+      "actualRenderedFrames": 258
+    },
+    {
+      "file": "precision_grid_4.png",
+      "tick": 395,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grid_5.png",
+      "tick": 432,
+      "actualRenderedFrames": 257
+    },
+    {
+      "file": "precision_grid_6.png",
+      "tick": 469,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grid_7.png",
+      "tick": 506,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grid_8.png",
+      "tick": 543,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grid_9.png",
+      "tick": 580,
+      "actualRenderedFrames": 257
+    },
+    {
+      "file": "precision_grid_10.png",
+      "tick": 617,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grid_11.png",
+      "tick": 654,
+      "actualRenderedFrames": 260
+    },
+    {
+      "file": "precision_grid_12.png",
+      "tick": 691,
+      "actualRenderedFrames": 258
+    },
+    {
+      "file": "precision_grid_13.png",
+      "tick": 728,
+      "actualRenderedFrames": 258
+    },
+    {
+      "file": "precision_grid_14.png",
+      "tick": 765,
+      "actualRenderedFrames": 258
+    },
+    {
+      "file": "precision_grid_15.png",
+      "tick": 802,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grid_16.png",
+      "tick": 839,
+      "actualRenderedFrames": 253
+    },
+    {
+      "file": "precision_grid_17.png",
+      "tick": 876,
+      "actualRenderedFrames": 257
+    },
+    {
+      "file": "precision_grid_18.png",
+      "tick": 913,
+      "actualRenderedFrames": 255
+    },
+    {
+      "file": "precision_grid_19.png",
+      "tick": 950,
+      "actualRenderedFrames": 254
+    },
+    {
+      "file": "precision_detail_lightsaber.png",
+      "tick": 987,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_detail_engine_high_power.png",
+      "tick": 1024,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_detail_pommel_cone.png",
+      "tick": 1061,
+      "actualRenderedFrames": 258
+    },
+    {
+      "file": "precision_detail_holocron_ward.png",
+      "tick": 1098,
+      "actualRenderedFrames": 260
+    },
+    {
+      "file": "precision_detail_holocron_twin.png",
+      "tick": 1135,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_detail_stabilizer_gyro.png",
+      "tick": 1172,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_detail_body_cowling.png",
+      "tick": 1209,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_detail_ilum_frost_fragment.png",
+      "tick": 1246,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_detail_kyber_blue.png",
+      "tick": 1283,
+      "actualRenderedFrames": 258
+    },
+    {
+      "file": "precision_detail_kyber_red.png",
+      "tick": 1320,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_detail_kyber_white.png",
+      "tick": 1357,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_engine_rear.png",
+      "tick": 1394,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grip_context_2.png",
+      "tick": 1431,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grip_context_3.png",
+      "tick": 1468,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_grip_context_4.png",
+      "tick": 1505,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_after_reload_white.png",
+      "tick": 1616,
+      "actualRenderedFrames": 259
+    },
+    {
+      "file": "precision_actual_ground_slag.png",
+      "tick": 1713
+    },
+    {
+      "file": "precision_actual_after_pickup.png",
+      "tick": 4202
+    }
+  ]
+}

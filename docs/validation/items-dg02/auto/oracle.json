@@ -1,0 +1,178 @@
+{
+  "scope": "Native collection/PNG/metric and owned-item consistency, not aesthetic certification",
+  "artifactSha256": "50EEE979664D54DD1E3878F52FA70F62875584F08ED47B4F602395AF641170C2",
+  "driverSource": "0d8510c1e55bdea486fce49b10dcae2a229c9482",
+  "nativeClientPid": 2496,
+  "clientExitCode": 0,
+  "clientTicks": 4203,
+  "nativePngCount": 40,
+  "metricWindows": 36,
+  "sourceWorldFilesByteIdentical": 49,
+  "ownedStacksAndComponentsExact": true,
+  "slagSlotMayChange": true,
+  "minDisplayedFps": 138,
+  "maxDisplayedFps": 145,
+  "maxMeanCpuSubmissionMs": 2.11244,
+  "frames": [
+    {
+      "file": "precision_actual_held_sabers.png",
+      "sha256": "340C902B06EE979108E01FB335A25D490CE4422D6E5078FB07DB8352E7B69B35"
+    },
+    {
+      "file": "precision_actual_workshop.png",
+      "sha256": "BADEDAFB73BBD22BD15EF6714E939C54F1567523FCF719DE1363F60BB436A0AF"
+    },
+    {
+      "file": "precision_grid_0.png",
+      "sha256": "CA20D73265C5AD9CF36374B358ED2ABFC54B215DED4B514B0991A7D8A5E9DA27"
+    },
+    {
+      "file": "precision_grid_1.png",
+      "sha256": "33C48DB9E1545D05E9BEDF93922193A38302EDBC0539D4B8EF97309C5FCCC03F"
+    },
+    {
+      "file": "precision_grid_2.png",
+      "sha256": "3486D39FAF9E622D5247AB68E3836513D2253BD3D23AFF0A23AC23C9AB6E9808"
+    },
+    {
+      "file": "precision_grid_3.png",
+      "sha256": "4A1E21D8AE1C7EA2DA0D0562F5A65FB8BFEE74EA91ABDD81AF7E0242ECC94889"
+    },
+    {
+      "file": "precision_grid_4.png",
+      "sha256": "1D1C721CF2C5CCB6D880700C50DB96A22EF209507A730C370ECF39E60170752A"
+    },
+    {
+      "file": "precision_grid_5.png",
+      "sha256": "C8B6F32E0BC7D71A9580525B4F310F1C4F70732E1ABB64FCD31EDD8F720198FB"
+    },
+    {
+      "file": "precision_grid_6.png",
+      "sha256": "BE825F087AA2999E6E048034245D1660FB6868A7F1CC42B8C94CB7C3226E702E"
+    },
+    {
+      "file": "precision_grid_7.png",
+      "sha256": "D9DF0D2B067BB3BCC536F80B24285C23B8D25E2A7C6FC9F0DE0C6EFDB04214DC"
+    },
+    {
+      "file": "precision_grid_8.png",
+      "sha256": "12C4FD74AA4607E6B74B0351D512D115087564B4E97CC51800E1A67A5C7E6022"
+    },
+    {
+      "file": "precision_grid_9.png",
+      "sha256": "95C63AF869B2317CAFDC6C0653EC311E1DF42DC595D165258165038C8337D434"
+    },
+    {
+      "file": "precision_grid_10.png",
+      "sha256": "482A8FC3823235ACC2BE7728233CE1F0C75B4068CC5E746A3B6BC7D15D771592"
+    },
+    {
+      "file": "precision_grid_11.png",
+      "sha256": "876D0FD4FA05AA2E365186CDCB62EFEC9D4F2D8A3E00942A2E1DC557C0A458C5"
+    },
+    {
+      "file": "precision_grid_12.png",
+      "sha256": "2680BC414C24E4628551AC3E5B0A57731CB5DE0358B2CECE256E2991CEFCD1AB"
+    },
+    {
+      "file": "precision_grid_13.png",
+      "sha256": "CC974EAED6888D4E54B2562EB81700C0967EE2D30119C58E20FE5844EBC96767"
+    },
+    {
+      "file": "precision_grid_14.png",
+      "sha256": "6A34872222A8FEA1423C7C24572E3874843C5E4A258CE906B1DC065325AEE59B"
+    },
+    {
+      "file": "precision_grid_15.png",
+      "sha256": "892DA2C02BD19F70633625EEEC0823966B1F48BBB96AC6CB10AEB5AEB1D550AF"
+    },
+    {
+      "file": "precision_grid_16.png",
+      "sha256": "DD51A8869E1F0CF620B92674F7F8332A7B1DC253E09276DD078FA3C66728DA4C"
+    },
+    {
+      "file": "precision_grid_17.png",
+      "sha256": "62E3ABAEBAC0FE58EE79A63A1AC3660E4A4BB79961EAB6C41FA8281F750B5E72"
+    },
+    {
+      "file": "precision_grid_18.png",
+      "sha256": "7D9092E480592C7B35DF9BE62B92665210F327FA70492889BC25C368505C374F"
+    },
+    {
+      "file": "precision_grid_19.png",
+      "sha256": "295262AAAFFE875D4FA988B424EC9AA33B0C04A0A907E7F3463D42DB7968E6C6"
+    },
+    {
+      "file": "precision_detail_lightsaber.png",
+      "sha256": "FFDEA4FC5AAF07FAB82CC10522C2258EE49F8C9F53C17F8C7E0CCA805D01A752"
+    },
+    {
+      "file": "precision_detail_engine_high_power.png",
+      "sha256": "68E6036B031AA22A1E1E9EB2A1CAB5B91DDD47439377150B0213F4683CD2EFE3"
+    },
+    {
+      "file": "precision_detail_pommel_cone.png",
+      "sha256": "9AEB4935D5C494D5A1864FB43B9CB30A12631A77564C939F896F8568080928CE"
+    },
+    {
+      "file": "precision_detail_holocron_ward.png",
+      "sha256": "F2E971BE7EC514F4CD404D9B79B5BCE9AE66244964A07AF26135F81E2B52966E"
+    },
+    {
+      "file": "precision_detail_holocron_twin.png",
+      "sha256": "BB694D9D8172D9EFB59763BC09CE91704EDDB9EE4534CFD3A21BF4FF2FED874D"
+    },
+    {
+      "file": "precision_detail_stabilizer_gyro.png",
+      "sha256": "135C5BF40644B459580681762A8F32D3C04FB3F08C7FA2D46AC71B400529B8C3"
+    },
+    {
+      "file": "precision_detail_body_cowling.png",
+      "sha256": "66D24827541FB129049F16BCDBEB47486CFCBF4A07DFAC9BA063E66A4683FC44"
+    },
+    {
+      "file": "precision_detail_ilum_frost_fragment.png",
+      "sha256": "2360B9AA9A4B9540C51CB7D10F21BBF69A141266D6C197B14E72E87BB6ED1157"
+    },
+    {
+      "file": "precision_detail_kyber_blue.png",
+      "sha256": "066FC3ACE31B6D379BD3A17606476BC1563B38E4350C6F94E6571AF603363BAE"
+    },
+    {
+      "file": "precision_detail_kyber_red.png",
+      "sha256": "EF9F9B637D55E5ADB1FBE0940E564C927940A741FDB05C5F017C98EBE26F4F74"
+    },
+    {
+      "file": "precision_detail_kyber_white.png",
+      "sha256": "360DB45F15EE188AC5D3892132D5089041184E5C66470FF5FABD972BBB4C3F2F"
+    },
+    {
+      "file": "precision_engine_rear.png",
+      "sha256": "9A9DA3F7A35D419D6F6D99A9240986890E3B5637B249F8F8A0C99DC3E310D85B"
+    },
+    {
+      "file": "precision_grip_context_2.png",
+      "sha256": "A2C364743B6D712613A95A88C90F73EA79F7DA44D8ECBB116A3CB48D1422A589"
+    },
+    {
+      "file": "precision_grip_context_3.png",
+      "sha256": "8A6B11E9C6349111F9091F43DE9A5A26FF36990D8425DB3224B2CA429116C963"
+    },
+    {
+      "file": "precision_grip_context_4.png",
+      "sha256": "15A840A38D3171659F2E01EDEDF87E7B79CF06D6C6A7A5837A69420EEAA0F87B"
+    },
+    {
+      "file": "precision_after_reload_white.png",
+      "sha256": "360DB45F15EE188AC5D3892132D5089041184E5C66470FF5FABD972BBB4C3F2F"
+    },
+    {
+      "file": "precision_actual_ground_slag.png",
+      "sha256": "568B7B580C82F2E9D5ED566CF8CAE6A58D3A87DD79FD2996F9F39599C322198C"
+    },
+    {
+      "file": "precision_actual_after_pickup.png",
+      "sha256": "6390C8983FDAC844BC85C354C9B7AA15BFBC127F4EAB5F3529DB4A60DE1B15D3"
+    }
+  ]
+}

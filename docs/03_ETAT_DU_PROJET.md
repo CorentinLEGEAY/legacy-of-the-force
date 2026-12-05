@@ -1,3 +1,11 @@
+## Refonte items — collecte native40PNG validée, finition des matières restante
+
+Client automatique2496/driver0d8510c terminé0,4203ticks ; serveur9880/console10703 arrêté0. JAR50EEE979… constant.40PNG natifs,35galeries+5contextes réels/reload,36mesures240frames ; oracle indépendant14048/OS0. Inventaires/Ender/composants conservés, seule scorie unique reprise de5 vers1, aucun crédit/grant ;49fichiers du monde source inchangés. FPS138–145 et maximum des moyennes CPU de soumission2,11244ms dans ce scénario. Rapports/images docs/validation/items-dg02/auto. Pas de réparation générale GLFW revendiquée.
+
+Les vues rapprochées inspectées montrent une amélioration géométrique nette mais des métaux encore mats. Objectif hyper réaliste non déclaré atteint. Mini-plan ART-02 dans13 : réponses de matière natives et normales lissées, attaches visuelles du véhicule, classes client isolées/aucun changement de gameplay. Développer ce lot avant sa prochaine vérification. Source exacte du dernier lot8a6428b ; les prochains pixels devront être revérifiés après ces changements. Toutes instances arrêtées ; aucun blocage humain.
+
+---
+
 ## Refonte items — dg02 technique vert, reprise native isolée préparée
 
 8a6428b poussé, JAR50EEE979… : build23s/audit/delta/preflight/installé-deux boots/oracle, six codes0.293modèles/130meshes/99060faces,534classes de production et données non visuelles identiques à1.0. Preuves docs/validation/items-dg02.

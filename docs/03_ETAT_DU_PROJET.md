@@ -1,3 +1,15 @@
+## Reprise développement — vérifications différées à la demande du concepteur
+
+Consigne appliquée : terminer les développements puis collecter les erreurs en une campagne et corriger ensemble. Aucun build, test, oracle ni client/serveur lancé pendant cette reprise. Le candidat D361… reste la dernière version vérifiée ; il ne contient pas le correctif ci-dessous. P0–P7/V1 EN COURS, aucune nouvelle validation annoncée.
+
+Mini-plan et fichiers : validation/P2_CLOTURE.md. KyberRitual compare maintenant l'inventaire prévu à celui relu dans le fichier natif et à celui en mémoire avant de confirmer une cérémonie. Le checkpoint générique ne garantissait pas cette intégrité. En cas d'incertitude : refus/déconnexion de reprise, sans rollback d'une décision potentiellement durable. Aucun défaut de perte déjà reproduit en session native prétendu. Régression d'altération de fichier avec checkpoint valide préparée dans KyberBondGameTests ; accès au checkpoint corrigé pour respecter la visibilité Java publique.
+
+FinalWorkshopValidation/FinalRuntimeClientDriver, deux lanceurs étendus, check-final-workshop.py et test-p2-closure.ps1 préparent une collecte unique assemblage/échange en inventaire plein/éveil : vrais boutons et deux sockets, arrêt du processus possédé après remplacement du playerdata avant retour de la barrière, puis nouvelle JVM sans réattribution. Les harnais restent hors du JAR ; écran3 pour les instances futures. NON COMPILÉ/NON EXÉCUTÉ. Aucune répétition des anciennes campagnes vertes.
+
+Revue complémentaire sans exécution : bibliothèque de plans et dialogues possèdent déjà la confirmation native/mémoire ; masse speeder avec cargaison/passagers et contrôles Force autoritaires présents. Pas de nouveau code ajouté à ces chemins pour les dupliquer. Contradiction SPEED-09 («avancé»95) / FORCE-08 («fonctionnalité future»95) relevée explicitement dans P2_CLOTURE : comportement existant conservé, proposition d'harmoniser SPEED-09 avec la mention future, aucune extension ni décision modifiée silencieusement.
+
+Suite : finir la revue de développement P3–P7, intégrer les seuls manques concrets, puis lancer la collecte regroupée. Ne pas lancer maintenant une succession de tests par ticket ni déclarer P2 terminé sur le seul correctif.
+
 ## Outillage versionné vérifié et matrice de clôture commencée
 
 c4d384e poussé. fg07t1 sortie0,11vérifications ciblées : véritables sorties0/7/9/argparse2 conservées, deux résolveurs0.1.0-dev/1.0.0 cohérents, valeurs dupliquées/chemins refusés, ancienne copie archivée conservée et canari tiers intact avant toute mutation. Audit statique réel du D361… avec chemin explicite/code OS0 :715JSON, six dimensions,25mixins communs/2client, zéro harnais,29sons/huit meshes. Rapport et preuve portable V1_PACKAGING_VERSIONNE.md/_EVIDENCE.txt. Neuf parsages PowerShell et quatre compilations syntaxiques Python ; aucun build Java/nouveau Minecraft/campagne de gameplay relancé. L'ancien manifeste fg07b1 reste intact et son audit faussement vert n'est pas réhabilité.

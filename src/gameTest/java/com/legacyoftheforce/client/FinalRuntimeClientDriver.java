@@ -39,6 +39,7 @@ public final class FinalRuntimeClientDriver {
     private static long loadStarted;
     private static Set<UUID> loadIds;
     private static final ListTag groupSnapshots = new ListTag();
+    private static final ListTag workshopSnapshots = new ListTag();
     private static final ListTag groupFlights = new ListTag();
     private static CompoundTag groupFlight;
     private static Set<UUID> flightIds;
@@ -79,7 +80,7 @@ public final class FinalRuntimeClientDriver {
                     groupCutProof.putLong("disconnectedEpochMillis",System.currentTimeMillis());
                     groupCutProof.putString("reason",groupCutConnection.getDisconnectionDetails().reason().getString());
                     AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client.nbt"),groupCutProof,2*1024*1024);
-                    LegacyOfTheForce.LOGGER.info("FINAL_GROUP_CLIENT_DISCONNECTED");finished=true;mc.stop();return;
+                    LegacyOfTheForce.LOGGER.info(Boolean.getBoolean("lotf.validation.finalWorkshop")?"FINAL_WORKSHOP_CLIENT_DISCONNECTED":"FINAL_GROUP_CLIENT_DISCONNECTED");finished=true;mc.stop();return;
                 }
                 require(System.nanoTime()-groupCutArmedAt<60_000_000_000L,"Expected owned group-server cut did not arrive");
                 if(!eligible(mc))return;
@@ -112,6 +113,8 @@ public final class FinalRuntimeClientDriver {
             if(current.kind().equals("load_observe")){observeLoad(mc);return;}
             if(current.kind().equals("group_snapshot")){observeGroup(mc);return;}
             if(current.kind().equals("group_flight")){observeGroupFlight(mc);return;}
+            if(current.kind().equals("workshop_action")){workshopAction(mc);return;}
+            if(current.kind().equals("workshop_snapshot")){workshopSnapshot(mc);return;}
             if(step==0) {
                 switch(current.kind()) {
                     case "command" -> {
@@ -135,6 +138,12 @@ public final class FinalRuntimeClientDriver {
                     case "group_arm_cut" -> {
                         require(Boolean.getBoolean("lotf.validation.finalGroups")&&!groupSnapshots.isEmpty(),"Group scope and prior held snapshot required");
                         groupCutProof=clientProof(mc);groupCutProof.putString("scope","native_group_socket_disconnection_after_held_snapshot");
+                        groupCutProof.putBoolean("expectedDisconnect",false);groupCutProof.putLong("armedEpochMillis",System.currentTimeMillis());
+                        groupCutConnection=mc.getConnection().getConnection();groupCutArmedAt=System.nanoTime();
+                    }
+                    case "inventory_arm_cut" -> {
+                        require(Boolean.getBoolean("lotf.validation.finalWorkshop")&&!workshopSnapshots.isEmpty(),"Workshop scope and initial inventory observation required");
+                        groupCutProof=clientProof(mc);groupCutProof.putString("scope","native_workshop_pending_action_socket_disconnect");
                         groupCutProof.putBoolean("expectedDisconnect",false);groupCutProof.putLong("armedEpochMillis",System.currentTimeMillis());
                         groupCutConnection=mc.getConnection().getConnection();groupCutArmedAt=System.nanoTime();
                     }
@@ -268,6 +277,33 @@ public final class FinalRuntimeClientDriver {
         var sample=new CompoundTag();sample.putString("label",fields[0]);sample.putLong("gameTime",mc.level.getGameTime());sample.put("displays",entities);
         sample.put("settled",groupWorld(mc,false));sample.put("sources32",groupWorld(mc,true));
         groupSnapshots.add(sample);capture(mc,"groups-"+fields[0]);completed(mc);
+    }
+    private static void workshopSnapshot(Minecraft mc){
+        require(Boolean.getBoolean("lotf.validation.finalWorkshop")&&Set.of("before","recovered").contains(current.value()),"Bounded native workshop observation required");
+        if(step==0){step=1;waitUntil=ticks+20;return;}
+        var row=new CompoundTag();row.putString("label",current.value());row.putUUID("owner",mc.player.getUUID());row.put("Inventory",mc.player.getInventory().save(new ListTag()));
+        workshopSnapshots.add(row);capture(mc,"workshop-"+current.value());completed(mc);
+    }
+    private static void workshopAction(Minecraft mc){
+        require(Boolean.getBoolean("lotf.validation.finalWorkshop")&&groupCutProof!=null,"Explicit armed workshop scope required");
+        int button=Integer.parseInt(current.value());require(button==0||button==2||button==3,"Bounded workshop operation required");
+        if(step==0){
+            var pos=new BlockPos(200,65,203);require(mc.player.distanceToSqr(Vec3.atCenterOf(pos))<25,"Actual workshop must be in native reach");
+            mc.gameMode.useItemOn(mc.player,net.minecraft.world.InteractionHand.MAIN_HAND,
+                    new net.minecraft.world.phys.BlockHitResult(Vec3.atCenterOf(pos),Direction.UP,pos,false));
+            step=1;waitUntil=ticks+16;return;
+        }
+        if(step==1){
+            if(!(mc.screen instanceof SaberWorkshopScreen)||!(mc.player.containerMenu instanceof com.legacyoftheforce.lightsaber.SaberWorkshopMenu))return;
+            step=2;waitUntil=ticks+12;return;
+        }
+        if(step==2){
+            require(mc.screen instanceof SaberWorkshopScreen,"The real native workshop screen must remain open");
+            capture(mc,"workshop-before-action");String key=button==0?"assemble":button==2?"crystal":"bond";
+            clickWidget(mc.screen,button(mc.screen,"workshop.legacyoftheforce."+key));
+            groupCutProof.putInt("workshopButton",button);groupCutProof.putBoolean("nativeWorkshopButtonSent",true);step=3;
+        }
+        // The server is paused inside the save callback. Only an observed socket loss completes this action.
     }
     private static boolean source32(BlockPos p){return p.getX()>=208&&p.getX()<212&&p.getY()>=67&&p.getY()<69&&p.getZ()>=200&&p.getZ()<204;}
     private static ListTag groupWorld(Minecraft mc,boolean sources){
@@ -421,6 +457,7 @@ public final class FinalRuntimeClientDriver {
         proof.put("Inventory",mc.player.getInventory().save(new ListTag()));proof.putString("dimension",mc.level.dimension().location().toString());
         if(Boolean.getBoolean("lotf.validation.finalLoad"))proof.put("loadSamples",loadSamples);
         if(Boolean.getBoolean("lotf.validation.finalGroups")){proof.put("groupSnapshots",groupSnapshots);proof.put("groupFlights",groupFlights);}
+        if(Boolean.getBoolean("lotf.validation.finalWorkshop"))proof.put("workshopSnapshots",workshopSnapshots);
         return proof;
     }
     private static void finish(Minecraft mc)throws Exception {

@@ -1,11 +1,14 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
       [ValidatePattern('^[0-9a-f]{40}$')][string]$Source,
       [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile,
-      [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun)
+      [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun,
+      [ValidateSet('assemble','exchange','awaken')][string]$WorkshopCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$WorkshopRecoverFromRun)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 if(-not $Run -or -not $Source){throw 'A fresh run identifier and exact source commit are required.'}
 $groupScope=$GroupCut -or [bool]$GroupRecoverFromRun
+$workshopScope=[bool]$WorkshopCut -or [bool]$WorkshopRecoverFromRun
+if($workshopScope -and ($GroupCut -or $GroupRecoverFromRun -or $RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or ($WorkshopCut -and $WorkshopRecoverFromRun))){throw 'Workshop cut/recovery requires its own exclusive scope.'}
 if($groupScope -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or ($GroupCut -and $GroupRecoverFromRun))){throw 'Group cut/recovery requires its own exclusive scope.'}
 if($LoadProfile -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery)){throw 'Load profiling requires its own fresh world and scope.'}
 if($RecoverFromRun -and $PlanetVoyages){throw 'Read-only recovery and supplied travel are separate scopes.'}
@@ -14,16 +17,18 @@ $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $runPath=Join-Path $repoPath "run-final-$Run"
 if(Test-Path -LiteralPath $runPath){throw 'Fresh final world required; existing evidence is preserved.'}
 New-Item -ItemType Directory -Path (Join-Path $runPath 'world/serverconfig') | Out-Null
-$copyFrom=if($GroupRecoverFromRun){$GroupRecoverFromRun}else{$RecoverFromRun}
+$copyFrom=if($WorkshopRecoverFromRun){$WorkshopRecoverFromRun}elseif($GroupRecoverFromRun){$GroupRecoverFromRun}else{$RecoverFromRun}
 if($copyFrom){
     $previous=Get-Content -LiteralPath (Join-Path $repoPath ".tools/final-$copyFrom-result.json") -Raw | ConvertFrom-Json
     $jarHash=(Get-FileHash -LiteralPath (Get-LotfArtifactPath -RepositoryRoot $repoPath) -Algorithm SHA256).Hash
     if(-not $previous.observed -or $previous.failure -or $previous.serverStillLive -or $previous.jarSha256 -ne $jarHash -or @($previous.clients | Where-Object {$_.forced -or $_.exitCode -ne 0}).Count){throw 'Recovery requires a fully observed stopped source run of this production artifact.'}
-    if($GroupRecoverFromRun){
-        if(-not $previous.groupCut -or -not $previous.nativeKill -or $previous.nativeKill.nativeExitCode -eq 0 -or $previous.serverExitCode -eq 0 -or $previous.nativeKill.run -ne $copyFrom){throw 'Group recovery requires the owned abnormal process-cut manifest.'}
+    if($GroupRecoverFromRun -or $WorkshopRecoverFromRun){
+        $expectedCut=if($WorkshopRecoverFromRun){$previous.workshopCut -in @('assemble','exchange','awaken')}else{[bool]$previous.groupCut}
+        if(-not $expectedCut -or -not $previous.nativeKill -or $previous.nativeKill.nativeExitCode -eq 0 -or $previous.serverExitCode -eq 0 -or $previous.nativeKill.run -ne $copyFrom){throw 'Recovery requires the matching owned abnormal process-cut manifest.'}
     }elseif($previous.serverExitCode -ne 0){throw 'Ordinary recovery requires a clean server shutdown.'}
     $sourceWorld=Join-Path $repoPath "run-final-$copyFrom/world"
-    if($GroupRecoverFromRun -and -not (Test-Path -LiteralPath (Join-Path $sourceWorld 'validation/final-group-cut.nbt'))){throw 'Group cut checkpoint is missing.'}
+    $checkpointName=if($WorkshopRecoverFromRun){'validation/final-workshop-cut.nbt'}else{'validation/final-group-cut.nbt'}
+    if(($GroupRecoverFromRun -or $WorkshopRecoverFromRun) -and -not (Test-Path -LiteralPath (Join-Path $sourceWorld $checkpointName))){throw 'Owned cut checkpoint is missing.'}
     if((Get-Item -LiteralPath $sourceWorld).Attributes -band [IO.FileAttributes]::ReparsePoint){throw 'Recovery refuses a linked source world.'}
     if(Get-ChildItem -LiteralPath $sourceWorld -Recurse -Attributes ReparsePoint){throw 'Recovery refuses linked source entries.'}
     $sourceLock=[IO.File]::Open((Join-Path $sourceWorld 'session.lock'),[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
@@ -36,7 +41,7 @@ if($copyFrom){
             New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null
             Copy-Item -LiteralPath $file.FullName -Destination $target
         }
-        @{sourceRun=$copyFrom;expectedAbnormalCut=[bool]$GroupRecoverFromRun;files=$hashes} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoPath ".tools/final-$Run-recovery-source.json")
+        @{sourceRun=$copyFrom;expectedAbnormalCut=([bool]$GroupRecoverFromRun -or [bool]$WorkshopRecoverFromRun);files=$hashes} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoPath ".tools/final-$Run-recovery-source.json")
     } finally {$sourceLock.Dispose()}
 }
 @'
@@ -73,12 +78,13 @@ maxEnergy=10000.0
 energyRegenPerSecond=0.0
 '@ | Set-Content -LiteralPath (Join-Path $runPath 'world/serverconfig/legacyoftheforce-server.toml') -Encoding ascii
 }
-$campaign=if($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or $groupScope){'false'}else{'true'}
+$campaign=if($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or $groupScope -or $workshopScope){'false'}else{'true'}
 $recovery=if($RecoverFromRun){'true'}else{'false'}
 $voyages=if($PlanetVoyages){'true'}else{'false'}
 $assets=if($AssetGallery){'true'}else{'false'}
 $load=if($LoadProfile){'true'}else{'false'}
 $groups=if($groupScope){'true'}else{'false'}
+$workshop=if($workshopScope){'true'}else{'false'}
 $initPath=Join-Path $repoPath ".tools/final-$Run-server.init.gradle"
 @"
 gradle.projectsEvaluated {
@@ -90,6 +96,9 @@ gradle.projectsEvaluated {
         systemProperty 'lotf.validation.finalAssets', '$assets'
         systemProperty 'lotf.validation.finalLoad', '$load'
         systemProperty 'lotf.validation.finalGroups', '$groups'
+        systemProperty 'lotf.validation.finalWorkshop', '$workshop'
+        systemProperty 'lotf.validation.workshopOperation', '$WorkshopCut'
+        systemProperty 'lotf.validation.workshopRecoveryFrom', '$WorkshopRecoverFromRun'
         systemProperty 'lotf.validation.groupRecoveryFrom', '$GroupRecoverFromRun'
         systemProperty 'lotf.validation.recoveryFrom', '$RecoverFromRun'
         systemProperty 'lotf.validation.source', '$Source'

@@ -28,6 +28,8 @@ La phase est formellement réconciliée dans [P1_PHASE.md](validation/P1_PHASE.m
 
 ## P2–P4 — clôtures de phase à réconcilier
 
+Lot P2 en source : confirmation native/mémoire de l'inventaire des rituels, régression de checkpoint valide avec inventaire altéré, trois parcours de coupure/reprise atelier préparés. Voir [P2_CLOTURE.md](validation/P2_CLOTURE.md). Non compilé/non exécuté ; D361… ne contient pas ce correctif. Sur instruction renouvelée du concepteur, finir les développements avant de lancer les vérifications regroupées. Aucun nouveau test pour cette reprise.
+
 Les en-têtes de plusieurs rapports P2 restent PARTIEL/EN COURS et précèdent de nombreux correctifs/transferts natifs. Ne pas les remplacer silencieusement par une validation, ni prendre une ancienne ligne d'échec pour un défaut encore actuel. La prochaine tâche de clôture est P2-01, en recoupant ses rapports ultérieurs et l'implémentation actuelle, puis P2-02 à04. Pas de nouveau test sans manque confirmé.
 
 | Ticket | Preuves déjà localisées | État de clôture |

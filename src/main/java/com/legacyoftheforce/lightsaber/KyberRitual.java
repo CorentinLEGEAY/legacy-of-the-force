@@ -53,7 +53,12 @@ final class KyberRitual {
         int held=actor.getInventory().selected;
         if(embedded)planned[held].set(SaberContent.ASSEMBLY.get(),saber.updateCrystal(updated).withActive(false));else planned[held].set(SaberContent.KYBER_DATA.get(),updated);
         for(int i=0;i<36;i++)actor.getInventory().setItem(i,planned[i]);actor.getInventory().setChanged();
-        try{new VerifiedPlayerSaveBarrier().persist(actor);}catch(java.io.IOException|RuntimeException uncertain){com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Kyber ceremony save uncertain; reload native player aggregate",uncertain);actor.connection.disconnect(net.minecraft.network.chat.Component.translatable("saber.legacyoftheforce.menu_recovery"));return Result.INVALID;}
+        var expected=actor.getInventory().save(new net.minecraft.nbt.ListTag());
+        try{
+            var saved=new VerifiedPlayerSaveBarrier().persist(actor);
+            if(!expected.equals(saved.get("Inventory"))||!expected.equals(actor.getInventory().save(new net.minecraft.nbt.ListTag())))
+                throw new java.io.IOException("Native kyber ceremony inventory differs");
+        }catch(java.io.IOException|RuntimeException uncertain){com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Kyber ceremony save uncertain; reload native player aggregate",uncertain);actor.connection.disconnect(net.minecraft.network.chat.Component.translatable("saber.legacyoftheforce.menu_recovery"));return Result.INVALID;}
         actor.inventoryMenu.broadcastChanges();return result;
     }
     private KyberRitual(){}

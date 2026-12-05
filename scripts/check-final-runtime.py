@@ -13,6 +13,7 @@ import re
 import zipfile
 from PIL import Image
 from read_nbt import load
+from artifact_identity import candidate_jar
 
 MOD = 'legacyoftheforce:'
 spec = importlib.util.spec_from_file_location('ilum', Path(__file__).with_name('check-ilum-worlds.py'))
@@ -48,7 +49,7 @@ def stable(player):
 
 
 def verify_artifact(repo):
-    jar = repo/'build/libs/legacyoftheforce-0.1.0-dev.jar'
+    jar = candidate_jar(repo)
     with zipfile.ZipFile(jar) as package:
         assert not any('FinalRuntime' in name or name.endswith('GameTests.class') for name in package.namelist())
         test_base = repo/'build/classes/java/gameTest'

@@ -2,6 +2,7 @@
 import argparse,hashlib,importlib.util,json,zipfile
 from pathlib import Path
 from read_nbt import load
+from artifact_identity import candidate_jar
 spec=importlib.util.spec_from_file_location('ilum',Path(__file__).with_name('check-ilum-worlds.py'))
 ilum=importlib.util.module_from_spec(spec);spec.loader.exec_module(ilum)
 
@@ -22,7 +23,7 @@ QUESTS = {'echo_of_ilum','path_of_traveler','holocron_ward','holocron_twin','hol
 def verify(repo,run):
     result=json.loads((repo/f'.tools/packaged-{run}-result.json').read_text(encoding='utf-8-sig'));root=Path(result['serverRoot']);world=Path(result['world'])
     assert len(result['phases'])==2 and len({p['pid'] for p in result['phases']})==2 and all(p['exitCode']==0 and not p['forced'] for p in result['phases'])
-    jar=Path(result['sourceJar']) if 'sourceJar' in result else repo/'build/libs/legacyoftheforce-0.1.0-dev.jar';digest=hashlib.sha256(jar.read_bytes()).hexdigest().upper()
+    jar=Path(result['sourceJar']) if 'sourceJar' in result else candidate_jar(repo);digest=hashlib.sha256(jar.read_bytes()).hexdigest().upper()
     assert digest==result['jarSha256']==hashlib.sha256((root/'mods'/jar.name).read_bytes()).hexdigest().upper()
     with zipfile.ZipFile(jar) as archive:
         names=archive.namelist();assert not any(any(t in f for t in ('GameTests','ClientDriver','Validation')) for f in names)

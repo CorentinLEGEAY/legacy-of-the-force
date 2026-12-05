@@ -3,6 +3,7 @@ param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
       [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile,
       [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun)
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 if(-not $Run -or -not $Source){throw 'A fresh run identifier and exact source commit are required.'}
 $groupScope=$GroupCut -or [bool]$GroupRecoverFromRun
 if($groupScope -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or ($GroupCut -and $GroupRecoverFromRun))){throw 'Group cut/recovery requires its own exclusive scope.'}
@@ -16,7 +17,7 @@ New-Item -ItemType Directory -Path (Join-Path $runPath 'world/serverconfig') | O
 $copyFrom=if($GroupRecoverFromRun){$GroupRecoverFromRun}else{$RecoverFromRun}
 if($copyFrom){
     $previous=Get-Content -LiteralPath (Join-Path $repoPath ".tools/final-$copyFrom-result.json") -Raw | ConvertFrom-Json
-    $jarHash=(Get-FileHash -LiteralPath (Join-Path $repoPath 'build/libs/legacyoftheforce-0.1.0-dev.jar') -Algorithm SHA256).Hash
+    $jarHash=(Get-FileHash -LiteralPath (Get-LotfArtifactPath -RepositoryRoot $repoPath) -Algorithm SHA256).Hash
     if(-not $previous.observed -or $previous.failure -or $previous.serverStillLive -or $previous.jarSha256 -ne $jarHash -or @($previous.clients | Where-Object {$_.forced -or $_.exitCode -ne 0}).Count){throw 'Recovery requires a fully observed stopped source run of this production artifact.'}
     if($GroupRecoverFromRun){
         if(-not $previous.groupCut -or -not $previous.nativeKill -or $previous.nativeKill.nativeExitCode -eq 0 -or $previous.serverExitCode -eq 0 -or $previous.nativeKill.run -ne $copyFrom){throw 'Group recovery requires the owned abnormal process-cut manifest.'}

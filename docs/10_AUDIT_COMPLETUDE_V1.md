@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## Rectification à la clôture du lanceur06
+
+Le log d'audit statique fg07b1 est une erreur argparse, non le résultat d'un audit : le chemin du JAR manquait et la capture PowerShell a masqué le code d'échec. Ne pas utiliser l'ancienne ligne «10contrôles verts» comme preuve globale. Les traces restent conservées ; les oracles natifs complets ont leurs propres preuves. Outillage versionné et remontée OS préparés, vérifications ciblées/audit réel encore à exécuter : validation/V1_PACKAGING_VERSIONNE.md. Aucun code de gameplay ni version modifié par ce correctif.
+
 ## État courant — campagne06 regroupée réussie
 
 9b7bcf7/JARD361… :156JUnit/168GameTests (14cas groupes embarqués compris), audits, installé/deux boots et groupe natif complet à deux sockets passent dans une seule campagne fg07b1. Rotation/distance/dépôt/vol observé/impact attribué puis vraie coupure32 et nouvelle JVM prouvent leurs portées ; oracle indépendant0/régions/ancres/journal/playerdata/20PNG/source inchangée. Charge du même binaire~20ticks/s/p95pré-post1,7525ms/29–30FPS limités30 et restitution32. Aucun correctif intermédiaire nécessaire. Rapport et preuve portable V1_CAMPAGNE_FINALE_06.md/_EVIDENCE.txt.

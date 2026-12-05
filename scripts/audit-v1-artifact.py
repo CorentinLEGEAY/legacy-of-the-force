@@ -6,6 +6,9 @@ def audit(path):
     with zipfile.ZipFile(path) as archive:
         names=set(archive.namelist());parsed={name:json.loads(archive.read(name)) for name in names if name.endswith('.json')}
         metadata=tomllib.loads(archive.read('META-INF/neoforge.mods.toml').decode('utf-8'))
+        assert len(metadata['mods'])==1 and metadata['mods'][0]['modId']=='legacyoftheforce','Expected exactly the single project mod'
+        mod_version=metadata['mods'][0]['version']
+        assert isinstance(mod_version,str) and re.fullmatch(r'[0-9][A-Za-z0-9._+-]{0,63}',mod_version),'Unresolved or unsafe artifact version'
         configs=[entry['config'] for entry in metadata['mixins']]
         expected={'legacyoftheforce.mixins.json','legacyoftheforce.force.mixins.json','legacyoftheforce.lightsaber.mixins.json','legacyoftheforce.client.mixins.json'}
         assert set(configs)==expected,'Mixin metadata differs from the intended distribution'
@@ -67,6 +70,6 @@ def audit(path):
             for key in ['body','particle']:
                 namespace,texture=model['textures'][key].split(':',1)
                 assert f'assets/{namespace}/textures/{texture}.png' in names,f'Missing crystal texture: {texture}'
-        return {'scope':'static artifact only; no runtime claim','jarSha256':hashlib.sha256(path.read_bytes()).hexdigest(),'jsonDocuments':len(parsed),'declaredCommonMixinClasses':len(common),'declaredClientMixinClasses':len(client),'harnessClassesDistributed':0,'planetDimensionResources':sorted(dimensions),'originalSoundEvents':len(expected_sounds),'audioBytes':audio_bytes,'facetedCrystalMeshes':8}
+        return {'scope':'static artifact only; no runtime claim','modId':'legacyoftheforce','modVersion':mod_version,'jarSha256':hashlib.sha256(path.read_bytes()).hexdigest(),'jsonDocuments':len(parsed),'declaredCommonMixinClasses':len(common),'declaredClientMixinClasses':len(client),'harnessClassesDistributed':0,'planetDimensionResources':sorted(dimensions),'originalSoundEvents':len(expected_sounds),'audioBytes':audio_bytes,'facetedCrystalMeshes':8}
 if __name__=='__main__':
     parser=argparse.ArgumentParser();parser.add_argument('jar',type=Path);args=parser.parse_args();print(json.dumps(audit(args.jar),indent=2))

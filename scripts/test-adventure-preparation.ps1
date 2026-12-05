@@ -1,5 +1,6 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$PreparationRun='ap4', [switch]$SmallViewport, [switch]$DesignGallery, [switch]$GarageGallery, [switch]$UiGallery, [switch]$ContinueJourney, [switch]$ObserveOnly, [switch]$PersonalMenu, [switch]$Duel, [switch]$KillHeld, [switch]$StorageDeposit, [switch]$EnderDeposit, [string]$PythonPath='', [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 if($UiGallery -and ($Mode -ne 'Recovery' -or $DesignGallery -or $GarageGallery)){throw 'UiGallery requires isolated Recovery mode.'}
 if($ContinueJourney -and ($Mode -ne 'Recovery' -or $UiGallery -or $DesignGallery -or $GarageGallery -or $SmallViewport)){throw 'ContinueJourney requires exclusive paid Recovery at its normal viewport.'}
 if($ObserveOnly -and -not $ContinueJourney){throw 'ObserveOnly requires paid continuation recovery.'}
@@ -66,7 +67,7 @@ if($ContinueJourney){$template+="`n--width`n1280`n--height`n720`n"
     if(-not $PythonPath -or -not (Test-Path -LiteralPath $PythonPath)){throw 'Existing Python runtime required.'}
     & $PythonPath (Join-Path $PSScriptRoot 'check-final-runtime.py') --artifact-only > "$prefix-artifact-preflight.json"
     if($LASTEXITCODE -ne 0){throw 'Current JAR must match prepared main bytes.'}
-    $continuationJarHash=(Get-FileHash -LiteralPath (Join-Path $repoPath 'build/libs/legacyoftheforce-0.1.0-dev.jar') -Algorithm SHA256).Hash
+    $continuationJarHash=(Get-FileHash -LiteralPath (Get-LotfArtifactPath -RepositoryRoot $repoPath) -Algorithm SHA256).Hash
 }
 $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=(Get-Process -Id $PID).Path
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'run-adventure-test-server.ps1'),'-Run',$Run,'-Mode',$Mode)) { $info.ArgumentList.Add($arg) }

@@ -2,6 +2,7 @@ param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,[string]$PythonPath,
       [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$RecoverFromRun,[switch]$PlanetVoyages,[switch]$AssetGallery,[switch]$LoadProfile,
       [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun)
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 if(-not $Run){throw 'Choose a fresh run identifier.'}
 $groupScope=$GroupCut -or [bool]$GroupRecoverFromRun
 if($groupScope -and ($RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or ($GroupCut -and $GroupRecoverFromRun))){throw 'Group cut/recovery requires its own exclusive scope.'}
@@ -22,7 +23,7 @@ if(-not $? -or $LASTEXITCODE -ne 0){throw 'Native launch preparation failed.'}
 $launch=Get-Content -LiteralPath (Join-Path $repoPath '.tools/travel-network-launch.json') -Raw | ConvertFrom-Json
 $template=(Get-Content -LiteralPath (Join-Path $repoPath 'build/moddev/clientTwoRunProgramArgs.txt') -Raw).Replace('127.0.0.1:25587','127.0.0.1:25589')
 if($template -notmatch '127\.0\.0\.1:25589'){throw 'Pinned native connect target is missing.'}
-$jar=Join-Path $repoPath 'build/libs/legacyoftheforce-0.1.0-dev.jar'
+$jar=Get-LotfArtifactPath -RepositoryRoot $repoPath
 if(-not (Test-Path -LiteralPath $jar)){throw 'Build the consolidated candidate before running its native campaign.'}
 $jarHash=(Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash
 if(-not $PythonPath){$runtimePath=(Get-AppxPackage '*CodexPrimaryRuntime*'|Select-Object -First 1).InstallLocation;if($runtimePath){$PythonPath=Join-Path $runtimePath 'dependencies/python/python.exe'}}

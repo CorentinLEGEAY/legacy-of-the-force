@@ -1,15 +1,16 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='jarfluid1',[string]$BuildDirectory='build')
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $serverPath=Join-Path $repoPath '.tools/neoforge-prod-21.1.265'
-$jar=Join-Path (Join-Path $repoPath $BuildDirectory) 'libs/legacyoftheforce-0.1.0-dev.jar'
+$jar=Get-LotfArtifactPath -RepositoryRoot $repoPath -BuildDirectory $BuildDirectory
 $argsFile=Join-Path $serverPath 'libraries/net/neoforged/neoforge/21.1.265/win_args.txt'
 if(-not (Test-Path -LiteralPath $argsFile) -or -not (Test-Path -LiteralPath $jar)) { throw 'Build the JAR and install the pinned standalone NeoForge server first.' }
 $worldName="jar-smoke-$Run";$world=Join-Path $serverPath $worldName
 if(Test-Path -LiteralPath $world) { throw 'Fresh packaged-server world required; preserve prior results.' }
 $mods=Join-Path $serverPath 'mods';New-Item -ItemType Directory -Path $mods -Force | Out-Null
-if(@(Get-ChildItem -LiteralPath $mods -Filter '*.jar' | Where-Object Name -ne 'legacyoftheforce-0.1.0-dev.jar').Count) { throw 'Isolated smoke must not load additional mods.' }
-Copy-Item -LiteralPath $jar -Destination (Join-Path $mods 'legacyoftheforce-0.1.0-dev.jar') -Force
+if(Get-NetTCPConnection -State Listen -LocalPort 25589 -ErrorAction SilentlyContinue){throw 'Preserve the server already listening on port25589.'}
+$installation=Install-LotfPackagedArtifact -RepositoryRoot $repoPath -SourceJar $jar -ModsDirectory $mods
 $jarHash=(Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash
 'eula=true' | Set-Content -LiteralPath (Join-Path $serverPath 'eula.txt') -Encoding ascii
 @"
@@ -74,7 +75,7 @@ foreach($phase in 1,2) {
         $console | Set-Content -LiteralPath (Join-Path $repoPath ".tools/packaged-$Run-phase$phase-console.log")
         if(Test-Path -LiteralPath $log) { Copy-Item -LiteralPath $log -Destination (Join-Path $repoPath ".tools/packaged-$Run-phase$phase.log") }
         $results.Add(@{phase=$phase;pid=$native.Id;exitCode=$native.ExitCode;forced=$forced});$exitCode=$native.ExitCode;$native.Dispose()
-        @{run=$Run;mixinVerbose=$true;sourceJar=$jar;jarSha256=$jarHash;serverRoot=$serverPath;world=$world;phases=$results.ToArray()} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath (Join-Path $repoPath ".tools/packaged-$Run-result.json")
+        @{run=$Run;mixinVerbose=$true;sourceJar=$jar;jarSha256=$jarHash;installation=$installation;serverRoot=$serverPath;world=$world;phases=$results.ToArray()} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoPath ".tools/packaged-$Run-result.json")
     }
     if($exitCode -ne 0 -or $forced -or (Get-Content -LiteralPath $log -Raw) -notmatch 'All dimensions are saved') { throw 'Packaged server failed to stop normally.' }
     Write-Output "PASS: packaged NeoForge phase$phase, native exit0 and saved dimensions; inspect logs/artifact before validation."

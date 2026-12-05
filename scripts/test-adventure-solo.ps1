@@ -1,6 +1,7 @@
 param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
       [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$SourceRun='fg04o1',[string]$PythonPath)
 $ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 if(-not $Run){throw 'Fresh paid solo run required.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
 $prefix=Join-Path $repoPath ".tools/solo-adventure-$Run"
@@ -62,7 +63,7 @@ $header=$template.Substring(0,$marker)
 if($header -match '(?m)^--uuid\r?$'){throw 'Pinned common UUID arguments need explicit review; no duplicate identity flag allowed.'}
 & $PythonPath (Join-Path $PSScriptRoot 'check-final-runtime.py') --artifact-only > "$prefix-artifact-preflight.json"
 if($LASTEXITCODE -ne 0){throw 'Prepared main bytes must match candidate JAR.'}
-$jarHash=(Get-FileHash -LiteralPath (Join-Path $repoPath 'build/libs/legacyoftheforce-0.1.0-dev.jar') -Algorithm SHA256).Hash
+$jarHash=(Get-FileHash -LiteralPath (Get-LotfArtifactPath -RepositoryRoot $repoPath) -Algorithm SHA256).Hash
 $program="$prefix-args.txt"
 ($header+"# User Supplied Program Arguments`n--username`nAdventureOne`n--uuid`n$($identity.owner)`n--quickPlaySingleplayer`nAdventureSolo`n--width`n1280`n--height`n720`n") | Set-Content -LiteralPath $program -Encoding utf8NoBOM
 $results=[Collections.Generic.List[object]]::new();$started=[DateTime]::UtcNow;$failure=$null

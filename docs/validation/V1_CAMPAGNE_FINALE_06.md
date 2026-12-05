@@ -1,5 +1,9 @@
 # Campagne finale06 — collecte regroupée réussie dans sa portée
 
+## Rectification du compte rendu du lanceur
+
+La revue de clôture a trouvé une erreur : l'audit statique était appelé sans son argument jar, mais le lanceur a faussement enregistré exit0. Le log brut artifact-audit.log prouve l'erreur argparse ; les anciens «10contrôles verts» sont incorrects pour ce contrôle et ne doivent pas être lus comme preuve de son exécution. Le manifeste originel est conservé. Les preuves natives/build et les JSON complets des autres oracles restent distincts ; aucune campagne Minecraft à rejouer pour cette correction. Correctif et vérification ciblée de l'outillage : V1_PACKAGING_VERSIONNE.md. L'audit réel avec chemin explicite reste à exécuter au moment de cette rectification.
+
 ## Résultats effectivement collectés — fg07b1
 
 Source9b7bcf70e1718f9541d32d108c39ff9f01b9da33, JAR D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581, protocole6. Une exécution du lanceur groupé,10contrôles exit0, aucun correctif entre les sous-campagnes. Preuves portables : V1_CAMPAGNE_FINALE_06_EVIDENCE.txt ; logs/manifestes bruts .tools/final-batch-fg07b1/. Les mentions de préparation ci-dessous décrivent l'état avant collecte.

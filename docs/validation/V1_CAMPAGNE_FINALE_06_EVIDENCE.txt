@@ -1,3 +1,5 @@
+CORRECTION AT CLOSURE: the original artifact-audit.log is an argparse missing-jar error. The old scriptblock runner wrongly recorded exit0. The original manifest below is preserved history, not proof of that static audit. Native/build/oracle evidence remains scoped separately. See V1_PACKAGING_VERSIONNE.md for the targeted correction and actual audit.
+
 Legacy of the Force - campaign06 / fg07b1
 Source: 9b7bcf70e1718f9541d32d108c39ff9f01b9da33
 Candidate: D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581

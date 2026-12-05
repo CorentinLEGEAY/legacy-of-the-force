@@ -1,3 +1,11 @@
+## fg10s3 — serveur63/63, export client trop gros, découpage préparé
+
+88dd54d poussé, compilation gameTest seulement0/préflight0, JAR70E764… conservé. fg10s3-s a réellement passé les63assertions serveur, chaînes bornées par impulsion comprises ; fichier final-systems-server.nbt passed=true, aucun nouveau défaut de gameplay constaté. Le pilote a ensuite refusé son fichier récapitulatif client : IOException NBT payload exceeds budget, limite2Mio. Le repli d'échec complet a aussi dépassé ce budget ; pas de preuve client complète ni reprise exécutée. Manifest observed=false/erreur conservés, clients19260/10320 sortis0/non forcés, serveur sorti0.
+
+Correction de collecteur préparée : chaque étape écrit immédiatement un fichier validation/systems/<label>.nbt borné2Mio avant son acquittement ; snapshot et échantillons de cette action seulement. Le récapitulatif conserve un index des fichiers et compteurs, les échantillons écrits sont retirés de la mémoire. L'oracle relit chaque fragment, vérifie nom borné/owner/PID/label/compte/effets et index, puis les fichiers joueurs et reprises comme avant. Aucun plafond augmenté ni données antérieures reconstruites ; écritures d'observation hors du JAR et des sauvegardes de gameplay. Les63actions serveur vertes ne prouvent pas les tableaux client perdus.
+
+Suite unique : commit puis compilation gameTest seulement/préflight même candidat70E764…, fg10s4-s→fg10s4-r et oracle. Rerun du parcours concerné nécessaire pour ces observations client non sauvegardées ; pas de build/JUnit/GameTests globaux ni installé/voyages/boss/groupes/charge verts à rejouer. Tous lancements écran3, ancienne source/mondes/logs conservés. Sièges toujours à observer ; bilans P5/P6/P7 et version finale restent à achever, V1 EN COURS.
+
 ## Collecte regroupée terminée — correction ciblée du harnais avancé
 
 fg10s1 a compilé le nouveau candidat70E764A8B6D1EAC89461C4926854C2212DE01A513489FB028D4E6CAA1925C1B0,156JUnit/41suites0échec/erreur/skip. Le refus garage initial n'est pas reproduit dans la collecte de diagnostic54f84e6 :170GameTests0échec, pas de correction de production garage ni cause prétendue. Audits0/1374fichiers principaux/230harnais exclus ; JAR archivé.

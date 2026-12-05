@@ -1,5 +1,13 @@
 # P5 — approfondissements, dernier lot regroupé
 
+## Seconde collecte — serveur complet, export client à fractionner
+
+fg10s3-s/source88dd54d :63/63assertions serveur passées sur le même JAR70E764… ; contre/deuxième lame/esquives, huit apprentissages, sept sélections, rituels et mêmes objets transférés réellement observés côté serveur. Les trois processus sont arrêtés normalement. L'export final client a dépassé le budget NBT2Mio, et son export d'échec complet aussi : manifest observed=false conservé, pas de récapitulatif client valide ni de reprise déduite. Les PNG et le fichier serveur ne remplacent pas ces échantillons client perdus.
+
+Correction uniquement sous gameTest/oracle : fragment d'observation borné2Mio par action, écrit immédiatement avant acquittement, index léger dans la preuve finale/échec. Nom de fichier borné, refus d'écrasement, UUID/PID/compte/label recoupés par l'oracle ; mémoire des échantillons libérée après écriture. Aucun changement de production ni augmentation de plafond. Nouvelle collecte ciblée fg10s4-s→r nécessaire pour les données manquantes ; pas de suites/build/serveur installé ni anciennes aventures verts à rejouer.
+
+Delta ZIP effectivement lu depuis B1D343… vers70E764… : un ajout SaberDisciplineSave.class, cinq entrées changées (deux modèles siège, CombatHolocronItem.class, SaberForms.class et son record Profile),1369entrées identiques, aucune suppression ;1374→1375fichiers avec manifeste. Le préflight principal compare1374fichiers hors manifeste. Ni le nombre d'entrées ZIP ni les résultats du harnais ne doivent être confondus avec une identité de tous les anciens binaires.
+
 ## Première collecte conservée — correctif du harnais uniquement
 
 Gel6463f29 : build principal/gameTest/JAR réussis,156JUnit/41suites0échec/erreur/skip. fg10s1 :170GameTests/11,65s, un refus garage sans motif capturé. Diagnostic54f84e6 et collecte fg10s2 :170GameTests0échec, même production/JAR70E764A8B6D1EAC89461C4926854C2212DE01A513489FB028D4E6CAA1925C1B0. Échec initial conservé, cause non établie, aucune correction de production garage prétendue. Audits du candidat0,1374fichiers principaux/230classes de harnais exclues ; archive .tools/candidates/70E764…jar.

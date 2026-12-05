@@ -45,7 +45,7 @@ public final class FinalRuntimeClientDriver {
     private static final Map<UUID,CompoundTag> vehicleDesigns=new HashMap<>();
     private static java.util.concurrent.CompletableFuture<Void> vehicleReload;
     private static ClientConfig.Profile vehicleProfile;
-    private static final ListTag systemsSnapshots=new ListTag(),systemsSamples=new ListTag();
+    private static final ListTag systemsFiles=new ListTag(),systemsSamples=new ListTag();
     private static long systemsStarted;
     private static final ListTag groupFlights = new ListTag();
     private static CompoundTag groupFlight;
@@ -276,7 +276,8 @@ public final class FinalRuntimeClientDriver {
         for(var entity:mc.level.entitiesForRendering())if(entity.getUUID().equals(identity))return entity;return null;
     }
     private static CompoundTag systemsStack(Minecraft mc,net.minecraft.world.item.ItemStack stack){return stack.isEmpty()?new CompoundTag():(CompoundTag)stack.save(mc.level.registryAccess());}
-    private static void systemsSnapshot(Minecraft mc,String label){
+    private static void systemsSnapshot(Minecraft mc,String label)throws java.io.IOException{
+        require(label.matches("[a-z0-9_-]{1,60}"),"Bounded native observation name required");
         var row=new CompoundTag();row.putString("label",label);row.putUUID("owner",mc.player.getUUID());row.putLong("gameTime",mc.level.getGameTime());row.putBoolean("renderReady",mc.screen==null&&mc.getOverlay()==null);
         row.put("Inventory",mc.player.getInventory().save(new ListTag()));row.putInt("selected",mc.player.getInventory().selected);row.putFloat("health",mc.player.getHealth());row.putFloat("absorption",mc.player.getAbsorptionAmount());row.putBoolean("speed",mc.player.hasEffect(net.minecraft.world.effect.MobEffects.MOVEMENT_SPEED));row.putBoolean("resistance",mc.player.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE));
         var players=new ListTag();for(var actor:mc.level.players()){
@@ -284,7 +285,13 @@ public final class FinalRuntimeClientDriver {
         }row.put("players",players);var mobs=new ListTag();
         for(var entity:mc.level.entitiesForRendering())if(entity instanceof net.minecraft.world.entity.monster.Husk mob){
             var p=new CompoundTag();p.putUUID("UUID",mob.getUUID());p.putFloat("health",mob.getHealth());p.putDouble("x",mob.getX());p.putDouble("y",mob.getY());p.putDouble("z",mob.getZ());p.putBoolean("glowing",mob.isCurrentlyGlowing());p.putDouble("movementSpeed",mob.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.MOVEMENT_SPEED));mobs.add(p);
-        }row.put("mobs",mobs);systemsSnapshots.add(row);capture(mc,"systems-"+label);
+        }row.put("mobs",mobs);
+        // Persist each finite action before acknowledging it; a late failure cannot discard the campaign.
+        String file="systems/"+label+".nbt";var path=mc.gameDirectory.toPath().resolve("validation/"+file);
+        require(!java.nio.file.Files.exists(path),"Preserve previous native observation: "+label);
+        var shard=new CompoundTag();shard.putInt("schemaVersion",1);shard.putLong("pid",ProcessHandle.current().pid());shard.putUUID("owner",mc.player.getUUID());shard.put("snapshot",row);shard.put("samples",systemsSamples.copy());
+        AtomicNbtFile.write(path,shard,2*1024*1024);
+        var entry=new CompoundTag();entry.putString("label",label);entry.putString("file",file);entry.putInt("samples",systemsSamples.size());systemsFiles.add(entry);systemsSamples.clear();capture(mc,"systems-"+label);
     }
     private static void systemsAction(Minecraft mc)throws Exception{
         require(Boolean.getBoolean("lotf.validation.finalSystems"),"Exclusive native systems scope required");
@@ -611,7 +618,7 @@ public final class FinalRuntimeClientDriver {
         if(Boolean.getBoolean("lotf.validation.finalGroups")){proof.put("groupSnapshots",groupSnapshots);proof.put("groupFlights",groupFlights);}
         if(Boolean.getBoolean("lotf.validation.finalWorkshop"))proof.put("workshopSnapshots",workshopSnapshots);
         if(Boolean.getBoolean("lotf.validation.finalVehicle")){proof.put("vehicleSnapshots",vehicleSnapshots);proof.put("vehicleMotion",vehicleMotion);}
-        if(Boolean.getBoolean("lotf.validation.finalSystems")){proof.put("systemsSnapshots",systemsSnapshots);proof.put("systemsSamples",systemsSamples);}
+        if(Boolean.getBoolean("lotf.validation.finalSystems"))proof.put("systemsFiles",systemsFiles);
         return proof;
     }
     private static void finish(Minecraft mc)throws Exception {
@@ -628,6 +635,7 @@ public final class FinalRuntimeClientDriver {
         try {
             var proof=mc.player!=null&&mc.level!=null&&mc.getCurrentServer()!=null?clientProof(mc):new CompoundTag();proof.putInt("schemaVersion",1);proof.putBoolean("passed",false);proof.putLong("pid",ProcessHandle.current().pid());
             proof.putString("error",failure.toString());proof.put("actions",actions);proof.put("messages",messages);proof.put("frames",frames);
+            if(Boolean.getBoolean("lotf.validation.finalSystems"))proof.put("systemsFiles",systemsFiles);
             if(mc.player!=null){proof.putUUID("owner",mc.player.getUUID());proof.put("Inventory",mc.player.getInventory().save(new ListTag()));}
             AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client-failed.nbt"),proof,2*1024*1024);
         }catch(Exception evidenceFailure){LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILURE_PROOF_UNAVAILABLE",evidenceFailure);}

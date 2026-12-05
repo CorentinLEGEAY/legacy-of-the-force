@@ -185,14 +185,24 @@ def verify(repo, run, recovery):
             cp = load(profile/'validation/final-runtime-client.nbt')
             assert cp['passed'] and cp['pid'] == result['clients'][role]['pid'] and cp['owner'] == expected['UUID']
             assert cp['language'] == ('fr_fr' if role == 0 else 'en_us') and cp['Inventory'] == expected['Inventory']
-            rows = {r['label']: r for r in cp['systemsSnapshots']}
-            assert len(rows) == len(cp['systemsSnapshots']) and all(r['renderReady'] for r in rows.values())
+            rows, samples_by_label = {}, {}
+            for entry in cp['systemsFiles']:
+                label = entry['label']
+                assert re.fullmatch(r'[a-z0-9_-]{1,60}', label) and label not in rows
+                assert entry['file'] == f'systems/{label}.nbt'
+                shard = load(profile/'validation'/entry['file'], maximum=2*1024*1024)
+                assert shard['schemaVersion'] == 1 and shard['pid'] == cp['pid'] and shard['owner'] == expected['UUID']
+                assert shard['snapshot']['label'] == label and shard['snapshot']['owner'] == expected['UUID']
+                rows[label] = shard['snapshot']
+                samples_by_label[label] = shard['samples']
+                assert len(shard['samples']) == entry['samples'] and all(s['label'] == label for s in shard['samples'])
+            assert rows and all(r['renderReady'] for r in rows.values())
             if is_recovery:
                 assert set(rows) == {'recovered'}
             else:
                 assert POWERS <= rows.keys() and 'final' in rows
                 for key in POWERS:
-                    samples = [s for s in cp['systemsSamples'] if s['label'] == key]
+                    samples = samples_by_label[key]
                     assert len(samples) >= 20 and len({tuple(s['target']) for s in samples}) == 1
                     if key == 'levitate':
                         assert max(s['y'] for s in samples)-min(s['y'] for s in samples) >= .7

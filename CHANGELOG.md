@@ -2,6 +2,8 @@
 
 ## Non publié — sources de développement0.1.0-dev
 
+Candidat70E764… :156JUnit/170GameTests verts après une erreur garage non reproduite et conservée, confirmation durable des formes exercée en GameTest et à deux sockets ;63étapes avancées, reprise native sans attribution,79fragments/79PNG et oracle final0. Serveur installé/deux boots/oracle0. Les erreurs des collecteurs sont conservées et corrigées sans changer le gameplay pour les satisfaire. P5/P6 réconciliées ; nouvelle géométrie de sièges compilée mais contact rendu encore à observer en P7. Aucune release1.0 annoncée.
+
 Développements postérieurs au dernier candidat B1D343… : apprentissage/sélection des formes de combat confirment l'agrégat discipline+objets natifs/mémoire avant succès ; reprise sans rollback incertain en cas de divergence. Géométrie des sièges pilote/passager retravaillée : assise adaptée aux proportions vanilla, dossier dégagé, charnières et garnitures détaillées. Ces changements ne sont pas encore compilés ni validés. Parcours avancé regroupé pouvoirs/formes/rituels/reprise et oracle préparés, aucune exécution prétendue. Sources et documentation enregistrées ; version officielle inchangée.
 
 Socles P2–P4 réconciliés depuis leurs preuves : fg08p1 (156JUnit/169GameTests, opérations d'atelier/coupures/reprises et serveur installé) et fg09v1 (commandes Force sur véhicule, caches natifs, entretien et reprise à deux sockets). Les portées/fixtures et les anciens binaires sont conservés dans les bilans de phase ; aucune clôture V1 globale déduite.

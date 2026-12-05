@@ -1,0 +1,465 @@
+{
+  "serverPid": 18948,
+  "cases": 63,
+  "passedCases": 63,
+  "channels": {
+    "choke": {
+      "energyBefore": 777.9990753392557,
+      "energyAfter": 738.653980259422,
+      "hits": 3,
+      "hitsPerTick": {
+        "1634": 1,
+        "1644": 1,
+        "1654": 1
+      }
+    },
+    "drain": {
+      "energyBefore": 738.653980259422,
+      "energyAfter": 699.090437446169,
+      "hits": 2,
+      "hitsPerTick": {
+        "1722": 1,
+        "1732": 1
+      }
+    },
+    "lightning": {
+      "energyBefore": 699.090437446169,
+      "energyAfter": 648.2346587639026,
+      "hits": 4,
+      "hitsPerTick": {
+        "1810": 1,
+        "1820": 1,
+        "1830": 1,
+        "1840": 1
+      }
+    },
+    "chain_lightning": {
+      "energyBefore": 648.2346587639026,
+      "energyAfter": 570.933875166858,
+      "hits": 13,
+      "hitsPerTick": {
+        "1898": 3,
+        "1903": 1,
+        "1908": 3,
+        "1918": 3,
+        "1928": 3
+      }
+    }
+  },
+  "shardCount": 79,
+  "maximumUncompressedShardBytes": 20468,
+  "shards": [
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\after-corrupt.nbt",
+      "compressedBytes": 1284,
+      "uncompressedBytes": 6062
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\after-focus.nbt",
+      "compressedBytes": 1295,
+      "uncompressedBytes": 6063
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\after-purify.nbt",
+      "compressedBytes": 1156,
+      "uncompressedBytes": 4161
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\after-wrong-corrupt.nbt",
+      "compressedBytes": 1290,
+      "uncompressedBytes": 6068
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\after-wrong-purify.nbt",
+      "compressedBytes": 1290,
+      "uncompressedBytes": 6067
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\blocked-chain-level.nbt",
+      "compressedBytes": 1534,
+      "uncompressedBytes": 16201
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\blocked-lightning-level.nbt",
+      "compressedBytes": 1545,
+      "uncompressedBytes": 16449
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\blocked-lightning-side.nbt",
+      "compressedBytes": 1552,
+      "uncompressedBytes": 16387
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\chain_lightning.nbt",
+      "compressedBytes": 2025,
+      "uncompressedBytes": 16246
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\choke.nbt",
+      "compressedBytes": 2200,
+      "uncompressedBytes": 16158
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\corrupt.nbt",
+      "compressedBytes": 1285,
+      "uncompressedBytes": 6056
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\counter.nbt",
+      "compressedBytes": 1280,
+      "uncompressedBytes": 5888
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\dodge-back.nbt",
+      "compressedBytes": 1281,
+      "uncompressedBytes": 5891
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\dodge-left.nbt",
+      "compressedBytes": 1278,
+      "uncompressedBytes": 5891
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\dodge-right.nbt",
+      "compressedBytes": 1279,
+      "uncompressedBytes": 5892
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\dodge-wall.nbt",
+      "compressedBytes": 1275,
+      "uncompressedBytes": 5891
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\dominate.nbt",
+      "compressedBytes": 1824,
+      "uncompressedBytes": 13228
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\drain.nbt",
+      "compressedBytes": 1814,
+      "uncompressedBytes": 15474
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\fear.nbt",
+      "compressedBytes": 1846,
+      "uncompressedBytes": 12984
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\final.nbt",
+      "compressedBytes": 1292,
+      "uncompressedBytes": 6057
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\freeze.nbt",
+      "compressedBytes": 1656,
+      "uncompressedBytes": 12717
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\heal.nbt",
+      "compressedBytes": 1730,
+      "uncompressedBytes": 12908
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\levitate.nbt",
+      "compressedBytes": 1880,
+      "uncompressedBytes": 17437
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\lightning.nbt",
+      "compressedBytes": 1975,
+      "uncompressedBytes": 15798
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\protect.nbt",
+      "compressedBytes": 1930,
+      "uncompressedBytes": 13034
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\reflexes.nbt",
+      "compressedBytes": 1749,
+      "uncompressedBytes": 12725
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\second-lame.nbt",
+      "compressedBytes": 1319,
+      "uncompressedBytes": 6030
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\sense.nbt",
+      "compressedBytes": 1513,
+      "uncompressedBytes": 12429
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\speed.nbt",
+      "compressedBytes": 1893,
+      "uncompressedBytes": 12505
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\style-aggressive.nbt",
+      "compressedBytes": 1319,
+      "uncompressedBytes": 6003
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\style-balanced.nbt",
+      "compressedBytes": 1318,
+      "uncompressedBytes": 6001
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\style-defensive.nbt",
+      "compressedBytes": 1318,
+      "uncompressedBytes": 6002
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\support.nbt",
+      "compressedBytes": 1764,
+      "uncompressedBytes": 13034
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\teach-0-momentum.nbt",
+      "compressedBytes": 1257,
+      "uncompressedBytes": 5917
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\teach-0-precision.nbt",
+      "compressedBytes": 1279,
+      "uncompressedBytes": 6038
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\teach-0-twin.nbt",
+      "compressedBytes": 1237,
+      "uncompressedBytes": 5855
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\teach-0-ward.nbt",
+      "compressedBytes": 1271,
+      "uncompressedBytes": 5975
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\throw.nbt",
+      "compressedBytes": 1792,
+      "uncompressedBytes": 12827
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\wave.nbt",
+      "compressedBytes": 1792,
+      "uncompressedBytes": 12861
+    },
+    {
+      "path": "run-final-client-one-fg10s4-s\\validation\\systems\\wrong-purify.nbt",
+      "compressedBytes": 1286,
+      "uncompressedBytes": 6061
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\after-corrupt.nbt",
+      "compressedBytes": 1283,
+      "uncompressedBytes": 5880
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\after-focus.nbt",
+      "compressedBytes": 1286,
+      "uncompressedBytes": 5881
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\after-purify.nbt",
+      "compressedBytes": 1303,
+      "uncompressedBytes": 6056
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\after-wrong-corrupt.nbt",
+      "compressedBytes": 1288,
+      "uncompressedBytes": 5886
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\after-wrong-purify.nbt",
+      "compressedBytes": 1290,
+      "uncompressedBytes": 5885
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\blocked-chain-level.nbt",
+      "compressedBytes": 1529,
+      "uncompressedBytes": 16198
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\blocked-lightning-level.nbt",
+      "compressedBytes": 1537,
+      "uncompressedBytes": 16446
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\blocked-lightning-side.nbt",
+      "compressedBytes": 1545,
+      "uncompressedBytes": 16384
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\chain_lightning.nbt",
+      "compressedBytes": 2023,
+      "uncompressedBytes": 16167
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\choke.nbt",
+      "compressedBytes": 2189,
+      "uncompressedBytes": 15813
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\counter.nbt",
+      "compressedBytes": 1845,
+      "uncompressedBytes": 19587
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\dominate.nbt",
+      "compressedBytes": 1817,
+      "uncompressedBytes": 12921
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\drain.nbt",
+      "compressedBytes": 1811,
+      "uncompressedBytes": 15471
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\fear.nbt",
+      "compressedBytes": 1838,
+      "uncompressedBytes": 12715
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\final.nbt",
+      "compressedBytes": 1284,
+      "uncompressedBytes": 5875
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\focus.nbt",
+      "compressedBytes": 1286,
+      "uncompressedBytes": 5875
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\freeze.nbt",
+      "compressedBytes": 1652,
+      "uncompressedBytes": 12553
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\heal.nbt",
+      "compressedBytes": 1719,
+      "uncompressedBytes": 12677
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\levitate.nbt",
+      "compressedBytes": 1876,
+      "uncompressedBytes": 17235
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\lightning.nbt",
+      "compressedBytes": 1970,
+      "uncompressedBytes": 15757
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\protect.nbt",
+      "compressedBytes": 1892,
+      "uncompressedBytes": 12803
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\purify.nbt",
+      "compressedBytes": 1299,
+      "uncompressedBytes": 6050
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\reflexes.nbt",
+      "compressedBytes": 1750,
+      "uncompressedBytes": 12599
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\second-lame.nbt",
+      "compressedBytes": 1729,
+      "uncompressedBytes": 20024
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\sense.nbt",
+      "compressedBytes": 1510,
+      "uncompressedBytes": 12388
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\speed.nbt",
+      "compressedBytes": 1889,
+      "uncompressedBytes": 12426
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\style-aggressive.nbt",
+      "compressedBytes": 1729,
+      "uncompressedBytes": 20468
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\style-balanced.nbt",
+      "compressedBytes": 1731,
+      "uncompressedBytes": 20284
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\style-defensive.nbt",
+      "compressedBytes": 1720,
+      "uncompressedBytes": 20376
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\support.nbt",
+      "compressedBytes": 1750,
+      "uncompressedBytes": 12803
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\teach-1-momentum.nbt",
+      "compressedBytes": 1253,
+      "uncompressedBytes": 5838
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\teach-1-precision.nbt",
+      "compressedBytes": 1277,
+      "uncompressedBytes": 5959
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\teach-1-twin.nbt",
+      "compressedBytes": 1235,
+      "uncompressedBytes": 5776
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\teach-1-ward.nbt",
+      "compressedBytes": 1270,
+      "uncompressedBytes": 5896
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\throw.nbt",
+      "compressedBytes": 1785,
+      "uncompressedBytes": 12587
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\wave.nbt",
+      "compressedBytes": 1786,
+      "uncompressedBytes": 12583
+    },
+    {
+      "path": "run-final-client-two-fg10s4-s\\validation\\systems\\wrong-corrupt.nbt",
+      "compressedBytes": 1285,
+      "uncompressedBytes": 5880
+    },
+    {
+      "path": "run-final-client-one-fg10s4-r\\validation\\systems\\recovered.nbt",
+      "compressedBytes": 1295,
+      "uncompressedBytes": 6061
+    },
+    {
+      "path": "run-final-client-two-fg10s4-r\\validation\\systems\\recovered.nbt",
+      "compressedBytes": 1284,
+      "uncompressedBytes": 5879
+    }
+  ],
+  "candidateDeltaFromB1D343": {
+    "added": [
+      "com/legacyoftheforce/lightsaber/SaberDisciplineSave.class"
+    ],
+    "removed": [],
+    "changed": [
+      "assets/legacyoftheforce/models/item/seat_passenger.json",
+      "assets/legacyoftheforce/models/item/seat_pilot.json",
+      "com/legacyoftheforce/lightsaber/CombatHolocronItem.class",
+      "com/legacyoftheforce/lightsaber/SaberForms$Profile.class",
+      "com/legacyoftheforce/lightsaber/SaberForms.class"
+    ],
+    "identical": 1369,
+    "oldFiles": 1374,
+    "newFiles": 1375
+  },
+  "globalV1Certified": false
+}

@@ -1,5 +1,7 @@
 # Développement V1.0 par lots et campagnes groupées
 
+Dernier lot collecté : fg10s4-s→r/candidat70E764…,63étapes et observations client fractionnées,79PNG, reprise sans attribution et oracle final0. P5_PHASE/P6_PHASE réconcilient les approfondissements/contenus avec les preuves antérieures ; P7/sièges/rapport/JAR officiel restent à finaliser. Les erreurs des collecteurs sont conservées dans P5_CLOTURE et corrigées après collecte, sans modifier le gameplay pour les satisfaire. Ne pas relancer ce parcours ni les anciens groupes/charge/voyages/boss/installé verts pour une actualisation documentaire. Les prochaines actions citées plus bas sont historiques.
+
 ## Cadence active — 5décembre2026
 
 fg09v1 a ensuite terminé : cinq contrôles0, uniquement compilation gameTest/préflight/parcours Force-cache-entretien à deux sockets/reprise/oracle, JARB1D343… inchangé.32PNG/deux caches natifs/reçu7/même véhicule et stocks/source conservés ; aucun build/suites globaux rejoué. P3_PHASE.md clôt le socle, P4_PHASE.md réconcilie la boucle Ilum depuis ses preuves sans nouvelle exécution. La préparation fg09v1 et les anciennes tâches de clôture P2/P3 ci-dessous sont historiques. Prochaine clôture P5–P7 et livraison, sans rejouer les cas verts ni ajouter d'extension.

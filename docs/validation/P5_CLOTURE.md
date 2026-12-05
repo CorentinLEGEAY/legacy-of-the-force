@@ -1,5 +1,17 @@
 # P5 — approfondissements, dernier lot regroupé
 
+## Collecte corrigée et reprise vérifiées — fg10s4
+
+Source1bacdaf/JAR70E764A8B6D1EAC89461C4926854C2212DE01A513489FB028D4E6CAA1925C1B0. Compilation gameTest seulement2s0/préflight0,1374fichiers principaux/230harnais exclus ; production inchangée. fg10s4-s63/63assertions serveur, clients natifs0/non forcés et fragments écrits avant acquittement. fg10s4-r : autre serveur/autres sockets, mêmes propriétaires, objets/Ender/menu/RPG/connaissances/maîtrises/discipline conservés sans attribution et source copiée inchangée. Six PID18948/724/13736 puis18096/4584/15040 ; tous sortis0 normalement.
+
+Oracle initial sur ces données : erreur de prix attendus, cost+1 de préparation confondu avec le coût. SaberConfig épinglé confirme corruption3scories+2poudres, purification3poussières+4améthystes, Focus1essence. Retraits natifs exactement correspondants, matériau de réserve1 laissé. Correction de l'oracle puis relecture des mêmes fichiers sans Minecraft : processus1252/code OS0,17:21:13→17:21:14UTC. Aucun paiement changé pour satisfaire le test, erreur/log initial conservés.
+
+16pouvoirs et3refus,8holocrons consommés,7sélections, styles/deuxième lame/contre/esquives, cristal légendaire depuis historique de fixture, corruption/purification du même UUID et transfert natif aller-retour, Focus et reprise recoupés. Chaînes :13dégâts attribués,3/1/3/3/3victimes par impulsion ; réserve648,2346588→570,9338752. Tous les canaux paient et se terminent ; aucune réserve rechargée entre les cas. Sources/fixtures et assertions exactes conservées dans les harnais et métriques.
+
+79fragments NBT/79PNG ; plus gros fragment décompressé20468octets. Images natives rougeFR/blancEN/repriseFR réellement inspectées/exportées sans retouche : monde et vrais sabres visibles ; notifications sociales vanilla sur la reprise, pas un écran Loading terrain. Aucune appréciation audio/artistique ou geste physique déduite. Les sièges n'apparaissent pas dans ce parcours et restent à observer en P7.
+
+Preuves portables P5_CLOTURE_NATIVE.json/_METRICS.json/_PROCESSUS.json et images/P5_*.png. Les six PID natifs +deux serveurs installés4824/1776 sont absents/25589libre au contrôle17:21:50UTC. Les collectes fg10s1/s2/s3 et leurs erreurs restent intactes. P5_PHASE réconcilie la phase avec groupes, speeders, ateliers, combats et leurs propres versions ; P6_PHASE réconcilie le contenu acquis, aucune nouvelle visite/duel. Prochaine clôture : P7, siège visible et JAR officiel ; V1 globale encore EN COURS.
+
 ## Seconde collecte — serveur complet, export client à fractionner
 
 fg10s3-s/source88dd54d :63/63assertions serveur passées sur le même JAR70E764… ; contre/deuxième lame/esquives, huit apprentissages, sept sélections, rituels et mêmes objets transférés réellement observés côté serveur. Les trois processus sont arrêtés normalement. L'export final client a dépassé le budget NBT2Mio, et son export d'échec complet aussi : manifest observed=false conservé, pas de récapitulatif client valide ni de reprise déduite. Les PNG et le fichier serveur ne remplacent pas ces échantillons client perdus.

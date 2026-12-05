@@ -1,5 +1,9 @@
 # Audit de complétude V1 — revue en cours
 
+## P5/P6 réconciliées, finition P7 restante
+
+Après le gel6463f29, le candidat70E764… compile avec156JUnit/170GameTests verts (erreur garage initiale non reproduite, diagnostic conservé). fg10s4 à deux sockets et sa reprise vérifient63étapes,79fragments/79PNG ; oracle indépendant final0 après corrections explicites du collecteur uniquement. Installé/deux boots/oracle0 du même JAR. P5_PHASE/P6_PHASE réunissent ces données et les preuves antérieures de groupes/speeders/planètes/douze boss, versions et fixtures conservées. Pas de nouveau combat/voyage/charge/solo rejoué. Suite P7 : observer les nouveaux sièges, finaliser bilan de finition/limites et version/JAR/documentation officielle. V1 entière encore EN COURS ; les préparations et prochaines actions anciennes ci-dessous sont historiques.
+
 ## Socles P3 et P4 réconciliés
 
 fg09v1/source9d57045 cinq contrôles0, même production/JARB1D343… : commandes Force et caches rendus à deux sockets, cinq peintures/dégât/entretien/reload/profils, reprise native sans attribution,32PNG et source conservée. P3_CLOTURE/P3_PHASE détaillent fixtures, paiements et bornes ; pas de suites/build globaux répétés. P4_PHASE réunit ses cinq tickets déjà prouvés, versions/fixtures explicites et aucun nouveau voyage/duel/quête/solo rejoué. P0–P4 socles réconciliés, suite P5/P6/P7 et livraison ; la V1 entière n'est pas encore validée.

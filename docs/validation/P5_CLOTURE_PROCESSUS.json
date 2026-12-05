@@ -1,0 +1,38 @@
+{
+  "checkedUtc": "2026-12-05T17:21:50.6790547Z",
+  "port25589Listening": false,
+  "processes": [
+    {
+      "present": false,
+      "pid": 18948
+    },
+    {
+      "present": false,
+      "pid": 18096
+    },
+    {
+      "present": false,
+      "pid": 724
+    },
+    {
+      "present": false,
+      "pid": 13736
+    },
+    {
+      "present": false,
+      "pid": 4584
+    },
+    {
+      "present": false,
+      "pid": 15040
+    },
+    {
+      "present": false,
+      "pid": 4824
+    },
+    {
+      "present": false,
+      "pid": 1776
+    }
+  ]
+}

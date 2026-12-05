@@ -136,9 +136,10 @@ def verify(repo, run, recovery):
         row = cases['dodge-'+direction]
         assert row['maxTravel'] > .2 and row['minimumEndurance'] < row['before']['endurance']
     assert cases['dodge-wall']['maxTravel'] < .05
-    costs = {'corrupt': {MOD+'mustafar_slag': 4, 'minecraft:blaze_powder': 3},
-             'purify': {MOD+'jedha_relic_dust': 4, 'minecraft:amethyst_shard': 5},
-             'focus': {MOD+'dagobah_essence': 2}}
+    # Pinned SaberConfig defaults; initialization supplies cost+1, not a higher price.
+    costs = {'corrupt': {MOD+'mustafar_slag': 3, 'minecraft:blaze_powder': 2},
+             'purify': {MOD+'jedha_relic_dust': 3, 'minecraft:amethyst_shard': 4},
+             'focus': {MOD+'dagobah_essence': 1}}
     for label, consumed in costs.items():
         row = cases[label]
         assert row['expectedAccepted']

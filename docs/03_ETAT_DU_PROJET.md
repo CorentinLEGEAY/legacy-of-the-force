@@ -1,3 +1,13 @@
+## P5/P6 réconciliées — prochaine clôture P7 et livraison
+
+Source1bacdaf/candidat70E764A8B6D1EAC89461C4926854C2212DE01A513489FB028D4E6CAA1925C1B0. fg10s4-s63/63étapes serveur, deux clients et fichiers par action ; fg10s4-r autre JVM/mêmes propriétaires sans attribution, mêmes objets/RPG/connaissances/maîtrises/discipline, source copiée inchangée. Oracle initial prix attendus erronés (coût+1 de préparation confondu avec prix) conservé ; SaberConfig relu, prix3+2/3+4/1 confirmés sur les retraits natifs, correction de l'oracle puis relecture0 sans nouveau Minecraft. Processus1252/code OS0 à17:21:14UTC. Aucun prix de gameplay changé pour satisfaire le test.
+
+79fragments NBT/79PNG, fragment maximum décompressé20468octets. RougeFR, blancEN et repriseFR réellement inspectés et exportés sans retouche ; monde visible et vraies lames, notifications sociales vanilla sur la reprise. Trois PNG et preuves portables P5_CLOTURE_NATIVE.json/_METRICS.json/_PROCESSUS.json. Six PID natifs18948/724/13736 puis18096/4584/15040 sortis0/non forcés ; avec installé4824/1776, huit PID absents/25589libre au contrôle17:21:50UTC. Les mondes/logs/erreurs fg10s1/s2/s3 sont conservés.
+
+P5_PHASE réconcilie les approfondissements avec les groupes/charge/bouclier, ateliers/types/cristaux, speeders/plans et douze combats antérieurs, chacun dans sa portée/version/fixture. P6_PHASE réconcilie six contenus et douze boss/voyages payés déjà prouvés ; diff de source tracé, aucun nouveau duel/voyage/génération/solo lancé. P0–P6 fonctionnellement réconciliées ; P7/V1 encore EN COURS.
+
+Prochaine action précise : finition P7, observation du nouveau siège dans le rendu natif, synthèse d'équilibrage/robustesse/limites humaines et JAR officiel identifié. Ne pas relancer fg10s4 ni build/JUnit/GameTests/installé/voyages/duels/groupes/charge verts sans modification pertinente. Le candidat70E764… est installable et vérifié dans ses portées, version officielle reste0.1.0-dev jusqu'à la clôture ; aucune release1.0 ni appréciation sonore/artistique globale prétendue. Tous lancements futurs écran3.
+
 ## fg10s3 — serveur63/63, export client trop gros, découpage préparé
 
 88dd54d poussé, compilation gameTest seulement0/préflight0, JAR70E764… conservé. fg10s3-s a réellement passé les63assertions serveur, chaînes bornées par impulsion comprises ; fichier final-systems-server.nbt passed=true, aucun nouveau défaut de gameplay constaté. Le pilote a ensuite refusé son fichier récapitulatif client : IOException NBT payload exceeds budget, limite2Mio. Le repli d'échec complet a aussi dépassé ce budget ; pas de preuve client complète ni reprise exécutée. Manifest observed=false/erreur conservés, clients19260/10320 sortis0/non forcés, serveur sorti0.

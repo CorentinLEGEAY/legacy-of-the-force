@@ -1,0 +1,296 @@
+{
+  "scope": "twelve real socket fights on six generated planets; initial loadout and arena placement fixtures",
+  "planetCount": 6,
+  "nativeBossFights": 12,
+  "nativeFramebuffers": 72,
+  "perCasePids": {
+    "ilum": [
+      4252,
+      4740,
+      14772
+    ],
+    "tatooine": [
+      1772,
+      12652,
+      18236
+    ],
+    "endor": [
+      5160,
+      8724,
+      17896
+    ],
+    "mustafar": [
+      1656,
+      7368,
+      15452
+    ],
+    "dagobah": [
+      8164,
+      18680,
+      24124
+    ],
+    "jedha": [
+      15496,
+      23408,
+      24268
+    ]
+  },
+  "reports": [
+    {
+      "run": "fv1pn101",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "ilum",
+      "nativePids": [
+        4252,
+        4740,
+        14772
+      ],
+      "bosses": [
+        {
+          "kind": "guardian",
+          "phaseTwoEffect": "arena_objects",
+          "damagingSignature": "HEAVY",
+          "contributors": 2
+        },
+        {
+          "kind": "frost_lord",
+          "phaseTwoEffect": "arena_objects",
+          "damagingSignature": "NOVA",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 1600,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 0,
+      "rareIdentitiesPreserved": 5,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "run": "fv1pn302",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "tatooine",
+      "nativePids": [
+        1772,
+        12652,
+        18236
+      ],
+      "bosses": [
+        {
+          "kind": "wandering_knight",
+          "phaseTwoEffect": "vault_displacement",
+          "damagingSignature": "CROSSCUT",
+          "contributors": 2
+        },
+        {
+          "kind": "desert_exile",
+          "phaseTwoEffect": "sandstorm",
+          "damagingSignature": "SAND_RING",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 2200,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 2,
+      "rareIdentitiesPreserved": 4,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "run": "fv1pn303",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "endor",
+      "nativePids": [
+        5160,
+        8724,
+        17896
+      ],
+      "bosses": [
+        {
+          "kind": "nature_keeper",
+          "phaseTwoEffect": "root_snare",
+          "damagingSignature": "CANOPY_WAVE",
+          "contributors": 2
+        },
+        {
+          "kind": "night_assassin",
+          "phaseTwoEffect": "shadow_double",
+          "damagingSignature": "AMBUSH",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 2400,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 1,
+      "rareIdentitiesPreserved": 5,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "run": "fv1pn304",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "mustafar",
+      "nativePids": [
+        1656,
+        7368,
+        15452
+      ],
+      "bosses": [
+        {
+          "kind": "ruins_protector",
+          "phaseTwoEffect": "TERRAIN_SEAL",
+          "damagingSignature": "RUIN_BREAKER",
+          "contributors": 2
+        },
+        {
+          "kind": "flame_lord",
+          "phaseTwoEffect": "HEAT_POOL",
+          "damagingSignature": "ERUPTION",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 3000,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 2,
+      "rareIdentitiesPreserved": 5,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "run": "fv1pn305",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "dagobah",
+      "nativePids": [
+        8164,
+        18680,
+        24124
+      ],
+      "bosses": [
+        {
+          "kind": "force_hermit",
+          "phaseTwoEffect": "perception_trial",
+          "damagingSignature": "MIRE_WAVE",
+          "contributors": 2
+        },
+        {
+          "kind": "illusion_master",
+          "phaseTwoEffect": "mental_spike_damage",
+          "damagingSignature": "SHADOW_CHORUS",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 2800,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 2,
+      "rareIdentitiesPreserved": 5,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "run": "fv1pn306",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "jedha",
+      "nativePids": [
+        15496,
+        23408,
+        24268
+      ],
+      "bosses": [
+        {
+          "kind": "temple_guardian",
+          "phaseTwoEffect": "temple_ward",
+          "damagingSignature": "TEMPLE_WAVE",
+          "contributors": 2
+        },
+        {
+          "kind": "relic_lord",
+          "phaseTwoEffect": "relic_drain_damage",
+          "damagingSignature": "RELIC_STORM",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 3400,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 2,
+      "rareIdentitiesPreserved": 4,
+      "temporaryEncounterEntitiesCleared": true
+    }
+  ],
+  "attempts": [
+    {
+      "campaign": "fv1pn1",
+      "oracleExit": 0,
+      "planet": "ilum",
+      "run": "fv1pn101",
+      "scenarioExit": 0,
+      "passed": true
+    },
+    {
+      "campaign": "fv1pn2",
+      "planet": "tatooine",
+      "run": "fv1pn202",
+      "oracleExit": null,
+      "scenarioExit": 1,
+      "passed": false
+    },
+    {
+      "campaign": "fv1pn3",
+      "run": "fv1pn302",
+      "planet": "tatooine",
+      "scenarioExit": 0,
+      "oracleExit": 1,
+      "passed": false
+    },
+    {
+      "campaign": "fv1pn3",
+      "run": "fv1pn303",
+      "planet": "endor",
+      "scenarioExit": 0,
+      "oracleExit": 0,
+      "passed": true
+    },
+    {
+      "campaign": "fv1pn3",
+      "run": "fv1pn304",
+      "planet": "mustafar",
+      "scenarioExit": 0,
+      "oracleExit": 0,
+      "passed": true
+    },
+    {
+      "campaign": "fv1pn3",
+      "run": "fv1pn305",
+      "planet": "dagobah",
+      "scenarioExit": 0,
+      "oracleExit": 0,
+      "passed": true
+    },
+    {
+      "campaign": "fv1pn3",
+      "run": "fv1pn306",
+      "planet": "jedha",
+      "scenarioExit": 0,
+      "oracleExit": 0,
+      "passed": true
+    }
+  ],
+  "terminalVoyagesCertified": false,
+  "continuousSurvivalAdventureCertified": false,
+  "visualOrAudioQualityCertified": false,
+  "soloCertified": false,
+  "globalV1Certified": false
+}
+

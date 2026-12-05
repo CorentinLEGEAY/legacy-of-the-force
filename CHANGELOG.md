@@ -2,6 +2,8 @@
 
 ## Non publié — sources de développement0.1.0-dev
 
+Outillage c4d384e : chemin du JAR déterminé par gradle.properties, identité/version contrôlées avant installation, ancienne copie connue conservée sous extension inactive ; processus de contrôle séparés avec vrais codes OS/PID/dates et chemin explicite de l'audit. Corrige le faux exit0 de l'audit omis dans fg07b1 ; fg07t1 vérifie onze cas ciblés et l'audit réel D361… sans nouveau Minecraft. Matrice de clôture des phases ajoutée, douze combats historiques réconciliés séparément ; aucune version1.0 publiée.
+
 Campagne regroupée06 (source9b7bcf7, candidatD361…) :156JUnit/168GameTests, audits/installé/reprise, rotation/distance/dépôt/projection partagée, vraie coupure32/reprise et mesure de charge actuelles vérifiés dans leurs portées. Distance des blocs/groupes réglable via nearer/farther, raccourcis et molette avec Inspecter ; portée contrôlée pour l'enveloppe complète. Le geste physique de molette/clavier et la validation globale/livraison restent distincts. Voir docs/validation/V1_CAMPAGNE_FINALE_06.md ; les mentions non compilé/non exécuté des lots historiques ci-dessous ne décrivent pas ce candidat.
 
 Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est pas une annonce de release1.0, et les anciens JAR/preuves ne valident pas les développements ajoutés ensuite. Les validations précises et leurs limites figurent dans [le journal](docs/03_ETAT_DU_PROJET.md) et [l’audit](docs/10_AUDIT_COMPLETUDE_V1.md).

@@ -1,3 +1,5 @@
+FOLLOW-UP VERIFIED: fg07t1/source c4d384e ran the actual static audit with an explicit JAR path and OS exit0. It identifies the same D361 candidate, mod version0.1.0-dev,715JSON, six dimensions,25common/2client mixins,0harness,29sounds/8meshes. See V1_PACKAGING_VERSIONNE_EVIDENCE.txt. No Minecraft replay. Original manifest below remains historical and uncorrected.
+
 CORRECTION AT CLOSURE: the original artifact-audit.log is an argparse missing-jar error. The old scriptblock runner wrongly recorded exit0. The original manifest below is preserved history, not proof of that static audit. Native/build/oracle evidence remains scoped separately. See V1_PACKAGING_VERSIONNE.md for the targeted correction and actual audit.
 
 Legacy of the Force - campaign06 / fg07b1

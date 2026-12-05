@@ -1,0 +1,192 @@
+Legacy of the Force - versioned packaging correction
+Tooling source c4d384e2102dc5a87251c79025ff6bc2971e2c29
+Candidate D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581
+Original fg07b1 audit status was wrong; it remains preserved. These are new tooling checks, not new Minecraft runs.
+
+
+[Targeted result]
+{
+  "run": "fg07t1",
+  "failure": null,
+  "source": "c4d384e2102dc5a87251c79025ff6bc2971e2c29",
+  "scope": "process exits, versioned packaging fixtures and one static audit; no Minecraft boot",
+  "passed": true,
+  "checks": [
+    {
+      "process": {
+        "pid": 13168,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T14:30:55.4297429Z",
+        "finishedUtc": "2026-12-05T14:30:55.4941209Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\python-zero.log"
+      },
+      "expectedExitCode": 0,
+      "name": "python-zero",
+      "observedExitCode": 0
+    },
+    {
+      "process": {
+        "pid": 13412,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T14:30:55.5085783Z",
+        "finishedUtc": "2026-12-05T14:30:55.5688525Z",
+        "exitCode": 7,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\python-seven.log"
+      },
+      "expectedExitCode": 7,
+      "name": "python-seven",
+      "observedExitCode": 7
+    },
+    {
+      "process": {
+        "pid": 15692,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "startedUtc": "2026-12-05T14:30:55.5755274Z",
+        "finishedUtc": "2026-12-05T14:30:55.8687453Z",
+        "exitCode": 9,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\powershell-nine.log"
+      },
+      "expectedExitCode": 9,
+      "name": "powershell-nine",
+      "observedExitCode": 9
+    },
+    {
+      "process": {
+        "pid": 2684,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T14:30:55.8737063Z",
+        "finishedUtc": "2026-12-05T14:30:56.0207925Z",
+        "exitCode": 2,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\argparse-two.log"
+      },
+      "expectedExitCode": 2,
+      "name": "argparse-two",
+      "observedExitCode": 2
+    },
+    {
+      "process": {
+        "pid": 13316,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T14:30:56.0735568Z",
+        "finishedUtc": "2026-12-05T14:30:56.1677179Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\identity-0.1.0-dev.log"
+      },
+      "expectedExitCode": 0,
+      "name": "identity-0.1.0-dev",
+      "observedExitCode": 0
+    },
+    {
+      "process": {
+        "pid": 1204,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T14:30:56.2315584Z",
+        "finishedUtc": "2026-12-05T14:30:56.3239142Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\identity-1.0.0.log"
+      },
+      "expectedExitCode": 0,
+      "name": "identity-1.0.0",
+      "observedExitCode": 0
+    },
+    {
+      "process": {
+        "pid": 11108,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T14:30:56.3417920Z",
+        "finishedUtc": "2026-12-05T14:30:56.4319704Z",
+        "exitCode": 1,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\identity-duplicate.log"
+      },
+      "expectedExitCode": 1,
+      "name": "identity-duplicate",
+      "observedExitCode": 1
+    },
+    {
+      "process": {
+        "pid": 5040,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T14:30:56.4410918Z",
+        "finishedUtc": "2026-12-05T14:30:56.5361679Z",
+        "exitCode": 1,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\identity-path.log"
+      },
+      "expectedExitCode": 1,
+      "name": "identity-path",
+      "observedExitCode": 1
+    },
+    {
+      "installation": {
+        "path": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\fixture with spaces\\mods\\legacyoftheforce-1.0.0.jar",
+        "sha256": "83FB3CC6AC3E1044D00377DA5F037AE93B1DFA976445BCB00A6786B38B6829A8",
+        "disabledPriorArtifacts": [
+          {
+            "source": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\fixture with spaces\\mods\\legacyoftheforce-0.1.0-dev.jar",
+            "disabled": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\fixture with spaces\\mods\\legacyoftheforce-0.1.0-dev.jar.disabled-9787E747FC36",
+            "sha256": "9787E747FC360A3B95EC7AD574DE7FB91C2E819E4EDBA999657774D6939D4FD2",
+            "archive": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\fixture with spaces\\.tools\\candidates\\9787E747FC360A3B95EC7AD574DE7FB91C2E819E4EDBA999657774D6939D4FD2.jar"
+          }
+        ]
+      },
+      "name": "versioned-installation-fixture",
+      "scope": "synthetic metadata ZIPs only",
+      "passed": true
+    },
+    {
+      "name": "other-mod-canary",
+      "sha256": "426C0E8A6A41CA162FE6163FD785625B9702D0DAE16EA0F5BD03368252957B6C",
+      "passed": true
+    },
+    {
+      "process": {
+        "pid": 10708,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T14:30:56.6827406Z",
+        "finishedUtc": "2026-12-05T14:30:56.9743726Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\actual-candidate-static-audit.log"
+      },
+      "expectedExitCode": 0,
+      "name": "actual-candidate-static-audit",
+      "observedExitCode": 0
+    }
+  ],
+  "finishedUtc": "2026-12-05T14:30:57.0519760Z"
+}
+
+
+[Actual static audit]
+{
+  "scope": "static artifact only; no runtime claim",
+  "modId": "legacyoftheforce",
+  "modVersion": "0.1.0-dev",
+  "jarSha256": "d3615104c0efa39525eabf8669fb4b444f881334df5748c36611d558157f8581",
+  "jsonDocuments": 715,
+  "declaredCommonMixinClasses": 25,
+  "declaredClientMixinClasses": 2,
+  "harnessClassesDistributed": 0,
+  "planetDimensionResources": [
+    "dagobah",
+    "endor",
+    "ilum",
+    "jedha",
+    "mustafar",
+    "tatooine"
+  ],
+  "originalSoundEvents": 29,
+  "audioBytes": 139167,
+  "facetedCrystalMeshes": 8
+}
+
+
+
+[Actual static process exit]
+{
+  "pid": 10708,
+  "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+  "startedUtc": "2026-12-05T14:30:56.6827406Z",
+  "finishedUtc": "2026-12-05T14:30:56.9743726Z",
+  "exitCode": 0,
+  "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-tooling-fg07t1\\actual-candidate-static-audit.log"
+}

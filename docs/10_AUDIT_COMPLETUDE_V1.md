@@ -2,6 +2,8 @@
 
 ## Rectification à la clôture du lanceur06
 
+fg07t1 a ensuite passé11vérifications d'outillage et l'audit statique réel du même D361…/code OS0, sans relancer Minecraft ; preuve V1_PACKAGING_VERSIONNE_EVIDENCE.txt. L'agrégat des douze combats historiques a aussi été réellement relu : fg07a1/code OS0, six paires/72images et aucun reliquat de victoire, rapport V1_BOSS_SIX_PLANETES_AGGREGATE.json. La matrice docs/11_VALIDATION_PHASES_V1.md trace les preuves et les clôtures encore non formalisées ; prochaine réconciliation P2-01, sans refaire les cas verts ni déclarer toutes les phases validées par cet inventaire.
+
 Le log d'audit statique fg07b1 est une erreur argparse, non le résultat d'un audit : le chemin du JAR manquait et la capture PowerShell a masqué le code d'échec. Ne pas utiliser l'ancienne ligne «10contrôles verts» comme preuve globale. Les traces restent conservées ; les oracles natifs complets ont leurs propres preuves. Outillage versionné et remontée OS préparés, vérifications ciblées/audit réel encore à exécuter : validation/V1_PACKAGING_VERSIONNE.md. Aucun code de gameplay ni version modifié par ce correctif.
 
 ## État courant — campagne06 regroupée réussie

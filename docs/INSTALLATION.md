@@ -1,5 +1,7 @@
 # Installation et exploitation — version de développement
 
+Le candidat D361… a désormais aussi son audit statique effectivement exécuté : fg07t1/code OS0, après correction du lanceur initial qui avait omis l'argument JAR. L'historique erroné est conservé et expliqué dans validation/V1_PACKAGING_VERSIONNE.md. Les outils sélectionnent le nom de fichier depuis gradle.properties et refusent les métadonnées d'une autre version ; le passage officiel à1.0 reste conditionné à la matrice11, sans relancer les anciens parcours verts pour cette seule correction.
+
 ## Versions ciblées
 
 | Composant | Version du dépôt |

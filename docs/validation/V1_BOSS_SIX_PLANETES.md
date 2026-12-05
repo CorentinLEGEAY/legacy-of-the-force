@@ -1,4 +1,10 @@
-# Campagne des douze boss à deux sockets — lancée, non validée
+# Campagne des douze boss à deux sockets — preuves historiques réconciliées
+
+## Agrégation réellement effectuée — fg07a1
+
+Le5décembre2026, check-boss-six-planets.py --campaign fv1pn1 --campaign fv1pn2 --campaign fv1pn3 a relu les six cas natifs existants : processus Python18088/code OS0,12combats/deux sockets par cas/72PNG, deux contributeurs par boss, loot exact et zéro victoire en attente. Rapport portable V1_BOSS_SIX_PLANETES_AGGREGATE.json, log .tools/boss-six-closure-fg07a1.json et métadonnées .process.json. Aucun nouveau client, duel ou monde créé.
+
+Les complete=false/erreurs initiaux restent dans attempts et leurs manifestes, sans réécriture rétroactive. Cette relecture confirme les combats historiques72523… sous les attributions initiales décrites ; elle ne certifie pas les changements de production ultérieurs, de nouveaux voyages/solo, ni l'appréciation des nouveaux modèles/audio. La matrice11 doit tracer les correspondances de version avant validation globale P6/V1. Les indications «agrégateur non exécuté» et sessions actives ci-dessous décrivent l'état historique.
 
 ## État courant — collecte terminée, aucun nouveau lancement
 

@@ -2,6 +2,8 @@
 
 ## Cadence active — 5décembre2026
 
+Rectification ultérieure : l'audit statique de fg07b1 avait été omis et faussement enregistré0. fg07t1/sourcec4d384e vérifie la remontée OS des échecs et exécute réellement cet audit sur D361…, sans Minecraft ; preuve V1_PACKAGING_VERSIONNE.md. Les douze combats historiques sont réconciliés par fg07a1, sans relance. La suite est la matrice docs/11_VALIDATION_PHASES_V1.md et P2-01 d'abord ; ne pas repartir automatiquement dans une campagne verte ou une extension.
+
 Campagne06 ensuite exécutée une seule fois : fg07b1/source9b7bcf7/JARD361… et10contrôles verts (156JUnit/168GameTests, audits, installé/reprise, groupes à deux sockets/vraie coupure/nouvelle JVM/oracle, mesure32 actuelle). Aucune correction entre collectes et aucun nouveau défaut reproduit. Preuves et limites V1_CAMPAGNE_FINALE_06.md/_EVIDENCE.txt ; les plans ci-dessous sont historiques. Continuer vers la matrice de clôture/livraison et les observations explicitement non certifiées, sans repartir dans des tests verts ou des extensions.
 
 Lot06 désormais consolidé avant exécution : distance/enveloppe de groupe et parcours natif rotation/dépôt/vol/coupure/reprise préparés ensemble. Prochaine action après gel/commit : scripts/test-v1-final-batch.ps1 -Run fg07b1. Build/suites/audits/installé/groupes/charge dans une seule collecte, puis corrections groupées ; détails validation/V1_CAMPAGNE_FINALE_06.md. Aucun nouveau résultat à cette écriture, aucune certification globale.

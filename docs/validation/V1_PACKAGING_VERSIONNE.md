@@ -1,5 +1,13 @@
 # Packaging versionné et remontée fiable des échecs
 
+## Résultat ciblé — fg07t1
+
+Sourcec4d384e, sortie0 ; neuf fichiers PowerShell parsés et quatre modules Python compilés, sans build Java ni lancement Minecraft. Onze vérifications ciblées passent : vrais codes Python0/7, PowerShell9 et argparse2 ; résolutions0.1.0-dev/1.0.0 cohérentes entre Python/PowerShell, doublon/version contenant un chemin rejetés ; installation de ZIP de métadonnées synthétiques avec ancienne copie archivée conservée, canari d'autre mod intact et refus avant mutation. Les fixtures d'installation ne sont pas un nouveau boot NeoForge.
+
+L'audit réel du candidat D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581 a ensuite reçu son chemin explicite : code OS0 consigné avec le PID réel dans le fichier process.json, identité legacyoftheforce/version0.1.0-dev,715JSON, six ressources de dimension,25mixins communs/2client, zéro harnais,29événements sonores originaux et huit meshes facettés. Rapport .tools/release-tooling-fg07t1/result.json et actual-candidate-static-audit.log/.process.json ; preuve portable V1_PACKAGING_VERSIONNE_EVIDENCE.txt. L'ancien audit manquant n'est pas réétiqueté vert : ce résultat est une nouvelle vérification statique distincte.
+
+Les codes d'échec intentionnels restent non nuls dans leurs métadonnées de processus ; aucun LASTEXITCODE de scriptblock ne décide désormais du résultat du lanceur. Aucun fichier Java/ressource/gradle.properties changé, aucune campagne de gameplay réexécutée. La version officielle reste0.1.0-dev jusqu'à la clôture des phases et du packaging final. Les sections suivantes décrivent la préparation historique.
+
 ## Écart constaté à la clôture
 
 Le log brut .tools/final-batch-fg07b1/artifact-audit.log contient une erreur argparse : audit-v1-artifact.py exige le chemin du JAR, omis dans le nouveau lanceur. Le manifeste a néanmoins enregistré exit0 : la capture de statut depuis un scriptblock PowerShell n'était pas fiable. L'affirmation précédente «10contrôles verts» était donc incorrecte pour cet audit. Le manifeste et les traces originaux restent conservés ; aucune réussite rétroactive.

@@ -1,3 +1,9 @@
+## Gel des développements identifiés — collecte regroupée du delta à lancer
+
+Reprise vérifiée : main/c2970a6 poussé et propre, tour précédent = progrès (correctifs de production et harnais enregistrés), aucun processus de campagne présumé vivant. Revue complémentaire P3–P7 : plans/grilles/transactions/physique/masse et adaptateur Force, carte/découvertes/retours/victoires, quêtes/dialogues, protections extensibles, profils/contrôles et producteurs de contenu inspectés. Les fonctions existent ; leurs statuts historiques ne justifient pas de les redévelopper. Aucun autre manque de code V1 concret identifié dans cette revue. Pas de projection95 ajoutée : FORCE-08 la classe future. Cette revue n'est pas une certification de gameplay.
+
+Gel et correspondances source/exigence/preuve : validation/V1_GEL_ATELIER.md. Tous les développements identifiés sont intégrés avant toute nouvelle vérification ; prochaine action unique scripts/test-p2-closure.ps1 -Run fg08p1 : build/suites/audits, trois interruptions/reprises atelier/deux sockets, serveur installé/deux boots. Collecter avant corrections, ne pas rejouer les campagnes vertes inchangées. NON EXÉCUTÉ à cette écriture. Ensuite réconcilier P2 puis P3–P7 et préparer la livraison, sans élargir le périmètre ni valider par simple présence de fichiers.
+
 ## Complément du lot atelier — conservation de tous les objets possédés
 
 521c395 poussé sans lancer de vérification. La revue complémentaire a élargi le correctif : KyberRitual, CrystalExchange et SaberWorkshopActions confirment désormais l'image NativeOwnedItems (inventaire, Ender, menu personnel) sur disque et en mémoire, comme la pratique Kyber et le RPG. Même écriture native/nombre de sauvegardes, pas de nouveau schéma ni remboursement ou rollback. Les erreurs de capture suivent le refus/reprise existant. Motif : un fichier joueur remplacé inclut aussi les objets hors de l'inventaire principal ; sa génération valide ne les garantit pas.

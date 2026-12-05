@@ -121,14 +121,29 @@ public final class BlockGroupGameTests {
         f.check("Revoked source permission restores complete group",!f.group.holding(f.actor.getUUID())&&f.displays().isEmpty()&&f.store.list().isEmpty());f.original();
     });}
     @GameTest(template="empty_large",timeoutTicks=300) public static void groupThrow(GameTestHelper h){run(h,"groupthrow",f->{
-        for(int x=0;x<11;x++)for(int z=0;z<25;z++)f.put(f.at(x,0,z),Blocks.BEDROCK.defaultBlockState());f.shape();
+        // The native test placement may start at minBuildHeight; clear the entire flight lane,
+        // including the target beyond the empty_large structure, rather than bury it in flat terrain.
+        for(int x=0;x<11;x++)for(int z=0;z<25;z++){f.put(f.at(x,0,z),Blocks.BEDROCK.defaultBlockState());for(int y=1;y<9;y++)f.put(f.at(x,y,z),Blocks.AIR.defaultBlockState());}f.shape();
         var target=new net.minecraft.world.entity.animal.IronGolem(EntityType.IRON_GOLEM,f.level);var p=f.at(4,1,10);target.setPos(p.getX()+.5,p.getY(),p.getZ()+.5);target.setNoAi(true);f.assertTrue(f.level.addFreshEntity(target),"Native impact target enters the world");float health=target.getHealth();
+        f.details.put("targetBefore",target.saveWithoutId(new CompoundTag()));f.details.putInt("fixtureFloorY",f.at(0,0,0).getY());
+        var damageEvents=new ListTag();f.details.put("damageEvents",damageEvents);
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post> listener=event->{
+            if(event.getEntity()==target){var row=new CompoundTag();row.putFloat("damage",event.getNewDamage());row.putString("type",event.getSource().getMsgId());if(event.getSource().getEntity()!=null)row.putUUID("actor",event.getSource().getEntity().getUUID());damageEvents.add(row);}
+        };
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(listener);
+        try {
         f.grab();f.actor.setYRot(0);f.actor.setXRot(0);double before=f.progress.energy;f.check("Native throw pays energy",f.group.throwGroup(f.actor).accepted()&&f.progress.energy<before);
-        for(int tick=0;tick<ForceConfig.GROUP_FLIGHT_TICKS.get()+2&&f.group.holding(f.actor.getUUID());tick++)f.group.tick(f.actor);
-        float damage=health-target.getHealth();f.check("Physical impact bounded and attributed",damage>0&&damage<=ForceConfig.GROUP_DAMAGE_CAP.get()+.001&&target.getLastHurtByMob()==f.actor);
+        var flight=new ListTag();f.details.put("flight",flight);
+        for(int tick=0;tick<ForceConfig.GROUP_FLIGHT_TICKS.get()+2&&f.group.holding(f.actor.getUUID());tick++){
+            var row=new CompoundTag();row.putInt("tick",tick);row.putBoolean("lineOfSight",f.actor.hasLineOfSight(target));var views=new ListTag();for(var display:f.displays())views.add(display.saveWithoutId(new CompoundTag()));row.put("displays",views);f.group.tick(f.actor);row.putFloat("targetHealth",target.getHealth());flight.add(row);
+        }
+        float damage=health-target.getHealth();f.details.putFloat("impactDamage",damage);f.details.putFloat("targetHealthBefore",health);f.details.putFloat("targetHealthAfter",target.getHealth());f.details.putUUID("target",target.getUUID());
+        if(target.getLastHurtByMob()!=null)f.details.putUUID("lastHurtBy",target.getLastHurtByMob().getUUID());
+        f.check("Physical impact bounded and attributed",damage>0&&damage<=ForceConfig.GROUP_DAMAGE_CAP.get()+.001&&damageEvents.size()==1&&damageEvents.getCompound(0).getUUID("actor").equals(f.actor.getUUID()));
         f.check("Flight terminates without an orphan",!f.group.holding(f.actor.getUUID())&&f.displays().isEmpty()&&f.store.list().isEmpty());
         int logs=0,dirt=0;for(int x=2;x<8;x++)for(int y=1;y<7;y++)for(int z=3;z<25;z++){var at=f.at(x,y,z);var state=f.level.getBlockState(at);if(state.is(Blocks.OAK_LOG)){logs++;f.watch(at);}else if(state.is(Blocks.DIRT)){dirt++;f.watch(at);}}
-        f.check("Flight conserves exactly one log and two dirt blocks",logs==1&&dirt==2);f.details.putFloat("impactDamage",damage);f.details.putFloat("targetHealthBefore",health);f.details.putFloat("targetHealthAfter",target.getHealth());f.details.putUUID("target",target.getUUID());
+        f.check("Flight conserves exactly one log and two dirt blocks",logs==1&&dirt==2);
+        } finally {net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(listener);}
     });}
 
     @GameTest(template="empty_large",timeoutTicks=300) public static void groupPreparedRecovery(GameTestHelper h){run(h,"grouppreparedrecovery",f->{

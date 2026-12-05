@@ -1,4 +1,4 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run)
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,[string[]]$Cases=@())
 $ErrorActionPreference='Stop'
 if(-not $Run){throw 'Choose a fresh grouped test run.'}
 $repoPath=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
@@ -34,7 +34,9 @@ gradle.projectsEvaluated {
     }
 }
 "@ | Set-Content -LiteralPath $init -Encoding ascii
-$cases=@('grouptierbudgets','grouprotationdeposit','groupprotectedsweep','groupoccupieddeposit','groupenergyrefusal','grouppermissionrevocation','groupthrow','grouppreparedrecovery','groupheldrecovery','groupstagedrecovery','groupcommittedrecovery','grouplateedit','groupopaquerecovery','groupforeignsource')
+$allCases=@('grouptierbudgets','grouprotationdeposit','groupprotectedsweep','groupoccupieddeposit','groupenergyrefusal','grouppermissionrevocation','groupthrow','grouppreparedrecovery','groupheldrecovery','groupstagedrecovery','groupcommittedrecovery','grouplateedit','groupopaquerecovery','groupforeignsource')
+$selectedCases=if($Cases.Count){@($Cases)}else{@($allCases)}
+if(@($selectedCases | Where-Object {$_ -notin $allCases}).Count -or @($selectedCases | Select-Object -Unique).Count -ne $selectedCases.Count){throw 'Only distinct registered group case names are allowed.'}
 $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=(Get-Process -Id $PID).Path
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'gradle.ps1'),'runServer','--init-script',$init,'--console=plain')){$info.ArgumentList.Add($arg)}
 $info.WorkingDirectory=$repoPath;$info.UseShellExecute=$false;$info.CreateNoWindow=$true;$info.RedirectStandardInput=$true;$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
@@ -55,8 +57,8 @@ function Wait-GroupMarker([string]$Pattern,[int]$Seconds,[string]$CaseName){
 }
 try{
     Wait-GroupMarker 'Done \([0-9.,]+s\)!' 180
-    for($index=0;$index -lt $cases.Count;$index++){
-        $name=$cases[$index];$x=200+$index*100
+    for($index=0;$index -lt $selectedCases.Count;$index++){
+        $name=$selectedCases[$index];$x=200+$index*100
         try{
             $runner.StandardInput.WriteLine("execute in minecraft:overworld positioned $x 100 200 run test run $name");$runner.StandardInput.Flush()
             Wait-GroupMarker ("GROUP_CASE_PASS name="+$name+'\b') 100 $name
@@ -70,7 +72,7 @@ finally{
     if(-not $runner.HasExited){$runner.StandardInput.WriteLine('stop');$runner.StandardInput.Flush()}
     if($runner.WaitForExit(30000)){$exit=$runner.ExitCode;($out.GetAwaiter().GetResult()+$err.GetAwaiter().GetResult()) | Set-Content -LiteralPath "$prefix-server.log";$runner.Dispose()}
     else{$live=$true;"Owned group runner remains live: PID=$($runner.Id). Preserve this handle/world." | Set-Content -LiteralPath "$prefix-server-pending.txt"}
-    @{run=$Run;source=$source;observed=($null -eq $failure -and $completed.Count -eq $cases.Count -and -not $live -and $exit -eq 0);failure=$failure;completed=$completed.ToArray();failed=$failed.ToArray();serverExitCode=$exit;serverStillLive=$live;startedUtc=$started.ToUniversalTime().ToString('O');finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$prefix-result.json"
+    @{run=$Run;source=$source;requested=$selectedCases;observed=($null -eq $failure -and $completed.Count -eq $selectedCases.Count -and -not $live -and $exit -eq 0);failure=$failure;completed=$completed.ToArray();failed=$failed.ToArray();serverExitCode=$exit;serverStillLive=$live;startedUtc=$started.ToUniversalTime().ToString('O');finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath "$prefix-result.json"
 }
 if($failure){throw $failure}
 if($live -or $exit -ne 0 -or (Get-Content -LiteralPath $log -Raw) -notmatch 'All dimensions are saved'){throw 'Native grouped test shutdown is not verified clean.'}

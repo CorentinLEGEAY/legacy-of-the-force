@@ -1,3 +1,9 @@
+## P5 groupes — collecte14cas achevée,13preuves relues et lancer à reprendre
+
+fg06g1/source6e882ad :14cas exécutés,13PASS et groupthrow en échec, serveur dédié sauvegardé/arrêt0 non forcé. Aucune interruption prématurée de collecte ; les13cas positifs relus indépendamment dans les régions/journaux via verify_run (preuve .tools/groups-fg06g1-partial-oracle.json). Budget/paliers, rotation orientée/dépôt, refus/énergie/permissions et reprises d'images durables couvrent leurs scopes embarqués ; pas de sockets ni de kill OS prétendus. Manifeste initial toujours rouge.
+
+Lancer : coût payé, aucun dégât au golem et assertion d'impact/attribution refusée. Le diagnostic d'enterrement ne peut pas être établi par la seule hauteurY−63 : la région finale a de l'air aux pieds et un bloc projeté au-dessus. Préparation et diagnostic renforcés : couloir entièrement dégagé au-dessus du sol de fixture, y compris hors empty_large ; trajectoire/ligne de vue et événements LivingDamageEvent.Post enregistrés, attribution par DamageSource. Production/JARDB2E… inchangés, compilations ciblées0/2s. Prochaine commande après commit : test-block-groups.ps1 -Run fg06g2 -Cases groupthrow ; lecteur prévu pour agréger les preuves avec identité des sources/ressources/build de production, sans effacer le rouge ni refaire les13cas verts. V1_GROUPES_AVANCES.md décrit limites et suite réseau/coupure à préparer.
+
 ## P5 groupes — couverture réconciliée et lot de14cas préparé
 
 Tour précédent = progrès réel :9dc0a3b poussé, publication réseau corrigée/charge32 et installé DB2E… vérifiés. Lecture de FORCE-03/04/05, roadmapP5,05 et moteur/journal : pas de campagne dédiée retrouvée pour rotation/projection/reprise des groupes. Ne pas convertir le maintien/annulation de fg05l2 en ces validations. Mini-plan/fichiers V1_GROUPES_AVANCES.md : BlockGroupGameTests, test-block-groups.ps1 et check-block-groups.py, puis parcours réseau/coupure à préparer.

@@ -4,6 +4,8 @@
 
 Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est pas une annonce de release1.0, et les anciens JAR/preuves ne valident pas les développements ajoutés ensuite. Les validations précises et leurs limites figurent dans [le journal](docs/03_ETAT_DU_PROJET.md) et [l’audit](docs/10_AUDIT_COMPLETUDE_V1.md).
 
+État courant : candidat26A75E3B…/source7051c03, protocole6 ; réutilisation des projections et piles de rendu speeder, invalidation sur changement de conception et sommets LOD partagés.153JUnit/153GameTests et serveur installé sauvegarde/reprise réussis ; campagne finale05/solo en cours, gain de performance non mesuré. Les mentions « non compilé/non exécuté » des anciennes entrées décrivent l'état lors de leur ajout, pas ce résultat courant.
+
 ### Gameplay intégré au développement
 
 - Consolidation du lot final : distances d'engagement/attente énergie/recul/Nova des boss configurables ; contrôle Force réglé par base serveur et magnitude de définition. Défauts historiques conservés. Sources figées pour campagne regroupée, aucune validation anticipée.

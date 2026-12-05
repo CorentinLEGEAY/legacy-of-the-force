@@ -9,9 +9,9 @@
 | NeoForge | 21.1.265 |
 | Gradle | Wrapper du dépôt,9.2.1 |
 | Mod | legacyoftheforce,0.1.0-dev |
-| Protocole mod obligatoire | 4 pour les sources actuelles |
+| Protocole mod obligatoire | 6 pour les sources actuelles |
 
-Ces numéros décrivent la branche. La campagne finale dispose maintenant d’un JAR compilé, SHA256 `2ABB99F87EF424ECA6C432B0B0DCE174A8DC9CD83FFC46B2F636D47E0BB7D28F`, avec147JUnit et147GameTests requis réussis, puis deux démarrages/arrêts autonomes vérifiés. Cela ne valide pas les parcours graphiques/réseau ni la V1.0 entière : voir [la campagne](validation/V1_CAMPAGNE_FINALE.md). Le nom0.1.0-dev ne suffit pas à identifier un binaire ; comparez son hash et son commit.
+Ces numéros décrivent la branche. Le candidat courant est le JAR SHA256 `26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950`, source de production7051c03 :153JUnit et153GameTests requis réussis, audit du JAR et deux démarrages/arrêts de serveur installé avec reprise vérifiés. Le parcours solo et les dernières validations sont en cours : voir [la campagne05](validation/V1_CAMPAGNE_FINALE_05.md). Ce candidat ne constitue pas une release1.0 validée. Le nom0.1.0-dev ne suffit pas à identifier un binaire ; comparez son hash et son commit.
 
 ## Construire depuis les sources
 

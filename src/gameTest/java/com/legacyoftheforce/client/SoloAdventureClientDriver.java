@@ -55,7 +55,8 @@ public final class SoloAdventureClientDriver {
     private static boolean walk(Minecraft mc,Vec3 point){
         if(!mc.player.onGround()){NativeWalkingDriver.stop(mc);return false;}
         if(mc.player.position().subtract(point).multiply(1,0,1).length()<.24){NativeWalkingDriver.stop(mc);return true;}
-        require(Math.abs(mc.player.getY()-point.y)<.8&&!mc.player.isPassenger(),"Native path must remain on the existing safe camp");
+        require(mc.player.getY()>=point.y-.1&&mc.player.getY()<=point.y+4&&!mc.player.isPassenger()
+                &&mc.level.getBlockState(BlockPos.containing(mc.player.getX(),point.y-1,mc.player.getZ())).is(net.minecraft.world.level.block.Blocks.STONE),"Native path must remain above the existing stone camp, including the vehicle collision surface after dismount");
         NativeWalkingDriver.face(mc,point.add(0,mc.player.getEyeHeight(),0));mc.options.keyUp.setDown(true);mc.options.keySprint.setDown(false);return false;
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){

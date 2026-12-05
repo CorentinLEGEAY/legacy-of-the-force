@@ -40,12 +40,16 @@ public final class BlockGroupGameTests {
         final LinkedHashMap<BlockPos,BlockState> originals=new LinkedHashMap<>();final Set<BlockPos> watched=new LinkedHashSet<>();
         final ListTag checks=new ListTag();final CompoundTag details=new CompoundTag();
         final VerifiedChunkSaveBarrier barrier=new VerifiedChunkSaveBarrier();final DurableOperationStore store;
+        final ProtectedWorldService entityPermissions=new com.legacyoftheforce.core.security.VanillaProtectedWorldService();
         BlockGroupCoordinator group;BlockPos denied;ModificationKind deniedKind;boolean deny;
         Fixture(GameTestHelper helper)throws Exception{
             this.helper=helper;level=helper.getLevel();var profile=new GameProfile(UUID.randomUUID(),"GroupCase");actor=new ServerPlayer(level.getServer(),level,profile,ClientInformation.createDefault());actor.connection=new FakePlayer(level,profile).connection;
             directory=level.getServer().getWorldPath(LevelResource.ROOT).resolve("block-group-tests/"+operation);store=new DurableOperationStore(directory,128);group=coordinator();assertTrue(group.recoverAll(),"Fresh group journal ready");
         }
-        BlockGroupCoordinator coordinator()throws Exception{return new BlockGroupCoordinator(level.getServer(),directory,progress,(a,l,p,k)->!(deny&&p.equals(denied)&&k==deniedKind),anchors,barrier);}
+        BlockGroupCoordinator coordinator()throws Exception{return new BlockGroupCoordinator(level.getServer(),directory,progress,new ProtectedWorldService(){
+            @Override public boolean mayModify(ServerPlayer a,ServerLevel l,BlockPos p,ModificationKind k){return !(deny&&p.equals(denied)&&k==deniedKind);}
+            @Override public boolean mayMoveEntity(ServerPlayer a,Entity target,BlockPos p){return entityPermissions.mayMoveEntity(a,target,p);}
+        },anchors,barrier);}
         BlockPos at(int x,int y,int z){return helper.absolutePos(new BlockPos(x,y,z));}
         void assertTrue(boolean value,String message){helper.assertTrue(value,message);}
         void watch(BlockPos p){watched.add(p.immutable());}
@@ -147,6 +151,7 @@ public final class BlockGroupGameTests {
     }
     private static void throwReady(Fixture f,net.minecraft.world.entity.animal.IronGolem target)throws Exception{
         float health=target.getHealth();f.details.put("targetBefore",target.saveWithoutId(new CompoundTag()));f.details.putInt("fixtureFloorY",f.at(0,0,0).getY());
+        f.check("Native entity permission granted before impact",f.entityPermissions.mayMoveEntity(f.actor,target,target.blockPosition()));
         var damageEvents=new ListTag();f.details.put("damageEvents",damageEvents);
         java.util.function.Consumer<net.neoforged.neoforge.event.entity.living.LivingDamageEvent.Post> listener=event->{
             if(event.getEntity()==target){var row=new CompoundTag();row.putFloat("damage",event.getNewDamage());row.putString("type",event.getSource().getMsgId());if(event.getSource().getEntity()!=null)row.putUUID("actor",event.getSource().getEntity().getUUID());damageEvents.add(row);}

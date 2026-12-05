@@ -105,7 +105,11 @@ def verify(repo, run, recovery):
             assert row['hits'] and row['afterTargets'][0]['health'] < 200
             assert all(h['actor'] == row['before']['owner'] and h['damage'] > 0 for h in row['hits'])
         if key == 'chain_lightning':
-            assert sum(t['health'] < 200 for t in row['afterTargets']) == 3
+            pulses = {}
+            for hit in row['hits']:
+                pulses.setdefault(hit['tick'], set()).add(tuple(hit['target']))
+            assert pulses and max(map(len, pulses.values())) == 3
+            assert sum(t['health'] < 200 for t in row['afterTargets']) >= 3
         if key in ('throw', 'wave', 'fear'):
             before, after = row['beforeTargets'][0], row['afterTargets'][0]
             assert sum((after[a]-before[a])**2 for a in ('x', 'y', 'z')) > .15**2

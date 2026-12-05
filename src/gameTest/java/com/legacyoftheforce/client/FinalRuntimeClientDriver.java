@@ -626,7 +626,7 @@ public final class FinalRuntimeClientDriver {
         if(galleryProfile!=null)ClientConfig.PROFILE.set(galleryProfile);
         failed=true;LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILED",failure);
         try {
-            var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putBoolean("passed",false);proof.putLong("pid",ProcessHandle.current().pid());
+            var proof=mc.player!=null&&mc.level!=null&&mc.getCurrentServer()!=null?clientProof(mc):new CompoundTag();proof.putInt("schemaVersion",1);proof.putBoolean("passed",false);proof.putLong("pid",ProcessHandle.current().pid());
             proof.putString("error",failure.toString());proof.put("actions",actions);proof.put("messages",messages);proof.put("frames",frames);
             if(mc.player!=null){proof.putUUID("owner",mc.player.getUUID());proof.put("Inventory",mc.player.getInventory().save(new ListTag()));}
             AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/final-runtime-client-failed.nbt"),proof,2*1024*1024);

@@ -1,5 +1,15 @@
 # P5 — approfondissements, dernier lot regroupé
 
+## Première collecte conservée — correctif du harnais uniquement
+
+Gel6463f29 : build principal/gameTest/JAR réussis,156JUnit/41suites0échec/erreur/skip. fg10s1 :170GameTests/11,65s, un refus garage sans motif capturé. Diagnostic54f84e6 et collecte fg10s2 :170GameTests0échec, même production/JAR70E764A8B6D1EAC89461C4926854C2212DE01A513489FB028D4E6CAA1925C1B0. Échec initial conservé, cause non établie, aucune correction de production garage prétendue. Audits du candidat0,1374fichiers principaux/230classes de harnais exclues ; archive .tools/candidates/70E764…jar.
+
+fg10s2-s :63étapes collectées,62passées côté serveur. Un seul échec de harnais sur chain_lightning : assertion de trois cibles distinctes sur toute la canalisation, alors que AdvancedPowers sélectionne les secondaires à chaque impulsion. Les quatre cibles ont fini188/194/194/198,5PV ; dégâts réels par tick1914/1919/1924/1934/1944 =3/1/3/3/3. Le plafond de trois par impulsion est donc respecté et exercé ; la quatrième cible peut remplacer une secondaire repoussée. Corriger l'assertion serveur et l'oracle, pas changer le moteur pour satisfaire une hypothèse non spécifiée. Autres pouvoirs, formes/styles/contre/deuxième lame/esquives et rituels avec transferts ont passé leurs assertions serveur ; pas de validation globale de leurs projections/reprise déduite.
+
+Le statut rouge est conservé : serveur8612 et clients16672/18212 arrêtés0/non forcés, manifeste observed=false ; reprise NON EXÉCUTÉE. Les preuves client d'échec ne conservaient pas les tableaux systemsSamples/systemsSnapshots malgré les PNG/actions ; le pilote est corrigé pour conserver clientProof complet quand le monde est encore disponible, toujours passed=false. Les données manquantes ne sont pas reconstruites depuis les images. Il faut donc reprendre le parcours natif concerné puis sa reprise pour obtenir ces observations ; aucune suite globale/ancien groupe/charge/duel/voyage ni serveur installé vert à rejouer.
+
+Installé fg10s2-p :deux boots et oracle0, Ilum/flux natif/reprise/12guides,25mixins communs/2client et zéroharnais distribué. Logs bruts .tools/p5-closure-fg10s1/continuation-result.json ; ancien result.json/erreur fg10s1 intacts. Nouveau lot de correction limité à gameTest/oracle ; compiler seulement gameTest, confirmer mêmes octets principaux70E764…, puis nouveaux natifs fg10s3-s→r et oracle. Pas de nouveau JAR de production ni paiement/objet artificiel injecté pour contourner l'échec.
+
 ## Écarts et mini-plan
 
 P0–P4 ont leurs bilans de socle. Les groupes/masses, bouclier, archive de plans, douze combats et véhicule70 disposent de preuves distinctes ; ne pas les rejouer. Les galeries de couleurs rouge/blanche ne prouvent pas les rituels, et les cibles/saves de tests ne remplacent pas une vraie canalisation de haut niveau.

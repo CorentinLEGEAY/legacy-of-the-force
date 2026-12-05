@@ -1,3 +1,13 @@
+## Collecte regroupée terminée — correction ciblée du harnais avancé
+
+fg10s1 a compilé le nouveau candidat70E764A8B6D1EAC89461C4926854C2212DE01A513489FB028D4E6CAA1925C1B0,156JUnit/41suites0échec/erreur/skip. Le refus garage initial n'est pas reproduit dans la collecte de diagnostic54f84e6 :170GameTests0échec, pas de correction de production garage ni cause prétendue. Audits0/1374fichiers principaux/230harnais exclus ; JAR archivé.
+
+fg10s2-s a collecté63étapes,62passées côté serveur ; unique échec de l'assertion chaînes, trop forte sur toute la durée. Moteur existant : au plus3cibles par impulsion, secondaires recalculées ; dégâts mesurés3/1/3/3/3 par tick, quatrième cible touchée une fois après changement. Aucun défaut de plafond de production établi. Assertion et oracle corrigés par impulsion. Le pilote conserve désormais ses tableaux d'observations même en échec quand le monde est disponible ; ils manquaient dans la preuve d'échec initiale. Ne pas reconstruire les données client depuis les PNG ni rendre le manifeste rouge vert rétroactivement.
+
+Manifestes/logs/mondes conservés, détails P5_CLOTURE.md. Serveur8612/clients16672/18212 arrêtés0/non forcés ; reprise non exécutée. Installé fg10s2-p/deux boots/oracle0 indépendants réussis, aucun besoin de les rejouer sur les mêmes octets de production.
+
+Suite précise : commit des seuls correctifs de harnais ; compilation gameTest seulement +préflight même JAR70E764…, parcours fg10s3-s puis autre JVM fg10s3-r et oracle. Ce parcours reste requis car la première preuve client d'échec avait perdu ses tableaux ; pas de build/JUnit/GameTests globaux ni anciens groupes/charge/solo/voyages/duels/installé à refaire. Nouveau siège compilé/non observé. Phase/V1 EN COURS.
+
 ## Collecte fg10s1 — un refus garage, dépendances non exécutées
 
 Gel6463f29, commande unique test-p5-closure.ps1 -Run fg10s1, processus de contrôle10260/OS1,16:56:34→16:57:27UTC. Compilation principale/gameTest et build JAR réussis, suites JUnit sans échec selon XML ;170GameTests collectés en11,65s,169verts dont le nouveau test de sauvegarde des formes (six altérations Inventory/EnderItems/discipline), un échec realGarageSavesAReusableDesignWithoutCreatingOrConsumingParts : refus du bouton de sauvegarde d'un plan valide. Le test ne relevait pas son statut de refus ; pas de diagnostic de cause inventé.

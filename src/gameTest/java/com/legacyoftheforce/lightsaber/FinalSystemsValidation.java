@@ -196,7 +196,13 @@ public final class FinalSystemsValidation {
                 case "throw","wave","fear"->require(primary.position().distanceTo(new Vec3(s.current.getList("beforeTargets",Tag.TAG_COMPOUND).getCompound(0).getDouble("x"),65,s.current.getList("beforeTargets",Tag.TAG_COMPOUND).getCompound(0).getDouble("z")))>.15,"Actual native mob displacement required");
                 case "lightning","chain_lightning"->require(primary.getHealth()<200&&!s.hits.isEmpty(),"Actual attributed channel damage required");
             }
-            if(key.equals("chain_lightning"))require(s.targets.stream().filter(m->m.getHealth()<200).count()==3,"Default chain must hit exactly three of four nearby targets");
+            if(key.equals("chain_lightning")){
+                var pulses=new HashMap<Long,Set<UUID>>();
+                for(var raw:s.hits){var hit=(CompoundTag)raw;pulses.computeIfAbsent(hit.getLong("tick"),ignored->new HashSet<>()).add(hit.getUUID("target"));}
+                int cap=com.legacyoftheforce.force.ForceConfig.CHAIN_TARGETS.get();
+                require(!pulses.isEmpty()&&pulses.values().stream().allMatch(targets->targets.size()<=cap)
+                        &&pulses.values().stream().anyMatch(targets->targets.size()==cap),"Each actual chain pulse must respect and exercise the configured target cap; secondary targets may change between pulses");
+            }
         }));
     }
     private static void nativeDisciplineProof(Session s,ServerPlayer actor)throws Exception{

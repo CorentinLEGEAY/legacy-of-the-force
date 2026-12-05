@@ -2,6 +2,8 @@
 
 ## Consigne courante : finir le développement avant nouveaux tests
 
+Lot P7 supplémentaire confirmé en lecture : réutilisation des plans/dispositions/piles de rendu des speeders et suppression des tableaux LOD par module/image. Fichiers et acceptation groupée : V1_LOT_RENDU_SPEEDER.md. Code et assertions préparés seulement, sans build/tests/JVM ; ne pas lui attribuer les résultats de l'ancien JAR2A62… . Vérifications affectées à inclure dans la campagne finale, aucune extension de gameplay ajoutée.
+
 Le concepteur renouvelle l'arrêt des micro-tests. Le parcours solo est codé et conservé pour la campagne finale, sans lancement ; voir V1_SOLO_AVENTURE.md et le journal03. Les écarts de code recensés sont intégrés ; ne pas inventer d'extension pour remplir une phase de développement. Consolider les manques confirmés, puis collecter les défauts dans une campagne finale groupée et corriger ensemble. Ne pas répéter les campagnes vertes sans changement pertinent. Les sections antérieures proposant une exécution immédiate du solo décrivent l'ordre historique, pas la cadence courante. V1 toujours non validée.
 
 ## Correctif et reprise observés — fg04o1

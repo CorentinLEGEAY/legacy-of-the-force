@@ -40,6 +40,7 @@ public final class SpeederEntityGameTests {
         var parts = new java.util.ArrayList<>(snapshot.blueprint().plan().orElseThrow().modules());
         parts.set(3, new SpeederBlueprint.PlacedModule(SpeederContent.id("seat_pilot"), new SpeederBlueprint.Cell(3, 2, 1), 0));
         var vehicle = new SpeederEntity(SpeederContent.VEHICLE.get(), helper.getLevel());
+        helper.assertTrue(vehicle.visualPlan().isEmpty(), "An uninitialized projection must not invent a vehicle design");
         vehicle.initialize(VehicleState.create(UUID.randomUUID(), actor.getUUID(), snapshot.blueprint().withModules(parts), snapshot.pose(), 1000));
         helper.getLevel().addFreshEntity(vehicle); actor.startRiding(vehicle);
         var offset = vehicle.getPassengerRidingPosition(actor).subtract(vehicle.position());

@@ -1,3 +1,11 @@
+## Lot P7 de rendu speeder codé — sans tests intermédiaires
+
+Lecture de SPEED-05/08/10, CLIENT-08/09,06 et05 : le chemin de rendu redécodait le plan NBT et ses limites puis reconstruisait piles/composants à chaque image ; le LOD allouait neuf tableaux de sommets par module. Réutilisation de la projection immuable dans SpeederEntity, invalidée sur DESIGN avant dimensions/sièges ; cache de dispositions/piles visuelles à clés faibles dans SpeederRenderer, santé/charge toujours dynamiques ; sommets LOD partagés dans SpeederLod. Aucun changement de gameplay, sauvegarde ou protocole.
+
+Assertions préparées dans les GameTests existants de siège/peinture : projection vide puis initialisation, peinture payée après lecture préalable, deuxième zone et état de reprise plus récent ; pas d'ancien snapshot muté. Procédure complète et mini-plan/fichiers : validation/V1_LOT_RENDU_SPEEDER.md. Aucune compilation, suite ou JVM lancée pour ce lot, aucun gain FPS/charge revendiqué. JAR2A62… antérieur à ces sources.
+
+Travail regroupé selon la consigne ; réserver build, invalidation/rendu natif/reload et profilage à la campagne finale. Ne pas rouvrir des fonctionnalités optionnelles pour la différer. Solo préparé conservé, sauvegardes fg04o1 intactes ; livraison et gates restantes demeurent requises. V1 EN COURS.
+
 ## Cadence renouvelée — développements regroupés, tests différés
 
 Consigne du concepteur : arrêter les micro-tests, terminer les développements puis exécuter une campagne finale et corriger les défauts collectés. Aucun lancement de Minecraft ni suite de tests après cette consigne. Les écarts fonctionnels déjà identifiés dans l'audit sont codés ; les lignes historiques « à implémenter » ne doivent pas rouvrir des travaux déjà intégrés. Cela ne vaut pas validation exhaustive des spécifications.

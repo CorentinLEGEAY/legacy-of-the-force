@@ -99,10 +99,13 @@ public final class SpeederPaintGameTests {
     @GameTest(template = "empty_large", timeoutTicks = 140)
     public static void paidInstancePaintPreservesPaperHealthEnergyAndLaterChanges(GameTestHelper helper) throws Exception {
         var setup = setup(helper, true); var actor = setup.actor(); var vehicle = setup.vehicle(); var id = vehicle.getUUID(); var service = service(setup);
+        var originalVisual = vehicle.visualPlan().orElseThrow();
         actor.getInventory().setItem(1, new ItemStack(Items.RED_DYE, 3)); actor.getInventory().offhand.set(0, new ItemStack(Items.BLUE_DYE));
         var health = vehicle.savedState().snapshot().orElseThrow().health(); var stats = SpeederPerformance.inspect(vehicle.savedState().snapshot().orElseThrow(), SpeederCatalog.definitions()).orElseThrow();
         helper.assertTrue(service.paint(actor, setup.garage(), id, true, DyeColor.RED) == SpeederRechargeService.Result.PAINTED, "Primary paint must pay a real dye");
         helper.assertTrue(actor.getInventory().countItem(Items.RED_DYE) == 2 && vehicle.design().plan().orElseThrow().primary() == (DyeColor.RED.getTextureDiffuseColor() & 0xffffff), "Exactly one red dye must be consumed");
+        helper.assertTrue(vehicle.visualPlan().orElseThrow().primary() == (DyeColor.RED.getTextureDiffuseColor() & 0xffffff)
+                && originalVisual.equals(setup.blueprint().plan().orElseThrow()), "A warmed visual projection must update after paid paint without mutating its previous immutable snapshot");
         helper.assertTrue(vehicle.design().plan().orElseThrow().secondary() == setup.blueprint().plan().orElseThrow().secondary() && vehicle.charge() == 175
                 && vehicle.savedState().snapshot().orElseThrow().health().equals(health) && SpeederPerformance.inspect(vehicle.savedState().snapshot().orElseThrow(), SpeederCatalog.definitions()).orElseThrow().equals(stats), "Paint cannot repair, recharge, reshape or change performance");
         helper.assertTrue(setup.blueprint().equals(actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get())), "Existing paper must not change when painting an instance");
@@ -110,6 +113,7 @@ public final class SpeederPaintGameTests {
         helper.runAfterDelay(41, () -> {
             helper.assertTrue(service.paint(actor, setup.garage(), id, false, DyeColor.BLUE) == SpeederRechargeService.Result.PAINTED && actor.getOffhandItem().isEmpty(), "Secondary paint must pay the offhand blue dye");
             helper.assertTrue(vehicle.getUUID().equals(id) && vehicle.design().plan().orElseThrow().secondary() == (DyeColor.BLUE.getTextureDiffuseColor() & 0xffffff), "Both palette zones and identity must persist");
+            helper.assertTrue(vehicle.visualPlan().orElseThrow().secondary() == (DyeColor.BLUE.getTextureDiffuseColor() & 0xffffff), "Second-zone paint must invalidate the previous visual projection too");
         });
         helper.runAfterDelay(82, () -> {
             helper.assertTrue(service.paint(actor, setup.garage(), id, false, DyeColor.BLUE) == SpeederRechargeService.Result.UNCHANGED, "Identical color must not require another dye");
@@ -118,6 +122,7 @@ public final class SpeederPaintGameTests {
                 raw.put("blueprint", vehicle.design().withColors(0x123456, vehicle.design().plan().orElseThrow().secondary()).tag()); vehicle.applyRechargeState(new VehicleState(raw)); new VerifiedEntitySaveBarrier().persist(vehicle);
                 service(setup).recover(actor);
                 helper.assertTrue(vehicle.design().plan().orElseThrow().primary() == 0x123456 && vehicle.moduleHealth(1) == 30 && vehicle.charge() == 175, "Closed paint record must not reset later palette, damage or charge");
+                helper.assertTrue(vehicle.visualPlan().orElseThrow().primary() == 0x123456, "Recovered appearance must replace the previously rendered palette");
                 var file = new VerifiedPlayerSaveBarrier().read(actor);
                 helper.assertTrue(file.getList("Inventory", Tag.TAG_COMPOUND).equals(actor.getInventory().save(new ListTag())), "Native payment must remain exact");
             } catch (java.io.IOException failure) { throw new RuntimeException(failure); }

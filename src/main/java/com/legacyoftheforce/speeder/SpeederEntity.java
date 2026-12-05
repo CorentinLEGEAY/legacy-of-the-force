@@ -29,6 +29,7 @@ public final class SpeederEntity extends Entity implements VehicleForceTargetPro
     private static final EntityDataAccessor<CompoundTag> HEALTH = SynchedEntityData.defineId(SpeederEntity.class, EntityDataSerializers.COMPOUND_TAG);
     private static final EntityDataAccessor<Optional<UUID>> OWNER = SynchedEntityData.defineId(SpeederEntity.class, EntityDataSerializers.OPTIONAL_UUID);
     private VehicleState state = new VehicleState(new CompoundTag());
+    private Optional<SpeederBlueprint.Plan> visualPlan;
     private final ProtectedWorldService protection;
     private SpeederMotion.Input intent = SpeederMotion.Input.parked();
     private LiftLease lift;
@@ -67,9 +68,10 @@ public final class SpeederEntity extends Entity implements VehicleForceTargetPro
     }
     public SpeederBlueprint design() { return new SpeederBlueprint(entityData.get(DESIGN)); }
     public Optional<SpeederBlueprint.Plan> visualPlan() {
-        return design().plan().filter(plan -> plan.width() <= 12 && plan.height() <= 7 && plan.depth() <= 5 && plan.modules().size() <= 128
+        if (visualPlan == null) visualPlan = design().plan().filter(plan -> plan.width() <= 12 && plan.height() <= 7 && plan.depth() <= 5 && plan.modules().size() <= 128
                 && plan.modules().stream().allMatch(part -> part.at().x() >= 0 && part.at().x() < plan.width()
                 && part.at().y() >= 0 && part.at().y() < plan.height() && part.at().z() >= 0 && part.at().z() < plan.depth()));
+        return visualPlan;
     }
     public float charge() { return entityData.get(CHARGE); }
     public float speed() { return entityData.get(SPEED); }
@@ -422,7 +424,14 @@ public final class SpeederEntity extends Entity implements VehicleForceTargetPro
         return new Vec3((seat.get().at().x() - centerX) * .5, anchorY,
                 (seat.get().at().z() - centerZ) * .5).yRot((float)Math.toRadians(180 - getYRot()));
     }
-    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) { super.onSyncedDataUpdated(accessor); if (DESIGN.equals(accessor)) refreshDimensions(); }
+    @Override public void onSyncedDataUpdated(EntityDataAccessor<?> accessor) {
+        super.onSyncedDataUpdated(accessor);
+        if (DESIGN.equals(accessor)) {
+            // Dimensions and seat anchors also read the projection during this callback.
+            visualPlan = null;
+            refreshDimensions();
+        }
+    }
     @Override public void lerpTo(double x, double y, double z, float yaw, float pitch, int steps) {
         lerpX = x; lerpY = y; lerpZ = z; lerpYaw = yaw; lerpPitch = pitch; lerpSteps = Math.clamp(steps, 1, 5);
     }

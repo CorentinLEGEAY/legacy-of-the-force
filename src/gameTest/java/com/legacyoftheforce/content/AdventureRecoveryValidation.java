@@ -45,6 +45,7 @@ public final class AdventureRecoveryValidation {
             var position=s.duel.getIntArray("altarPosition");var altarPos=new BlockPos(position[0],position[1],position[2]);ilum.getChunk(altarPos.getX()>>4,altarPos.getZ()>>4);require(ilum.getBlockEntity(altarPos) instanceof BossAltarEntity altar&&altar.isEmpty()&&altar.lootVictory().equals(s.duel.getCompound("deadBoss").getUUID("UUID")),"Loot cannot refill after native reload");
             var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putLong("sourcePid",s.source.getLong("pid"));proof.put("players",players);proof.put("vehicles",vehicles);AtomicNbtFile.write(s.root.resolve("validation/adventure-recovery-server.nbt"),proof,1048576);s.finished=true;
             V1UiValidation.prepare(server);
+            AdventureContinuationValidation.prepare(server);
             for(var name:AdventureRoute.NAMES)server.getPlayerList().getPlayerByName(name).sendSystemMessage(Component.literal("LOTF_ADVENTURE_RECOVERY_PASS"));LegacyOfTheForce.LOGGER.info("ADVENTURE_RECOVERY_SERVER_PASS");
         } catch(Exception failure) {s.finished=true;LegacyOfTheForce.LOGGER.error("ADVENTURE_RECOVERY_SERVER_FAILED",failure);}
     }

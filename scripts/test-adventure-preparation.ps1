@@ -1,6 +1,8 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$PreparationRun='ap4', [switch]$SmallViewport, [switch]$DesignGallery, [switch]$GarageGallery, [switch]$UiGallery, [switch]$PersonalMenu, [switch]$Duel, [switch]$KillHeld, [switch]$StorageDeposit, [switch]$EnderDeposit, [string]$PythonPath='', [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$PreparationRun='ap4', [switch]$SmallViewport, [switch]$DesignGallery, [switch]$GarageGallery, [switch]$UiGallery, [switch]$ContinueJourney, [switch]$PersonalMenu, [switch]$Duel, [switch]$KillHeld, [switch]$StorageDeposit, [switch]$EnderDeposit, [string]$PythonPath='', [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
 $ErrorActionPreference='Stop'
 if($UiGallery -and ($Mode -ne 'Recovery' -or $DesignGallery -or $GarageGallery)){throw 'UiGallery requires isolated Recovery mode.'}
+if($ContinueJourney -and ($Mode -ne 'Recovery' -or $UiGallery -or $DesignGallery -or $GarageGallery -or $SmallViewport)){throw 'ContinueJourney requires exclusive paid Recovery at its normal viewport.'}
+if($ContinueJourney -and (Get-NetTCPConnection -State Listen -LocalPort 25586 -ErrorAction SilentlyContinue)){throw 'Port25586 is occupied; preserve the existing server.'}
 if($EnderDeposit -and $Mode -notin @('SaberEnderCrash','SaberEnderCheckpointRecover')){throw 'EnderDeposit requires an explicit Ender boundary mode.'}
 if($Mode -eq 'SaberEnderCrash' -and $TransferStage -notin @('BEFORE_DURABLE','CLICK_APPLIED','AFTER_DURABLE')){throw 'Actual Ender boundary required.'}
 if($GarageGallery -and ($Mode -ne 'SaberRecover' -or $DesignGallery)){throw 'GarageGallery requires isolated SaberRecover without DesignGallery.'}
@@ -13,6 +15,12 @@ if($Mode -eq 'SaberIo' -and $TransferStage -notin @('PREPARED','PAYMENT_DURABLE'
 if($DesignGallery -and $Mode -ne 'SaberRecover') {throw 'DesignGallery requires isolated SaberRecover mode.'}
 if($Mode -eq 'SaberPickupCrash' -and -not $TransferStage) {throw 'SaberPickupCrash requires TransferStage.'}
 if($TransferStage -and $Mode -notin @('SaberCrash','SaberPickupCrash','SaberIo','SaberStorageCrash','SaberStorageIo','SaberEnderCrash')) { throw 'TransferStage requires an isolated world-item or storage fault mode.' }
+if($ContinueJourney){
+    if(Get-ChildItem -LiteralPath (Join-Path $PSScriptRoot '../.tools') -Filter "adventure-continuation-$Run-*" -File -ErrorAction SilentlyContinue){throw 'Fresh continuation run ID required; preserve prior evidence.'}
+    if(git status --porcelain --untracked-files=no){throw 'Commit tracked changes before continuing the paid adventure.'}
+    $continuationSource=(git rev-parse HEAD).Trim()
+    if($LASTEXITCODE -ne 0 -or $continuationSource -notmatch '^[0-9a-f]{40}$'){throw 'Exact source commit required.'}
+}
 $killRequested=$KillHeld -or $Mode -in @('ImpulseCrash','SaberCrash','SaberPickupCrash','SaberStorageCrash','SaberEnderCrash')
 $checkpointName=if($Mode -eq 'SaberEnderCrash') {if($EnderDeposit){'saber-ender-deposit-checkpoint.nbt'}else{'saber-ender-checkpoint.nbt'}} elseif($Mode -eq 'SaberStorageCrash') {if($StorageDeposit) {'saber-storage-deposit-checkpoint.nbt'} else {'saber-storage-checkpoint.nbt'}} elseif($Mode -in @('SaberCrash','SaberPickupCrash') -and $TransferStage) {'saber-transfer-checkpoint.nbt'} elseif($Mode -eq 'SaberCrash') {'saber-crash-drop.nbt'} elseif($Mode -eq 'ImpulseCrash') {'impulse-crash-active.nbt'} else {'block-crash-held.nbt'}
 if($KillHeld -and $Mode -ne 'Block') { throw 'KillHeld requires isolated Block mode.' }
@@ -27,23 +35,43 @@ if($Mode -ne 'Prep') {
     if($active) { throw 'Source world still has an active JVM.' }
     $sourceLock=Join-Path $source 'session.lock'
     $lockStream=[IO.File]::Open($sourceLock,[IO.FileMode]::Open,[IO.FileAccess]::ReadWrite,[IO.FileShare]::None)
-    try { $null=$lockStream.ReadByte() } finally { $lockStream.Dispose() }
-    New-Item -ItemType Directory -Path (Split-Path -Parent $world) | Out-Null
-    Copy-Item -LiteralPath $source -Destination $world -Recurse
+    if($ContinueJourney){
+        try {
+            if((Get-Item -LiteralPath $source).Attributes -band [IO.FileAttributes]::ReparsePoint -or (Get-ChildItem -LiteralPath $source -Recurse -Attributes ReparsePoint)){throw 'Linked source world refused.'}
+            New-Item -ItemType Directory -Path $world | Out-Null
+            $files=@(Get-ChildItem -LiteralPath $source -Recurse -File | Where-Object {$_.FullName -ne $sourceLock})
+            $hashes=@($files | ForEach-Object {@{path=[IO.Path]::GetRelativePath($source,$_.FullName);sha256=(Get-FileHash -LiteralPath $_.FullName -Algorithm SHA256).Hash}})
+            foreach($file in $files){$target=Join-Path $world ([IO.Path]::GetRelativePath($source,$file.FullName));New-Item -ItemType Directory -Path (Split-Path -Parent $target) -Force | Out-Null;Copy-Item -LiteralPath $file.FullName -Destination $target}
+            @{sourceRun=$PreparationRun;files=$hashes} | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $repoPath ".tools/adventure-continuation-$Run-source.json")
+        } finally {$lockStream.Dispose()}
+    }else{
+        try { $null=$lockStream.ReadByte() } finally { $lockStream.Dispose() }
+        New-Item -ItemType Directory -Path (Split-Path -Parent $world) | Out-Null
+        Copy-Item -LiteralPath $source -Destination $world -Recurse
+    }
     $prefix=Join-Path $repoPath ".tools/adventure-$($Mode.ToLowerInvariant())-$Run"
 }
 $validationFlag=if($Mode -eq 'Prep') {'adventurePrep'} elseif($Mode -eq 'Recovery') {'adventureRecovery'} elseif($Mode -eq 'Progress') {'adventureProgress'} elseif($Mode -eq 'ProgressRecovery') {'adventureProgressRecovery'} elseif($Mode -eq 'Rewards') {'adventureRewards'} elseif($Mode -eq 'RewardsRecovery') {'adventureRewardsRecovery'} elseif($Mode -in @('Block','BlockRecover')) {'adventureBlock'} elseif($Mode -in @('SaberEnderCrash','SaberEnderCheckpointRecover')) {'adventureSaberEnderCrash'} elseif($Mode -eq 'RareDeath') {'adventureRareDeath'} elseif($Mode -in @('SaberEnder','SaberEnderRecover')) {'adventureSaberEnder'} elseif($Mode -eq 'SaberStorageIo') {'adventureSaberStorageIo'} elseif($Mode -in @('SaberStorageCrash','SaberStorageCheckpointRecover')) {'adventureSaberStorageCrash'} elseif($Mode -in @('SaberStorage','SaberStorageRecover')) {'adventureSaberStorage'} elseif($Mode -eq 'SaberIo') {'adventureSaberIo'} elseif($Mode -eq 'SaberCheckpointRecover') {'adventureSaberCheckpointRecover'} elseif($Mode -in @('SaberPickup','SaberPickupCrash')) {'adventureSaberPickup'} elseif($Mode -in @('SaberWorkshop','SaberRecover','SaberCrash')) {'adventureSaberWorkshop'} elseif($Mode -eq 'Impulse') {'adventureImpulse'} elseif($Mode -in @('ImpulseCrash','ImpulseRecover','ImpulseUnload')) {'adventureImpulseRestart'} else {'adventureTravel'}
 $artifact=if($Mode -eq 'BlockRecover') {'block-recovered'} elseif($Mode -eq 'RewardsRecovery') {'rewards-recovery'} elseif($Mode -eq 'ProgressRecovery') {'progress-recovery'} elseif($Mode -eq 'Prep') {'preparation'} else {$Mode.ToLowerInvariant()}
 $marker=if($Mode -eq 'BlockRecover') {'ADVENTURE_BLOCK_RECOVER'} elseif($Mode -eq 'RewardsRecovery') {'ADVENTURE_REWARDS_RECOVERY'} elseif($Mode -eq 'ProgressRecovery') {'ADVENTURE_PROGRESS_RECOVERY'} elseif($Mode -eq 'Prep') {'ADVENTURE_PREPARATION'} else {'ADVENTURE_'+$Mode.ToUpperInvariant()}
+if($ContinueJourney){$prefix=Join-Path $repoPath ".tools/adventure-continuation-$Run";$artifact='continuation';$marker='ADVENTURE_CONTINUATION'}
 & (Join-Path $PSScriptRoot 'test-travel-network.ps1') -Run $Run -PrepareOnly
 if($LASTEXITCODE -ne 0) { throw 'Native client preparation failed.' }
 $launch=Get-Content -LiteralPath (Join-Path $repoPath '.tools/travel-network-launch.json') -Raw | ConvertFrom-Json
 $template=(Get-Content -LiteralPath (Join-Path $repoPath 'build/moddev/clientTwoRunProgramArgs.txt') -Raw).Replace('127.0.0.1:25587','127.0.0.1:25586')
 if($SmallViewport) { $template+="`n--width`n640`n--height`n480`n" }
+if($ContinueJourney){$template+="`n--width`n1280`n--height`n720`n"
+    if(-not $PythonPath){$runtimePath=(Get-AppxPackage '*CodexPrimaryRuntime*'|Select-Object -First 1).InstallLocation;if($runtimePath){$PythonPath=Join-Path $runtimePath 'dependencies/python/python.exe'}}
+    if(-not $PythonPath -or -not (Test-Path -LiteralPath $PythonPath)){throw 'Existing Python runtime required.'}
+    & $PythonPath (Join-Path $PSScriptRoot 'check-final-runtime.py') --artifact-only > "$prefix-artifact-preflight.json"
+    if($LASTEXITCODE -ne 0){throw 'Current JAR must match prepared main bytes.'}
+    $continuationJarHash=(Get-FileHash -LiteralPath (Join-Path $repoPath 'build/libs/legacyoftheforce-0.1.0-dev.jar') -Algorithm SHA256).Hash
+}
 $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=(Get-Process -Id $PID).Path
 foreach($arg in @('-NoProfile','-File',(Join-Path $PSScriptRoot 'run-adventure-test-server.ps1'),'-Run',$Run,'-Mode',$Mode)) { $info.ArgumentList.Add($arg) }
 if($Duel) { $info.ArgumentList.Add('-Duel') }
 if($UiGallery) { $info.ArgumentList.Add('-UiGallery') }
+if($ContinueJourney){foreach($arg in @('-ContinueJourney','-Source',$continuationSource)){$info.ArgumentList.Add($arg)}}
 if($StorageDeposit) { $info.ArgumentList.Add('-StorageDeposit') }
 if($EnderDeposit) { $info.ArgumentList.Add('-EnderDeposit') }
 if($KillHeld) { $info.ArgumentList.Add('-KillHeld') }
@@ -75,7 +103,7 @@ lang:fr_fr
 guiScale:2
 tutorialStep:none
 '@ | Set-Content -LiteralPath (Join-Path $profile 'options.txt') -Encoding ascii
-        if($UiGallery -and $index -eq 2){$optionsPath=Join-Path $profile 'options.txt';(Get-Content -LiteralPath $optionsPath -Raw).Replace('lang:fr_fr','lang:en_us') | Set-Content -LiteralPath $optionsPath -Encoding ascii}
+        if(($UiGallery -or $ContinueJourney) -and $index -eq 2){$optionsPath=Join-Path $profile 'options.txt';(Get-Content -LiteralPath $optionsPath -Raw).Replace('lang:fr_fr','lang:en_us') | Set-Content -LiteralPath $optionsPath -Encoding ascii}
         $program="$prefix-client$index-args.txt";$template.Replace('ForceTesterTwo',$name) | Set-Content -LiteralPath $program -Encoding utf8NoBOM
         $argsList=[Collections.Generic.List[string]]::new();foreach($arg in $launch.arguments) { $argsList.Add([string]$arg) }
         $main=$argsList.IndexOf('net.neoforged.devlaunch.Main');if($main -lt 0) { throw 'Unexpected native launcher.' }
@@ -84,6 +112,7 @@ tutorialStep:none
         if($Mode -eq 'ImpulseRecover') { $argsList.Insert($main,'-Dlotf.validation.impulseRecover=true') }
         if($PersonalMenu) { $argsList.Insert($main,'-Dlotf.validation.saberPersonalMenu=true') }
         if($UiGallery) { $argsList.Insert($main,'-Dlotf.validation.uiCampaign=true') }
+        if($ContinueJourney){$argsList.Insert($main,'-Dlotf.validation.adventureContinuation=true');$argsList.Insert($main,'-Dlotf.dev.display=3')}
         if($DesignGallery) { $argsList.Insert($main,'-Dlotf.validation.saberDesignGallery=true') }
         if($GarageGallery) { $argsList.Insert($main,'-Dlotf.validation.garagePresentation=true') }
         if($StorageDeposit) { $argsList.Insert($main,'-Dlotf.validation.saberStorageDeposit=true') }
@@ -110,7 +139,7 @@ tutorialStep:none
     $deadline=(Get-Date).AddSeconds($(if($Mode -eq 'Journey') {1860} else {660}))
     while((-not $runner.HasExited -or ($killRequested -and $killed)) -and (Get-Date) -lt $deadline) {
         $snapshot=Server-Text
-        if($snapshot -match "$($marker)_SERVER_FAILED") { throw 'Native adventure server verification failed; inspect logs.' }
+        if($snapshot -match "$($marker)_SERVER_FAILED" -or ($ContinueJourney -and $snapshot -match 'ADVENTURE_RECOVERY_SERVER_FAILED')) { throw 'Native adventure server verification failed; inspect logs.' }
         if($killRequested -and -not $killed -and (Test-Path -LiteralPath (Join-Path $world "validation/$checkpointName"))) {
             $validationPython=$PythonPath
             if(-not $validationPython) {
@@ -132,7 +161,7 @@ tutorialStep:none
         $finished=0
         foreach($item in $clients) {
             $clientLog=Join-Path $item.Profile 'logs/latest.log'
-            if((Test-Path -LiteralPath $clientLog) -and (Get-Content -LiteralPath $clientLog -Raw) -match "$($marker)_CLIENT_FAILED") { throw "Native client driver failed: $($item.Name)" }
+            if((Test-Path -LiteralPath $clientLog) -and (Get-Content -LiteralPath $clientLog -Raw) -match $(if($ContinueJourney){'ADVENTURE_(CONTINUATION|RECOVERY)_CLIENT_FAILED'}else{"$($marker)_CLIENT_FAILED"})) { throw "Native client driver failed: $($item.Name)" }
             if($item.Process.HasExited) {
                 if($item.Process.ExitCode -ne 0 -or -not (Test-Path -LiteralPath (Join-Path $item.Profile "validation/adventure-$artifact-client.nbt"))) { throw "Native client exited without a valid proof: $($item.Name)" }
                 $finished++
@@ -153,7 +182,7 @@ tutorialStep:none
         ($item.Out.GetAwaiter().GetResult()+$item.Err.GetAwaiter().GetResult()) | Set-Content -LiteralPath "$prefix-$($item.Name)-console.log"
         $results.Add(@{name=$item.Name;pid=$item.Process.Id;exitCode=$item.Process.ExitCode;forced=$forced;profile=$item.Profile});$item.Process.Dispose()
     }
-    @{run=$Run;killed=$killed;killedPid=$killedPid;killUtc=$killUtc;observed=$observed;serverExitCode=$serverExit;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$prefix-result.json"
+    @{run=$Run;source=$continuationSource;sourceWorld=$PreparationRun;jarSha256=$continuationJarHash;continueJourney=[bool]$ContinueJourney;startedUtc=$started.ToUniversalTime().ToString('O');killed=$killed;killedPid=$killedPid;killUtc=$killUtc;observed=$observed;serverExitCode=$serverExit;clients=$results.ToArray();finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath "$prefix-result.json"
 }
 if(($killRequested -and (-not $killed -or $serverExit -eq 0)) -or (-not $killRequested -and ($serverExit -ne 0 -or (Server-Text) -notmatch 'All dimensions are saved')) -or @($results | Where-Object { $_.exitCode -ne 0 -or $_.forced }).Count -gt 0) { throw 'Native server/client shutdown not clean.' }
 foreach($item in $results) { if(-not (Test-Path -LiteralPath (Join-Path $item.profile "validation/adventure-$artifact-client.nbt"))) { throw 'Missing native client proof.' } }

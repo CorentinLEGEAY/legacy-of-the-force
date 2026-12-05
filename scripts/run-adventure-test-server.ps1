@@ -1,6 +1,7 @@
-param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [switch]$Duel, [switch]$UiGallery, [switch]$KillHeld, [switch]$StorageDeposit, [switch]$EnderDeposit, [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
+param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run='ap1', [ValidateSet('Prep','Travel','Journey','Recovery','Progress','ProgressRecovery','Rewards','RewardsRecovery','Block','BlockRecover','Impulse','ImpulseCrash','ImpulseRecover','ImpulseUnload','SaberWorkshop','SaberRecover','SaberCrash','SaberPickup','SaberPickupCrash','SaberIo','SaberCheckpointRecover','SaberStorage','SaberStorageRecover','SaberStorageCrash','SaberStorageCheckpointRecover','SaberStorageIo','SaberEnder','SaberEnderRecover','RareDeath','SaberEnderCrash','SaberEnderCheckpointRecover')][string]$Mode='Prep', [switch]$Duel, [switch]$UiGallery, [switch]$ContinueJourney, [ValidatePattern('^(|[0-9a-f]{40})$')][string]$Source='', [switch]$KillHeld, [switch]$StorageDeposit, [switch]$EnderDeposit, [ValidatePattern('^(|PREPARED|PAYMENT_DURABLE|PLAYER_DURABLE|STORAGE_DURABLE|HELD|ENTITY_DURABLE|CLOSED|BEFORE_DURABLE|CLICK_APPLIED|AFTER_DURABLE)$')][string]$TransferStage='')
 $ErrorActionPreference='Stop'
 if($UiGallery -and $Mode -ne 'Recovery'){throw 'UiGallery requires the paid Recovery route.'}
+if($ContinueJourney -and ($Mode -ne 'Recovery' -or $UiGallery -or -not $Source)){throw 'ContinueJourney requires exclusive paid Recovery and exact source commit.'}
 if($EnderDeposit -and $Mode -notin @('SaberEnderCrash','SaberEnderCheckpointRecover')){throw 'EnderDeposit requires an explicit Ender boundary mode.'}
 if($Mode -eq 'SaberEnderCrash' -and $TransferStage -notin @('BEFORE_DURABLE','CLICK_APPLIED','AFTER_DURABLE')){throw 'Actual Ender boundary required.'}
 if($Mode -eq 'SaberStorageIo' -and $TransferStage -notin @('PREPARED','PLAYER_DURABLE')) {throw 'SaberStorageIo requires a native storage payment boundary.'}
@@ -66,6 +67,8 @@ gradle.projectsEvaluated {
     rootProject.neoForge.runs.named('server') {
         gameDirectory = rootProject.file('run-adventure-$Run')
         systemProperty 'lotf.validation.$validationFlag', 'true'
+        systemProperty 'lotf.validation.adventureContinuation', '$(if($ContinueJourney){'true'}else{'false'})'
+        systemProperty 'lotf.validation.source', '$Source'
         systemProperty 'neoforge.enableGameTest', 'true'
         $blockFlag
         $checkpointFlag

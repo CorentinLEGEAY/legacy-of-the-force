@@ -1,6 +1,24 @@
-# Campagne finale06 — lot consolidé, résultats non collectés
+# Campagne finale06 — collecte regroupée réussie dans sa portée
 
-## Gel et cadence
+## Résultats effectivement collectés — fg07b1
+
+Source9b7bcf70e1718f9541d32d108c39ff9f01b9da33, JAR D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581, protocole6. Une exécution du lanceur groupé,10contrôles exit0, aucun correctif entre les sous-campagnes. Preuves portables : V1_CAMPAGNE_FINALE_06_EVIDENCE.txt ; logs/manifestes bruts .tools/final-batch-fg07b1/. Les mentions de préparation ci-dessous décrivent l'état avant collecte.
+
+- Build53s/exit0 ;156JUnit dans41suites, zéro échec/erreur/ignoré ;168GameTests requis verts11,67s, dont les14cas de groupes embarqués journalisés PASS. Ceux-ci restent des acteurs natifs embarqués avec progression de fixture, pas des sockets/kills. Compilation des nouveaux pilotes réussie.
+- Audit et équivalence0 :1373fichiers principaux comparés,218classes de harnais exclues du JAR. Delta DB2E…→D361… limité à neuf fichiers de classes (dont HoldDistance nouveau) et deux langues ; détails exacts dans la preuve. Modèles/textures/sons et autres classes byte identiques au précédent candidat.
+- Installé fg07b1-p : deux JVM5076/11636, sorties0, oracle0/Ilum/flux natif/conteneurs/12guides,25mixins communs+2client, zéro harnais distribué.
+- fg07b1-g : deux sockets non-OP18116/2980, rotation native axeX→Z, mêmes trois UUID vus par chaque client, distance réelle2,999889→3,499871→2,999889blocs, dépôt disjoint puis projection. Chaque client conserve141échantillons du vol et ses images ; un événement de dégâts attribué au joueur,4,305588PV sous le cap12, golem100→95,694412. Exactement un log axeZ et deux terres conservés. Ensuite32sources réservées/durables ; JVM11276 réellement tuée14:01:31,7867397UTC, code−1/wrapper1 attendu, deux déconnexions observées et clients sorties0 sans forçage.
+- fg07b1-r : nouvelle JVM4744 et nouvelles sockets5816/14748, trois sorties0 normales ;32sources restituées, trois blocs/santé/progression/maîtrise/inventaires acquis conservés. Source complète hashée inchangée, pas de réattribution. Oracle indépendant0 : six PID distincts, régions/propriétés/ancres/journal/playerdata et20PNG recoupés. Le checkpoint pré-kill reste passed=false par construction ; seule cette réconciliation prouve l'interruption/reprise.
+- Charge actuelle fg07b1-l : serveur9976/clients19352,17572, trois sorties0/oracle0.1200ticks,59,9488892s/~20,000371ticks/s ; p95Minecraft1,512ms, pré/post1,7525ms/max2,5469ms ;65échantillons/client29–30FPS limités30,60centroïdes recoupés/client, écart maximal0,002526bloc. Énergie10000→8110,1715 sans refill,32terres natives restituées/zéroprojection. Ryzen5 5600X/12threads/17062952960octetsRAM, deux heaps1536MiB/ENHANCED/rendu3, serveur3/3 ; pas un équilibre par défaut100, une garantieGPU/100joueurs ou un gain relatif speeder.
+
+Les onze PID natifs sont absents au contrôle final14:07:11UTC et le port25589 est libre ; aucun client laissé ouvert. Vues FR rotation et restitution réellement inspectées, deux PNG bruts exportés :
+
+![Rotation native et HUD](images/V1_GROUPES_ROTATION_FR.png)
+![Sources restituées après la coupure](images/V1_GROUPES_REPRISE32_FR.png)
+
+La réservation bleue visible derrière le groupe est le bloc source réservé, pas une troisième terre projetée. La seconde image montre une face de l'assemblage ; le compte32 provient des régions natives, pas de cette seule face. Avertissement de serveur offline et notification sociale vanilla visibles ; aucun nettoyage graphique des captures. Les commandes de distance sont éprouvées, pas le geste physique de molette/clavier ; écoute/appréciation artistique et audit final P0–P7/livraison restent distincts. Aucune release1.0 ou certification globale anticipée. Ne pas relancer cette collecte verte pour une mise à jour documentaire.
+
+## Préparation historique — gel et cadence avant collecte
 
 Le lot de développement confirmé est intégré avant cette campagne, conformément à la consigne du5décembre : finir les développements puis collecter les erreurs et corriger ensemble. Cette préparation n'annonce aucune validation supplémentaire. Le dernier JAR vérifié DB2E… précède ces sources ; ne pas l'attribuer aux nouveaux comportements.
 

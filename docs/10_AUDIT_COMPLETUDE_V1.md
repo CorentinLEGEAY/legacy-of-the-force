@@ -1,5 +1,11 @@
 # Audit de complétude V1 — revue en cours
 
+## État courant — campagne06 regroupée réussie
+
+9b7bcf7/JARD361… :156JUnit/168GameTests (14cas groupes embarqués compris), audits, installé/deux boots et groupe natif complet à deux sockets passent dans une seule campagne fg07b1. Rotation/distance/dépôt/vol observé/impact attribué puis vraie coupure32 et nouvelle JVM prouvent leurs portées ; oracle indépendant0/régions/ancres/journal/playerdata/20PNG/source inchangée. Charge du même binaire~20ticks/s/p95pré-post1,7525ms/29–30FPS limités30 et restitution32. Aucun correctif intermédiaire nécessaire. Rapport et preuve portable V1_CAMPAGNE_FINALE_06.md/_EVIDENCE.txt.
+
+La prochaine tâche est une matrice finale par exigences P0–P7 et la livraison, pas une nouvelle collecte des cas verts. Les anciens résultats gardent leurs binaires ; delta depuisDB2E… limité à neuf classes et deux langues, tous les autres octets principaux identiques. Les gestes physiques des nouveaux contrôles, écoute/appréciation artistique et exigences globales non réconciliées ne sont pas déclarés validés. Aucune release1.0 annoncée sur ce seul lot.
+
 ## Reprise du5décembre — développement avant vérifications
 
 Lot06 consolidé et prêt pour une collecte groupée, non exécutée : garde de portée de l'enveloppe complète des groupes, parcours à deux sockets rotation/distance/dépôt/vol puis vraie coupure32/reprise dans une autre JVM, oracle et orchestration finale intégrés avant lancement. Références, fichiers, commande et limitations : validation/V1_CAMPAGNE_FINALE_06.md. Ne pas traiter les préparations comme des réussites ni relancer entre-temps des micro-tests isolés.

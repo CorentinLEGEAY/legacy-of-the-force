@@ -2,6 +2,8 @@
 
 ## Non publié — sources de développement0.1.0-dev
 
+Campagne regroupée06 (source9b7bcf7, candidatD361…) :156JUnit/168GameTests, audits/installé/reprise, rotation/distance/dépôt/projection partagée, vraie coupure32/reprise et mesure de charge actuelles vérifiés dans leurs portées. Distance des blocs/groupes réglable via nearer/farther, raccourcis et molette avec Inspecter ; portée contrôlée pour l'enveloppe complète. Le geste physique de molette/clavier et la validation globale/livraison restent distincts. Voir docs/validation/V1_CAMPAGNE_FINALE_06.md ; les mentions non compilé/non exécuté des lots historiques ci-dessous ne décrivent pas ce candidat.
+
 Ce document décrit les fonctionnalités présentes dans les sources. Ce n’est pas une annonce de release1.0, et les anciens JAR/preuves ne valident pas les développements ajoutés ensuite. Les validations précises et leurs limites figurent dans [le journal](docs/03_ETAT_DU_PROJET.md) et [l’audit](docs/10_AUDIT_COMPLETUDE_V1.md).
 
 Candidat courantDB2E6683…/source4877b8a : corrige la position initiale des projections de groupe avant publication au tracking natif, qui pouvait figer les vues clientes loin du joueur. Régression153JUnit/154GameTests, deux vrais clients avec32blocs mobiles/restitution et serveur installé avec reprise vérifiés ; portée/chiffres dans V1_CHARGE_32.md. La collecte initiale rouge est conservée. Ce résultat ne clôture pas à lui seul tous les critères V1.

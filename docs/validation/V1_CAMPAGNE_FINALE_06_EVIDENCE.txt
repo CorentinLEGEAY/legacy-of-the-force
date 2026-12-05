@@ -1,0 +1,304 @@
+Legacy of the Force - campaign06 / fg07b1
+Source: 9b7bcf70e1718f9541d32d108c39ff9f01b9da33
+Candidate: D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581
+All selected checks exit0; this is not global P0-P7 certification.
+
+
+[Build and suite scope]
+{
+  "junit": {
+    "suites": 41,
+    "tests": 156,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "baseline": "DB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2",
+  "changedPackagedFiles": [
+    "com/legacyoftheforce/client/ClientBootstrap.class",
+    "com/legacyoftheforce/client/ForceKeys.class",
+    "com/legacyoftheforce/force/BlockGroupCoordinator$Session.class",
+    "com/legacyoftheforce/force/BlockGroupCoordinator.class",
+    "com/legacyoftheforce/force/BlockMoveCoordinator$Session.class",
+    "com/legacyoftheforce/force/BlockMoveCoordinator.class",
+    "com/legacyoftheforce/force/ForceConfig.class",
+    "com/legacyoftheforce/force/ForceModule.class",
+    "com/legacyoftheforce/force/HoldDistance.class",
+    "assets/legacyoftheforce/lang/en_us.json",
+    "assets/legacyoftheforce/lang/fr_fr.json"
+  ]
+}
+
+[Candidate]
+{
+  "archive": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\candidates\\D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581.jar",
+  "sha256": "D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581",
+  "source": "9b7bcf70e1718f9541d32d108c39ff9f01b9da33"
+}
+
+
+[Collected checks]
+{
+  "source": "9b7bcf70e1718f9541d32d108c39ff9f01b9da33",
+  "globalV1Certified": false,
+  "updatedUtc": "2026-12-05T14:04:11.7956028Z",
+  "startedUtc": "2026-12-05T13:58:38.8449448Z",
+  "checks": [
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\build-and-suites.log",
+      "finishedUtc": "2026-12-05T13:59:32.5510747Z",
+      "startedUtc": "2026-12-05T13:58:38.8628650Z",
+      "name": "build-and-suites",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\artifact-byte-preflight.log",
+      "finishedUtc": "2026-12-05T13:59:33.3399768Z",
+      "startedUtc": "2026-12-05T13:59:32.5635151Z",
+      "name": "artifact-byte-preflight",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\artifact-audit.log",
+      "finishedUtc": "2026-12-05T13:59:33.4891545Z",
+      "startedUtc": "2026-12-05T13:59:33.3438416Z",
+      "name": "artifact-audit",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\installed-server-two-boots.log",
+      "finishedUtc": "2026-12-05T14:00:00.1160109Z",
+      "startedUtc": "2026-12-05T13:59:33.5082855Z",
+      "name": "installed-server-two-boots",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\installed-server-oracle.log",
+      "finishedUtc": "2026-12-05T14:00:00.3200612Z",
+      "startedUtc": "2026-12-05T14:00:00.1183661Z",
+      "name": "installed-server-oracle",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\native-group-journey-and-process-cut.log",
+      "finishedUtc": "2026-12-05T14:01:32.6295276Z",
+      "startedUtc": "2026-12-05T14:00:00.3231437Z",
+      "name": "native-group-journey-and-process-cut",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\native-group-new-jvm-recovery.log",
+      "finishedUtc": "2026-12-05T14:02:15.0458114Z",
+      "startedUtc": "2026-12-05T14:01:32.6365867Z",
+      "name": "native-group-new-jvm-recovery",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\native-group-independent-oracle.log",
+      "finishedUtc": "2026-12-05T14:02:16.1835446Z",
+      "startedUtc": "2026-12-05T14:02:15.0485497Z",
+      "name": "native-group-independent-oracle",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\native32-load-current-range-guard.log",
+      "finishedUtc": "2026-12-05T14:04:11.0072042Z",
+      "startedUtc": "2026-12-05T14:02:16.1868124Z",
+      "name": "native32-load-current-range-guard",
+      "failure": null
+    },
+    {
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\final-batch-fg07b1\\native32-load-oracle.log",
+      "finishedUtc": "2026-12-05T14:04:11.7931421Z",
+      "startedUtc": "2026-12-05T14:04:11.0096313Z",
+      "name": "native32-load-oracle",
+      "failure": null
+    }
+  ],
+  "run": "fg07b1"
+}
+
+
+[Installed server oracle]
+{
+  "jarSha256": "D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581",
+  "standaloneServerPids": [
+    5076,
+    11636
+  ],
+  "distributedHarnessClasses": 0,
+  "declaredRequiredCommonMixins": 25,
+  "declaredClientOnlyMixins": 2,
+  "questGuides": 12,
+  "nativeFlowSavedAcrossRestart": true,
+  "ilumLoaded": true
+}
+
+
+[Native group cut/recovery oracle]
+{
+  "cutRun": "fg07b1-g",
+  "recoveryRun": "fg07b1-r",
+  "jarSha256": "D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581",
+  "packagedFilesCompared": 1373,
+  "harnessClassesExcluded": 218,
+  "nativeProcessIds": [
+    11276,
+    4744,
+    18116,
+    2980,
+    5816,
+    14748
+  ],
+  "socketViews": [
+    {
+      "run": "fg07b1-g",
+      "client": "FinalOne",
+      "pid": 18116,
+      "snapshots": [
+        "held",
+        "rotated",
+        "farther",
+        "nearer",
+        "deposited",
+        "thrown",
+        "held32"
+      ],
+      "images": 9
+    },
+    {
+      "run": "fg07b1-r",
+      "client": "FinalOne",
+      "pid": 5816,
+      "snapshots": [
+        "recovered"
+      ],
+      "images": 1
+    },
+    {
+      "run": "fg07b1-g",
+      "client": "FinalTwo",
+      "pid": 2980,
+      "snapshots": [
+        "held",
+        "rotated",
+        "farther",
+        "nearer",
+        "deposited",
+        "thrown",
+        "held32"
+      ],
+      "images": 9
+    },
+    {
+      "run": "fg07b1-r",
+      "client": "FinalTwo",
+      "pid": 14748,
+      "snapshots": [
+        "recovered"
+      ],
+      "images": 1
+    }
+  ],
+  "restoredOriginalBlocks": 32,
+  "rotatedProjectedBlocksConserved": 3,
+  "realOwnedAbnormalProcessCut": true,
+  "sourceWorldUnchanged": true,
+  "naturalProgressionCertified": false,
+  "defaultBalanceCertified": false,
+  "globalV1Certified": false
+}
+
+
+[Current native32 load oracle]
+{
+  "run": "fg07b1-l",
+  "source": "9b7bcf70e1718f9541d32d108c39ff9f01b9da33",
+  "jarSha256": "D3615104C0EFA39525EABF8669FB4B444F881334DF5748C36611D558157F8581",
+  "packagedFilesCompared": 1373,
+  "harnessClassesExcluded": 218,
+  "nativeServerPid": 9976,
+  "nativeSocketClients": [
+    {
+      "name": "FinalOne",
+      "pid": 19352,
+      "samples": 65,
+      "matchedServerSamples": 60,
+      "maximumGroupCenterErrorBlocks": 0.0025256040460765283,
+      "minimumFps": 29,
+      "meanFps": 29.923076923076923,
+      "maximumFps": 30
+    },
+    {
+      "name": "FinalTwo",
+      "pid": 17572,
+      "samples": 65,
+      "matchedServerSamples": 60,
+      "maximumGroupCenterErrorBlocks": 0.0025256040460765283,
+      "minimumFps": 29,
+      "meanFps": 29.923076923076923,
+      "maximumFps": 30
+    }
+  ],
+  "blocks": 32,
+  "serverSamples": 1200,
+  "wallSeconds": 59.9488892,
+  "effectiveTps": 20.000370582346,
+  "nativeP95Ms": 1.512,
+  "observedP95Ms": 1.7525,
+  "observedMaximumMs": 2.5469,
+  "energyBefore": 10000.0,
+  "energyAfter": 8110.171517402683,
+  "originalBlocksRestored": true,
+  "defaultBalanceCertified": false,
+  "speederRenderingGainCertified": false,
+  "globalV1Certified": false
+}
+
+
+[Final process/environment observation]
+{
+  "capturedUtc": "2026-12-05T14:07:11.3743473Z",
+  "cpu": {
+    "Name": "AMD Ryzen 5 5600X 6-Core Processor             ",
+    "NumberOfLogicalProcessors": 12
+  },
+  "knownNativeProcessesStillPresent": [],
+  "listeners25589": [],
+  "totalPhysicalMemoryBytes": 17062952960
+}
+
+
+[Native build excerpts]
+[14:59:21] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupopaquerecovery
+[14:59:22] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupstagedrecovery
+[14:59:23] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=grouplateedit
+[14:59:23] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupheldrecovery
+[14:59:25] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupenergyrefusal
+[14:59:25] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupthrow
+[14:59:25] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupcommittedrecovery
+[14:59:25] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupoccupieddeposit
+[14:59:27] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupforeignsource
+[14:59:27] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=grouppreparedrecovery
+[14:59:28] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=grouprotationdeposit
+[14:59:29] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=groupprotectedsweep
+[14:59:29] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=grouppermissionrevocation
+[14:59:29] [Server thread/INFO] [co.le.LegacyOfTheForce/]: GROUP_CASE_PASS name=grouptierbudgets
+[14:59:31] [Server thread/INFO] [minecraft/GameTestServer]: ========= 168 GAME TESTS COMPLETE IN 11.67 s ======================
+[14:59:31] [Server thread/INFO] [minecraft/GameTestServer]: All 168 required tests passed :)
+BUILD SUCCESSFUL in 53s
+
+[Observed image scope]
+The actual FR rotated log/held-block scene and restored32-source scene were visually inspected. The blue native source reservation is not a third rendered dirt projection. Front faces in the recovery image do not visually count all32blocks; native regions/identities establish conservation. Vanilla offline-server warning/social toasts remain visible. Original frames copied without edits.
+[Limits]
+Declared level100/energy10000/NoAI golem fixture, not natural/default balance. Distance commands exercised; physical wheel/key/focus comfort and final audio/art appreciation are not certified. Earlier solo/voyages/assets/boss proofs keep their own artifacts. No source production changed after this collection.

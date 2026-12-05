@@ -1,5 +1,11 @@
 # P5 — Validation regroupée des groupes avancés
 
+## Résultat courant — campagne06 / D361…
+
+Source9b7bcf7, campagne unique fg07b1 :156JUnit/168GameTests requis verts, dont les14cas de moteur embarqués journalisés PASS. Puis fg07b1-g→r à deux vraies sockets : rotation axeX→Z/mêmes UUID, distance3→3,5→3, dépôt disjoint, vol observé141échantillons/client et impact unique4,305588PV attribué/cap12 ; trois blocs conservés. Vraie coupure de la JVM11276 en maintien32 et reprise dans une autre JVM4744 :32sources restituées, état antérieur conservé et source inchangée, oracle indépendant0/six PID/20PNG. Charge du même binaire verte~20ticks/s/p95pré-post1,7525ms. Rapport/fixtures/limites : V1_CAMPAGNE_FINALE_06.md et preuve portable. Les préparations et copies rouges ci-dessous restent historiques ; ne pas relancer ces cas verts.
+
+Acteurs embarqués≠sockets et images durables≠coupureOS : ces deux portées ont maintenant des preuves distinctes. Le clavier/molette physiques et toutes les autres exigences P5/P7 ne sont pas certifiés par ce seul lot. Écoute/qualité artistique et audit global de livraison demeurent séparés ; aucun succès V1 global déduit.
+
 ## Dernier lot en préparation — pas de nouvelle exécution
 
 Cadence active du5décembre : développements avant campagne finale/corrections. Préparer ensemble FinalGroupValidation.java, l'observation groupe dans FinalRuntimeClientDriver.java, modes GroupCut/GroupRecoverFromRun de test-final-runtime.ps1 et run-final-runtime-server.ps1, puis check-final-groups.py. Aucun lancement avant clôture de ce lot. Le réglage de distance dadabb9 reste non compilé/non testé.

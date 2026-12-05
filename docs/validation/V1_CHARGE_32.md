@@ -1,6 +1,10 @@
 # P7 — Mesure de charge à deux sockets et32blocs mobiles
 
-## Résultat courant : fg05l2
+## Résultat courant : fg07b1-l / D361…
+
+Source9b7bcf7, après la garde de portée de l'enveloppe complète : une mesure intégrée à la campagne06, wrapper0/oracle existant0. Serveur9976/clients19352,17572, trois sorties0 non forcées,32UUID/dirt partagés et mobiles puis32sources restituées.1200ticks sur59,9488892s/~20,000371ticks/s, p95natif1,512ms/pré-post1,7525ms/max2,5469ms ;65échantillons/client29–30FPS limités30 et60centroïdes recoupés/client, écartmax0,002526bloc. Énergie10000→8110,1715 sans refill ; réserve/niveau de fixture, pas un équilibre par défaut ni une garantieGPU/100joueurs/gain relatif speeder. Données/profil/PID/preuve portable et limites dans V1_CAMPAGNE_FINALE_06.md. Les anciennes collectes sont conservées ; aucune répétition supplémentaire sans changement pertinent.
+
+## Résultat précédent : fg05l2
 
 Source4877b8a/JARDB2E66838EA15CA2D725E377A0A80200122FB90ADDF6126A89E422E10B5213F2 : wrapper0, oracle indépendant initial inchangé0. Serveur7536 et clients14384/8264 FR/EN sur écran3,1280×720 ; trois sorties0 non forcées, sauvegardes normales.32UUID/dirt partagés et réellement déplacés pendant1200ticks serveur,60échantillons serveur et65par client ; restitution des32terres relue dans les régions, zéro projection/bail et inventaires/XP/alignement conservés. Réserve10000→8110,081007736475, sans refill. Les deux clients voient maintenant le groupe près du joueur, au lieu du centroïde figé vers l'origine du premier essai.
 

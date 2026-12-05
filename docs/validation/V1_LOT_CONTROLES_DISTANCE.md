@@ -1,5 +1,9 @@
 # Lot de développement — distance de télékinésie
 
+## Résultat courant
+
+Campagne06/source9b7bcf7/JARD361… : compilation réussie,156JUnit dont les trois nouveaux cas/168GameTests requis verts ; deux vrais clients fg07b1-g observent les mêmes trois UUID et une distance native2,999889→3,499871→2,999889blocs après les intentions farther/nearer. Dépôt/projection puis vraie coupure32/reprise et oracle indépendants0, charge courante verte. Rapport/limites V1_CAMPAGNE_FINALE_06.md. Le geste physique de molette, l'affectation des touches et les changements de focus ne sont pas certifiés par les commandes natives ; les mentions NON COMPILÉ ci-dessous sont historiques. Aucune nouvelle exécution nécessaire pour une modification documentaire.
+
 ## Cadence et périmètre
 
 Consigne du concepteur du5décembre2026 : terminer les développements, puis campagnes regroupées et corrections. Aucun build, suite, oracle ou nouveau processus Minecraft lancé pour ce lot. Les tests ajoutés sont préparés, pas exécutés.

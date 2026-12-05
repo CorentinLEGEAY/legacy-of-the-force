@@ -5,7 +5,7 @@ license="All Rights Reserved"
 modId="legacyoftheforce"
 version="${version}"
 displayName="Legacy of the Force"
-description='''Minecraft survival, Force progression and planetary exploration. Development build.'''
+description='''Minecraft survival, Force progression, modular lightsabers and speeders, six planets and twelve bosses.'''
 [[dependencies.legacyoftheforce]]
 modId="neoforge"
 type="required"

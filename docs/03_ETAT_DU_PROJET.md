@@ -1,3 +1,9 @@
+## Préparation du JAR officiel1.0 — aucune nouvelle fonction
+
+5e4ad59 poussé/propre, tour précédent = progrès (C9628FAD…/sièges réels et gates P7). Version préparée à1.0.0 et description du mod actualisée ; protocole6/schémas/classes/ressources de gameplay inchangés. Rapport12_RAPPORT_LIVRAISON_V1.md préparé avec exigences/preuves et statuts À valider par humain pour appréciation/écoute/confort ; aucun succès de packaging1.0 anticipé.
+
+Mini-plan/fichiers dans ce rapport : build, audits du JAR versionné, delta binaire attendu limité à META-INF/neoforge.mods.toml depuisC9628FAD…, deux boots installés/oracle, archive/hash et dépôt du même JAR sous dist/. Mettre ensuite à jour README/INSTALLATION/CHANGELOG/matrice/rapport et Git. Pas de nouvelle campagne de gameplay si seul ce delta de métadonnées est confirmé. V1 officielle EN COURS jusqu'aux résultats réels, aucun blocage humain établi.
+
 ## P7 — correction du rendu des sièges vérifiée, livraison officielle restante
 
 d5f8ec0 poussé, fg11c2 terminé0/cinq contrôles OS0 :170GameTests0échec28s, audits715JSON/1375fichiers principaux/25mixins communs/3client/zéroharnais, deux boots installés/oracle0. Candidat C9628FAD0102DC780ED25BB4BE8319C63995CD1C74FBD08FF1A2CAC5A0E989B0 archivé ;70E764… conservé. Pas de JUnit/build global ni anciennes campagnes P5/voyages/boss/groupes/charge rejoués pour ce correctif.

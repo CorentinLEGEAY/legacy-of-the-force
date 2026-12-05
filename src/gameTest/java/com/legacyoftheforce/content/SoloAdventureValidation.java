@@ -74,7 +74,7 @@ public final class SoloAdventureValidation {
                 else require(progress(raw).getInt("skillPoints")==10&&!new ProgressService().hasLearnedPower(s.owner,"legacyoftheforce:leap"),"Actual unspent point and new learning opportunity required");
                 s.initialized=true;feedback(s,"READY");return;
             }
-            require(PlayerInventoryHooks.ready(s.actor),"Original integrated owner must remain alive and connected");s.maxY=Math.max(s.maxY,s.actor.getY());
+            require(s.actor.isAlive()&&!s.actor.hasDisconnected()&&s.server.getPlayerList().getPlayer(s.owner)==s.actor,"Original integrated owner must remain alive and connected");s.maxY=Math.max(s.maxY,s.actor.getY());
         }catch(Exception failure){fail(s,failure);}
     }
     @SubscribeEvent public static void commands(RegisterCommandsEvent event){
@@ -88,6 +88,7 @@ public final class SoloAdventureValidation {
     private static SaberData saber(Session s){return s.actor.getInventory().items.stream().filter(stack->stack.is(SaberContent.SABER.get())).map(stack->stack.get(SaberContent.ASSEMBLY.get())).filter(Objects::nonNull).findFirst().orElseThrow();}
     private static void record(Session s,String phase)throws Exception{
         require(s.phase<s.phases.size()&&s.phases.get(s.phase).equals(phase),"Finite ordered solo phases required: "+phase);
+        require(PlayerInventoryHooks.ready(s.actor),"Phase boundary requires an empty cursor and settled inventory operations");
         var actor=s.actor;var raw=new VerifiedPlayerSaveBarrier().persist(actor);var p=progress(raw);var original=progress(s.baseline);
         require(p.getInt("level")==original.getInt("level")&&p.getLong("totalXpEarned")==original.getLong("totalXpEarned")&&p.getInt("alignmentTenths")==original.getInt("alignmentTenths"),"Solo itinerary must not grant levels/XP/alignment");
         require(new ProgressService().hasLearnedPower(s.owner,"legacyoftheforce:sense")&&new ProgressService().hasLearnedPower(s.owner,"legacyoftheforce:leap")&&p.getInt("skillPoints")==9,"Two actual learned powers and one paid point required");

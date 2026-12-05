@@ -1,5 +1,10 @@
 # Audit de complétude V1 — revue en cours
 
+## Avancée payée Tatooine et correctif d'occultation
+
+fg04c1/1409… :18captures en monde réel, quatre crafts natifs, deux voyages payés/6reçus, atlas3→6, véhicules/UUID et source conservés. Wrapper0, oracle corrigé pour la recette shapeless puis relecture0, aucune nouvelle exécution. Vues réelles révèlent des sols masqués par quatre stations opaques ; noOcclusion codé après collecte, non compilé/non observé. Rapports V1_AVENTURE_CONTINUATION_TATOOINE.md et V1_STATIONS_OCCLUSION.md. Prochaine étape : observation seule et reprise native du monde avancé, sans recraft/revoyage ; toutes les gates originales demeurent.
+
+
 ## Galerie native observée — fg04a1
 
 Source4982791/JAR14097007… :42PNG, deux sockets FR/EN sur écran3, modèles/sprites natifs et reload vérifiés, wrapper0/oracle0, trois arrêts normaux. Vues de stations/cristaux/matériaux/sabres/boss effectivement inspectées ; cinq PNG et preuve portable dans V1_GALERIE_ASSETS_NATIVE.md. Les mentions non observé ci-dessous sont historiques. Galerie zoomée/fullbright uniquement : contextes réellement joués/solo, éclairages/performances, écoute et qualité artistique finale restent distincts. Ne pas répéter cette collecte verte ni les suites9EC… inchangées. Prochaine gate : continuation de l'aventure payée existante et objets réels, puis les autres validations P0–P7.

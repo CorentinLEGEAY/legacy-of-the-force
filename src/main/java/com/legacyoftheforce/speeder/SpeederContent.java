@@ -41,7 +41,7 @@ public final class SpeederContent {
     public static final Supplier<BlueprintItem> BLUEPRINT_ITEM = ITEMS.register("speeder_blueprint", () -> new BlueprintItem(new Item.Properties().stacksTo(1)));
     public static final Supplier<SpeederChargerBlock> CHARGER=BLOCKS.register("speeder_charger",()->new SpeederChargerBlock(BlockBehaviour.Properties.of().strength(4).requiresCorrectToolForDrops().noOcclusion()));
     public static final Supplier<BlockItem> CHARGER_ITEM=ITEMS.register("speeder_charger",()->new BlockItem(CHARGER.get(),new Item.Properties()));
-    public static final Supplier<SpeederGarageBlock> GARAGE = BLOCKS.register("speeder_garage", () -> new SpeederGarageBlock(BlockBehaviour.Properties.of().strength(4).requiresCorrectToolForDrops()));
+    public static final Supplier<SpeederGarageBlock> GARAGE = BLOCKS.register("speeder_garage", () -> new SpeederGarageBlock(BlockBehaviour.Properties.of().strength(4).requiresCorrectToolForDrops().noOcclusion()));
     public static final Supplier<BlockItem> GARAGE_ITEM = ITEMS.register("speeder_garage", () -> new BlockItem(GARAGE.get(), new Item.Properties()));
     public static final Supplier<MenuType<SpeederGarageMenu>> MENU = MENUS.register("speeder_garage", () -> new MenuType<>(SpeederGarageMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final Supplier<MenuType<SpeederCargoMenu>> CARGO_MENU=MENUS.register("speeder_cargo",()->new MenuType<>(SpeederCargoMenu::new,FeatureFlags.DEFAULT_FLAGS));

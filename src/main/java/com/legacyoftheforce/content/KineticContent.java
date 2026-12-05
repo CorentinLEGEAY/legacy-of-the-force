@@ -9,7 +9,7 @@ import com.legacyoftheforce.core.api.ForceBlocksDeposited;
 public final class KineticContent {
     private static final DeferredRegister.Blocks BLOCKS=DeferredRegister.createBlocks("legacyoftheforce");
     private static final DeferredRegister.Items ITEMS=DeferredRegister.createItems("legacyoftheforce");
-    public static final Supplier<KineticReceiverBlock> RECEIVER=BLOCKS.register("kinetic_receiver",()->new KineticReceiverBlock(BlockBehaviour.Properties.of().strength(3).requiresCorrectToolForDrops()));
+    public static final Supplier<KineticReceiverBlock> RECEIVER=BLOCKS.register("kinetic_receiver",()->new KineticReceiverBlock(BlockBehaviour.Properties.of().strength(3).requiresCorrectToolForDrops().noOcclusion()));
     public static final Supplier<BlockItem> RECEIVER_ITEM=ITEMS.register("kinetic_receiver",()->new BlockItem(RECEIVER.get(),new Item.Properties()));
     public static void register(IEventBus bus){BLOCKS.register(bus);ITEMS.register(bus);bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event)->{if(event.getTabKey().equals(CreativeModeTabs.REDSTONE_BLOCKS))event.accept(RECEIVER_ITEM.get());});net.neoforged.neoforge.common.NeoForge.EVENT_BUS.register(new KineticContent());}
     @SubscribeEvent public void deposited(ForceBlocksDeposited event){

@@ -52,7 +52,7 @@ public final class SaberContent {
     public static final Supplier<SaberItem> SABER = ITEMS.register("lightsaber", () -> new SaberItem(new Item.Properties().stacksTo(1)));
     public static final Supplier<DataComponentType<SaberBlueprintData>> BLUEPRINT_DATA = COMPONENTS.register("saber_blueprint", () -> DataComponentType.<SaberBlueprintData>builder().persistent(SaberBlueprintData.CODEC).networkSynchronized(ByteBufCodecs.fromCodec(SaberBlueprintData.CODEC)).build());
     public static final Supplier<SaberBlueprintItem> BLUEPRINT = ITEMS.register("saber_blueprint", () -> new SaberBlueprintItem(new Item.Properties().stacksTo(1)));
-    public static final Supplier<SaberWorkshopBlock> WORKSHOP = BLOCKS.register("saber_workshop", () -> new SaberWorkshopBlock(BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops()));
+    public static final Supplier<SaberWorkshopBlock> WORKSHOP = BLOCKS.register("saber_workshop", () -> new SaberWorkshopBlock(BlockBehaviour.Properties.of().strength(3.5f).requiresCorrectToolForDrops().noOcclusion()));
     public static final Supplier<BlockItem> WORKSHOP_ITEM = ITEMS.register("saber_workshop", () -> new BlockItem(WORKSHOP.get(), new Item.Properties()));
     public static final Supplier<MenuType<SaberWorkshopMenu>> MENU = MENUS.register("saber_workshop", () -> new MenuType<>(SaberWorkshopMenu::new, FeatureFlags.DEFAULT_FLAGS));
     public static final List<String> PART_NAMES = List.of("emitter_basic", "emitter_claw", "neck_basic", "grip_basic", "control_basic", "circuit_basic", "pommel_basic",

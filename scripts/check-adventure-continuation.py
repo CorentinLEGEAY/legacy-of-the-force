@@ -44,8 +44,13 @@ def bill(repo, recipe):
     if recipe=='minecraft:compass':
         return {'minecraft:iron_ingot':4,'minecraft:redstone':1}, {'id':'minecraft:compass','count':1}
     data=json.loads((repo/f'src/main/resources/data/legacyoftheforce/recipe/{recipe.split(":")[1]}.json').read_text(encoding='utf-8-sig'))
-    counts=Counter(c for row in data['pattern'] for c in row if c!=' ')
-    return {data['key'][key]['item']:count for key,count in counts.items()},data['result']
+    if data['type']=='minecraft:crafting_shaped':
+        counts=Counter(c for row in data['pattern'] for c in row if c!=' ')
+        materials={data['key'][key]['item']:count for key,count in counts.items()}
+    else:
+        assert data['type']=='minecraft:crafting_shapeless'
+        materials=Counter(ingredient['item'] for ingredient in data['ingredients'])
+    return materials,data['result']
 
 
 def atlas(player):return player['neoforge:attachments'][MOD+'travel_state']

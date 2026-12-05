@@ -1,0 +1,86 @@
+{
+  "oracle": {
+    "run": "fg04c1",
+    "sourceWorld": "v1jd1",
+    "source": "a43422756b9a991349ba85f39f20ea8c73aced8e",
+    "jarSha256": "14097007458806A7B77EADE5221A107D397CA9E7D2FED30E7A9101455EF6FD1D",
+    "packagedFilesCompared": 1370,
+    "harnessClassesExcluded": 204,
+    "nativeClients": 2,
+    "realOwnedEquipmentFrames": 18,
+    "paidTatooineRoundTrips": 2,
+    "uniqueDurableTravelTransactions": 6,
+    "sourceWorldUnchanged": true,
+    "originalPaintedSpeeders": 2,
+    "nativeSaberAudioChannelsObserved": true,
+    "originalKitNaturalAcquisitionCertified": false,
+    "humanListeningOrArtApprovalCertified": false,
+    "globalV1Certified": false
+  },
+  "run": "fg04c1",
+  "sourceWorld": "v1jd1",
+  "source": "a43422756b9a991349ba85f39f20ea8c73aced8e",
+  "jarSha256": "14097007458806A7B77EADE5221A107D397CA9E7D2FED30E7A9101455EF6FD1D",
+  "serverPid": 12260,
+  "startedUtc": "2026-12-05T10:06:23.2302803Z",
+  "finishedUtc": "2026-12-05T10:08:01.8962493Z",
+  "serverExitCode": 0,
+  "clients": [
+    {
+      "name": "AdventureOne",
+      "pid": 14600,
+      "exitCode": 0,
+      "forced": false,
+      "language": "fr_fr",
+      "recipes": [
+        "legacyoftheforce:galactic_terminal"
+      ],
+      "soundChannels": [
+        {
+          "volume": 0.5,
+          "id": "legacyoftheforce:saber_extinguish",
+          "pitch": 1.0
+        },
+        {
+          "volume": 0.5,
+          "id": "legacyoftheforce:saber_ignite",
+          "pitch": 1.0
+        }
+      ]
+    },
+    {
+      "name": "AdventureTwo",
+      "pid": 18580,
+      "exitCode": 0,
+      "forced": false,
+      "language": "en_us",
+      "recipes": [
+        "minecraft:compass",
+        "legacyoftheforce:tatooine_coordinates",
+        "legacyoftheforce:galactic_terminal"
+      ],
+      "soundChannels": []
+    }
+  ],
+  "exportedNativeFrames": [
+    {
+      "file": "docs/validation/images/V1_AVENTURE_WORKSHOP_BEFORE_OCCLUSION_FIX.png",
+      "sha256": "1B1EEC72DA52C32A1A7FFE02F4E7B0244266AC4977787FE4019B62F3C326552C"
+    },
+    {
+      "file": "docs/validation/images/V1_AVENTURE_SABER_RIGHT_ACTUAL_OFF.png",
+      "sha256": "AB7524F238E5BE149AE721B848FD3CB783908B4936A6A251EC9AC66D9DDA60D5"
+    },
+    {
+      "file": "docs/validation/images/V1_AVENTURE_TATOOINE_ARRIVAL.png",
+      "sha256": "140700529B240778C443C93D681C0388170E7C105CAA4AF8311876C26BB1CF03"
+    }
+  ],
+  "notes": [
+    "First independent oracle stopped on shapeless recipe parsing; corrected static reader and re-read same artifacts; no native rerun.",
+    "World frames reveal invisible stone floor faces below opaque station declarations; floor stone still present in native region.",
+    "Original awakened saber was already ON; two native uses rendered OFF in explicit left/right/third frames, ON in initial station frames; original state restored.",
+    "Native sound channels observed, not human listening or artistic approval."
+  ],
+  "globalV1Certified": false
+}

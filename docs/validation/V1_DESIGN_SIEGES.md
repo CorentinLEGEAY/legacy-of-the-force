@@ -1,5 +1,19 @@
 # Finition des sièges — développement avant campagne
 
+## Correction compilée et réellement rendue — C9628FAD…
+
+Source d5f8ec0, candidat C9628FAD0102DC780ED25BB4BE8319C63995CD1C74FBD08FF1A2CAC5A0E989B0. fg11c2 :170GameTests0échec28s, audit715JSON/25mixins communs/3client/zéroharnais et préflight0, deux boots installés/oracle0. Pas de nouveau JUnit/build global ni de parcours P5/planétaire rejoué. Les cinq contrôles et leurs vraies sorties OS sont conservés dans P7_SIEGES_GATES.json ; visualPoseObserved=false dans ce fichier désigne sa portée compilation/installé uniquement, observation distincte ci-dessous.
+
+fg11s4 : serveur dédié console22118, clients12844/3104 sur écran3. Images natives F2 inspectées :0°,90°,180°,−90°, corps/jambes alignés sur le siège, regard conservé dans la limite visuelle prévue. Le cas270° brut a été refusé comme état invalide (SpeederMotion exige[-180;180]) et a éjecté le pilote, sans crash ; −90° canonique rétabli puis remontée de cadrage. Cela n'est pas présenté comme un défaut de production corrigé. Les valeurs sont des rotations de fixture via console, pas une nouvelle conduite naturelle revendiquée.
+
+Même véhicule/UUID, deux modules ajoutés atomiquement par console (châssis de support et siège passager, positions conformes au valideur, six HP100) : aucune fabrication payée prétendue pour cet ajout de test. Autorisation de FinalTwo par la commande de production exécutée au nom du propriétaire, puis montée normale du client invité par Utiliser=K. HUD2/2, relation native execute as @a on vehicle renvoyant deux fois le même UUID, deux avatars assis vus en F5 et tournés à90°. Le cockpit et le passager suivent la même projection ; aucun item donné au joueur pour réussir cette observation.
+
+La pression courte Shift_L via Computer Use n'a pas suffi : ne pas la déclarer validée. Les sorties finales sont des commandes ride dismount de cadrage, poses debout normales et HUD véhicule disparu ; la descente native avec maintien de Shift conserve sa preuve solo fg05s6 et la logique d'entrée n'est pas modifiée par ce mixin. Confort physique des entrées courtes à distinguer du fonctionnement, pas de nouveau problème de contrôle établi par une impulsion non tenue.
+
+Arrêt normal du serveur et des deux clients0 ; sept PNG1280×720 sans retouche, preuves P7_SIEGES_NATIVE.json/_GATES.json/_INSTALLE.json/_PROCESSUS.json et images/P7_SEAT*_FIXED.png/P7_SEATS_*.png. Relecture native : une seule entité, même vehicleId/UUID, six modules100HP, permission invité sauvegardée ; inventaires/Ender des deux propriétaires inchangés et aucun RootVehicle enregistré. Les48fichiers du monde source fg09v1-r restent byte-identiques aux hashes de copie. Client/serveur de cette observation sans ERROR/FATAL dans les logs ; un moved wrongly au démontage de cadrage reste conservé. Pas de récurrence du crash GLFW sous ces profils VSync, sans diagnostic de résolution globale du driver.
+
+Cette finition fonctionnelle du siège est vérifiée. Le JAR officiel/version finale et le rapport P7/livraison restent à produire ; aucune release1.0 déduite des seules images.
+
 ## Observation native du5décembre et correction d'orientation
 
 Source d49b89a/JAR70E764…, copie sous verrou/hash du monde fg09v1-r vers run-seat-fg11s1 ; ancien monde conservé. Premier client18736, écran3, montage normal par Utiliser temporairement K dans ce profil de test, F5 accepté. Le cadrage par drag de souris est inexploitable (caméra plongeante). Console de ce premier serveur non interactive ; Java4428 identifié par chemin/commande/port127.0.0.1:25589 puis arrêt forcé sur cette copie seulement, fichier .tools/seat-fg11s1-console-restart.json. Aucun succès d'arrêt propre revendiqué pour celui-ci.

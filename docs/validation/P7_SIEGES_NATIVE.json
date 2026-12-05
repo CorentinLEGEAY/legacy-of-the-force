@@ -1,0 +1,86 @@
+{
+  "source": "d5f8ec025919044a4fa26c3884b805d5f5e28a00",
+  "jarSha256": "C9628FAD0102DC780ED25BB4BE8319C63995CD1C74FBD08FF1A2CAC5A0E989B0",
+  "declaredFixture": true,
+  "originalSourceWorldUnchanged": true,
+  "sourceFilesChecked": 48,
+  "savedVehicleUuid": [
+    348361510,
+    1369655738,
+    -1710652781,
+    54530662
+  ],
+  "vehicleStateId": [
+    348361510,
+    1369655738,
+    -1710652781,
+    54530662
+  ],
+  "finalYaw": 90.0,
+  "finalEnergy": 0.0,
+  "finalModules": 6,
+  "guestCount": 1,
+  "players": [
+    {
+      "ownerFile": "2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "inventoryUnchanged": true,
+      "enderUnchanged": true,
+      "rootVehicleSaved": false
+    },
+    {
+      "ownerFile": "416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "inventoryUnchanged": true,
+      "enderUnchanged": true,
+      "rootVehicleSaved": false
+    }
+  ],
+  "frames": [
+    {
+      "label": "yaw90",
+      "file": "run-seat-client-two-fg11s4\\screenshots\\2026-12-05_18.55.58.png",
+      "sha256": "C30BD63A0D30D2323C8E3A8E98A07BE84304696113E965582653552483358AFB"
+    },
+    {
+      "label": "yaw180",
+      "file": "run-seat-client-two-fg11s4\\screenshots\\2026-12-05_18.56.13.png",
+      "sha256": "B6E988A0BBACC7D98BFA79352D306D4D883D0528A6D41E499F84D4774954B020"
+    },
+    {
+      "label": "yawMinus90",
+      "file": "run-seat-client-two-fg11s4\\screenshots\\2026-12-05_18.57.17.png",
+      "sha256": "D74EB67295088455107BA36E87BF5F49ED155454137880508CADF5498661AF17"
+    },
+    {
+      "label": "yaw0",
+      "file": "run-seat-client-two-fg11s4\\screenshots\\2026-12-05_18.57.35.png",
+      "sha256": "477073B6354D631CA32C8BC3ECF4B550FF2862D0DA837AF19E79328D7E9E1209"
+    },
+    {
+      "label": "twoSeats",
+      "file": "run-seat-client-two-fg11s4\\screenshots\\2026-12-05_18.59.58.png",
+      "sha256": "35816758D44D18B293F366650211DA739430E7B3D149A07B80C2382CFD74C592"
+    },
+    {
+      "label": "twoSeatsYaw90",
+      "file": "run-seat-client-two-fg11s4\\screenshots\\2026-12-05_19.00.25.png",
+      "sha256": "16D6D274371EA9EFF883C5AC908F42808B85B78942CCAAFA8D7E8C1CECC9D096"
+    },
+    {
+      "label": "dismountedByConsole",
+      "file": "run-seat-client-two-fg11s4\\screenshots\\2026-12-05_19.01.55.png",
+      "sha256": "EC205598AB3600AA1D6BCF8197F2485F288187D9FB44CF2D6548B35427E8E4EA"
+    }
+  ],
+  "nativeClientPids": [
+    12844,
+    3104
+  ],
+  "clientExitCodes": [
+    0,
+    0
+  ],
+  "serverConsoleSession": 22118,
+  "serverConsoleExitCode": 0,
+  "physicalShiftTapValidated": false,
+  "globalV1Certified": false
+}

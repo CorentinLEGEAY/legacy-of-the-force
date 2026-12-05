@@ -1,5 +1,8 @@
 # Legacy of the Force
 
+Candidat courant2A621F53… : correction des faces de sol des stations et reprise dédiée de deux atlas avancés vérifiées (fg04o1), sans refaire les paiements. Objets/RPG et reçus conservés,12captures réelles, trois arrêts normaux. Voir [rapport](docs/validation/V1_REPRISE_ATLAS_SOL.md). Solo intégré et dernières gates restent à valider ; ce JAR de développement ne constitue pas une release1.0.
+
+
 Candidat visuel construit le05 décembre2026 : JAR14097007… avec sept stations mécaniques refaites. Compilation et galerie native fg04a1 réussies :42captures, deux clients et reload. Contextes réellement joués, audio et qualité finale restent à vérifier. Les preuves de gameplay/reprise/voyages du JAR9EC… restent historiques et rattachées à ce binaire archivé. Voir [galerie native](docs/validation/V1_GALERIE_ASSETS_NATIVE.md).
 
 

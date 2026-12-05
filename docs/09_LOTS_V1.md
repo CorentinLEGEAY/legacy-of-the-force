@@ -1,5 +1,10 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Correctif et reprise observés — fg04o1
+
+0815904/JAR2A62… : wrapper0/oracle0, deux atlas6 rechargés, objets/RPG/connaissances/maîtrise/archive et reçus conservés, source inchangée. Six faces de pierre nativement visibles, sept instruments non occultants, quatre collisions préexistantes conservées ;12PNG réels, atelier/lame ON main gauche inspectés. Trois arrêts normaux, aucun craft/voyage rejoué. Rapport V1_REPRISE_ATLAS_SOL.md et preuve/images associées. Les mentions non compilé/non observé du correctif ci-dessous sont historiques. Prochaine gate : solo intégré, sans répéter les campagnes vertes. Mission P0–P7 toujours non validée globalement.
+
+
 ## Avancée payée Tatooine et correctif d'occultation
 
 fg04c1/1409… :18captures en monde réel, quatre crafts natifs, deux voyages payés/6reçus, atlas3→6, véhicules/UUID et source conservés. Wrapper0, oracle corrigé pour la recette shapeless puis relecture0, aucune nouvelle exécution. Vues réelles révèlent des sols masqués par quatre stations opaques ; noOcclusion codé après collecte, non compilé/non observé. Rapports V1_AVENTURE_CONTINUATION_TATOOINE.md et V1_STATIONS_OCCLUSION.md. Prochaine étape : observation seule et reprise native du monde avancé, sans recraft/revoyage ; toutes les gates originales demeurent.

@@ -67,6 +67,8 @@ def verify(repo,run):
             assert raw['UUID']==baseline['UUID'] and raw['Inventory']==baseline['Inventory'] and raw['Pos']==baseline['Pos']
             for key in ('player_progress','travel_state','speeder_assembly_receipt','speeder_recharge_receipt','boss_loot_receipt'):
                 assert raw['neoforge:attachments'][MOD+key]==baseline['neoforge:attachments'][MOD+key]
+            for key in ('learned_powers','power_mastery','speeder_blueprint_library'):
+                assert raw['neoforge:attachments'].get(MOD+key)==baseline['neoforge:attachments'].get(MOD+key)
         atlas=baseline['neoforge:attachments'][MOD+'travel_state']
         assert atlas['revision']==6 and set(atlas['knownPlanets'])=={MOD+'ilum',MOD+'tatooine'} and not atlas['returnCredit'] and 'pending' not in atlas
         assert (source/f'data/legacyoftheforce/travel/{owner}.nbt').read_bytes()==(world/f'data/legacyoftheforce/travel/{owner}.nbt').read_bytes()

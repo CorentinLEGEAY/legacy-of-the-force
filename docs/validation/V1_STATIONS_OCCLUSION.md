@@ -1,5 +1,10 @@
 # Faces de sol masquées sous les stations — correction de fin de collecte
 
+## Correctif et reprise observés — fg04o1
+
+0815904/JAR2A62… : wrapper0/oracle0, deux atlas6 rechargés, objets/RPG/connaissances/maîtrise/archive et reçus conservés, source inchangée. Six faces de pierre nativement visibles, sept instruments non occultants, quatre collisions préexistantes conservées ;12PNG réels, atelier/lame ON main gauche inspectés. Trois arrêts normaux, aucun craft/voyage rejoué. Rapport V1_REPRISE_ATLAS_SOL.md et preuve/images associées. Les mentions non compilé/non observé du correctif ci-dessous sont historiques. Prochaine gate : solo intégré, sans répéter les campagnes vertes. Mission P0–P7 toujours non validée globalement.
+
+
 ## Défaut reproduit et cause
 
 La campagne fg04c1 dessine les stations réellement placées dans le monde payé, avec le JAR14097007… . Les images montrent le décor sous la plateforme à travers le vide de l'établi et de son voisinage. La relecture indépendante de la région confirme la pierre toujours présente sous les stations :198/99/200,202/99/200 et200/99/198. Ce n'est pas une perte de blocs ou une fausse texture de galerie.

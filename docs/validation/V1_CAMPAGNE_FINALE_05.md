@@ -1,5 +1,11 @@
 # Campagne finale groupée05 — en cours
 
+## Résultat solo acquis après corrections de pilotes
+
+fg05s6/source7448c10 : wrapper0/oracle indépendant0, deux JVM intégrées19176/13900 sorties0 sans forçage,13phases/9PNG, mêmes propriétaire/UUID et mémoire native. Point réellement dépensé et compétence conservés au rechargement ; sabre/saut/refus pierre/conduite/crafts/aller Ilum payé/terminal possédé posé/retour et atlas8 relus dans les sauvegardes natives. Source fg04o1 hashée inchangée, joueur hors ligne byte identique ;1372fichiers principaux comparés/207classes de harnais exclues. Arbre et vue véhicule inspectés, deux frames originales exportées et manifestes/oracle ajoutés à V1_CAMPAGNE_FINALE_05_EVIDENCE.txt. Aucun nouveau défaut de production, toutes les corrections de cette collecte étaient dans les pilotes et hypothèses de scénario ; les essais rouges restent conservés. Les lignes « solo en attente » de l'extrait initial sont historiques, son ajout final contient le résultat acquis.
+
+PID19176/13900 et19384/6256 absents après arrêts normaux. Ne pas refaire ce solo ni les campagnes inchangées vertes. Prochaine mesure concrète : deux vrais clients/32blocs mobiles (P7-CHARGE32), puis revue finale des exigences encore ouvertes et livraison. La charge, les gains de performance et les protections/IO non couverts ne sont pas prouvés par le solo ; aucune certification globale V1 anticipée.
+
 ## Source et binaire
 
 Source de production7051c0349844bc1cb9b9825b8b4137ae0abfd522. JAR SHA25626A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950, archivé sous .tools/candidates/. Lot de rendu speeder ajouté après2A62… ; les anciennes preuves ne lui sont pas automatiquement attribuées.

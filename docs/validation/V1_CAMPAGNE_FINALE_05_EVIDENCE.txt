@@ -116,3 +116,63 @@ packaged-fg05p1-result.json
 }
 
 Solo is pending. Failed copies fg05s1–4 preserved; do not infer native solo completion from build or packaged smoke.
+
+SOLO fg05s6: wrapper exit0; independent oracle exit0
+{
+  "source": "7448c10061ef694f6a0561c8a7491ef3dd8df688",
+  "run": "fg05s6",
+  "finishedUtc": "2026-12-05T11:47:01.0091660Z",
+  "failure": null,
+  "observed": true,
+  "sourceWorld": "fg04o1",
+  "jarSha256": "26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950",
+  "startedUtc": "2026-12-05T11:45:22.6042738Z",
+  "owner": "6d405f15-fb26-3fc0-aa8e-0dc793a1b40c",
+  "jvms": [
+    {
+      "mode": "First",
+      "failure": null,
+      "forced": false,
+      "observed": true,
+      "exitCode": 0,
+      "pid": 19176
+    },
+    {
+      "mode": "Reload",
+      "failure": null,
+      "forced": false,
+      "observed": true,
+      "exitCode": 0,
+      "pid": 13900
+    }
+  ],
+  "peer": "205b83df-e259-324d-8eba-9b6255bf41d3",
+  "vehicle": "568744de-cf2c-4ded-81ee-058d2ed7faba"
+}
+
+{
+  "run": "fg05s6",
+  "sourceWorld": "fg04o1",
+  "source": "7448c10061ef694f6a0561c8a7491ef3dd8df688",
+  "jarSha256": "26A75E3B2A2EDD62D2ED506EDA2FF1F8370BC33FDB5FE2057C4675744CCB0950",
+  "packagedFilesCompared": 1372,
+  "harnessClassesExcluded": 207,
+  "nativeIntegratedJvms": 2,
+  "originalOwnerUuidRetained": true,
+  "earnedLeapPersisted": true,
+  "skillPointsSpent": 1,
+  "stoneLevelGateRespected": true,
+  "ownedSpeederDriven": true,
+  "paidIlumRoundTrip": true,
+  "atlasRevision": 8,
+  "offlinePeerFileUnchanged": true,
+  "sourceWorldUnchanged": true,
+  "bossCombatOrLoadCertified": false,
+  "globalV1Certified": false
+}
+
+{"mode": "first", "serverClass": "net.minecraft.client.server.IntegratedServer", "singleplayerOwner": 1, "memoryConnection": 1, "pid": 19176, "jvmStartedEpochMillis": 1796471122694, "passed": 1, "phases": ["LEARNED", "SABER_OFF", "SABER_ON", "LEAP", "BLOCK_DENIED", "MOUNTED", "DRIVEN", "PARKED", "CRAFTED", "AWAY", "PLACED", "HOME", "FINISHED"], "frames": ["solo-first-learned.png", "solo-first-saber.png", "solo-first-leap.png", "solo-first-stone-level-refusal.png", "solo-first-driven-speeder.png", "solo-first-ilum.png", "solo-first-placed-return-terminal.png", "solo-first-home.png"]}
+
+{"mode": "reload", "serverClass": "net.minecraft.client.server.IntegratedServer", "singleplayerOwner": 1, "memoryConnection": 1, "pid": 13900, "jvmStartedEpochMillis": 1796471200755, "passed": 1, "phases": ["FINISHED"], "frames": ["solo-reload-reloaded-tree.png"]}
+V1_SOLO_TREE_RELOADED.png SHA256 4a0121c2acc7baaef3a6578a40480481c76dcdff987768a77e89c79c0de85d25 — native frame copied without edits
+V1_SOLO_SPEEDER_DRIVEN.png SHA256 31e94137d1764b560656f2ec4bd005718d78b99084bd542e2f5d3380c584fded — native frame copied without edits

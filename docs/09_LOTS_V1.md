@@ -1,5 +1,9 @@
 # Développement V1.0 par lots et campagnes groupées
 
+## Campagne05 — état courant
+
+Après le dernier développement7051c03 : JAR26A75E3B…,153JUnit/153GameTests verts, audit et serveur installé à deux démarrages/reprise verts. Solo avancé fg05s6/source7448c10 également vérifié par oracle indépendant : deux JVM, apprentissage payé/persistance, sabre/saut/refus de niveau/pilotage/crafts/voyage Ilum/pose de terminal possédé/retour et atlas8, source et pair hors ligne inchangés. Rapport et preuves V1_CAMPAGNE_FINALE_05.md ; anciennes consignes de gel et préparations ci-dessous historiques. Prochaine gate précise : P7-CHARGE32 avec deux vrais clients et32blocs mobiles, puis audit final/livraison/exigences non couvertes. Aucun nouveau visualiseur/extension ; ne pas répéter les campagnes vertes sans changement pertinent. V1/P0–P7 restent EN COURS.
+
 ## Consigne courante : finir le développement avant nouveaux tests
 
 Lot P7 supplémentaire confirmé en lecture : réutilisation des plans/dispositions/piles de rendu des speeders et suppression des tableaux LOD par module/image. Fichiers et acceptation groupée : V1_LOT_RENDU_SPEEDER.md. Code et assertions préparés seulement, sans build/tests/JVM ; ne pas lui attribuer les résultats de l'ancien JAR2A62… . Vérifications affectées à inclure dans la campagne finale, aucune extension de gameplay ajoutée.

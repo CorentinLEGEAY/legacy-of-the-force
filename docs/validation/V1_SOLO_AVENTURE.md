@@ -1,5 +1,11 @@
 # Parcours intégré sur l'aventure payée — préparation groupée
 
+## Résultat courant : fg05s6
+
+Source7448c10, production7051c03/JAR26A75E3B… : wrapper0/oracle indépendant0. Deux vraies JVM19176/13900, même propriétaire/UUID, IntegratedServer/connexion mémoire, écran3/FR1280×720,13phases et9PNG. Apprentissage réel0+1point (10→9), sabre restauré, saut payé, refus de pierre conforme au niveau11, speeder réellement conduit puis quitté, deux cellules fabriquées sur stock4, Ilum payé/terminal possédé posé/retour prépayé, atlas6→8. Reprise native dans la seconde JVM : compétence/9points/objets/atlas/véhicule/pierre conservés dans playerdata et propriétaire embarqué. Source intégralement hashée inchangée, autre joueur hors ligne byte identique ; sorties0 non forcées et PID absents.1372fichiers principaux/JAR comparés,207classes de harnais exclues.
+
+Arbre après reprise et vraie vue de véhicule/pilote effectivement inspectés ; neuf PNG natifs vérifiés1280×720, deux exportés sans retouche sous images/V1_SOLO_TREE_RELOADED.png et V1_SOLO_SPEEDER_DRIVEN.png. Source du kit historique déclarée : ce n'est pas une acquisition naturelle de tous les matériaux. Ni nouvelle saisie réussie de pierre au niveau11, ni combat, ni charge certifiés par ce cas. Essais rouges fg05s1–5 conservés ; les sections ci-dessous décrivent préparation/corrections historiques. Résultats/manifestes/extraits portables dans V1_CAMPAGNE_FINALE_05_EVIDENCE.txt. Ne pas rejouer ce parcours vert sans changement pertinent ; prochaine gate : charge à deux clients/32blocs, puis livraison/exigences restantes. V1 non validée globalement.
+
 ## Mini-plan et fichiers
 
 Matrice solo de05 : nouveau lanceur `test-adventure-solo.ps1`, observateur serveur `SoloAdventureValidation`, pilote `SoloAdventureClientDriver` et oracle indépendant à préparer. Réutiliser le mécanisme QuickPlay des lanceurs solo existants et la sauvegarde arrêtée fg04o1 complète, sans réexécuter leurs anciennes fixtures de diamants/niveau. Le propriétaire conserve son nom AdventureOne et son UUID ; aucun tag joueur embarqué n'est fabriqué ou modifié avant le premier chargement.

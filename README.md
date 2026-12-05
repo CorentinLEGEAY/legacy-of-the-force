@@ -1,5 +1,12 @@
 # Legacy of the Force
 
+**Version1.0.0 fonctionnelle livrée** pour Minecraft Java1.21.1, Java21 et NeoForge21.1.265. Force/RPG, sabres modulaires, speeders, six planètes et douze boss. [JAR installable](dist/legacyoftheforce-1.0.0.jar) · [Rapport de livraison](docs/12_RAPPORT_LIVRAISON_V1.md) · [Guide joueur](docs/GUIDE_JOUEUR.md).
+
+P0–P7 réconciliées avec preuves ; build156JUnit,170GameTests du même code et deux démarrages du JAR1.0 installés. Les vérifications humaines d'appréciation, d'écoute et de confort ainsi que les limites de matériel/mods tiers sont explicites dans le rapport. Empreinte SHA256 : `777D277F8607A27E7D385ECF4088D5459A85F569A2578B81C66BBF50309CE689`.
+
+<details>
+<summary>Historique des candidats précédents (statuts à leur date)</summary>
+
 Dernier état : candidat `70E764A8B6D1EAC89461C4926854C2212DE01A513489FB028D4E6CAA1925C1B0`, toujours `0.1.0-dev`/protocole6. Les sauvegardes des formes et le parcours avancé sont vérifiés à deux clients puis dans une autre JVM (fg10s4,79captures) ; serveur installé/deux boots également vérifié. [P5](docs/validation/P5_PHASE.md) et [P6](docs/validation/P6_PHASE.md) sont réconciliées avec leurs preuves et préparations déclarées. P7, l'observation des nouveaux sièges et la livraison officielle restent en cours. Les points ci-dessous retracent les candidats antérieurs ; [le journal courant](docs/03_ETAT_DU_PROJET.md) fait foi.
 
 État avant la campagne P5 : développement V1 en cours, socles P0–P4 réconciliés. Dernier candidat vérifié : `B1D343B161E99A40AD52D421DABA5B07865B36CCCFA5D82504DAD721366F3013`, version `0.1.0-dev`, protocole6 ; campagne atelier fg08p1 et rendu/Force speeder fg09v1. Les sources ajoutent depuis une confirmation renforcée de sauvegarde des formes de combat et une finition des sièges, **non compilées/non vérifiées**. Les prochaines validations sont regroupées après le gel des développements. Voir [état du projet](docs/03_ETAT_DU_PROJET.md), [matrice P0–P7](docs/11_VALIDATION_PHASES_V1.md) et [lot P5](docs/validation/P5_CLOTURE.md). Aucune release1.0 annoncée.
@@ -35,6 +42,8 @@ Statut précis : [journal](docs/03_ETAT_DU_PROJET.md), [audit des écarts](docs/
 - [Changements](CHANGELOG.md) et [crédits des ressources](docs/CREDITS.md).
 
 **Dernière collecte groupée** :153JUnit et153GameTests requis réussis, JAR audité, parcours natif à deux clients FR/EN sur écran3 (archive, diagnostics, bouclier, vrais clics du garage) et serveur installé sauvegarde/reprise vérifiés. Empreinte du JAR testé : `9EC0DA891BD4692627107343570807DA5017D07732C9AF2A4174F0C7C5BF59A3`, protocole6. Les fixtures et limites sont explicites ; aucun résultat n'efface les essais refusés. Voir [preuves et portée](docs/validation/V1_CAMPAGNE_FINALE_04.md) et [journal courant](docs/03_ETAT_DU_PROJET.md). Les douze combats historiques restent liés à leur ancien binaire et à leurs fixtures ; solo, six voyages payés/aventure continue, sécurité/charge et finition globale restent ouverts. Aucune release1.0 annoncée.
+
+</details>
 
 ## Objectif
 Construire **un mod Minecraft Java unique**, organisé en modules internes, mêlant survie Minecraft, RPG Star Wars, combats, Force physique, sabres laser personnalisés et évolutifs, speeders construits sur mesure et exploration de six planètes. Direction artistique : **monde Minecraft + équipements et effets cinématographiques**.

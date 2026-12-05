@@ -1,0 +1,14 @@
+{
+  "scope": "byte equivalence outside version/description metadata; not a new gameplay run",
+  "baselineJarSha256": "C9628FAD0102DC780ED25BB4BE8319C63995CD1C74FBD08FF1A2CAC5A0E989B0",
+  "jarSha256": "777D277F8607A27E7D385ECF4088D5459A85F569A2578B81C66BBF50309CE689",
+  "modVersion": "1.0.0",
+  "changedFiles": [
+    "META-INF/neoforge.mods.toml"
+  ],
+  "identicalFiles": 1375,
+  "unchangedClassFiles": 534,
+  "noAddedOrRemovedFiles": true,
+  "loaderDependenciesAndMixinsUnchanged": true
+}
+

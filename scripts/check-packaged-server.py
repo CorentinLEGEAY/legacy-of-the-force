@@ -1,5 +1,5 @@
 """Verify the distributed JAR, two standalone server boots and native persisted water flow."""
-import argparse,hashlib,importlib.util,json,zipfile
+import argparse,hashlib,importlib.util,json,tomllib,zipfile
 from pathlib import Path
 from read_nbt import load
 from artifact_identity import candidate_jar
@@ -34,6 +34,10 @@ def verify(repo,run):
         assert json.loads(archive.read('data/legacyoftheforce/quests/echo_of_ilum.json'))['rewards']=={'xp':0,'alignmentTenths':0}
         assert json.loads(archive.read('data/legacyoftheforce/worldgen/structure/echo_ruin.json'))['type']=='legacyoftheforce:echo_ruin'
         metadata=archive.read('META-INF/neoforge.mods.toml').decode()
+        mods=tomllib.loads(metadata)['mods']
+        assert len(mods)==1 and mods[0]['modId']=='legacyoftheforce'
+        version=mods[0]['version']
+        assert isinstance(version,str) and version and '${' not in version
         for config_name,expected in COMMON_MIXINS.items():
             config=json.loads(archive.read(config_name))
             assert config['required'] and config['injectors']['defaultRequire']==1 and set(config['mixins'])==expected
@@ -52,7 +56,7 @@ def verify(repo,run):
             assert language_data['saber.legacyoftheforce.cursor_waiting'] and language_data['saber.legacyoftheforce.storage_wait']
     for phase in (1,2):
         log=(repo/f'.tools/packaged-{run}-phase{phase}.log').read_text(encoding='utf-8-sig')
-        assert 'mods folder locator' in log and 'Legacy of the Force 0.1.0-dev (legacyoftheforce)' in log and 'infrastructure loaded' in log
+        assert 'mods folder locator' in log and f'Legacy of the Force {version} (legacyoftheforce)' in log and 'infrastructure loaded' in log
         assert 'Loaded 12 optional quest guides' in log
         assert f'LOTF_JAR_FLOW_PASS_{phase}' in log and 'Reward journal recovered; profiles synchronized.' in log and 'All dimensions are saved' in log
         assert 'MixinApplyError' not in log and 'InvalidInjectionException' not in log and "'/legacyoftheforce:ilum" in log
@@ -65,7 +69,7 @@ def verify(repo,run):
     assert ilum.block(chunk,0,99,0)==ilum.block(chunk,1,99,0)=='minecraft:stone'
     assert ilum.block(chunk,4,100,0)==ilum.block(chunk,5,100,0)=='minecraft:chest'
     assert ilum.block(chunk,4,99,0)=='minecraft:hopper'
-    return {'jarSha256':digest,'standaloneServerPids':[p['pid'] for p in result['phases']],'distributedHarnessClasses':0,'declaredRequiredCommonMixins':25,'declaredClientOnlyMixins':len(CLIENT_MIXINS),'questGuides':12,'nativeFlowSavedAcrossRestart':True,'ilumLoaded':True}
+    return {'jarSha256':digest,'modVersion':version,'standaloneServerPids':[p['pid'] for p in result['phases']],'distributedHarnessClasses':0,'declaredRequiredCommonMixins':25,'declaredClientOnlyMixins':len(CLIENT_MIXINS),'questGuides':12,'nativeFlowSavedAcrossRestart':True,'ilumLoaded':True}
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('run');args=parser.parse_args();assert 1<=len(args.run)<=12 and all(c in 'abcdefghijklmnopqrstuvwxyz0123456789_-' for c in args.run)
     print(json.dumps(verify(Path(__file__).resolve().parent.parent,args.run),indent=2))

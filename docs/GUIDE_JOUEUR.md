@@ -1,6 +1,6 @@
-# Guide joueur — édition de développement
+# Guide joueur — version 1.0.0
 
-Ce guide décrit le code de la branche, pas une certification V1.0. Les ajouts les plus récents attendent la compilation et la campagne globale. Le JAR déjà présent dans build/libs peut être antérieur aux sources. Consultez [l’état du projet](03_ETAT_DU_PROJET.md) pour les preuves et limites.
+Ce guide accompagne le [JAR1.0.0 installable](../dist/legacyoftheforce-1.0.0.jar) pour Minecraft1.21.1/Java21/NeoForge21.1.265. Consultez le [rapport de livraison](12_RAPPORT_LIVRAISON_V1.md) pour les preuves, les configurations et les vérifications humaines restantes. Les valeurs d'équilibrage restent configurables par le serveur.
 
 ## Commencer en survie
 

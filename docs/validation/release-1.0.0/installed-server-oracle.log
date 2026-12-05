@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\check-packaged-server.py", line 71, in <module>
+    print(json.dumps(verify(Path(__file__).resolve().parent.parent,args.run),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\check-packaged-server.py", line 55, in verify
+    assert 'mods folder locator' in log and 'Legacy of the Force 0.1.0-dev (legacyoftheforce)' in log and 'infrastructure loaded' in log
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+

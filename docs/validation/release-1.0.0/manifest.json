@@ -1,0 +1,55 @@
+{
+  "version": "1.0.0",
+  "sourceCommit": "20084ad79994177ab50689bfb6d57eee725630bf",
+  "jar": "dist/legacyoftheforce-1.0.0.jar",
+  "jarSha256": "777D277F8607A27E7D385ECF4088D5459A85F569A2578B81C66BBF50309CE689",
+  "jarBytes": 2278229,
+  "junit": {
+    "suites": 41,
+    "tests": 156,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "build": "Gradle build SUCCESSFUL in 25s; test executed, compileJava UP-TO-DATE",
+  "gameTests": {
+    "passed": 170,
+    "run": "fg11c2",
+    "reexecutedForMetadataOnlyRelease": false,
+    "equivalence": "release-equivalence.log"
+  },
+  "finalGates": {
+    "initialExits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    "correctedOracle": {
+      "pid": 18588,
+      "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+      "startedUtc": "2026-12-05T18:28:25.3476803Z",
+      "finishedUtc": "2026-12-05T18:28:25.5696263Z",
+      "exitCode": 0,
+      "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\release-fg12r1\\installed-server-oracle-corrected.log"
+    },
+    "reason": "Oracle expected hardcoded 0.1.0-dev; now derives the exact version from packaged TOML. Both existing server boots retained; no new Minecraft process."
+  },
+  "installed": {
+    "jarSha256": "777D277F8607A27E7D385ECF4088D5459A85F569A2578B81C66BBF50309CE689",
+    "modVersion": "1.0.0",
+    "standaloneServerPids": [
+      19000,
+      15268
+    ],
+    "distributedHarnessClasses": 0,
+    "declaredRequiredCommonMixins": 25,
+    "declaredClientOnlyMixins": 3,
+    "questGuides": 12,
+    "nativeFlowSavedAcrossRestart": true,
+    "ilumLoaded": true
+  },
+  "manualReview": "See ../../12_RAPPORT_LIVRAISON_V1.md; aesthetic/audio/physical comfort remain human checks."
+}

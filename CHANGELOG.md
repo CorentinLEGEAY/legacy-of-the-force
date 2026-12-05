@@ -1,5 +1,13 @@
 # Changements
 
+## 1.0.0 — 5 décembre 2026
+
+Livraison du JAR installable dans dist/ avec SHA256SUMS, pour Minecraft1.21.1/Java21/NeoForge21.1.265. Force/RPG1–100, sabres modulaires/cristaux/formes/rituels, speeders constructibles, six planètes et douze boss ; sauvegardes, coûts et permissions contrôlés côté serveur. Sièges détaillés et orientation du corps des passagers corrigée, ressources originales et interfaces FR/EN.
+
+P0–P7 réconciliées : build156JUnit/41suites verts,170GameTests verts sur le même code, deux boots du JAR1.0 installés ; parcours solo/réseau/crash et charge conservés avec leurs versions/fixtures. Seules version et description TOML changent depuis le dernier candidat natif. Oracle installé corrigé pour lire la version du JAR ; premier échec conservé. [Rapport, preuves et limites humaines](docs/12_RAPPORT_LIVRAISON_V1.md). Aucun test universel des mods tiers ni publication GitHub Release séparée revendiqués.
+
+Les entrées suivantes sont historiques ; les statuts non compilé/non exécuté décrivent leur date.
+
 ## Non publié — sources de développement0.1.0-dev
 
 Candidat70E764… :156JUnit/170GameTests verts après une erreur garage non reproduite et conservée, confirmation durable des formes exercée en GameTest et à deux sockets ;63étapes avancées, reprise native sans attribution,79fragments/79PNG et oracle final0. Serveur installé/deux boots/oracle0. Les erreurs des collecteurs sont conservées et corrigées sans changer le gameplay pour les satisfaire. P5/P6 réconciliées ; nouvelle géométrie de sièges compilée mais contact rendu encore à observer en P7. Aucune release1.0 annoncée.

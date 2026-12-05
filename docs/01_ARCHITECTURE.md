@@ -1,5 +1,7 @@
 # 01 — Architecture, interfaces et sauvegardes
 
+État de validation actuel : [matrice P0–P7](11_VALIDATION_PHASES_V1.md) et [rapport1.0.0](12_RAPPORT_LIVRAISON_V1.md). Les mentions «développement non validé» ci-dessous décrivent les ajouts à leur date ; leurs contrats techniques demeurent applicables, et les bilans de phase tracent leur validation ultérieure.
+
 ## Archive personnelle des plans — protocole6, développement non validé
 
 `legacyoftheforce:speeder_blueprint_library` est un attachment joueur sérialisé CompoundTag schéma1, `entries` de modèles SpeederBlueprint1/2,64entrées/512Kio maximum techniques, copie à la mort. Aucune référence d'objet vivant, énergie, inventaire de véhicule ou matériau n'est interprétée. UUID/auteur et champs opaques du plan sont conservés ; l'archive personnelle appartient au joueur, l'auteur du modèle peut être celui d'un plan partagé. Format futur/invalide ou UUID dupliqué : original complet retenu, lecture des entrées/mutations bloquées, aucun écrasement ou effacement partiel.

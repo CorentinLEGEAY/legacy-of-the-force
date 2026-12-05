@@ -1,0 +1,22 @@
+{
+  "scope": "static artifact only; no runtime claim",
+  "modId": "legacyoftheforce",
+  "modVersion": "1.0.0",
+  "jarSha256": "777d277f8607a27e7d385ecf4088d5459a85f569a2578b81c66bbf50309ce689",
+  "jsonDocuments": 715,
+  "declaredCommonMixinClasses": 25,
+  "declaredClientMixinClasses": 3,
+  "harnessClassesDistributed": 0,
+  "planetDimensionResources": [
+    "dagobah",
+    "endor",
+    "ilum",
+    "jedha",
+    "mustafar",
+    "tatooine"
+  ],
+  "originalSoundEvents": 29,
+  "audioBytes": 139167,
+  "facetedCrystalMeshes": 8
+}
+

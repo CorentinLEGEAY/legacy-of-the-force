@@ -1,5 +1,22 @@
 # Matrice de clôture P0–P7
 
+## Clôture finale — 1.0.0
+
+**P0–P7 validées dans leurs périmètres fonctionnels documentés.** [Rapport final](12_RAPPORT_LIVRAISON_V1.md), [JAR](../dist/legacyoftheforce-1.0.0.jar) et [manifestes](validation/release-1.0.0/manifest.json). Build156JUnit verts ;170GameTests fg11c2 et observations fg11s4 du même code ;1375fichiers identiques/534classes inchangées depuisC9628FAD…, seul TOML de version/description différent. Deux boots1.0 réels0 puis oracle corrigé0 ; premier oracle rouge conservé. P1_PHASE à P7_PHASE fournissent les bilans, P0 les preuves du socle ci-dessous. Appréciation/écoute/confort humains et matériel/mods tiers restent explicitement bornés par le rapport.
+
+| Phase | Validation finale et preuve |
+|---|---|
+| P0 | Socle validé : tableau P0 ci-dessous ; build/audits/deux boots1.0 dans release-1.0.0. |
+| P1 | Progression et Force minimale validées : [P1_PHASE](validation/P1_PHASE.md). |
+| P2 | Sabres/cristaux MVP validés : [P2_PHASE](validation/P2_PHASE.md). |
+| P3 | Speeders MVP validés : [P3_PHASE](validation/P3_PHASE.md). |
+| P4 | Boucle RPG Ilum validée : [P4_PHASE](validation/P4_PHASE.md). |
+| P5 | Systèmes avancés validés : [P5_PHASE](validation/P5_PHASE.md). |
+| P6 | Six contenus planétaires/douze boss validés : [P6_PHASE](validation/P6_PHASE.md). |
+| P7 | Finition fonctionnelle/packaging validés : [P7_PHASE](validation/P7_PHASE.md), limites humaines du rapport12 conservées. |
+
+Les sections de préparation suivantes sont historiques. Leurs demandes de réconciliation sont résolues par les bilans de phase et le rapport final, sans effacement de leurs anciens statuts.
+
 Finition P7 désormais observée : [P7_PHASE](validation/P7_PHASE.md) et [V1_DESIGN_SIEGES](validation/V1_DESIGN_SIEGES.md), candidatC9628FAD…/d5f8ec0. Défaut d'orientation du pilote corrigé, pose native des deux sièges vérifiée,170GameTests/audits/dédié installé-deux boots verts.25mixins communs/3client, zéroharnais. Dernier jalon restant : construire/identifier le JAR officiel1.0 et son rapport, avec delta de métadonnées et contrôles installés ; aucun besoin de rejouer les campagnes de gameplay vertes. Les anciens états de préparation ci-dessous restent historiques.
 
 État courant après collecte : candidat70E764…/source de harnais1bacdaf ; [P5_PHASE](validation/P5_PHASE.md) et [P6_PHASE](validation/P6_PHASE.md) réconcilient les approfondissements/contenus. fg10s4-s→r63étapes/79fragments/79PNG/oracle final0, huit PID contrôlés absents ; installé fg10s2-p/deux boots/oracle0. Détails et erreurs conservées dans P5_CLOTURE. P7 (sièges réellement rendus, synthèse et version/JAR officiel) reste à finaliser ; les anciens statuts de préparation ci-dessous sont historiques, aucun parcours vert à rejouer automatiquement.

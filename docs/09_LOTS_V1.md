@@ -1,5 +1,7 @@
 # Développement V1.0 par lots et campagnes groupées
 
+État final : livraison1.0.0 et P0–P7 réconciliées, voir [rapport12](12_RAPPORT_LIVRAISON_V1.md) et [matrice11](11_VALIDATION_PHASES_V1.md). Les actions et statuts suivants sont historiques ; les développements identifiés sont achevés, aucune nouvelle campagne n'est requise sans défaut nouveau. Dernière correction : vérificateur de version du JAR, relecture seule des preuves existantes, aucun nouveau Minecraft lancé.
+
 Dernier lot collecté : fg10s4-s→r/candidat70E764…,63étapes et observations client fractionnées,79PNG, reprise sans attribution et oracle final0. P5_PHASE/P6_PHASE réconcilient les approfondissements/contenus avec les preuves antérieures ; P7/sièges/rapport/JAR officiel restent à finaliser. Les erreurs des collecteurs sont conservées dans P5_CLOTURE et corrigées après collecte, sans modifier le gameplay pour les satisfaire. Ne pas relancer ce parcours ni les anciens groupes/charge/voyages/boss/installé verts pour une actualisation documentaire. Les prochaines actions citées plus bas sont historiques.
 
 ## Cadence active — 5décembre2026

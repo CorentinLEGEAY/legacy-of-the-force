@@ -1,3 +1,13 @@
+## Livraison V1.0 — 5 décembre 2026
+
+**V1.0 VALIDÉE dans les périmètres fonctionnels documentés**, P0–P7 réconciliées ; rapport12 et matrice11. JAR dist/legacyoftheforce-1.0.0.jar,2278229octets, SHA256 777D277F8607A27E7D385ECF4088D5459A85F569A2578B81C66BBF50309CE689, production20084ad79994177ab50689bfb6d57eee725630bf/protocole6. Force/RPG, sabres/speeders/sixplanètes/douzeboss et sauvegardes/permissions ont leurs preuves natives dans les bilans. Appréciation visuelle, écoute et confort physique restent À valider par humain, compatibilité/longue aventure bornées explicitement.
+
+Cadence demandée respectée : développements regroupés puis collecte finalefg12r1, aucun nouveau parcours Minecraft après le signal de l'utilisateur. Build25s/156JUnit41suites0échec/erreur/ignoré.170GameTests de fg11c2 non rejoués ; delta final1375fichiers/534classes identiques, seul TOML version/description différent. Deux serveurs installés19000→15268 sortis0/non forcés, état natif conservé. Oracle initial5376/code1 car version0.1.0-dev codée en dur ; scripts/check-packaged-server.py lit désormais la version exacte du TOML ; relecture seule18588/code0 sur ces mêmes boots. Résultats rouges originaux conservés, aucune réparation de gameplay inventée.
+
+Fichiers : vérificateur, dist/JAR+SHA256SUMS+README, rapport12, README/INSTALLATION/CHANGELOG/architecture/matrice/P7 et preuves docs/validation/release-1.0.0. Contrats et incidents historiques conservés. Prochaine action de clôture : enregistrer/pousser ces fichiers et vérifier la présence du même commit sur origin/main. Aucune nouvelle fonction ni campagne de test requise sans défaut nouveau ; développement ultérieur = nouveaux tickets, retours de jeu humains possibles.
+
+---
+
 ## Préparation du JAR officiel1.0 — aucune nouvelle fonction
 
 5e4ad59 poussé/propre, tour précédent = progrès (C9628FAD…/sièges réels et gates P7). Version préparée à1.0.0 et description du mod actualisée ; protocole6/schémas/classes/ressources de gameplay inchangés. Rapport12_RAPPORT_LIVRAISON_V1.md préparé avec exigences/preuves et statuts À valider par humain pour appréciation/écoute/confort ; aucun succès de packaging1.0 anticipé.

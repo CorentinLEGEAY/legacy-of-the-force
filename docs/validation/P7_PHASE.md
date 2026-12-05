@@ -1,5 +1,11 @@
 # P7 — finition fonctionnelle vérifiée, livraison officielle à clôturer
 
+## Clôture de livraison
+
+**P7 validée dans les périmètres fonctionnels documentés.** Version1.0.0/protocole6, JAR777D277F… fourni sous dist/ avec hash complet dans le rapport12. fg12r1 : build25s/156JUnit sans échec, audits0,1375fichiers identiques depuisC9628FAD… hors TOML ; deux serveurs installés19000/15268, sorties0/non forcées. Oracle initial1 à cause du libellé0.1.0-dev codé en dur ; version désormais lue dans le JAR, même preuve relue par18588/code0.170GameTests fg11c2 et scènes natives fg11s4 non rejoués pour ce delta de métadonnées. [Résultats réels](release-1.0.0/manifest.json), [rapport et limites humaines](../12_RAPPORT_LIVRAISON_V1.md).
+
+Le bilan de préparation ci-dessous conserve ses statuts à sa date ; la livraison qu'il attendait est réalisée.
+
 ## Preuves réunies
 
 | Exigence P7 | Preuves et conclusion | Limite conservée |

@@ -1,5 +1,7 @@
 # Audit de complétude V1 — revue en cours
 
+État final : livraison1.0.0 et P0–P7 réconciliées, voir [rapport12](12_RAPPORT_LIVRAISON_V1.md) et [matrice11](11_VALIDATION_PHASES_V1.md). Les actions et statuts suivants sont historiques ; aucun parcours vert à relancer pour cette synchronisation documentaire.
+
 ## P5/P6 réconciliées, finition P7 restante
 
 Après le gel6463f29, le candidat70E764… compile avec156JUnit/170GameTests verts (erreur garage initiale non reproduite, diagnostic conservé). fg10s4 à deux sockets et sa reprise vérifient63étapes,79fragments/79PNG ; oracle indépendant final0 après corrections explicites du collecteur uniquement. Installé/deux boots/oracle0 du même JAR. P5_PHASE/P6_PHASE réunissent ces données et les preuves antérieures de groupes/speeders/planètes/douze boss, versions et fixtures conservées. Pas de nouveau combat/voyage/charge/solo rejoué. Suite P7 : observer les nouveaux sièges, finaliser bilan de finition/limites et version/JAR/documentation officielle. V1 entière encore EN COURS ; les préparations et prochaines actions anciennes ci-dessous sont historiques.

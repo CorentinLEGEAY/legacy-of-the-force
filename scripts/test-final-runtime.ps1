@@ -124,4 +124,5 @@ finally {
 }
 if($failureText){throw $failureText}
 if(-not $observed -or $serverStillLive -or $serverExit -ne 0 -or (Server-Text) -notmatch 'All dimensions are saved' -or @($results|Where-Object {$_.exitCode -ne 0 -or $_.forced}).Count -ne 0){throw 'Final native shutdown is not verified clean.'}
-Write-Output 'OBSERVED: native server/two-client artifacts. Run check-final-runtime.py before any validation claim.'
+if($LoadProfile){Write-Output 'OBSERVED: native server/two-client load artifacts. Run check-final-load.py before any validation claim.'}
+else{Write-Output 'OBSERVED: native server/two-client artifacts. Run check-final-runtime.py before any validation claim.'}

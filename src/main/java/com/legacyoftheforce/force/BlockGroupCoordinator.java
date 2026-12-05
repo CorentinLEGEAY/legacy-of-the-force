@@ -145,6 +145,8 @@ final class BlockGroupCoordinator {
                 var display = new Display.BlockDisplay(EntityType.BLOCK_DISPLAY, world);
                 var data = new CompoundTag(); display.saveWithoutId(data); data.put("block_state", NbtUtils.writeBlockState(member.state())); data.putInt("teleport_duration", 3);
                 display.load(data); display.getPersistentData().putInt(BlockMoveCoordinator.DISPLAY_MARKER, 1); session.displays.add(display);
+                // Tracking captures its initial position when the entity enters the level.
+                display.setPos(member.source().getX(), member.source().getY(), member.source().getZ());
                 if (!world.addFreshEntity(display)) throw new IOException("Cannot publish group projection");
             }
             update(session); progress.setChanneling(actor.getUUID(), true); return ForceResult.yes("group_grabbed");

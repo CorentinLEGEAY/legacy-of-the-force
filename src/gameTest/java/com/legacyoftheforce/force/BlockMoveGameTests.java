@@ -22,6 +22,33 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder("legacyoftheforce")
 @PrefixGameTestTemplate(false)
 public final class BlockMoveGameTests {
+    @GameTest(template = "empty_large", timeoutTicks = 200)
+    public static void groupDisplaysEnterTheNativeLevelAtTheirActualSourcePositions(GameTestHelper helper) throws IOException {
+        var level=helper.getLevel();var expected=new HashSet<net.minecraft.world.phys.Vec3>();var sources=new HashSet<BlockPos>();
+        for(int x=3;x<7;x++)for(int y=3;y<5;y++)for(int z=5;z<9;z++){
+            var source=helper.absolutePos(new BlockPos(x,y,z));sources.add(source);level.setBlockAndUpdate(source,Blocks.DIRT.defaultBlockState());
+            expected.add(new net.minecraft.world.phys.Vec3(source.getX(),source.getY(),source.getZ()));
+        }
+        var player=actor(helper);player.setPos(helper.absolutePos(new BlockPos(4,1,1)).getCenter());
+        player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES,helper.absolutePos(new BlockPos(4,3,5)).getCenter());
+        var group=new BlockGroupCoordinator(level.getServer(),journal(helper),new TestProgress(),(a,l,p,k)->true,new WorldTransactionAnchors(),new VerifiedChunkSaveBarrier());
+        helper.assertTrue(group.recoverAll(),"Fresh native group journal must be ready");
+        var published=new ArrayList<net.minecraft.world.phys.Vec3>();
+        java.util.function.Consumer<net.neoforged.neoforge.event.entity.EntityJoinLevelEvent> observer=event->{
+            if(event.getLevel()==level&&event.getEntity() instanceof net.minecraft.world.entity.Display.BlockDisplay display
+                    &&display.getPersistentData().getInt(BlockMoveCoordinator.DISPLAY_MARKER)==1)published.add(display.position());
+        };
+        net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(observer);
+        try {
+            helper.assertTrue(group.grab(player,0).accepted(),"All32 connected dirt blocks must be grabbed through the production coordinator");
+            helper.assertTrue(published.size()==32&&new HashSet<>(published).equals(expected),"Native tracking must receive32 distinct source positions, never the default origin");
+        } finally {
+            net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(observer);
+            if(group.holding(player.getUUID()))helper.assertTrue(group.cancel(player.getUUID()).accepted(),"Regression fixture must close its native group lease");
+        }
+        helper.assertTrue(sources.stream().allMatch(p->level.getBlockState(p).is(Blocks.DIRT))&&group.diagnosticBlocks()==0,"All32 sources must remain conserved after the publication probe");
+        helper.succeed();
+    }
     @GameTest(template = "empty", timeoutTicks = 200)
     public static void oneProtectedCellAtTheStartOfTheSweepBlocksDeposit(GameTestHelper helper) throws IOException {
         var source = helper.absolutePos(new BlockPos(1, 1, 1)); var destination = source.east();

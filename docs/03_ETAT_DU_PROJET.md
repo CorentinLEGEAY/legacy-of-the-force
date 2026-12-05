@@ -1,3 +1,9 @@
+## Complément du lot atelier — conservation de tous les objets possédés
+
+521c395 poussé sans lancer de vérification. La revue complémentaire a élargi le correctif : KyberRitual, CrystalExchange et SaberWorkshopActions confirment désormais l'image NativeOwnedItems (inventaire, Ender, menu personnel) sur disque et en mémoire, comme la pratique Kyber et le RPG. Même écriture native/nombre de sauvegardes, pas de nouveau schéma ni remboursement ou rollback. Les erreurs de capture suivent le refus/reprise existant. Motif : un fichier joueur remplacé inclut aussi les objets hors de l'inventaire principal ; sa génération valide ne les garantit pas.
+
+KyberBondGameTests prépare les deux altérations Inventory/EnderItems ; le parcours atelier préparé conserve aussi un cristal Ender identifié et trois diamants par propriétaire, avec rapprochement avant/coupure/reprise dans l'oracle. Fixtures supplémentaires déclarées dans P2_CLOTURE. NON COMPILÉ/NON EXÉCUTÉ ; aucune perte déjà reproduite ni succès natif anticipé. Aucun test/build/oracle/nouveau Minecraft lancé, conformément à la consigne. Reprise : continuer la revue de développement, puis gel global/campagne groupée/corrections, sans relancer les anciens cas verts.
+
 ## Reprise développement — vérifications différées à la demande du concepteur
 
 Consigne appliquée : terminer les développements puis collecter les erreurs en une campagne et corriger ensemble. Aucun build, test, oracle ni client/serveur lancé pendant cette reprise. Le candidat D361… reste la dernière version vérifiée ; il ne contient pas le correctif ci-dessous. P0–P7/V1 EN COURS, aucune nouvelle validation annoncée.

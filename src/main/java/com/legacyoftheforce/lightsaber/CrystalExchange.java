@@ -40,10 +40,11 @@ final class CrystalExchange {
         var updated = saber.withCrystal(crystal);
         stack.set(SaberContent.ASSEMBLY.get(), updated); inventory.setItem(input, returned); inventory.setChanged();
         var witness=com.legacyoftheforce.core.api.AdventureMilestones.stage(actor,com.legacyoftheforce.core.api.AdventureMilestones.Flag.CRYSTAL_MOUNTED);
-        var expected=inventory.save(new net.minecraft.nbt.ListTag());
         try {
+            var expected=com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor);
             var saved=new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().persist(actor);
-            if(!expected.equals(saved.get("Inventory"))||!expected.equals(inventory.save(new net.minecraft.nbt.ListTag())))throw new java.io.IOException("Native crystal exchange differs");
+            if(!expected.equals(com.legacyoftheforce.core.operation.NativeOwnedItems.read(saved))
+                    ||!expected.equals(com.legacyoftheforce.core.operation.NativeOwnedItems.capture(actor)))throw new java.io.IOException("Native crystal exchange differs");
             com.legacyoftheforce.core.api.AdventureMilestones.requireProof(actor,saved,witness);
         }catch(java.io.IOException|RuntimeException uncertain){
             com.legacyoftheforce.LegacyOfTheForce.LOGGER.error("Crystal exchange save uncertain; live UUID locations retained",uncertain);

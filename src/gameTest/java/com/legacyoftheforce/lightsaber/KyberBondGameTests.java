@@ -16,9 +16,14 @@ import net.neoforged.neoforge.gametest.*;
 @PrefixGameTestTemplate(false)
 public final class KyberBondGameTests {
     @GameTest(template = "empty", timeoutTicks = 100)
-    public static void ritualRefusesAnInventoryStrippedAfterANativeSaveWithAValidCheckpoint(GameTestHelper helper) throws Exception {
+    public static void ritualRefusesOwnedItemsStrippedAfterANativeSaveWithAValidCheckpoint(GameTestHelper helper) throws Exception {
+        for (var field : java.util.List.of("Inventory", "EnderItems")) assertStrippedSaveRefused(helper, field);
+        helper.succeed();
+    }
+    private static void assertStrippedSaveRefused(GameTestHelper helper, String field) throws Exception {
         var crystal = KyberItem.freshBlue(); var player = actor(helper, crystal);
         menu(helper, player);
+        player.getEnderChestInventory().setItem(0, new ItemStack(Items.DIAMOND, 3));
         player.getInventory().setItem(1, new ItemStack(Items.AMETHYST_SHARD, SaberConfig.BOND_AMETHYST.get()));
         player.getInventory().setItem(2, new ItemStack(Items.LAPIS_LAZULI, SaberConfig.BOND_LAPIS.get()));
         var changed = new java.util.concurrent.atomic.AtomicBoolean();
@@ -28,7 +33,7 @@ public final class KyberBondGameTests {
             try {
                 var path = event.getPlayerDirectory().toPath().resolve(event.getPlayerUUID() + ".dat");
                 var raw = com.legacyoftheforce.core.operation.AtomicNbtFile.read(path, 4 * 1024 * 1024);
-                raw.put("Inventory", new net.minecraft.nbt.ListTag());
+                raw.put(field, new net.minecraft.nbt.ListTag());
                 com.legacyoftheforce.core.operation.AtomicNbtFile.write(path, raw, 4 * 1024 * 1024);
                 changed.set(true);
             } catch (Exception error) { failure.set(error); }
@@ -37,17 +42,17 @@ public final class KyberBondGameTests {
         KyberRitual.Result result;
         try { result = KyberRitual.perform(player); }
         finally { net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(strip); }
-        helper.assertTrue(changed.get() && failure.get() == null, "The actual native save hook must alter the stored inventory");
+        helper.assertTrue(changed.get() && failure.get() == null, "The actual native save hook must alter " + field);
         var damaged = new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().read(player);
         helper.assertTrue(new com.legacyoftheforce.core.operation.PlayerSaveCheckpoint(damaged.getCompound("neoforge:attachments")
                 .getCompound(com.legacyoftheforce.core.operation.PlayerSaveCheckpoint.ID)).generation()
                 == player.getData(com.legacyoftheforce.core.operation.PlayerSaveCheckpoint.TYPE.get()).generation(), "The generic native checkpoint must still be valid despite the stripped inventory");
-        helper.assertTrue(result == KyberRitual.Result.INVALID, "A valid checkpoint cannot acknowledge a missing ritual inventory");
+        helper.assertTrue(result == KyberRitual.Result.INVALID, "A valid checkpoint cannot acknowledge missing " + field);
         var live = player.getMainHandItem().get(SaberContent.ASSEMBLY.get());
         helper.assertTrue(live != null && live.crystal().orElseThrow().state().orElseThrow().id().equals(crystal.state().orElseThrow().id()), "Uncertain save retains the live crystal identity without rolling back materials");
         var saved = new com.legacyoftheforce.core.operation.VerifiedPlayerSaveBarrier().persist(player);
-        helper.assertTrue(saved.get("Inventory").equals(player.getInventory().save(new net.minecraft.nbt.ListTag())), "After removing the failing hook the one native aggregate remains recoverable");
-        helper.succeed();
+        helper.assertTrue(com.legacyoftheforce.core.operation.NativeOwnedItems.read(saved)
+                .equals(com.legacyoftheforce.core.operation.NativeOwnedItems.capture(player)), "After removing the failing hook the one native item aggregate remains recoverable");
     }
     private static ServerPlayer actor(GameTestHelper helper, KyberData crystal) {
         var level = helper.getLevel(); var profile = new GameProfile(UUID.randomUUID(), "BondTest");

@@ -106,6 +106,9 @@ public final class FinalWorkshopValidation {
         world.setBlockAndUpdate(STATION,SaberContent.WORKSHOP.get().defaultBlockState());
         for(int role=0;role<2;role++){
             var actor=s.actors.get(role);require(actor.getInventory().isEmpty(),"Fresh input fixture required");
+            require(actor.getEnderChestInventory().isEmpty(),"Fresh Ender fixture required");
+            var stored=new ItemStack(SaberContent.KYBER.get());stored.set(SaberContent.KYBER_DATA.get(),KyberItem.freshBlue());
+            actor.getEnderChestInventory().setItem(0,stored);actor.getEnderChestInventory().setItem(1,new ItemStack(Items.DIAMOND,3));
             actor.teleportTo(world,200.5+7*role,65,200.5,Set.of(),0,0);actor.setDeltaMovement(Vec3.ZERO);actor.resetFallDistance();
             var progress=actor.getData(ProgressAttachments.PLAYER_PROGRESS);var tag=progress.serializeNBT(actor.registryAccess());tag.putInt("level",35);tag.putInt("skillPoints",34);tag.putDouble("maxForceEnergy",100);tag.putDouble("forceEnergy",100);progress.deserializeNBT(actor.registryAccess(),tag);ProgressEvents.sync(actor);
         }

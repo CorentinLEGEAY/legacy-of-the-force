@@ -2,6 +2,8 @@
 
 ## Cadence active — 5décembre2026
 
+Consigne renouvelée : développements avant toute nouvelle vérification. Lot atelier521c395 puis complément NativeOwnedItems : confirmation des objets d'inventaire/Ender/menu pour fabrication, échange et rituels ; parcours de coupure/reprise et régressions préparés, NON EXÉCUTÉS. Détails P2_CLOTURE.md ; D361… reste l'ancien candidat vérifié. Continuer la revue des manques de développement P3–P7 avant gel/campagne finale ; ne pas lancer automatiquement les commandes de tests historiques ci-dessous.
+
 Rectification ultérieure : l'audit statique de fg07b1 avait été omis et faussement enregistré0. fg07t1/sourcec4d384e vérifie la remontée OS des échecs et exécute réellement cet audit sur D361…, sans Minecraft ; preuve V1_PACKAGING_VERSIONNE.md. Les douze combats historiques sont réconciliés par fg07a1, sans relance. La suite est la matrice docs/11_VALIDATION_PHASES_V1.md et P2-01 d'abord ; ne pas repartir automatiquement dans une campagne verte ou une extension.
 
 Campagne06 ensuite exécutée une seule fois : fg07b1/source9b7bcf7/JARD361… et10contrôles verts (156JUnit/168GameTests, audits, installé/reprise, groupes à deux sockets/vraie coupure/nouvelle JVM/oracle, mesure32 actuelle). Aucune correction entre collectes et aucun nouveau défaut reproduit. Preuves et limites V1_CAMPAGNE_FINALE_06.md/_EVIDENCE.txt ; les plans ci-dessous sont historiques. Continuer vers la matrice de clôture/livraison et les observations explicitement non certifiées, sans repartir dans des tests verts ou des extensions.

@@ -55,6 +55,16 @@ def verify(repo,cut_run,recovery_run):
     kill=first['nativeKill'];assert kill['pid']==cut['pid'] and kill['nativeExitCode']!=0 and kill['run']==cut_run and kill['listenerPort']==25589
     assert kill['checkpointSha256']==sha(checkpoint)==sha(world/'validation/final-workshop-cut.nbt')
     assert cut['savedAtCut']==load(source/f'playerdata/{base.ilum.uid(cut["savedAtCut"]["UUID"])}.dat')
+    stored_ids=[]
+    for role,expected in enumerate((cut['savedAtCut'],cut['peerAtCut'])):
+        assert expected['EnderItems']==cut['before'][role]['EnderItems']
+        ender=expected['EnderItems'];assert len(ender)==2
+        stored=next(i for i in ender if i['Slot']==0);diamonds=next(i for i in ender if i['Slot']==1)
+        assert stored['id']==MOD+'ilum_crystal' and stored['count']==1 and crystal(stored)
+        assert diamonds['id']=='minecraft:diamond' and diamonds['count']==3
+        stored_ids.append(crystal(stored)['crystalId'])
+    assert stored_ids[0]!=stored_ids[1]
+    assert stable(cut['before'][1])==stable(cut['peerAtCut'])
     before=cut['before'][0]['Inventory'];after=cut['savedAtCut']['Inventory']
     hilts=[i for i in after if i['id']==MOD+'lightsaber'];assert len(hilts)==1 and hilts[0]['count']==1
     data=saber(hilts[0]);assert data and data['saberId']

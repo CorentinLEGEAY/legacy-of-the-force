@@ -1,0 +1,199 @@
+{
+  "scope": "Native collection/PNG/metric and owned-item consistency, not aesthetic certification",
+  "artifactSha256": "7D7917518FD22405B8001C033DE4C2EB687708B77325396B4100975DD3A923D9",
+  "driverSource": "38ca197527b0e1d6d0e9f7044040023d886a9cc9",
+  "nativeClientPid": 8720,
+  "clientExitCode": 0,
+  "clientTicks": 4203,
+  "nativePngCount": 44,
+  "metricWindows": 40,
+  "sourceWorldFilesByteIdentical": 49,
+  "ownedStacksAndComponentsExact": true,
+  "slagSlotMayChange": true,
+  "minDisplayedFps": 141,
+  "maxDisplayedFps": 144,
+  "maxMeanCpuSubmissionMs": 1.7489041666666667,
+  "nativeMaterialPixelChecks": {
+    "profileChangedNativePixels": true,
+    "studioMeanRgb": 40.42566893424036,
+    "darkMeanRgb": 35.11188066893424
+  },
+  "frames": [
+    {
+      "file": "precision_actual_held_sabers.png",
+      "sha256": "B68300DCF46ACD14E62CFC3FC67B9044C6241DC224E07242F85EB25A80992AA9"
+    },
+    {
+      "file": "precision_actual_workshop.png",
+      "sha256": "0C7425E57B0D85C4BC7118146C4FE117CC33FC612ABA2DBD1568833A036D3F6E"
+    },
+    {
+      "file": "precision_grid_0.png",
+      "sha256": "1E14F95A715C056BADF94EC6EA08222E29DE6360DB1114539736CE04D3020AB8"
+    },
+    {
+      "file": "precision_grid_1.png",
+      "sha256": "DF01150B782A55AE446562FC5A634EECFDBFBD65B7F0A09C63D552FB9A99A547"
+    },
+    {
+      "file": "precision_grid_2.png",
+      "sha256": "F32F6EC6912E7D38D4F956D12063BA31A03280E55F6BDB89D998D1EEA1324CCB"
+    },
+    {
+      "file": "precision_grid_3.png",
+      "sha256": "620756748D7FAC1D689D51CC54E874288DDE44288A3FD63AFDEF6CB26A8EC585"
+    },
+    {
+      "file": "precision_grid_4.png",
+      "sha256": "00CCE17C10EBF468077435FFCF9EA20A00B7714A1F41D96D419B5E6088FF51A4"
+    },
+    {
+      "file": "precision_grid_5.png",
+      "sha256": "0D3FCECC7ADE17E948D9989A2AE0FCE3A87B2D0799AE90584E9C03C21E60586E"
+    },
+    {
+      "file": "precision_grid_6.png",
+      "sha256": "D73B7D1AF60627D058ECA1EE5EA6BA1E282DD7FB32AB78547198038E4BB8CF23"
+    },
+    {
+      "file": "precision_grid_7.png",
+      "sha256": "2B64151B85384FED4BD307ECE135195D2664CF4AED23D7AB228BB30B8FFB1B0D"
+    },
+    {
+      "file": "precision_grid_8.png",
+      "sha256": "10CDAD80831299BC972A28046A991539517109FCFBFE27D728CDBFD56C898244"
+    },
+    {
+      "file": "precision_grid_9.png",
+      "sha256": "B29796A9A83D521DDC288700A1AB742A9AD9BA74253D8D0913DE82B126AAFDB5"
+    },
+    {
+      "file": "precision_grid_10.png",
+      "sha256": "14845B122149F1A56156A7763EB7DAA3FDE0A4745C4FF0A8621C4472B7A80D65"
+    },
+    {
+      "file": "precision_grid_11.png",
+      "sha256": "C210BFECDD18FDBC0B7355894A5FD3847542E180BED6C05ECE7F80B9FFBB0247"
+    },
+    {
+      "file": "precision_grid_12.png",
+      "sha256": "6806F2477962FAA8FCAD6175128A3F35FF5A16043C485DB73703AB601B7FEE7D"
+    },
+    {
+      "file": "precision_grid_13.png",
+      "sha256": "EC4A7E6EA4BC576B143E4186917B9B3CA6E5C8693E51387D84D77009A54BADC4"
+    },
+    {
+      "file": "precision_grid_14.png",
+      "sha256": "E8DF3E1F0368F08196380C311C2F1BB297AB162CE229B7CFA3613367F61F2094"
+    },
+    {
+      "file": "precision_grid_15.png",
+      "sha256": "8442264F9626E0B5C7923DDB5FB9C94490C7BBCACE292204C69FFF180E139D36"
+    },
+    {
+      "file": "precision_grid_16.png",
+      "sha256": "E3345F046247A518599FA477B22EE60AEA5837FD9C55D74ABB7F82D3FC118D44"
+    },
+    {
+      "file": "precision_grid_17.png",
+      "sha256": "1AFC10FC7E8E03C9DB72A99E1B505835566C41A24477A5FD9821CBFF93B70C7C"
+    },
+    {
+      "file": "precision_grid_18.png",
+      "sha256": "7D4599BABA3B58B4C8ECCA9593D8A6BA13782A3496E9EBFCFC52EAFFF4B5A3FA"
+    },
+    {
+      "file": "precision_grid_19.png",
+      "sha256": "FA31FA6DEC24706F3A48A03381DDC7350819DCC1DD1D45E60FC701C8EC0E39BB"
+    },
+    {
+      "file": "precision_detail_lightsaber.png",
+      "sha256": "DD8EB4BC018F6940C5D9815AEC4B45C8C70D192E7998BE0CBCEB359539F3C694"
+    },
+    {
+      "file": "precision_detail_engine_high_power.png",
+      "sha256": "502B7ED8619A091D92F82C78B8B14CC88132C8470918F57689702D1E833E46D7"
+    },
+    {
+      "file": "precision_detail_pommel_cone.png",
+      "sha256": "48ED2CCDBA2B98043A42BA4BFB34419411CB80873606A32879396C0253AFFE27"
+    },
+    {
+      "file": "precision_detail_holocron_ward.png",
+      "sha256": "95DDC209ECFA9D2491F0730F9CF2D70C6E1FB88120DFBA861F87C06751D07455"
+    },
+    {
+      "file": "precision_detail_holocron_twin.png",
+      "sha256": "1FED68A2DBCC079242929EABB398F7E1DB28F6CC360FF9F9E39D370005BC669A"
+    },
+    {
+      "file": "precision_detail_stabilizer_gyro.png",
+      "sha256": "7ADF6910D1B892F2BAF77E3DC11CBBA458F2A047CCFB6E661A906247ACB931F0"
+    },
+    {
+      "file": "precision_detail_body_cowling.png",
+      "sha256": "03C133EE2E8179C62DF1E0908B069084CE7D78471F2AD599ACC9409C7CF2E8C9"
+    },
+    {
+      "file": "precision_detail_ilum_frost_fragment.png",
+      "sha256": "1790B423EDBC32F042333CEB09AC26973931707C9FDAF948FE76A507D5424E12"
+    },
+    {
+      "file": "precision_detail_kyber_blue.png",
+      "sha256": "2E033D0805A03454D636F51D30DEDB50FB8770795E00A87F1A5E6DB26789BDDE"
+    },
+    {
+      "file": "precision_detail_kyber_red.png",
+      "sha256": "2F21F68B55A3CAA695D81244AE9103C77B0BC564D36DB4456203B8D10F763C91"
+    },
+    {
+      "file": "precision_detail_kyber_white.png",
+      "sha256": "7DD32A16F8E9E907D8D0DB7C7609647955723F5CF91ACF4E3EFB9C4EB0FED8EA"
+    },
+    {
+      "file": "precision_engine_rear.png",
+      "sha256": "304E81E847FC3F94B9E6D8BA41977056991DA7A0762206960F52829FFF61F5BF"
+    },
+    {
+      "file": "precision_grip_context_2.png",
+      "sha256": "E6F5A84A62D9F3EE3199BF2BEBDCD5F7CB469A730A7205F2AD8F558BAA658830"
+    },
+    {
+      "file": "precision_grip_context_3.png",
+      "sha256": "157481EBCF26B87C97B417E3B80CB39D76D4E17FD99CD4668CEF1B4949EA0582"
+    },
+    {
+      "file": "precision_grip_context_4.png",
+      "sha256": "74C538C731BC12088AE01EAA61532BF326176CFEFEA31E75998BBCE40B82092D"
+    },
+    {
+      "file": "precision_material_vanilla.png",
+      "sha256": "10C10567C564459010F50E957CB3B692E81C05182C341D037CB916873EEA08A5"
+    },
+    {
+      "file": "precision_material_cinematic.png",
+      "sha256": "1A1C20819C4D18437F8F2F443E62716FC3B9CE69CA7171452F5636709EB2DD18"
+    },
+    {
+      "file": "precision_material_light.png",
+      "sha256": "B6A86028FD8C26DE2E755999424489DBB882BBFC4719D8F0DF669D268B452C88"
+    },
+    {
+      "file": "precision_material_dark.png",
+      "sha256": "3D006BB6F5EE0C9C2C17DA0CF2834CED2A5B0ABD25E285E2118C663B998760D9"
+    },
+    {
+      "file": "precision_after_reload_white.png",
+      "sha256": "7DD32A16F8E9E907D8D0DB7C7609647955723F5CF91ACF4E3EFB9C4EB0FED8EA"
+    },
+    {
+      "file": "precision_actual_ground_slag.png",
+      "sha256": "1F45D2BA824001FB3CDCB3D72788AB6A17FA03E94B82A406ABBF34C96D6F1BDB"
+    },
+    {
+      "file": "precision_actual_after_pickup.png",
+      "sha256": "7F47DC090C89B9584C046108C0B9B1B25955BA89641B910506142CE17CE691C9"
+    }
+  ]
+}

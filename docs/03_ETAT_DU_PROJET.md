@@ -1,3 +1,13 @@
+## ART-02 — refonte visuelle livrée en1.1.0
+
+Lot développé puis campagne regroupée dg03b ; première référence de gravure incorrecte corrigée, contrôles repris sur le lot figé38ca1975.293modèles/130meshes, matières métalliques réactives et cristaux, supports visuels des speeders. Build156JUnit/41suites, audit/delta strict473classes communes identiques, deux boots installés et oracles0.44images natives d'items et quatre vues finales du véhicule toutes inspectées, reload et vrais objets ; composants/inventaires conservés et véhicule NBT intégralement identique. FPS141–144 sur la scène documentée, pas de benchmark universel.
+
+JAR dist/legacyoftheforce-1.1.0.jar,6653823octets/SHA25655E983A7AECF214BA07D9D6EF354AF897BFEB284A55C32FDD41533FF49504E94. Promotion de métadonnées seulement depuis le candidat7D791751… observé :1556fichiers/538classes identiques. Ancienne1.0 conservée. Rapport13, preuves items-dg03, installation/guide/changelog mis à jour. Pas de réexécution des170GameTests/parcours gameplay inchangés.
+
+Limites : réalisme mécanique Minecraft sans ray tracing/réfraction volumétrique ; appréciation artistique subjective. Incidents GLFW/spam antérieurs non déclarés réparés. Deux premières photos véhicule mal cadrées conservées, reprise de cadrage uniquement sur même binaire. Les collecteurs sont exclus du JAR. Aucune instance laissée volontairement ouverte. Prochaine tâche : retours visuels du concepteur sur cette livraison ; aucune phase fonctionnelleV1 ni correction bloquante connue laissée en attente dans ce lot.
+
+Les entrées suivantes sont historiques et décrivent leur date.
+
 ## ART-02 — lot matière/structure figé avant vérification groupée
 
 Baseline56562ce poussée :40captures natives et oracle0 de dg02s3, jeu arrêté normalement. Nouveau lot développé : PrecisionMaterialRenderTypes.java/GLSL2programmes originaux, normales lissées/rugosité, cadres et supports visuels du speeder mis en cache. Couleurs/gravures conservées, données gameplay non modifiées ; trois familles de classes client seulement autorisées par le delta. Génération293modèles/30matières+11surfaces effectuée. Aucun build/GLSL natif de ce lot anticipé.

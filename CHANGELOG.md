@@ -1,5 +1,11 @@
 # Changements
 
+## 1.1.0 — 5 décembre 2026
+
+Refonte des équipements :293modèles/variantes,130meshes originaux,30matières et11cartes de surface, deux programmes graphiques natifs pour métaux/cristaux. Chanfreins, normales lissées, émetteurs creux, cuivre, cuir, PCB, finitions/gravures et modules de speeders raccordés. Intensité des reflets par profil existant ; aucun shaderpack obligatoire. Données communes et gameplay1.0 conservés.
+
+Campagne groupée : build/audits/delta strict et deux boots installés réussis,44captures d'items plus quatre vues finales du véhicule, ressources rechargées, inventaires/entité sauvegardés conservés. Version finale byte-identique au candidat observé hors métadonnées. [Rapport et limites](docs/13_REFONTE_VISUELLE_ITEMS.md). Les incidents et clichés mal cadrés restent archivés séparément.
+
 ## 1.0.0 — 5 décembre 2026
 
 Livraison du JAR installable dans dist/ avec SHA256SUMS, pour Minecraft1.21.1/Java21/NeoForge21.1.265. Force/RPG1–100, sabres modulaires/cristaux/formes/rituels, speeders constructibles, six planètes et douze boss ; sauvegardes, coûts et permissions contrôlés côté serveur. Sièges détaillés et orientation du corps des passagers corrigée, ressources originales et interfaces FR/EN.

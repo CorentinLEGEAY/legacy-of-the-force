@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "visualQualityApproved": false,
+  "scope": "Four native world views; spectator/teleport console camera fixtures; no new paid assembly",
+  "pid": 10952,
+  "source": "38ca197527b0e1d6d0e9f7044040023d886a9cc9",
+  "artifactSha256": "7D7917518FD22405B8001C033DE4C2EB687708B77325396B4100975DD3A923D9",
+  "frames": [
+    {
+      "view": "front",
+      "vehicle": "14c39326-51a3-49ba-9a09-829303401266",
+      "distanceSquared": 5.920000000000032,
+      "fps": 144,
+      "profile": "CINEMATIC"
+    },
+    {
+      "view": "right",
+      "vehicle": "14c39326-51a3-49ba-9a09-829303401266",
+      "distanceSquared": 5.920000000000032,
+      "fps": 144,
+      "profile": "CINEMATIC"
+    },
+    {
+      "view": "rear",
+      "vehicle": "14c39326-51a3-49ba-9a09-829303401266",
+      "distanceSquared": 5.920000000000032,
+      "fps": 144,
+      "profile": "CINEMATIC"
+    },
+    {
+      "view": "left",
+      "vehicle": "14c39326-51a3-49ba-9a09-829303401266",
+      "distanceSquared": 5.920000000000032,
+      "fps": 144,
+      "profile": "CINEMATIC"
+    }
+  ]
+}

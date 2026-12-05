@@ -1,4 +1,6 @@
-# Installation et exploitation — version 1.0.0
+# Installation et exploitation — version 1.1.0
+
+**Livraison actuelle1.1.0 : [JAR](../dist/legacyoftheforce-1.1.0.jar)**, refonte visuelle des items, même gameplay et protocole6. Installer ce JAR sur client et serveur, retirer l'ancien JAR actif du dossier mods/ et conserver une seule version du mod. Les deux programmes graphiques natifs ne demandent aucun shaderpack. [Rapport visuel et48captures finales](13_REFONTE_VISUELLE_ITEMS.md). SHA256 : `55E983A7AECF214BA07D9D6EF354AF897BFEB284A55C32FDD41533FF49504E94`. La livraison1.0 ci-dessous reste historique et disponible séparément.
 
 **Version1.0.0 fonctionnelle livrée** pour Minecraft Java1.21.1, Java21 et NeoForge21.1.265. Force/RPG, sabres modulaires, speeders, six planètes et douze boss. [JAR installable](../dist/legacyoftheforce-1.0.0.jar) · [Rapport de livraison](12_RAPPORT_LIVRAISON_V1.md) · [Guide joueur](GUIDE_JOUEUR.md).
 
@@ -42,7 +44,7 @@ Le wrapper télécharge Gradle et les dépendances épinglées ; aucun Gradle sy
 ./gradlew.bat build --console=plain
 ```
 
-Sur Linux/macOS, utilisez `./gradlew build --console=plain`. Le résultat prévu est `build/libs/legacyoftheforce-1.0.0.jar`. Installez le JAR principal, pas un éventuel JAR de sources.
+Sur Linux/macOS, utilisez `./gradlew build --console=plain`. Le résultat prévu est `build/libs/legacyoftheforce-1.1.0.jar`. Installez le JAR principal, pas un éventuel JAR de sources.
 
 ## Client et solo
 

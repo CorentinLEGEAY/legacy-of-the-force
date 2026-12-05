@@ -1,0 +1,58 @@
+{
+  "scope": "Read-only native PNG/process/source-world and saved entity consistency; aesthetic judgment separate",
+  "sourceWorldFilesByteIdentical": 49,
+  "savedVehicleNbtEntirelyIdentical": true,
+  "ownedInventoriesExact": true,
+  "vehicleUuid": "14c39326-51a3-49ba-9a09-829303401266",
+  "modules": 6,
+  "records": [
+    {
+      "run": "dg03v1",
+      "pid": 376,
+      "exitCode": 0,
+      "croppingCorrected": false,
+      "frames": [
+        {
+          "file": "precision_vehicle_front.png",
+          "sha256": "9674962825C7B1127975F2181DF8FE523304168057789B9AFCBF267738F394D5"
+        },
+        {
+          "file": "precision_vehicle_left.png",
+          "sha256": "7C9504A0C47C83E4990E17E51F15D017B350A93A44614F58B4491551471F5217"
+        },
+        {
+          "file": "precision_vehicle_rear.png",
+          "sha256": "76BE72137D4B76385692519D90BF6DE20DC1A196C2F6D666D12F8ED02264F4FF"
+        },
+        {
+          "file": "precision_vehicle_right.png",
+          "sha256": "B194C5359BE41DE0911E79511A9A8FE1AD91B9B6961E3B73E0E55477F2DC7E5A"
+        }
+      ]
+    },
+    {
+      "run": "dg03v2",
+      "pid": 10952,
+      "exitCode": 0,
+      "croppingCorrected": true,
+      "frames": [
+        {
+          "file": "precision_vehicle_front.png",
+          "sha256": "F2FF11D29609779D7C12DCED4857AEEDF41B71C6027E0516F0FD91C2E89575F7"
+        },
+        {
+          "file": "precision_vehicle_left.png",
+          "sha256": "DC3A51ACA54C6E75C77243DF3CE4024C26C38F6FFD516499C69D16A820DE89C0"
+        },
+        {
+          "file": "precision_vehicle_rear.png",
+          "sha256": "3CFF50652680BD467B1B648141E6AD32BDA5DC6CCEA333FE3CE1492895CDB2A4"
+        },
+        {
+          "file": "precision_vehicle_right.png",
+          "sha256": "063DD6F445C45533BF251069CEC049726BD7CB3863EA5401987323AA5C894ACC"
+        }
+      ]
+    }
+  ]
+}

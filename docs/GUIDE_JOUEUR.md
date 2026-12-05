@@ -1,6 +1,6 @@
-# Guide joueur — version 1.0.0
+# Guide joueur — version 1.1.0
 
-Ce guide accompagne le [JAR1.0.0 installable](../dist/legacyoftheforce-1.0.0.jar) pour Minecraft1.21.1/Java21/NeoForge21.1.265. Consultez le [rapport de livraison](12_RAPPORT_LIVRAISON_V1.md) pour les preuves, les configurations et les vérifications humaines restantes. Les valeurs d'équilibrage restent configurables par le serveur.
+Ce guide accompagne le [JAR1.1.0 installable](../dist/legacyoftheforce-1.1.0.jar) pour Minecraft1.21.1/Java21/NeoForge21.1.265. Consultez le [rapport de livraison](12_RAPPORT_LIVRAISON_V1.md) pour les preuves, les configurations et les vérifications humaines restantes. Les valeurs d'équilibrage restent configurables par le serveur. La version1.1.0 refait les modèles et matières des équipements ; recettes, progression et commandes restent compatibles avec ce guide. Les profils Vanilla/Amélioré/Cinématographique règlent les reflets. [Captures et détails](13_REFONTE_VISUELLE_ITEMS.md).
 
 ## Commencer en survie
 

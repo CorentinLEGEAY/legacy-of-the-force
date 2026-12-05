@@ -85,3 +85,32 @@ Audit étendu aux ressources GLSL/surfaces ; delta binaire autorisé limité aux
 Aucun build ni chargement GLSL de ce lot exécuté à cette écriture. Les40PNG de dg02s3 restent une baseline, pas la validation de cette passe. Prochaine collecte unique dg03, puis correction des défauts concrets.
 
 Campagne dg03 : build réussi ; audit arrêté sur référence absente saber/finish/etch_surface.png. Le générateur conservait le chemin historique avant de lui ajouter le suffixe de matière. Références de finitions normalisées vers la bibliothèque precision existante, puis293modèles régénérés. Échec conservé sous .tools/design-dg03, aucune validation graphique déduite. Reprise ciblée du lot corrigé sous dg03b.
+
+
+## Livraison 1.1.0 — lot visuel vérifié le 5 décembre 2026
+
+[JAR installable](../dist/legacyoftheforce-1.1.0.jar), 6 653 823 octets. SHA256 `55E983A7AECF214BA07D9D6EF354AF897BFEB284A55C32FDD41533FF49504E94`. Minecraft1.21.1 / Java21 / NeoForge21.1.265, même mod unique. La version1.0 reste disponible séparément. Installer la même version1.1.0 côté client et serveur, en remplaçant l'ancien JAR dans mods/ ; conserver une seule version active. Sauvegarder le monde avant mise à jour comme pour toute installation.
+
+293modèles/variantes,130meshes partagés et30matières originales : chanfreins, bagues usinées, émetteurs creux, ailettes cuivre, berceaux boulonnés, PCB, cuir, contenants, carnets et six reliques distinctes. Onze cartes de surface et deux programmes GLSL natifs ajoutent rugosité, reflets bornés et réponse facettée des cristaux. Les trois profils existants règlent l'intensité ; aucun shaderpack obligatoire. Les attaches des modules de speeders sont calculées avec le plan puis mises en cache. Les règles de jeu, prix, masses, collisions, sauvegardes et protocole6 restent ceux de1.0.
+
+### Campagne regroupée dg03b
+
+Gel de production38ca197527b0e1d6d0e9f7044040023d886a9cc9 ; candidat7D791751… . Build21s/code0 (156JUnit/41suites), audit293modèles/130meshes/99060faces/1396slots, deux programmes/11surfaces, delta binaire strict, preflight et deux boots installés4812/8948/oracle0.532classes existantes restent identiques, dont toutes les473classes hors client ; seules les trois familles de rendu client nommées sont autorisées à différer/être ajoutées. Les autres données sont byte-identiques à1.0. Les anciens170GameTests et parcours RPG/planètes restent rattachés au code commun1.0 inchangé ; ils n'ont pas été rejoués pour cette refonte.
+
+Client natif8720/serveur18696 :4203ticks, sorties normales0.44PNG1280×720 bruts,20pages/120échantillons dont états de cristaux et finitions explicitement préparés, détails, contextes, vrais sabres tenus, véritable atelier existant, reload et dépôt/reprise d'une scorie déjà détenue. Deux programmes compilés/chargés et passes des modèles vérifiés effectivement, aucune certification sur le shader fallback.40fenêtres de240frames ;141–144FPS affichés sous VSync/max260, maximum des moyennes CPU de soumission1,749ms, sur cette scène/RX6700XT/Ryzen5600X uniquement. Ce n'est pas un temps GPU ni une garantie sur tout matériel. Oracle indépendant10884/code0 : tous PNG/dimensions/hashes,49fichiers du monde original inchangés et composants/inventaires conservés ; la scorie1→0→1 change seulement de case5 à1.
+
+Les44images ont été inspectées visuellement : silhouettes distinctes, pièces raccordées, matières naturelles séparées des métaux, finitions/gravures lisibles, cristal blanc et couleurs présents après reload, pas de texture manquante ou de clipping majeur observé. Comparaison native du même sabre en Vanilla/Cinematic : effet visible des reflets ; éclairage nul assombrit réellement le matériau. [Preuves et métriques](validation/items-dg03/auto/oracle.json).
+
+Véhicule réel préexistant6modules/UUID14c39326-51a3-49ba-9a09-829303401266, copie cohérente du monde de sièges : clients376 puis10952, sorties0, serveur arrêté0. La première paire de photos était mal cadrée par `facing entity ... eyes` ; les quatre clichés initiaux sont conservés comme diagnostic. Angles numériques corrigés à distance2,4m/hauteur+0,4m/pitch34°, quatre images finales toutes inspectées. Châssis, sièges, peinture, moteur et batterie sont présents et raccordés sans défaut majeur observé sur ce prototype ; aucun nouvel assemblage payé ou pilotage revendiqué. Oracle9736/code0 : NBT complet du véhicule exactement conservé, inventaires exacts,49fichiers source inchangés. [Photos finales](validation/items-dg03/vehicle/images/) et [oracle reproductible](validation/items-dg03/vehicle/oracle-script.py).
+
+Promotion1.1.0 : tâche jar uniquement, puis comparaison indépendante avec le candidat réellement observé. Seul META-INF/neoforge.mods.toml change (version),1556autres fichiers/538classes identiques, aucune dépendance ajoutée. Pas de nouvelle campagne de gameplay pour cette promotion de métadonnées. [Preuve d'équivalence](validation/items-dg03/release-equivalence.json).
+
+### Limites explicites
+
+La cible est un réalisme mécanique intégré à Minecraft : lumières natives et réponse spéculaire, sans lancer de rayons, réfraction volumétrique ni environnement HDR inventé. Les appréciations de photoréalisme et de confort restent subjectives. Les previews sont distinguées des objets réellement détenus ; la galerie n'accorde aucun matériau. Tous les clients de cette campagne sont lancés sur l'écran3. Les programmes de collecte restent dans gameTest et sont absents du JAR livré.
+
+L'incident GLFW de dg02s2 et l'expulsion du témoin sont conservés : leur cause n'est pas établie, la réussite de la collecte isolée ne prétend pas les corriger universellement. Pas de nouvelle paire de clients ni de test de tous les shaderpacks/mods tiers pour des classes communes inchangées. L'échec initial de référence de gravure et la correction de cadrage sont conservés séparément des résultats finaux. L'export JSON a rencontré un avertissement Pillow ajouté après la sortie JSON ; extraction du premier document JSON uniquement, log brut conservé localement. Aucun résultat de jeu n'a été changé pour cet export.
+
+![Sabre et matières natives](validation/items-dg03/auto/images/precision_material_cinematic.png)
+
+![Moteur détaillé](validation/items-dg03/auto/images/precision_detail_engine_high_power.png)

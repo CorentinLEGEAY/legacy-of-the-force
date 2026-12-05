@@ -80,6 +80,13 @@ public final class PrecisionItemGalleryScreen extends Screen {
         var mc=Minecraft.getInstance();mc.execute(()->mc.setScreen(new PrecisionItemGalleryScreen(page,view,turn,zoom)));
     }
     private int perPage(){return zoom==0?6:1;}
+    static PrecisionItemGalleryScreen review(int page,int view,int turn,int zoom){return new PrecisionItemGalleryScreen(page,view,turn,zoom);}
+    int totalPages(){return (samples.size()+5)/6;}
+    int renderedFrames(){return frames;}
+    int sampleIndex(String label){
+        for(int i=0;i<samples.size();i++)if(samples.get(i).label().equals(label))return i;
+        throw new IllegalArgumentException("Missing review sample: "+label);
+    }
     private void inspectAllModels() {
         var mc=Minecraft.getInstance();
         for(var sample:samples) {

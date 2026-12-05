@@ -1,3 +1,13 @@
+## Refonte items — dg02 technique vert, reprise native isolée préparée
+
+8a6428b poussé, JAR50EEE979… : build23s/audit/delta/preflight/installé-deux boots/oracle, six codes0.293modèles/130meshes/99060faces,534classes de production et données non visuelles identiques à1.0. Preuves docs/validation/items-dg02.
+
+Revue dg02s2 sur copie intégrale fg10s4-r : vrais sabres tenus vus, puis crash natif glfw.dll+0x101ab du client9540 (−1073740791/wrapper1), témoin15908 expulsé spam puis fermé0, serveur13816/console71189 arrêté0. Pas de F2 valide revendiqué, relation causale avec les assets/spam non établie. Rapport complet local/extrait SHA public conservés.49fichiers source inchangés.
+
+Alternative préparée : PrecisionItemReviewClientDriver (gameTest seulement), captures Screenshot.grab natives sans bascules Windows, un client sur écran3/maxFps260/VSync, vrais atelier/objets tenus/sol/reload et240frames par aperçu, durée minimale4200ticks. Compilation ciblée6s0 ; JAR et classes main inchangés, pas de campagnes vertes rejouées. Freshworld run-design-dg02s3 copié sous verrou,49fichiers exacts, launcher .tools/launch-design-auto-client.ps1. Prochaine commande : serveur via .tools/design-dg02-auto.init.gradle, puis launcher -Run dg02s3 ; vérifier precision-review.json/passed, PNG et métriques, ne pas déduire le succès du seul exit0. Aucun blocage humain, objectif toujours EN COURS.
+
+---
+
 ## Refonte items — première revue native finie, corrections regroupées préparées
 
 73c9d70 poussé, dg01s2 clients5100/16332 terminés0, console serveur51477 arrêtée0 ;49fichiers source byte-identiques.19pages GUI et quatre contextes supplémentaires réellement observés, six PNG F2 bruts et native-review.json exportés.112–118FPS ponctuels dans la scène de cadrage, pas un benchmark. Les previews ne prouvent pas de vrais objets tenus ni un nouvel assemblage.

@@ -1,0 +1,15 @@
+{
+  "jarSha256": "50EEE979664D54DD1E3878F52FA70F62875584F08ED47B4F602395AF641170C2",
+  "modVersion": "1.1.0-dev",
+  "standaloneServerPids": [
+    14152,
+    19188
+  ],
+  "distributedHarnessClasses": 0,
+  "declaredRequiredCommonMixins": 25,
+  "declaredClientOnlyMixins": 3,
+  "questGuides": 12,
+  "nativeFlowSavedAcrossRestart": true,
+  "ilumLoaded": true
+}
+

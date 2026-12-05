@@ -1,0 +1,18 @@
+{
+  "run": "dg02s2",
+  "artifactSha256": "50EEE979664D54DD1E3878F52FA70F62875584F08ED47B4F602395AF641170C2",
+  "nativeServerPid": 13816,
+  "serverConsoleSession": 71189,
+  "serverConsoleExitCode": 0,
+  "clientOnePid": 9540,
+  "clientOneNativeExitCode": -1073740791,
+  "wrapperExitCode": 1,
+  "clientTwoPid": 15908,
+  "clientTwoNativeExitCode": 0,
+  "clientTwoDisconnectedForSpam": true,
+  "rawCrashSha256": "53b0f1584470355693303d65adc5a45305ddce790431d9d4949d0c387ae7e606",
+  "heldSaberObservedThroughCUA": true,
+  "nativeF2Saved": false,
+  "visualQualityApproved": false,
+  "cause": "Native glfw.dll+0x101ab access violation; relationship to item assets and subsequent witness spam kick not established. Current inlined Java stack does not prove a specific GLFW function."
+}

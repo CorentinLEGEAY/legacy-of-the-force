@@ -53,6 +53,7 @@ public final class SoloAdventureClientDriver {
     }
     private static SpeederEntity vehicle(Minecraft mc){UUID id=UUID.fromString(System.getProperty("lotf.validation.soloAdventure.vehicle"));for(var e:mc.level.entitiesForRendering())if(e instanceof SpeederEntity v&&v.getUUID().equals(id))return v;throw new IllegalStateException("Original owned vehicle not rendered");}
     private static boolean walk(Minecraft mc,Vec3 point){
+        if(!mc.player.onGround()){NativeWalkingDriver.stop(mc);return false;}
         if(mc.player.position().subtract(point).multiply(1,0,1).length()<.24){NativeWalkingDriver.stop(mc);return true;}
         require(Math.abs(mc.player.getY()-point.y)<.8&&!mc.player.isPassenger(),"Native path must remain on the existing safe camp");
         NativeWalkingDriver.face(mc,point.add(0,mc.player.getEyeHeight(),0));mc.options.keyUp.setDown(true);mc.options.keySprint.setDown(false);return false;
@@ -94,7 +95,8 @@ public final class SoloAdventureClientDriver {
                 case "MOUNTED"->{require(mc.player.getVehicle() instanceof SpeederEntity&&vehicle(mc).isPilotPassenger(mc.player),"Native owner must mount real pilot seat");phase(mc,"MOUNTED");next("START_DRIVE",12);}
                 case "START_DRIVE"->{if(!ACKS.contains("ACK_MOUNTED"))return;mc.options.keyUp.setDown(true);next("BRAKE",8);}
                 case "BRAKE"->{mc.options.keyUp.setDown(false);mc.options.keyDown.setDown(true);next("DRIVEN",6);}
-                case "DRIVEN"->{NativeWalkingDriver.stop(mc);frame(mc,"driven-speeder");phase(mc,"DRIVEN");next("DISMOUNT",30);}
+                case "DRIVEN"->{NativeWalkingDriver.stop(mc);phase(mc,"DRIVEN");mc.options.setCameraType(CameraType.THIRD_PERSON_BACK);NativeWalkingDriver.face(mc,mc.player.getEyePosition().add(0,-1,4));next("DRIVE_VIEW",24);}
+                case "DRIVE_VIEW"->{frame(mc,"driven-speeder");mc.options.setCameraType(CameraType.FIRST_PERSON);next("DISMOUNT",30);}
                 case "DISMOUNT"->{if(!ACKS.contains("ACK_DRIVEN"))return;mc.options.keyShift.setDown(true);next("PARKED",8);}
                 case "PARKED"->{mc.options.keyShift.setDown(false);require(!mc.player.isPassenger(),"Native shift must dismount");phase(mc,"PARKED");next("WALK_BACK",12);}
                 case "WALK_BACK"->{if(!ACKS.contains("ACK_PARKED"))return;if(walk(mc,new Vec3(201.5,100,201.5)))next("WALK_CENTER",4);}

@@ -15,4 +15,6 @@ Logs et JSON locaux : .tools/campaign-final-v1-7051c03-05/ ; essai solo brut .to
 
 ## Suite et limites
 
+Suite solo fg05s2/sourcef3455fe : les huit premières phases natives jusqu'à PARKED sont enregistrées, notamment apprentissage1point, saut réel102,9 et véhicule déplacé avec énergie dépensée. Arrêt du garde de marche pendant la chute normale suivant la descente (Y102,823/OnGround0). Capture HUD de conduite réellement inspectée ; elle ne montre pas le véhicule entier. Attente du sol et vue troisième personne préparées pour fg05s3 ; aucune modification de production. PID7876 sorti0 sans forçage, aucune réussite finale de ce parcours ni reprise solo encore revendiquée.
+
 Poursuivre les cas encore ouverts de la campagne finale, en collectant les défauts indépendants avant correction. Ne pas refaire les12voyages,42pages de galerie, crafts/Tatooine et observations fg04o1 verts pour les mêmes sources inchangées. Corriger le seul pilote solo puis reprendre ce cas sur une nouvelle copie de la source arrêtée, sans rejouer les suites vertes inchangées. Charge/profiling représentatifs, protections/IO pertinentes et synthèse de livraison restent requis ; appréciation artistique/écoute humaines non inventées. Aucune certification globale V1/P0–P7 à cette écriture.

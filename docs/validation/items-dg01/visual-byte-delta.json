@@ -1,0 +1,9 @@
+{
+  "scope": "visual/metadata byte delta only, not a visual or gameplay test",
+  "beforeSha256": "777D277F8607A27E7D385ECF4088D5459A85F569A2578B81C66BBF50309CE689",
+  "afterSha256": "94585C5905C651350C4205223D6D615BEDDC0BF6FCD2495ADEFC5ADC95EE131C",
+  "version": "1.1.0-dev",
+  "unchangedProductionClasses": 534,
+  "unchangedNonVisualResources": true,
+  "changedFileCount": 461
+}

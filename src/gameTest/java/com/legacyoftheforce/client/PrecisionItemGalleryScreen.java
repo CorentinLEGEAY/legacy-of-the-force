@@ -75,6 +75,10 @@ public final class PrecisionItemGalleryScreen extends Screen {
         addRenderableWidget(Button.builder(Component.literal("×"),b->onClose()).bounds(width-38,height-25,30,20).build());
     }
     @Override public boolean isPauseScreen(){return false;}
+    @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {
+        // This review paints its own background before the models. The default
+        // Screen background would blur the already rendered equipment.
+    }
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partialTick) {
         graphics.fill(0,0,width,height,0xf00c121b);
         graphics.drawString(font,title,10,9,0xffd5e0e5);

@@ -1,0 +1,78 @@
+{
+  "source": "3de1195e432448a28d7d98752a07bffd587fa6cd",
+  "nativeVisualQualityObserved": false,
+  "checks": [
+    {
+      "name": "build",
+      "exitCode": 0,
+      "child": {
+        "pid": 5932,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "startedUtc": "2026-12-05T19:28:11.4695240Z",
+        "finishedUtc": "2026-12-05T19:28:38.7234267Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\design-dg01\\build.log"
+      }
+    },
+    {
+      "name": "artifact-obj-audit",
+      "exitCode": 0,
+      "child": {
+        "pid": 2468,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T19:28:38.7678226Z",
+        "finishedUtc": "2026-12-05T19:28:41.9799648Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\design-dg01\\artifact-obj-audit.log"
+      }
+    },
+    {
+      "name": "visual-byte-delta",
+      "exitCode": 0,
+      "child": {
+        "pid": 2016,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T19:28:41.9878101Z",
+        "finishedUtc": "2026-12-05T19:28:42.2954761Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\design-dg01\\visual-byte-delta.log"
+      }
+    },
+    {
+      "name": "main-byte-preflight",
+      "exitCode": 0,
+      "child": {
+        "pid": 2288,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T19:28:42.3018764Z",
+        "finishedUtc": "2026-12-05T19:28:43.1571289Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\design-dg01\\main-byte-preflight.log"
+      }
+    },
+    {
+      "name": "installed-two-boots",
+      "exitCode": 0,
+      "child": {
+        "pid": 18528,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe",
+        "startedUtc": "2026-12-05T19:28:43.1813537Z",
+        "finishedUtc": "2026-12-05T19:29:11.2581516Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\design-dg01\\installed-two-boots.log"
+      }
+    },
+    {
+      "name": "installed-oracle",
+      "exitCode": 0,
+      "child": {
+        "pid": 9524,
+        "executable": "C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1201-1055-0_26.1201.1055.0_x64__3k8sg7r9htsxt\\dependencies\\python\\python.exe",
+        "startedUtc": "2026-12-05T19:29:11.2722057Z",
+        "finishedUtc": "2026-12-05T19:29:11.4970963Z",
+        "exitCode": 0,
+        "log": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\design-dg01\\installed-oracle.log"
+      }
+    }
+  ]
+}

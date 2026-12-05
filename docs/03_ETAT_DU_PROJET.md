@@ -1,3 +1,11 @@
+## Refonte items — collecte dg01 réussie, galerie corrigée, objectif actif
+
+3de1195 poussé :293modèles détaillés et matériaux128px. Build26s/156JUnit41suites sans échec, six contrôles OS0 et deux boots installés8936/16788. JAR94585C59…1.1.0-dev,534classes de production et données non visuelles inchangées depuis1.0. Pas de nouvelle campagne de gameplay. Preuves docs/validation/items-dg01 et rapport13.
+
+Deux clients natifs19156/1600 sur écran3 ; première galerie trop floutée par le harnais pour juger les assets. Défaut Screen.render/Background reproduit et corrigé uniquement dans PrecisionItemGalleryScreen (gameTest), compilation ciblée11s0. Capture rouge conservée, aucun succès graphique prétendu. Deux sorties client0 normales ; serveur de copie conservé pour reprendre la revue avec nouveaux profils, session console51477. Prochaine action : deux nouvelles JVM dg01s2 et revue des familles/contextes/finitions/reload/performance avec le même JAR. Ne pas relancer build/GT/JUnit/installé pour ce changement du harnais seulement.
+
+---
+
 ## Nouvel objectif — refonte drastique des items, EN COURS
 
 Livraison1.0 precedente preservee. Nouveau developpement1.1.0-dev : generate_realistic_items.py,293modeles/variantes remplaces par profils tournes, chanfreins, circuits, buses creuses, fixations et24materiaux128px. Couverture : pieces de sabres/finitions, cristaux, modules de speeders, consommables, cartes/holocrons/reliques et materiaux planetaires. Ancrages d'assemblage NONE distincts des nouvelles vues en main/sol ; aucune classe de production, recette, cout, sauvegarde ou paquet modifie. Les finitions/motifs doivent encore etre observes en natif.

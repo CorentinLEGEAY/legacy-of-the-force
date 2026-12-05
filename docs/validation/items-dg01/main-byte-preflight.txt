@@ -1,0 +1,6 @@
+{
+  "jarSha256": "94585C5905C651350C4205223D6D615BEDDC0BF6FCD2495ADEFC5ADC95EE131C",
+  "packagedFilesCompared": 1530,
+  "harnessClassesExcluded": 232
+}
+

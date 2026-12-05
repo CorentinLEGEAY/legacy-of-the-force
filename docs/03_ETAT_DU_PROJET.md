@@ -1,3 +1,11 @@
+## Collecte fg10s1 — un refus garage, dépendances non exécutées
+
+Gel6463f29, commande unique test-p5-closure.ps1 -Run fg10s1, processus de contrôle10260/OS1,16:56:34→16:57:27UTC. Compilation principale/gameTest et build JAR réussis, suites JUnit sans échec selon XML ;170GameTests collectés en11,65s,169verts dont le nouveau test de sauvegarde des formes (six altérations Inventory/EnderItems/discipline), un échec realGarageSavesAReusableDesignWithoutCreatingOrConsumingParts : refus du bouton de sauvegarde d'un plan valide. Le test ne relevait pas son statut de refus ; pas de diagnostic de cause inventé.
+
+Le collecteur s'est arrêté sur ce garde-fou ; audits/parcours avancé/reprise/installé NON EXÉCUTÉS, pas déclarés rouges ou verts par inférence. Log et résultat bruts .tools/p5-closure-fg10s1, monde run-gametest-p5-fg10s1 conservés. Ne pas relancer l'ensemble de la campagne à l'aveugle ni prétendre le nouveau candidat entièrement vérifié. BlueprintGameTests ajoute le motif de menu, la validité, les droits et l'état de la station à l'assertion existante ; aucune condition assouplie, aucune correction de production garage ajoutée sans cause.
+
+Suite : diagnostiquer ce refus avec ces observations, corriger la cause réelle puis reprendre les dépendances manquantes de la campagne groupée. Les tests de production verts/anciens mondes demeurent leurs preuves ; seule la compilation gameTest doit être rafraîchie si le changement reste limité au diagnostic. Sources b8d4126/sièges maintenant compilés, sièges et pouvoirs avancés NON OBSERVÉS en natif. Version0.1.0-dev conservée ; V1/P5–P7 EN COURS.
+
 ## Gel des derniers développements identifiés
 
 1b2ebe7 poussé/propre après la finition des sièges et les documents de livraison. Développements b8d4126/1b2ebe7 encore NON COMPILÉS/NON OBSERVÉS ; aucun test/build/oracle/nouveau Minecraft lancé pendant cette passe. V1_GEL_FINAL.md réunit sources, preuves à conserver, limites P5–P7 et suite : aucun nouveau manque de code concret établi par la revue, pas d'extension pour prolonger le développement. La génération ciblée des deux sièges est la seule exécution de développement de ressources.

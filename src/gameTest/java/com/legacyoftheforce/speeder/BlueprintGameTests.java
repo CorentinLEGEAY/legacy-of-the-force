@@ -33,7 +33,12 @@ public final class BlueprintGameTests {
         helper.assertTrue(before.equals(actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get())), "Editing must not silently save");
         helper.assertFalse(menu.clickMenuButton(actor, 56), "Immediate replay must be rate limited");
         helper.runAfterDelay(2, () -> {
-            helper.assertTrue(menu.clickMenuButton(actor, 56), "Valid connected design must save");
+            boolean accepted=menu.clickMenuButton(actor, 56);
+            var garage=helper.absolutePos(new BlockPos(1,1,1));
+            helper.assertTrue(accepted, "Valid connected design must save; status="+menu.status()
+                    +", valid="+menu.stillValid(actor)+", inventoryReady="+com.legacyoftheforce.core.api.PlayerInventoryHooks.ready(actor)
+                    +", permission="+new com.legacyoftheforce.core.security.VanillaProtectedWorldService().mayUseContainer(actor,helper.getLevel(),garage)
+                    +", block="+helper.getLevel().getBlockState(garage)+", actor="+actor.position()+", garage="+garage);
             var saved = actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get());
             helper.assertTrue(saved.plan().orElseThrow().modules().size() == 4 && before.plan().orElseThrow().id().equals(saved.plan().orElseThrow().id()), "Saving must update the same physical blueprint");
             for (int i = 0; i < 4; i++) helper.assertTrue(actor.getInventory().getItem(i + 1).getCount() == 1 && menu.required(i) == 1 && menu.owned(i) == 1, "Blueprints contain references, not paid/free parts");

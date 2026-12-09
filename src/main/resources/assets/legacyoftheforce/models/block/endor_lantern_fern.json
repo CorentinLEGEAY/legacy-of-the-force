@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "legacyoftheforce:block/planets/endor_lantern_fern"
+  },
+  "render_type": "minecraft:cutout"
+}

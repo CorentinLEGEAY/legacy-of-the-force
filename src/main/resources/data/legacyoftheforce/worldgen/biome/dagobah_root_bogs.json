@@ -3,18 +3,19 @@
   "temperature": 0.8,
   "downfall": 1,
   "effects": {
-    "fog_color": 7307646,
-    "sky_color": 10399660,
-    "water_color": 5400647,
-    "water_fog_color": 2571570,
-    "grass_color": 7897935,
-    "foliage_color": 5467720,
+    "fog_color": 4088427,
+    "sky_color": 4546932,
+    "water_color": 2641496,
+    "water_fog_color": 1650489,
+    "grass_color": 4745336,
+    "foliage_color": 3506054,
     "particle": {
       "probability": 0.003,
       "options": {
         "type": "minecraft:spore_blossom_air"
       }
-    }
+    },
+    "ambient_loop_sound": "legacyoftheforce:ambience_dagobah"
   },
   "carvers": {
     "air": [
@@ -37,7 +38,8 @@
     [],
     [],
     [
-      "legacyoftheforce:dagobah_roots"
+      "legacyoftheforce:dagobah_roots",
+      "legacyoftheforce:dagobah_alien_landscape"
     ]
   ],
   "spawn_costs": {},

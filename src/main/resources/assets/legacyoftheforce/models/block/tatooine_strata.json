@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "legacyoftheforce:block/planets/tatooine_strata"
+  }
+}

@@ -254,5 +254,65 @@
         "attenuation_distance": 16
       }
     ]
+  },
+  "ambience_ilum": {
+    "subtitle": "subtitles.legacyoftheforce.ambience_ilum",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:ambience/ilum",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambience_tatooine": {
+    "subtitle": "subtitles.legacyoftheforce.ambience_tatooine",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:ambience/tatooine",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambience_endor": {
+    "subtitle": "subtitles.legacyoftheforce.ambience_endor",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:ambience/endor",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambience_mustafar": {
+    "subtitle": "subtitles.legacyoftheforce.ambience_mustafar",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:ambience/mustafar",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambience_dagobah": {
+    "subtitle": "subtitles.legacyoftheforce.ambience_dagobah",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:ambience/dagobah",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
+  },
+  "ambience_jedha": {
+    "subtitle": "subtitles.legacyoftheforce.ambience_jedha",
+    "sounds": [
+      {
+        "name": "legacyoftheforce:ambience/jedha",
+        "stream": true,
+        "volume": 0.45
+      }
+    ]
   }
 }

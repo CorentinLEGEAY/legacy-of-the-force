@@ -3,18 +3,19 @@
   "temperature": 0.7,
   "downfall": 0.85,
   "effects": {
-    "fog_color": 7834741,
-    "sky_color": 10336445,
+    "fog_color": 4549993,
+    "sky_color": 7249323,
     "water_color": 4094059,
     "water_fog_color": 1720119,
-    "grass_color": 6722115,
-    "foliage_color": 4748092,
+    "grass_color": 4879966,
+    "foliage_color": 3501410,
     "particle": {
       "probability": 0.002,
       "options": {
         "type": "minecraft:spore_blossom_air"
       }
-    }
+    },
+    "ambient_loop_sound": "legacyoftheforce:ambience_endor"
   },
   "carvers": {
     "air": [
@@ -38,7 +39,8 @@
     [],
     [],
     [
-      "legacyoftheforce:endor_clearing"
+      "legacyoftheforce:endor_clearing",
+      "legacyoftheforce:endor_alien_landscape"
     ]
   ],
   "spawn_costs": {},

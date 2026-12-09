@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "legacyoftheforce:block/planets/dagobah_shelf_fungus"
+  },
+  "render_type": "minecraft:cutout"
+}

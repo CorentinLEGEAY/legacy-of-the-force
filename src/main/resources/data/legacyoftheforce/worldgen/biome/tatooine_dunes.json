@@ -3,10 +3,11 @@
   "temperature": 2,
   "downfall": 0,
   "effects": {
-    "fog_color": 14268042,
-    "sky_color": 12046301,
+    "fog_color": 12226422,
+    "sky_color": 8417955,
     "water_color": 5671834,
-    "water_fog_color": 2507865
+    "water_fog_color": 2507865,
+    "ambient_loop_sound": "legacyoftheforce:ambience_tatooine"
   },
   "carvers": {
     "air": [
@@ -29,7 +30,8 @@
     [],
     [],
     [
-      "legacyoftheforce:tatooine_landscape"
+      "legacyoftheforce:tatooine_landscape",
+      "legacyoftheforce:tatooine_alien_landscape"
     ]
   ],
   "spawn_costs": {},

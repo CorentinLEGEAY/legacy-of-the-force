@@ -1,0 +1,9 @@
+{
+  "type": "legacyoftheforce:alien_landscape",
+  "config": {
+    "planet": "endor",
+    "landmark_chance": 8,
+    "maximum_height": 24,
+    "detail_attempts": 22
+  }
+}

@@ -1,0 +1,94 @@
+package com.legacyoftheforce.planets;
+
+import com.mojang.serialization.*;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.core.BlockPos;
+import net.minecraft.tags.BlockTags;
+import net.minecraft.world.level.ChunkPos;
+import net.minecraft.world.level.block.*;
+import net.minecraft.world.level.chunk.status.ChunkStatus;
+import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.levelgen.feature.*;
+import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfiguration;
+
+/** Fresh-generation decoration only. Every read/write stays inside the generation chunk. */
+public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.Settings> {
+    public record Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts) implements FeatureConfiguration {
+        public static final Codec<Settings> CODEC=RecordCodecBuilder.<Settings>create(instance->instance.group(
+                Codec.STRING.validate(value->java.util.Arrays.stream(PlanetId.values()).anyMatch(p->p.key().equals(value))?
+                        DataResult.success(value):DataResult.error(()->"Unknown planet: "+value)).fieldOf("planet").forGetter(Settings::planet),
+                Codec.intRange(1,64).fieldOf("landmark_chance").forGetter(Settings::landmarkChance),
+                Codec.intRange(8,36).fieldOf("maximum_height").forGetter(Settings::maximumHeight),
+                Codec.intRange(0,32).fieldOf("detail_attempts").forGetter(Settings::detailAttempts)).apply(instance,Settings::new));
+    }
+    public AlienLandscapeFeature(){super(Settings.CODEC);}
+    @Override public boolean place(FeaturePlaceContext<Settings> context){
+        var world=context.level();var chunk=new ChunkPos(context.origin());var cfg=context.config();var random=context.random();
+        // Existing structure starts/references reserve their entire chunks. No neighbor loads.
+        if(chunk.x==0&&chunk.z==0||!world.getChunk(chunk.x,chunk.z,ChunkStatus.STRUCTURE_REFERENCES).getAllReferences().isEmpty())return false;
+        String planet=cfg.planet();int ox=chunk.getMinBlockX(),oz=chunk.getMinBlockZ();int[] ground=new int[256];
+        String top=switch(planet){case "ilum"->"ilum_rime";case "tatooine"->"tatooine_dune_crust";case "endor"->"endor_forest_humus";
+            case "mustafar"->"mustafar_ash_crust";case "dagobah"->"dagobah_peat";default->"jedha_windstone";};
+        var pos=new BlockPos.MutableBlockPos();
+        for(int x=0;x<16;x++)for(int z=0;z<16;z++){
+            int height=world.getHeight(Heightmap.Types.WORLD_SURFACE_WG,ox+x,oz+z)-1;ground[x*16+z]=height;
+            boolean floor=false;
+            for(int y=height;y>=Math.max(world.getMinBuildHeight()+1,height-52);y--){
+                pos.set(ox+x,y,oz+z);var state=world.getBlockState(pos);
+                if(state.isAir())continue;
+                if(state.is(BlockTags.LOGS)&& (planet.equals("endor")||planet.equals("dagobah"))){
+                    var wood=PlanetTerrainBlocks.state(planet.equals("endor")?"endor_redwood":"dagobah_gnarled_wood");
+                    if(state.hasProperty(RotatedPillarBlock.AXIS))wood=wood.setValue(RotatedPillarBlock.AXIS,state.getValue(RotatedPillarBlock.AXIS));
+                    world.setBlock(pos,wood,2);continue;
+                }
+                if(state.is(BlockTags.LEAVES)&&(planet.equals("endor")||planet.equals("dagobah"))){
+                    world.setBlock(pos,PlanetTerrainBlocks.state(planet+"_canopy"),2);continue;
+                }
+                if(state.canBeReplaced()&&!state.liquid())continue;
+                if(!floor){
+                    ground[x*16+z]=y;floor=true;
+                    // Water/lava remain real fluids. Original soil supports existing tree features first.
+                    if(state.is(BlockTags.DIRT)||state.is(BlockTags.SAND)||state.is(Blocks.SNOW_BLOCK)||state.is(Blocks.BASALT))
+                        world.setBlock(pos,PlanetTerrainBlocks.state(top),2);
+                }
+                // Continue through the generated canopy/roots, not through the whole world.
+                if(floor)break;
+            }
+        }
+        for(int i=0;i<cfg.detailAttempts();i++){
+            int x=random.nextInt(14)+1,z=random.nextInt(14)+1,y=ground[x*16+z]+1;pos.set(ox+x,y,oz+z);
+            if(!world.isEmptyBlock(pos)||!world.getFluidState(pos.below()).isEmpty()||!world.getBlockState(pos.below()).isSolid())continue;
+            String detail=switch(planet){case "ilum"->"ilum_glow_geode";case "endor"->"endor_lantern_fern";
+                case "dagobah"->"dagobah_shelf_fungus";case "tatooine"->"tatooine_desert_spine";default->null;};
+            if(detail!=null)world.setBlock(pos,PlanetTerrainBlocks.state(detail),2);
+        }
+        if(random.nextInt(cfg.landmarkChance())!=0)return true;
+        int cx=7+random.nextInt(2),cz=7+random.nextInt(2),base=ground[cx*16+cz]+1;
+        if(base<world.getMinBuildHeight()+8||base+cfg.maximumHeight()+2>=world.getMaxBuildHeight())return true;
+        if(!world.getFluidState(new BlockPos(ox+cx,base-1,oz+cz)).isEmpty())return true;
+        // Reject steep foundations so monuments cannot float over a cliff or seal an arrival.
+        for(int dx:new int[]{-5,0,5})for(int dz:new int[]{-5,0,5})
+            if(Math.abs(ground[(cx+dx)*16+cz+dz]-(base-1))>5)return true;
+        int height=8+random.nextInt(cfg.maximumHeight()-7);
+        for(int dx=-6;dx<=6;dx++)for(int dz=-6;dz<=6;dz++)for(int dy=-5;dy<=height;dy++){
+            boolean fill=false;String material=null;double r=Math.sqrt(dx*dx+dz*dz);
+            switch(planet){
+                case "ilum"->{double lean=dy*.09;fill=dy>=0&&Math.pow((dx-lean)/2.0,2)+Math.pow(dz/1.5,2)<Math.pow(1.7-dy/(double)height,2);
+                    material=dy%7==0?"ilum_veined_ice":"ilum_rime";}
+                case "tatooine"->{int column=Math.abs(dx)<2&&Math.abs(dz)<2?height:Math.abs(dx-4)<2&&Math.abs(dz+3)<2?height*2/3:0;
+                    fill=column>0&&dy<=column;material=dy%4==0?"tatooine_ochre_rock":"tatooine_strata";}
+                case "mustafar"->{int columnX=Math.floorDiv(dx,2),columnZ=Math.floorDiv(dz,2);
+                    int h=3+Math.floorMod(columnX*columnX*13+columnZ*17,height-2);fill=r<5.5&&dy<=h;
+                    material=dy==h&&Math.floorMod(dx+dz,5)==0?"mustafar_emberstone":"mustafar_obsidian_strata";}
+                case "dagobah"->{fill=dy<=height&&(r<1.6||dy>height-3&&r<5.5);material=dy>height-3?"dagobah_canopy":"dagobah_gnarled_wood";}
+                default->{double arch=height*(1-dx*dx/49.0);fill=Math.abs(dz)<=1&&(dy>=arch-2||Math.abs(dx)>=5)&&dy<=arch+1&&dy>=-5;
+                    material=planet.equals("endor")?"endor_redwood":dy%5==0?"jedha_strata":"jedha_sacred_stone";}
+            }
+            if(!fill)continue;
+            pos.set(ox+cx+dx,base+dy,oz+cz+dz);
+            // Never replace a solid block, container, rare cluster or fluid with a landmark.
+            if(world.isEmptyBlock(pos))world.setBlock(pos,PlanetTerrainBlocks.state(material),2);
+        }
+        return true;
+    }
+}

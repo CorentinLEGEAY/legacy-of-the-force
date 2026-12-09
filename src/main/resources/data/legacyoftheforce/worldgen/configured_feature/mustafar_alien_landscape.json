@@ -1,0 +1,9 @@
+{
+  "type": "legacyoftheforce:alien_landscape",
+  "config": {
+    "planet": "mustafar",
+    "landmark_chance": 3,
+    "maximum_height": 24,
+    "detail_attempts": 0
+  }
+}

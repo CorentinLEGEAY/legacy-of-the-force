@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "legacyoftheforce:ilum_glacier_stone",
+    "legacyoftheforce:endor_rootstone",
+    "legacyoftheforce:dagobah_rootstone",
+    "legacyoftheforce:jedha_sacred_stone",
+    "legacyoftheforce:tatooine_ochre_rock",
+    "legacyoftheforce:mustafar_obsidian_strata"
+  ]
+}

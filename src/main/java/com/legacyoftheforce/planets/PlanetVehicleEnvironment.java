@@ -26,9 +26,9 @@ public final class PlanetVehicleEnvironment {
         for(int depth=0;depth<=6;depth++){
             BlockPos below=at.below(depth); if(level.isOutsideBuildHeight(below))break;
             var block=level.getBlockState(below);
-            if(ilum&&(block.is(Blocks.SNOW)||block.is(Blocks.SNOW_BLOCK)||block.is(Blocks.POWDER_SNOW)||block.is(BlockTags.ICE))){kind=Kind.SNOW;speed=TravelConfig.SNOW_SPEED.get();break;}
-            if(desert&&block.is(BlockTags.SAND)){kind=Kind.SAND;speed=TravelConfig.SAND_SPEED.get();break;}
-            if(swamp&&block.is(Blocks.MUD)){kind=Kind.MUD;speed=TravelConfig.MUD_SPEED.get();break;}
+            if(ilum&&(block.is(Blocks.SNOW)||block.is(Blocks.SNOW_BLOCK)||block.is(Blocks.POWDER_SNOW)||block.is(BlockTags.ICE)||PlanetTerrainBlocks.is(block,"ilum_rime")||PlanetTerrainBlocks.is(block,"ilum_veined_ice"))){kind=Kind.SNOW;speed=TravelConfig.SNOW_SPEED.get();break;}
+            if(desert&&(block.is(BlockTags.SAND)||PlanetTerrainBlocks.is(block,"tatooine_dune_crust"))){kind=Kind.SAND;speed=TravelConfig.SAND_SPEED.get();break;}
+            if(swamp&&(block.is(Blocks.MUD)||PlanetTerrainBlocks.is(block,"dagobah_peat"))){kind=Kind.MUD;speed=TravelConfig.MUD_SPEED.get();break;}
             if(!block.getCollisionShape(level,below).isEmpty())break;
         }
         if(volcanic&&nearLava(sample)){kind=Kind.HEAT;speed=TravelConfig.HEAT_SPEED.get();}

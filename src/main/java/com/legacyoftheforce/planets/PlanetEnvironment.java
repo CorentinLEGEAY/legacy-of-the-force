@@ -23,7 +23,7 @@ public final class PlanetEnvironment {
         if (actor.level().dimension().equals(PlanetId.DAGOBAH.dimension())) {
             exposure.remove(actor.getUUID()); lavaExposure.remove(actor.getUUID());
             if (TravelConfig.MUD_DRAG.get() && actor.isAlive() && !actor.isCreative() && !actor.isSpectator() && !actor.isFakePlayer() && actor.onGround() && !actor.isPassenger()
-                    && actor.getItemBySlot(EquipmentSlot.FEET).isEmpty() && actor.level().getBlockState(actor.getOnPos()).is(Blocks.MUD))
+                    && actor.getItemBySlot(EquipmentSlot.FEET).isEmpty() && (actor.level().getBlockState(actor.getOnPos()).is(Blocks.MUD)||PlanetTerrainBlocks.is(actor.level().getBlockState(actor.getOnPos()),"dagobah_peat")))
                 actor.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, TravelConfig.MUD_DURATION.get(), 0));
             return;
         }

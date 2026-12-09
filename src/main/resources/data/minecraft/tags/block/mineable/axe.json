@@ -1,6 +1,8 @@
 {
   "replace": false,
   "values": [
-    "legacyoftheforce:endor_resin_wood"
+    "legacyoftheforce:endor_resin_wood",
+    "legacyoftheforce:endor_redwood",
+    "legacyoftheforce:dagobah_gnarled_wood"
   ]
 }

@@ -1,6 +1,11 @@
 {
   "replace": false,
   "values": [
-    "legacyoftheforce:dagobah_essence_root"
+    "legacyoftheforce:dagobah_essence_root",
+    "legacyoftheforce:tatooine_dune_crust",
+    "legacyoftheforce:endor_forest_humus",
+    "legacyoftheforce:mustafar_ash_crust",
+    "legacyoftheforce:dagobah_peat",
+    "legacyoftheforce:jedha_windstone"
   ]
 }

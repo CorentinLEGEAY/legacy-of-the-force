@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "legacyoftheforce:block/planets/dagobah_gnarled_wood",
+    "end": "legacyoftheforce:block/planets/dagobah_gnarled_wood"
+  }
+}

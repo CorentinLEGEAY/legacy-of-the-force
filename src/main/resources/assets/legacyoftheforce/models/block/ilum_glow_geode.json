@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "legacyoftheforce:block/planets/ilum_glow_geode"
+  },
+  "render_type": "minecraft:cutout"
+}

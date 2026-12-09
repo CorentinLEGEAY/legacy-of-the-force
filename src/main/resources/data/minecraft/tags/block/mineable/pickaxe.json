@@ -33,6 +33,17 @@
     "legacyoftheforce:crystal_inspector",
     "legacyoftheforce:speeder_charger",
     "legacyoftheforce:kinetic_receiver",
-    "legacyoftheforce:equipment_display"
+    "legacyoftheforce:equipment_display",
+    "legacyoftheforce:ilum_glacier_stone",
+    "legacyoftheforce:ilum_rime",
+    "legacyoftheforce:ilum_veined_ice",
+    "legacyoftheforce:tatooine_strata",
+    "legacyoftheforce:tatooine_ochre_rock",
+    "legacyoftheforce:endor_rootstone",
+    "legacyoftheforce:mustafar_obsidian_strata",
+    "legacyoftheforce:mustafar_emberstone",
+    "legacyoftheforce:dagobah_rootstone",
+    "legacyoftheforce:jedha_sacred_stone",
+    "legacyoftheforce:jedha_strata"
   ]
 }

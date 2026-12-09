@@ -1,3 +1,11 @@
+## PLAN-ART-01 — refonte des six mondes développée, vérification à lancer
+
+Demande9décembre2026 : univers planétaires distincts du vanilla. Mini-plan14, classes PlanetTerrainBlocks/AlienLandscapeFeature/PlanetAmbience, six reliefs propres dont Ilum,24matériaux/végétaux originaux et six boucles ambiantes originales. Palettes/sky/fog/eau et brumes client des six dimensions, formations glaciaires/hoodoos/arches/colonnes basaltiques/végétation à racines. Recettes de planches pour les nouveaux bois ; sols raccordés aux effets environnementaux existants et tags de récolte/construction.
+
+Placement uniquement en génération neuve, dans le chunk courant, hors chunk d'arrivée et hors références de structures. Aucun traitement sur connexion/chargement, aucun effacement de monde ni régénération forcée des constructions. Les nouvelles structures/terrains sont à découvrir dans des chunks nouveaux ; jonctions avec les anciens terrains possibles. Nouveaux blocs ordinaires, aucune attribution de cristal rare.
+
+Version source1.2.0-dev ; livraison1.1 intacte. Tous développements du lot regroupés avant vérification. Test de validation des paramètres et collecteurs de génération/photos natifs gameTest préparés ; pas encore compilés ni exécutés. Prochaine étape : campagne groupée, corrections des seuls échecs constatés, inspection des vraies images. Aucun résultat de rendu ou écoute anticipé.
+
 ## ART-02 — refonte visuelle livrée en1.1.0
 
 Lot développé puis campagne regroupée dg03b ; première référence de gravure incorrecte corrigée, contrôles repris sur le lot figé38ca1975.293modèles/130meshes, matières métalliques réactives et cristaux, supports visuels des speeders. Build156JUnit/41suites, audit/delta strict473classes communes identiques, deux boots installés et oracles0.44images natives d'items et quatre vues finales du véhicule toutes inspectées, reload et vrais objets ; composants/inventaires conservés et véhicule NBT intégralement identique. FPS141–144 sur la scène documentée, pas de benchmark universel.

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "side": "legacyoftheforce:block/planets/endor_redwood",
+    "end": "legacyoftheforce:block/planets/endor_redwood"
+  }
+}

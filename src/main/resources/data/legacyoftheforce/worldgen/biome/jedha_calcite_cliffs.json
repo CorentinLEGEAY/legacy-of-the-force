@@ -3,10 +3,11 @@
   "temperature": 1.2,
   "downfall": 0,
   "effects": {
-    "fog_color": 13747373,
-    "sky_color": 11915230,
+    "fog_color": 11836818,
+    "sky_color": 7173023,
     "water_color": 7117734,
-    "water_fog_color": 3230811
+    "water_fog_color": 3230811,
+    "ambient_loop_sound": "legacyoftheforce:ambience_jedha"
   },
   "carvers": {
     "air": [
@@ -25,7 +26,8 @@
     [],
     [],
     [
-      "legacyoftheforce:jedha_formations"
+      "legacyoftheforce:jedha_formations",
+      "legacyoftheforce:jedha_alien_landscape"
     ]
   ],
   "spawn_costs": {},

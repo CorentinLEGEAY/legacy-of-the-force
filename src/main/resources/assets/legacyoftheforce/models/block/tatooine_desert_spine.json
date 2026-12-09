@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "legacyoftheforce:block/planets/tatooine_desert_spine"
+  },
+  "render_type": "minecraft:cutout"
+}

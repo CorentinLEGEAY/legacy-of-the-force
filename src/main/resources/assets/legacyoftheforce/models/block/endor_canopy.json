@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "legacyoftheforce:block/planets/endor_canopy"
+  },
+  "render_type": "minecraft:cutout"
+}

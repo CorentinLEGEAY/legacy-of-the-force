@@ -15,6 +15,9 @@ public final class ClientConfig {
     public static final ModConfigSpec.DoubleValue ILUM_FOG_DISTANCE;
     public static final ModConfigSpec.DoubleValue FOREST_FOG_DISTANCE;
     public static final ModConfigSpec.DoubleValue SWAMP_FOG_DISTANCE;
+    public static final ModConfigSpec.DoubleValue DESERT_FOG_DISTANCE;
+    public static final ModConfigSpec.DoubleValue VOLCANIC_FOG_DISTANCE;
+    public static final ModConfigSpec.DoubleValue SACRED_FOG_DISTANCE;
     static {
         var builder = new ModConfigSpec.Builder();
         ENGINE_VOLUME=builder.defineInRange("speederEngineVolume",.6d,0,1);
@@ -29,6 +32,9 @@ public final class ClientConfig {
         FOREST_FOG_DISTANCE = builder.defineInRange("endorFogDistance", 96d, 48, 192);
         SWAMP_FOG_DISTANCE = builder.defineInRange("dagobahFogDistance", 64d, 32, 128);
         ILUM_FOG_DISTANCE=builder.defineInRange("ilumFogDistance",112d,48,192);
+        DESERT_FOG_DISTANCE=builder.defineInRange("tatooineFogDistance",224d,64,512);
+        VOLCANIC_FOG_DISTANCE=builder.defineInRange("mustafarFogDistance",144d,48,384);
+        SACRED_FOG_DISTANCE=builder.defineInRange("jedhaFogDistance",256d,64,512);
         SPEC = builder.build();
     }
     private ClientConfig() {}

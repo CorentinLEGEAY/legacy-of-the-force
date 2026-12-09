@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "legacyoftheforce:block/endor_redwood"
+    },
+    "axis=x": {
+      "model": "legacyoftheforce:block/endor_redwood",
+      "x": 90,
+      "y": 90
+    },
+    "axis=z": {
+      "model": "legacyoftheforce:block/endor_redwood",
+      "x": 90
+    }
+  }
+}

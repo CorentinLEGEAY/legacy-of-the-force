@@ -15,8 +15,8 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 
 public final class PlanetContent {
     public static final ResourceKey<Level> ILUM = ResourceKey.create(Registries.DIMENSION, id("ilum"));
-    private static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LegacyOfTheForce.MOD_ID);
-    private static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LegacyOfTheForce.MOD_ID);
+    static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(LegacyOfTheForce.MOD_ID);
+    static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister<Feature<?>> FEATURES = DeferredRegister.create(Registries.FEATURE, LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister<StructureType<?>> STRUCTURES = DeferredRegister.create(Registries.STRUCTURE_TYPE, LegacyOfTheForce.MOD_ID);
     private static final DeferredRegister<StructurePieceType> PIECES = DeferredRegister.create(Registries.STRUCTURE_PIECE, LegacyOfTheForce.MOD_ID);
@@ -85,9 +85,13 @@ public final class PlanetContent {
     public static final Supplier<StructurePieceType> SITE_PIECE = PIECES.register("ilum_site", () -> IlumSitePiece::new);
     public static ResourceLocation id(String name) { return ResourceLocation.fromNamespaceAndPath(LegacyOfTheForce.MOD_ID, name); }
     public static void register(IEventBus bus) {
+        PlanetTerrainBlocks.bootstrap();
+        PlanetAmbience.register(bus);
+        FEATURES.register("alien_landscape", AlienLandscapeFeature::new);
         BLOCKS.register(bus); ITEMS.register(bus); FEATURES.register(bus); STRUCTURES.register(bus); PIECES.register(bus); ATTACHMENTS.register(bus); MENUS.register(bus);
         TILES.register(bus);
         bus.addListener((net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent event) -> {
+            PlanetTerrainBlocks.creative(event);
             if (event.getTabKey().equals(CreativeModeTabs.FUNCTIONAL_BLOCKS)) event.accept(TERMINAL_ITEM.get());
             if (event.getTabKey().equals(CreativeModeTabs.TOOLS_AND_UTILITIES)) event.accept(COORDINATES.get());
             if (event.getTabKey().equals(CreativeModeTabs.INGREDIENTS)) event.accept(FROST_FRAGMENT.get());

@@ -3,8 +3,8 @@
   "temperature": 2,
   "downfall": 0,
   "effects": {
-    "fog_color": 6699824,
-    "sky_color": 5912113,
+    "fog_color": 6635336,
+    "sky_color": 3284278,
     "water_color": 7816502,
     "water_fog_color": 3481114,
     "particle": {
@@ -12,7 +12,8 @@
       "options": {
         "type": "minecraft:ash"
       }
-    }
+    },
+    "ambient_loop_sound": "legacyoftheforce:ambience_mustafar"
   },
   "carvers": {
     "air": [
@@ -31,7 +32,8 @@
     [],
     [],
     [
-      "legacyoftheforce:mustafar_vents"
+      "legacyoftheforce:mustafar_vents",
+      "legacyoftheforce:mustafar_alien_landscape"
     ]
   ],
   "spawn_costs": {},

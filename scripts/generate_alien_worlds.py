@@ -110,6 +110,24 @@ def noise(name,octave,amplitudes,y=0):
 def grad(a,b,low=1,high=-1):return {'type':'minecraft:y_clamped_gradient','from_y':a,'to_y':b,'from_value':low,'to_value':high}
 def block(name):return {'type':'minecraft:block','result_state':{'Name':name}}
 
+def skies():
+ colors={'ilum':(156,188,216),'tatooine':(255,209,127),'endor':(170,139,112),
+         'mustafar':(172,105,117),'dagobah':(122,156,171),'jedha':(205,174,137)}
+ for planet,color in colors.items():
+  image=Image.new('RGBA',(128,128),(0,0,0,0))
+  for y in range(128):
+   for x in range(128):
+    nx=(x-63.5)/59;ny=(y-63.5)/59;r2=nx*nx+ny*ny
+    if r2>=1:continue
+    depth=math.sqrt(1-r2);light=max(.10,.65*depth-.5*nx-.23*ny)
+    grain=1+.025*math.sin(x*.71+y*.37)
+    if planet=='endor':grain+=.11*math.sin(ny*43+math.sin(nx*3))+.04*math.sin(ny*110)
+    else:grain+=.06*math.sin(nx*31)*math.sin(ny*23)+.035*math.cos(nx*73+ny*54)
+    if planet=='tatooine':light=.9+.1*depth;grain=1+.035*math.sin(nx*31+ny*38)
+    rgb=tuple(max(0,min(255,round(c*light*grain))) for c in color)
+    image.putpixel((x,y),rgb+(round(255*min(1,(1-r2)*20)),))
+  path=ASSETS/f'textures/environment/{planet}_body.png';path.parent.mkdir(parents=True,exist_ok=True);image.save(path)
+
 def worlds():
  # Values are density amplitudes, not physical block heights. Each router is bounded at both build extremes.
  styles={
@@ -127,6 +145,9 @@ def worlds():
   shape=add(mul(macro_amp,macro),mul(detail_amp,detail))
   if planet=='ilum':shape=add(add(mul(1.25,ridge),-.45),mul(.23,detail))
   if planet=='mustafar':shape=add(add(mul(1.4,ridge),-.65),mul(.3,detail))
+  if planet=='tatooine':
+   canyon={'type':'minecraft:range_choice','input':ridge,'min_inclusive':0,'max_exclusive':.11,'when_in_range':-.85,'when_out_of_range':.20}
+   shape=add(add(mul(.9,macro),mul(.22,detail)),canyon)
   if planet=='jedha':
    terraces={'type':'minecraft:range_choice','input':detail,'min_inclusive':-.12,'max_exclusive':.18,'when_in_range':.15,'when_out_of_range':mul(.4,detail)}
    shape=add(mul(macro_amp,macro),terraces)
@@ -145,6 +166,9 @@ def worlds():
    settings['surface_rule']={'type':'minecraft:sequence','sequence':[sequence[0],{'type':'minecraft:condition','if_true':{'type':'minecraft:stone_depth','offset':1,'add_surface_depth':False,'secondary_depth_range':0,'surface_type':'floor'},'then_run':block('minecraft:basalt')},block(NS+rock)]}
   write(source,settings)
   dimension=DATA/f'dimension/{planet}.json';value=json.loads(dimension.read_text());value['generator']['settings']=NS+planet;write(dimension,value)
+  if planet=='mustafar':
+   dimension_type=DATA/'dimension_type/mustafar.json';value=json.loads(dimension_type.read_text())
+   value['fixed_time']=11000;value['ambient_light']=.16;write(dimension_type,value)
   write(DATA/f'worldgen/configured_feature/{planet}_alien_landscape.json',{'type':NS+'alien_landscape','config':{'planet':planet,'landmark_chance':chance,'maximum_height':height,'detail_attempts':details}})
   write(DATA/f'worldgen/placed_feature/{planet}_alien_landscape.json',{'feature':NS+planet+'_alien_landscape','placement':[]})
   for path in (DATA/'worldgen/biome').glob(planet+'_*.json'):
@@ -156,4 +180,4 @@ def worlds():
    write(path,value)
 
 if __name__=='__main__':
- materials();worlds();print('Authored24 planet materials,6 density fields and11 biome palettes; native generation/visual verification pending.')
+ materials();worlds();skies();print('Authored24 planet materials,6 density fields,6 celestial textures and11 biome palettes; native generation/visual verification pending.')

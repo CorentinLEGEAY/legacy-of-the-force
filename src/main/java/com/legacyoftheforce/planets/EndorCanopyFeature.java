@@ -33,7 +33,7 @@ public final class EndorCanopyFeature extends Feature<EndorCanopyFeature.Setting
             for (int x : new int[]{3, 13}) for (int z : new int[]{3, 13}) world.setBlock(new BlockPos(x, y + 1, z), Blocks.MOSSY_COBBLESTONE.defaultBlockState(), 2);
             return true;
         }
-        int cx = chunk.getMinBlockX() + 7, cz = chunk.getMinBlockZ() + 7;
+        int cx = chunk.getMinBlockX() + 6 + random.nextInt(4), cz = chunk.getMinBlockZ() + 6 + random.nextInt(4);
         int base = world.getHeight(Heightmap.Types.WORLD_SURFACE_WG, cx, cz);
         int low = base; boolean natural = true;
         for (int dx = 0; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) {
@@ -51,10 +51,11 @@ public final class EndorCanopyFeature extends Feature<EndorCanopyFeature.Setting
                     world.setBlock(new BlockPos(cx + dx, y, cz + dz), Blocks.SPRUCE_LOG.defaultBlockState(), 2);
                 for (int dx = 0; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) for (int y = 0; y < height; y++)
                     world.setBlock(new BlockPos(cx + dx, base + y, cz + dz), Blocks.SPRUCE_LOG.defaultBlockState(), 2);
-                for (int y = height - 5; y <= height + 3; y++) for (int dx = -7; dx <= 7; dx++) for (int dz = -7; dz <= 7; dz++) {
-                    int radius = y < height - 2 ? 5 : y < height + 1 ? 7 : 4;
+                for (int y = height - 6; y <= height + 4; y++) for (int dx = -7; dx <= 7; dx++) for (int dz = -7; dz <= 7; dz++) {
+                    double vertical=(y-height+1)/5.0;
+                    double radius=Math.max(1,5.8*Math.sqrt(Math.max(0,1-vertical*vertical)));
                     var pos = new BlockPos(cx + dx, base + y, cz + dz);
-                    if (dx * dx + dz * dz <= radius * radius && world.isEmptyBlock(pos))
+                    if (dx * dx + dz * dz <= radius * radius+.8*Math.sin(dx*1.7+dz*.8+chunk.x) && world.isEmptyBlock(pos))
                         world.setBlock(pos, Blocks.SPRUCE_LEAVES.defaultBlockState().setValue(BlockStateProperties.DISTANCE, 1), 2);
                 }
                 for (int sign : new int[]{-1, 1}) for (int length = 1; length <= 5; length++) {

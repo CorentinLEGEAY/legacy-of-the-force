@@ -54,6 +54,9 @@ def audit(path):
             assert f'assets/legacyoftheforce/particles/{particle}.json' in parsed
             assert archive.read(f'assets/legacyoftheforce/textures/particle/{particle}.png').startswith(b'\x89PNG\r\n\x1a\n')
         mesh_audit=audit_obj_models(archive,parsed)|audit_material_programs(archive,parsed)
+        if 'assets/legacyoftheforce/blockstates/ilum_glacier_stone.json' in parsed:
+            from audit_alien_worlds import audit_planets
+            mesh_audit['planetExpansion']=audit_planets(archive,parsed)
         for color in ['blue','yellow','green','orange','cyan','purple','red','white']:
             model=parsed[f'assets/legacyoftheforce/models/item/crystal_{color}.json']
             assert model.get('loader')=='neoforge:obj',f'Missing faceted mesh loader: {color}'

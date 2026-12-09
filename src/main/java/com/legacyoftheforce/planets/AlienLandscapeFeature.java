@@ -57,7 +57,10 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
         }
         for(int i=0;i<cfg.detailAttempts();i++){
             int x=random.nextInt(14)+1,z=random.nextInt(14)+1,y=ground[x*16+z]+1;pos.set(ox+x,y,oz+z);
-            if(!world.isEmptyBlock(pos)||!world.getFluidState(pos.below()).isEmpty()||!world.getBlockState(pos.below()).isSolid())continue;
+            boolean swamp=planet.equals("dagobah");
+            if(!(world.isEmptyBlock(pos)||swamp&&world.getBlockState(pos).is(Blocks.LILY_PAD)))continue;
+            if(!swamp&&!world.getFluidState(pos.below()).isEmpty())continue;
+            if(!world.getBlockState(pos.below()).isSolid()&&!(swamp&&world.getFluidState(pos.below()).is(net.minecraft.tags.FluidTags.WATER)))continue;
             String detail=switch(planet){case "ilum"->"ilum_glow_geode";case "endor"->"endor_lantern_fern";
                 case "dagobah"->"dagobah_shelf_fungus";case "tatooine"->"tatooine_desert_spine";default->null;};
             if(detail!=null)world.setBlock(pos,PlanetTerrainBlocks.state(detail),2);
@@ -75,8 +78,12 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
             switch(planet){
                 case "ilum"->{double lean=dy*.09;fill=dy>=0&&Math.pow((dx-lean)/2.0,2)+Math.pow(dz/1.5,2)<Math.pow(1.7-dy/(double)height,2);
                     material=dy%7==0?"ilum_veined_ice":"ilum_rime";}
-                case "tatooine"->{int column=Math.abs(dx)<2&&Math.abs(dz)<2?height:Math.abs(dx-4)<2&&Math.abs(dz+3)<2?height*2/3:0;
-                    fill=column>0&&dy<=column;material=dy%4==0?"tatooine_ochre_rock":"tatooine_strata";}
+                case "tatooine"->{
+                    double taper=2.8-1.6*Math.max(0,dy)/(double)height;
+                    double a=Math.pow(dx+.35*Math.sin(dy*.22),2)+dz*dz;
+                    double b=(dx-4)*(dx-4)+(dz+3)*(dz+3);
+                    fill=dy<=height&&(a<=taper*taper||dy<height*2/3&&b<2.1);
+                    material=Math.floorMod(base+dy,7)==0?"tatooine_ochre_rock":"tatooine_strata";}
                 case "mustafar"->{int columnX=Math.floorDiv(dx,2),columnZ=Math.floorDiv(dz,2);
                     int h=3+Math.floorMod(columnX*columnX*13+columnZ*17,height-2);fill=r<5.5&&dy<=h;
                     material=dy==h&&Math.floorMod(dx+dz,5)==0?"mustafar_emberstone":"mustafar_obsidian_strata";}

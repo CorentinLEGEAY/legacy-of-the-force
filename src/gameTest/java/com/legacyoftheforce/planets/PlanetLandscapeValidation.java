@@ -46,8 +46,10 @@ public final class PlanetLandscapeValidation {
         proof.add("nativeMaterialSamples",new Gson().toJsonTree(counts));var actors=new JsonArray();
         for(var actor:server.getPlayerList().getPlayers()){
             if(!(actor.getGameProfile().getName().startsWith("Final")||actor.getGameProfile().getName().startsWith("Planet")))continue;
-            actor.setGameMode(GameType.SPECTATOR);actor.teleportTo(level,x+40,Math.min(y+22,level.getMaxBuildHeight()-6),z+40,135,20);
-            actor.lookAt(EntityAnchorArgument.Anchor.EYES,new Vec3(x,y+2,z));
+            actor.setGameMode(GameType.SPECTATOR);
+            TravelLifecycle.permit(actor,()->actor.teleportTo(level,x+40,Math.min(y+22,level.getMaxBuildHeight()-6),z+40,135,20));
+            if(actor.serverLevel()!=level)throw new IllegalStateException("Photographic transfer refused");
+            actor.lookAt(EntityAnchorArgument.Anchor.EYES,new Vec3(x,y+(site==1?26:2),z));
             actor.sendSystemMessage(Component.literal("LOTF_PLANET_ART_"+key+"_"+site));actors.add(actor.getUUID().toString());
         }
         proof.add("actors",actors);proof.addProperty("scope","Fresh native terrain; OP spectator camera fixture, not paid travel");

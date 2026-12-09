@@ -1,5 +1,5 @@
 {
-  "ambient_light": 0.12,
+  "ambient_light": 0.16,
   "bed_works": true,
   "coordinate_scale": 1,
   "effects": "minecraft:overworld",
@@ -20,5 +20,5 @@
   "piglin_safe": false,
   "respawn_anchor_works": false,
   "ultrawarm": true,
-  "fixed_time": 18000
+  "fixed_time": 11000
 }

@@ -40,11 +40,15 @@ public final class PlanetLandscapeReviewClientDriver {
             try {var root=mc.gameDirectory.toPath().resolve("validation/planet-art");Files.createDirectories(root);
                 Files.writeString(root.resolve(pending+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(proof),StandardOpenOption.CREATE_NEW);
             }catch(java.io.IOException error){throw new IllegalStateException(error);}
-            completed.add(pending);pending=null;if(completed.size()==12)mc.stop();return;
+            completed.add(pending);pending=null;if(completed.size()==Integer.getInteger("lotf.validation.planetArtCases",12))mc.stop();return;
         }
         mc.options.hideGui=true;ClientConfig.PROFILE.set(ClientConfig.Profile.CINEMATIC);ClientConfig.PLANET_ATMOSPHERE.set(true);
         if(++ticks>80){minFps=Math.min(minFps,mc.getFps());maxFps=Math.max(maxFps,mc.getFps());}
         if(ticks<200||frames<240)return;
+        String expected="legacyoftheforce:"+pending.substring(0,pending.lastIndexOf('_'));
+        if(!mc.level.dimension().location().toString().equals(expected)){
+            mc.stop();throw new IllegalStateException("Photograph refused: client remains outside expected planet "+expected);
+        }
         if(!PrecisionMaterialRenderTypes.programsReady())throw new IllegalStateException("Native material programs not loaded");
         String file="planet_"+pending+".png";var path=mc.gameDirectory.toPath().resolve("screenshots").resolve(file);
         if(Files.exists(path))throw new IllegalStateException("Preserve previous landscape photograph");

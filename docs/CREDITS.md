@@ -44,3 +44,5 @@ Refonte precision1.1 : scripts/generate_realistic_items.py, geometres de revolut
 ART-02 : programmes GLSL precision_item/precision_metal/precision_crystal originaux, réponse spéculaire GGX bornée et Fresnel sous les lumières Minecraft. Références aux helpers fog/light du runtime Minecraft, sans extraction ni redistribution de leurs assets. Cartes de rugosité, normales de révolution et supports de véhicule créés par le projet ; aucune texture photographique, modèle commercial ou ressource de film/jeu importée. État de vérification de cette nouvelle passe dans13_REFONTE_VISUELLE_ITEMS.md.
 
 PLAN-ART-01 :24textures/matériaux32px, végétaux et reliefs originaux produits par scripts/generate_alien_worlds.py ; six ambiances16s synthétisées sans échantillons externes par scripts/generate_planet_ambience.py. Aucun asset extrait d'un film ou jeu. Collecte et appréciation native documentées séparément dans14.
+
+PLAN-ART-01 : six textures célestes originales128px (sphères éclairées et bandes atmosphériques) générées mathématiquement par generate_alien_worlds.py ; aucune extraction de textures officielles.

@@ -17,6 +17,7 @@ public final class PlanetLandscapeReviewClientDriver {
     private static String pending;private static int ticks,minFps,maxFps;private static long frames;
     private static CompletableFuture<Void> capture;private static final Set<String> completed=new HashSet<>();
     private static boolean enabled(){return Boolean.getBoolean("lotf.validation.planetArt");}
+    private static boolean queuedSolo;
     @SubscribeEvent public static void message(ClientChatReceivedEvent.System event){
         if(!enabled())return;String text=event.getMessage().getString();
         if(text.matches("LOTF_PLANET_ART_(ilum|tatooine|endor|mustafar|dagobah|jedha)_[01]")){
@@ -26,7 +27,14 @@ public final class PlanetLandscapeReviewClientDriver {
     }
     @SubscribeEvent public static void frame(RenderFrameEvent.Post event){if(enabled()&&pending!=null&&ticks>80)frames++;}
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
-        if(!enabled()||pending==null)return;var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null||mc.getOverlay()!=null)return;
+        if(!enabled())return;var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null||mc.getOverlay()!=null)return;
+        if(pending==null){
+            if(Boolean.getBoolean("lotf.validation.planetArtSolo")&&!queuedSolo&&completed.size()<6&&mc.getSingleplayerServer()!=null){
+                queuedSolo=true;String key=com.legacyoftheforce.planets.PlanetId.values()[completed.size()].key();
+                var server=mc.getSingleplayerServer();server.execute(()->server.getCommands().performPrefixedCommand(server.createCommandSourceStack(),"lotf_planet_art "+key+" 1"));
+            }
+            return;
+        }
         if(capture!=null){
             if(!capture.isDone())return;capture.join();capture=null;
             var proof=new JsonObject();proof.addProperty("scope","Native landscape/camera fixture; aesthetic review separate");
@@ -40,7 +48,7 @@ public final class PlanetLandscapeReviewClientDriver {
             try {var root=mc.gameDirectory.toPath().resolve("validation/planet-art");Files.createDirectories(root);
                 Files.writeString(root.resolve(pending+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(proof),StandardOpenOption.CREATE_NEW);
             }catch(java.io.IOException error){throw new IllegalStateException(error);}
-            completed.add(pending);pending=null;if(completed.size()==Integer.getInteger("lotf.validation.planetArtCases",12))mc.stop();return;
+            completed.add(pending);pending=null;queuedSolo=false;if(completed.size()==Integer.getInteger("lotf.validation.planetArtCases",12))mc.stop();return;
         }
         mc.options.hideGui=true;ClientConfig.PROFILE.set(ClientConfig.Profile.CINEMATIC);ClientConfig.PLANET_ATMOSPHERE.set(true);
         if(++ticks>80){minFps=Math.min(minFps,mc.getFps());maxFps=Math.max(maxFps,mc.getFps());}

@@ -88,7 +88,7 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
                     int h=3+Math.floorMod(columnX*columnX*13+columnZ*17,height-2);fill=r<5.5&&dy<=h;
                     material=dy==h&&Math.floorMod(dx+dz,5)==0?"mustafar_emberstone":"mustafar_obsidian_strata";}
                 case "dagobah"->{fill=dy<=height&&(r<1.6||dy>height-3&&r<5.5);material=dy>height-3?"dagobah_canopy":"dagobah_gnarled_wood";}
-                default->{double arch=height*(1-dx*dx/49.0);fill=Math.abs(dz)<=1&&(dy>=arch-2||Math.abs(dx)>=5)&&dy<=arch+1&&dy>=-5;
+                default->{fill=PlanetArchGeometry.contains(height,dx,dy,dz);
                     material=planet.equals("endor")?"endor_redwood":dy%5==0?"jedha_strata":"jedha_sacred_stone";}
             }
             if(!fill)continue;

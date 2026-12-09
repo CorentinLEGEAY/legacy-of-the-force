@@ -53,7 +53,7 @@ public final class PlanetLandscapeValidation {
             actor.sendSystemMessage(Component.literal("LOTF_PLANET_ART_"+key+"_"+site));actors.add(actor.getUUID().toString());
         }
         proof.add("actors",actors);proof.addProperty("scope","Fresh native terrain; OP spectator camera fixture, not paid travel");
-        try {var root=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("validation/planet-art");Files.createDirectories(root);
+        try {var root=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve(server.isSingleplayer()?"validation/planet-art-solo":"validation/planet-art");Files.createDirectories(root);
             Files.writeString(root.resolve(key+"_"+site+".json"),new GsonBuilder().setPrettyPrinting().create().toJson(proof),StandardOpenOption.CREATE_NEW);
         }catch(java.io.IOException error){throw new IllegalStateException(error);}
         return actors.size();

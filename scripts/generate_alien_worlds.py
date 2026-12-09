@@ -94,6 +94,7 @@ def materials():
  tag('block','dirt',[NS+'endor_forest_humus',NS+'dagobah_peat'])
  tag('block','animals_spawnable_on',[NS+'endor_forest_humus'])
  tag('block','wolves_spawnable_on',[NS+'endor_forest_humus'])
+ tag('block','sand',[NS+'tatooine_dune_crust'])
  for wood,planks in [('endor_redwood','spruce_planks'),('dagobah_gnarled_wood','mangrove_planks')]:
   write(DATA/f'recipe/{wood}_planks.json',{'type':'minecraft:crafting_shapeless','category':'building','ingredients':[{'item':NS+wood}],'result':{'id':'minecraft:'+planks,'count':4}})
  for locale in ('fr_fr','en_us'):

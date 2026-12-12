@@ -42,7 +42,7 @@ public final class EndorCanopyFeature extends Feature<EndorCanopyFeature.Setting
             if (!world.getBlockState(new BlockPos(cx + dx, column - 1, cz + dz)).is(Blocks.GRASS_BLOCK)) natural = false;
         }
         int height = context.config().minimumHeight() + random.nextInt(context.config().maximumHeight() - context.config().minimumHeight() + 1);
-        if (natural && base - low <= 2 && base > 55 && base + height + 4 < world.getMaxBuildHeight() && random.nextInt(context.config().treeChance()) == 0) {
+        if (!PlanetOutpostSites.forestClearing(world,chunk) && natural && base - low <= 2 && base > 55 && base + height + 4 < world.getMaxBuildHeight() && random.nextInt(context.config().treeChance()) == 0) {
             boolean clear = true;
             for (int dx = 0; dx <= 1; dx++) for (int dz = 0; dz <= 1; dz++) for (int y = 0; y < height; y++)
                 if (!world.getBlockState(new BlockPos(cx + dx, base + y, cz + dz)).canBeReplaced()) clear = false;

@@ -44,6 +44,7 @@ def atlas(key,values):
  weave(image,(0,96,64,128),plate,True)
  weave(image,(96,0,112,32),(48,49,53),True)
  weave(image,(96,96,128,128),trim,True)
+ weave(image,(96,64,112,80),plate,True)
  d=ImageDraw.Draw(image)
  # Vanilla cube UV front: eyes, nose, shadow under brow, separate skin.
  d.rectangle((8,8,15,15),fill=skin)
@@ -75,6 +76,11 @@ def atlas(key,values):
  for x in range(2,61,6):d.point((x,99),fill=trim)
  for y in (100,103):d.line((3,y,30,y),fill=shade(plate,-35))
  d.rectangle((99,100,103,103),outline=trim,fill=light)
+ d.rectangle((97,97,102,102),outline=trim,fill=light)
+ d.rectangle((96,16,127,31),fill=trim)
+ # Dedicated plated face UVs, separated from cloth and helmet trim.
+ d.line((97,68,104,68),fill=shade(plate,-30))
+ d.line((100,65,100,70),fill=shade(plate,24))
  d.rectangle((112,0,127,15),fill='white')
  return image
 

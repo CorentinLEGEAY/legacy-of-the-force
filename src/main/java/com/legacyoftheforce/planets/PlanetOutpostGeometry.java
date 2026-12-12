@@ -5,6 +5,12 @@ import java.util.*;
 /** Ordinary, traversable landmarks. No loot, entity, crystal reward or retro-generation. */
 final class PlanetOutpostGeometry {
     record Cell(int x,int y,int z,String material) {}
+    record Entrance(int x,int y,int z) {}
+    static Entrance entrance(String planet,int rotation){
+        int x=planet.equals("endor")?-4:0,z=-6;
+        for(int i=0;i<Math.floorMod(rotation,4);i++){int next=-z;z=x;x=next;}
+        return new Entrance(x+7,planet.equals("dagobah")?1:0,z+7);
+    }
     private record Position(int x,int y,int z) {}
     private final Map<Position,String> cells=new LinkedHashMap<>();
     private void put(int x,int y,int z,String material){
@@ -46,6 +52,7 @@ final class PlanetOutpostGeometry {
     }
     private void desertCourtyard(int variant){
         floor(2,12,2,12,0,"tatooine_ochre_rock");
+        floor(6,8,1,1,0,"tatooine_ochre_rock");
         for(int x=2;x<=12;x++)for(int z=2;z<=12;z++){
             boolean wall=x==2||x==12||z==12;
             if(wall)for(int y=1;y<=3;y++)if((x+z+y+variant)%13!=0)put(x,y,z,"tatooine_strata");
@@ -66,6 +73,7 @@ final class PlanetOutpostGeometry {
         for(int x:new int[]{2,6,8,12})for(int z:new int[]{6,11})post(x,z,0,6,wood);
         // Raised platforms have a usable staircase rather than an inaccessible decoration.
         for(int step=0;step<4;step++)floor(3,4,2+step,2+step,step,wood);
+        floor(3,4,1,1,0,wood);
         for(int x=2;x<=12;x++)for(int z=6;z<=11;z++)if((x<=6||x>=8)&&(x+z+variant)%9!=0)put(x,7-(x%2),z,"endor_canopy");
         for(int x:new int[]{2,12})for(int z=7;z<=10;z++)put(x,4,z,"endor_rootstone");
         put(5,4,10,"endor_lantern_fern");put(9,4,10,"endor_lantern_fern");
@@ -73,6 +81,7 @@ final class PlanetOutpostGeometry {
     private void thermalRelay(int variant){
         String stone="mustafar_obsidian_strata";
         floor(2,12,3,11,0,stone);
+        floor(6,8,1,3,0,stone);
         for(int z=3;z<=11;z++)for(int x:new int[]{2,12})post(x,z,1,2,stone);
         for(int x:new int[]{4,10}){
             post(x,8,1,6+variant%2,stone);
@@ -97,6 +106,7 @@ final class PlanetOutpostGeometry {
     }
     private void sacredColonnade(int variant){
         floor(2,12,2,12,0,"jedha_sacred_stone");
+        floor(6,8,1,1,0,"jedha_sacred_stone");
         for(int x=3;x<=11;x++)for(int z=3;z<=11;z++)if(Math.abs(x-7)==Math.abs(z-7))put(x,0,z,"jedha_strata");
         for(int x:new int[]{3,11})for(int z:new int[]{4,8,11}){
             floor(x-1,x+1,z-1,z+1,1,"jedha_strata");

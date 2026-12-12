@@ -1,0 +1,10 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": false,
+  "planet": "jedha",
+  "serverPid": 21548,
+  "seed": 20261202,
+  "scannedChunks": 128,
+  "generationWallMs": 11438.458302000001,
+  "totalWallMs": 11655.2373
+}

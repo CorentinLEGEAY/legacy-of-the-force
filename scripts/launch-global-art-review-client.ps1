@@ -1,0 +1,49 @@
+param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly)
+$ErrorActionPreference='Stop'
+. (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
+$repoPath=[IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
+$profile=Join-Path $repoPath "run-global-client-$Run"
+if(Test-Path -LiteralPath $profile){throw 'Preserve prior native screenshots; choose a fresh profile'}
+$jar=Get-LotfArtifactPath -RepositoryRoot $repoPath
+$hash=(Get-FileHash -LiteralPath $jar -Algorithm SHA256).Hash
+New-Item -ItemType Directory -Path $profile | Out-Null
+@'
+version:3955
+onboardAccessibility:false
+renderDistance:8
+simulationDistance:5
+maxFps:260
+pauseOnLostFocus:false
+fullscreen:false
+enableVsync:true
+lang:fr_fr
+guiScale:2
+tutorialStep:none
+'@ | Set-Content -LiteralPath (Join-Path $profile 'options.txt') -Encoding ascii
+$launch=Get-Content -LiteralPath (Join-Path $repoPath '.tools/travel-network-launch.json') -Raw | ConvertFrom-Json
+$template=[IO.File]::ReadAllText((Join-Path $repoPath 'build/moddev/clientTwoRunProgramArgs.txt')).Replace('ForceTesterTwo','FinalOne').Replace('127.0.0.1:25587','127.0.0.1:25589')
+$program=Join-Path $repoPath ".tools/global-$Run/client.args"
+New-Item -ItemType Directory -Force -Path (Split-Path $program -Parent) | Out-Null
+[IO.File]::WriteAllText($program,$template+"`n--width`n1280`n--height`n720`n",[Text.UTF8Encoding]::new($false))
+$source=(git -C $repoPath rev-parse HEAD).Trim()
+$arguments=[Collections.Generic.List[string]]::new()
+foreach($arg in $launch.arguments){$arguments.Add([string]$arg)}
+$main=$arguments.IndexOf('net.neoforged.devlaunch.Main');if($main -lt 0){throw 'Native launcher main missing'}
+foreach($arg in @('-Xms256M','-Xmx2048M','-Dlotf.dev.display=3','-Dlotf.validation.globalArt=true',"-Dlotf.validation.designSource=$source","-Dlotf.validation.designJar=$hash")){$arguments.Insert($main,$arg)}
+if($SitesOnly){$arguments.Insert($main,'-Dlotf.validation.globalSitesOnly=true')}
+if($RemainingOnly){$arguments.Insert($main,'-Dlotf.validation.globalRemainingOnly=true')}
+if($ChangedOnly){$arguments.Insert($main,'-Dlotf.validation.globalChangedOnly=true')}
+$arguments[$arguments.Count-1]='@'+$program.Replace('\','\\')
+$info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=Join-Path $repoPath '.tools/java-client-one/bin/java.exe';$info.WorkingDirectory=$profile
+$info.UseShellExecute=$false;$info.CreateNoWindow=$true;$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true
+foreach($arg in $arguments){$info.ArgumentList.Add($arg)}
+foreach($entry in $launch.environment.PSObject.Properties){$info.Environment[$entry.Name]=[string]$entry.Value}
+$client=[Diagnostics.Process]::Start($info);$stdout=$client.StandardOutput.ReadToEndAsync();$stderr=$client.StandardError.ReadToEndAsync()
+$record=@{pid=$client.Id;profile=$profile;source=$source;jarSha256=$hash;display=3;startedUtc=[DateTime]::UtcNow.ToString('O');exitCode=$null}
+$record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $repoPath ".tools/global-$Run/client-process.json") -Encoding utf8
+Write-Output "STARTED native batch PID=$($client.Id), display3, $hash"
+$client.WaitForExit()
+[IO.File]::WriteAllText((Join-Path $repoPath ".tools/global-$Run/client-console.log"),$stdout.Result+$stderr.Result)
+$record.exitCode=$client.ExitCode;$record.finishedUtc=[DateTime]::UtcNow.ToString('O')
+$record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $repoPath ".tools/global-$Run/client-process.json") -Encoding utf8
+Write-Output "NATIVE EXIT=$($client.ExitCode)";exit $client.ExitCode

@@ -9,6 +9,8 @@ class PlanetOutpostGeometryTest {
     @Test void allVariantsStayInsideOneChunkAndThePlacementBudget(){
         for(var planet:PLANETS)for(int variant=0;variant<3;variant++)for(int rotation=0;rotation<4;rotation++){
             var cells=PlanetOutpostGeometry.build(planet,variant,rotation);assertTrue(cells.size()>80&&cells.size()<=1536,planet);
+            var entrance=PlanetOutpostGeometry.entrance(planet,rotation);
+            assertTrue(cells.stream().anyMatch(c->c.x()==entrance.x()&&c.y()==entrance.y()&&c.z()==entrance.z()),planet+" missing entry step");
             var positions=new HashSet<String>();
             for(var cell:cells){
                 assertTrue(cell.x()>=1&&cell.x()<=13&&cell.z()>=1&&cell.z()<=13&&cell.y()>=0&&cell.y()<=12);

@@ -5,6 +5,7 @@
     "landmark_chance": 5,
     "maximum_height": 20,
     "detail_attempts": 24,
-    "structure_chance": 10
+    "structure_chance": 10,
+    "maximum_foundation_depth": 8
   }
 }

@@ -41,11 +41,12 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
     }
     @Override public ResourceLocation getTextureLocation(IlumBossEntity boss) { return material; }
     public static final class Model extends HierarchicalModel<IlumBossEntity> {
-        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, visor;
+        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, visor, eyes;
         private final BossKind kind;
         Model(BossKind kind) {
             this.kind = kind;
             root = IlumBossModel.bake(kind); head = root.getChild("head"); visor = head.getChild("visor");
+            eyes=head.getChild("eyes");
             arm = root.getChild("right_arm"); otherArm = root.getChild("left_arm"); blade = arm.getChild("blade");
             leftLeg = root.getChild("left_leg"); rightLeg = root.getChild("right_leg");
         }
@@ -54,7 +55,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             root.getAllParts().forEach(ModelPart::resetPose);
             head.yRot = yaw * Mth.DEG_TO_RAD; head.xRot = pitch * Mth.DEG_TO_RAD;
             leftLeg.xRot = Mth.cos(swing * .6662f) * amount; rightLeg.xRot = -leftLeg.xRot;
-            arm.xRot = entity.windup() > 0 ? -1.4f : -.15f + Mth.cos(swing * .6662f) * amount * .4f;
+            arm.xRot = entity.windup() > 0 ? -1.4f : -.9f + Mth.cos(swing * .6662f) * amount * .25f;
             arm.zRot = entity.attack() == BossAttack.GUARD ? -.7f : -.1f;
             otherArm.xRot = entity.attack() == BossAttack.PULL || entity.attack() == BossAttack.SHARDS ? -1.3f : -arm.xRot * .2f;
             float motion = ClientConfig.REDUCED_MOTION.get() ? 0 : 1;
@@ -77,9 +78,9 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             root.getChild("body").yRot=-strike*.18f;
         }
         @Override public void renderToBuffer(PoseStack poses, VertexConsumer vertices, int light, int overlay, int color) {
-            blade.visible = false; visor.visible = false;
+            blade.visible = false; visor.visible = false;eyes.visible=false;
             root.render(poses, vertices, light, overlay, color);
-            visor.visible = true; poses.pushPose(); root.translateAndRotate(poses); head.translateAndRotate(poses); visor.render(poses, vertices, light, overlay, 0xff172432); poses.popPose();
+            // Uncovered faces keep their authored eyes; the old universal dark strip hid them.
         }
         void renderBlade(PoseStack poses, VertexConsumer vertices, int overlay) {
             blade.visible = true;
@@ -97,6 +98,13 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
                 };
                 blade.render(poses, vertices, 15728880, overlay, color);
             } finally { poses.popPose(); blade.visible = false; }
+        }
+        void renderEyes(PoseStack poses,VertexConsumer vertices,int overlay){
+            eyes.visible=true;poses.pushPose();
+            try{
+                root.translateAndRotate(poses);head.translateAndRotate(poses);
+                eyes.render(poses,vertices,15728880,overlay,kind.dark()?0xffff927f:0xff9aebf4);
+            }finally{poses.popPose();eyes.visible=false;}
         }
     }
 }

@@ -1,0 +1,337 @@
+{
+  "scope": "Initial native review: visual defects remain; interrupted fixtures are not a full campaign pass",
+  "images": [
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_dagobah_force_hermit_front",
+      "sha256": "896fc55da6857b569b1eeaf9a70c0492a90c2dd75a93ed9f1ce2331218c838a4",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_dagobah_force_hermit_quarter",
+      "sha256": "7983910b7ce0ba269dce74e7997abea5afa31b29d4cc5ef3b37a76e5c7154b29",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_dagobah_force_hermit_rear",
+      "sha256": "2bd21501042acc55a741babcf36c3f94e270cdfc56f302b52a38516c31431abe",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_dagobah_illusion_master_front",
+      "sha256": "58fe42f5be0b3332d4992f537f16e0e98da1c54c2aeb62a205bc9567ee4193ed",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_dagobah_illusion_master_quarter",
+      "sha256": "c61728ab58f8fcb1415b040926c8021397a64e10bb7bc8d6a98b704f09b8c8cc",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_dagobah_illusion_master_rear",
+      "sha256": "a595bb9edcbc0cd89d76f77a2fb1cae0b9ab3ceff4f8aab93863896639175188",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_endor_nature_keeper_front",
+      "sha256": "eb4373f4dcff9e240c443531b9af7a3f3459bd07d1a4aed32e58533434ae1689",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_endor_nature_keeper_quarter",
+      "sha256": "bca21d22487b778f990454c2662f6b1ed1c3fe3958128be662449bdd09b8e85a",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_endor_nature_keeper_rear",
+      "sha256": "a96aabf313b292a132eeccc21bcba1302435d6663948f9b9d4b1e3e6342f5364",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_endor_night_assassin_front",
+      "sha256": "28e3fe9b12a4b8e321f100c6a45761c875b200c282abacde34287635d8742029",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_endor_night_assassin_quarter",
+      "sha256": "5c5ae5fb9d40dfa6f84f70346be5a20328b35c329d8f6e0f2c775fc0caef3b9c",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_endor_night_assassin_rear",
+      "sha256": "3e2abea93611908d7ccb7c664d3a8595c960919dcb063207d7c494d97f0743d9",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_ilum_frost_lord_front",
+      "sha256": "f0a25409abb4c0c8c5c2c6134b1386d6cb78a2199a2adbbc3c176414bdf92e1e",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_ilum_frost_lord_quarter",
+      "sha256": "45f9cc41658fec9491127f07f2406d76de45ef19391ff9ec33ab2d57923b4c03",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_ilum_frost_lord_rear",
+      "sha256": "d5926ca344dabce33f7eb5c6bc99e7cff8ad2ae8710d9eaf1f150c1036da5d21",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_ilum_guardian_front",
+      "sha256": "c5630ad930ff1a1c887ed14ab8cac354efdb446d49ebb2aac95f7c9c31225336",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_ilum_guardian_quarter",
+      "sha256": "bf60b86ab5ce85f0bc13be9264a8f5629a37338fe91799eec3e704e59e49116e",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_ilum_guardian_rear",
+      "sha256": "fa5ca31162132cc550a6a023ab83c9b93b26c9f8c4c22c0d5e35ccdc8d5e7f86",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_jedha_relic_lord_front",
+      "sha256": "27487e2d2ec8679c074509634b8b1bbd0d1e0117c60aaefae723184059057854",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_jedha_relic_lord_quarter",
+      "sha256": "bef9befa5d42e3bbb72d7ccc15958183cf84ca513a1a1354739484ebcd96a293",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_jedha_relic_lord_rear",
+      "sha256": "bd33f1c50a73ac605e2bdaa9c0d5a05b3c056d237b4c2f4dc61da6ec9d3df55d",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_jedha_temple_guardian_front",
+      "sha256": "0fcd63addbc503b88eceabe5de5979190fc27dfd896f8d7b859296678ec44b54",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_jedha_temple_guardian_quarter",
+      "sha256": "24f209672d00d6d2923354ec54b631f416eba5a32151b092044f0d5b8df3c3f4",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_jedha_temple_guardian_rear",
+      "sha256": "e343aa00ed0c2f3b584ab09d9e2bcc61d05a7afb2095ec7314b6be46eb588c42",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_mustafar_flame_lord_front",
+      "sha256": "35464e63ab850b57be7f3fa07953af8ee8c1d821b1b9cc513d95ec64d91f53c5",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_mustafar_flame_lord_quarter",
+      "sha256": "4b76f17ac091b0115da005227fe7af7f4a18bb4cf1fb384c725a71a88e2283d0",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_mustafar_flame_lord_rear",
+      "sha256": "6bff23f8d9f7ea759bba3d1859eaa044a6c5915ef7119511bd7d39700b3bc332",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_mustafar_ruins_protector_front",
+      "sha256": "49034b5ceaebb8f5d9f96f54f743b96296e95d2f36946cd1f6bca5d7367e39ed",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_mustafar_ruins_protector_quarter",
+      "sha256": "3bd6c713051e51badc3fa32ee41fc4cd122a8f6507ba0d441c10f46e138e8ef2",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_mustafar_ruins_protector_rear",
+      "sha256": "b8c3954a77b87274b6adaca0244ecc9e0a851c7021c061ce77be17726341a960",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_tatooine_desert_exile_front",
+      "sha256": "690b04cfa36925fd4662a214c0829855cc6bcee9ff55996eb0f72fe4746edda9",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_tatooine_desert_exile_quarter",
+      "sha256": "3f24dc5f1ac9af59ffcd8eb5958707b70272f324ba8302fcd80e8a2160fb9a63",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_tatooine_desert_exile_rear",
+      "sha256": "8475ea233dedeea8f8f6da6ad8c7af376e03d3142d50921d8a5b795c1b132427",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_tatooine_wandering_knight_front",
+      "sha256": "e19141fdb7cbdda3c5e5612ab013963dd10cd5d3964fffba3d41e97a76d9ab85",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_tatooine_wandering_knight_quarter",
+      "sha256": "e7497001611d2cf95e024974955227c19bbd8cd4d6c22a7d76d705a726629fde",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "boss_tatooine_wandering_knight_rear",
+      "sha256": "9489ae83cd0fb837db97ba0e0ba5ad701ee75afac3fa45e72c5229839e167f0c",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_explorer_front",
+      "sha256": "8b3cdd0feea0f10dcc086067904625e7cb89e11913a81e20510d68a56b83b25b",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_explorer_quarter",
+      "sha256": "164829af22568203244253898518fbfdac9714a519f0b3437a4953280989cb1f",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_hermit_front",
+      "sha256": "0fd80eada22a059733257208162b071b0e58c3f11080d5f9c887ef0ad5817c05",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_hermit_quarter",
+      "sha256": "027f22e8d23440e58afdace9bdd6ad5db8d1d8d17e26573bb5401f67b26c1578",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_hunter_front",
+      "sha256": "05832354fb15135e61dad5c52aa13c3dec9d7c6e3cabba0466c1359669b47763",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_hunter_quarter",
+      "sha256": "a4c8c0ee00127f615bb4545192346ec8365885ab1c9d6d7f2cc84802d194890a",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_jedi_front",
+      "sha256": "24f88e97be798f7c1430d10f64182708c417b2a8c325e67173c09e04f5f3d1e7",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_jedi_quarter",
+      "sha256": "17d7c550d771a56ffedc05519cb1e1d5bd0ab424427b1af2115eb1f988b70bf9",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_merchant_front",
+      "sha256": "2558adfb37f500a1a7ff118e2a57201cfd62dec98427fc34e8469b6ebd2ae2fc",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_merchant_quarter",
+      "sha256": "44f118167d662a48659a6b3a2b9daa07f23f67bc073e426002d70772ac6f7026",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_pilot_front",
+      "sha256": "60c0dd1b38290ce3105313bc1687cba21f520b6f2ea75b5c43db02a49b7ebda4",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_pilot_quarter",
+      "sha256": "acd59aa3c3407f2050f6c29b6910f2cedd1860e1fe900aa9c7e25defdc6d4e78",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_sith_front",
+      "sha256": "ecbbbedeafe65de76bbc4da74608a6fe2cbd31d092cef5a24020b9c884999a56",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10",
+      "case": "person_sith_quarter",
+      "sha256": "ea54397a871626d82f70fe90262a80783e654b71771fd853ef2ae16cf87188bc",
+      "pid": 14868
+    },
+    {
+      "profile": "run-global-client-rg10b",
+      "case": "speeder_small_front",
+      "sha256": "7df27d312ead459c7859e43a7a6796bd5aa6faaa5a59fa7aa7ee71b58ab87f4f",
+      "pid": 11040
+    },
+    {
+      "profile": "run-global-client-rg10b",
+      "case": "speeder_small_quarter",
+      "sha256": "b5a553b10c3e6ba6c4f27cc4f2741611d5561786e3af1e4248f30d99370b212c",
+      "pid": 11040
+    },
+    {
+      "profile": "run-global-client-rg10b",
+      "case": "speeder_small_side",
+      "sha256": "a3e099fd1c1b8f89052799f0fb81e868c80be3cc7bade7a35f6dc6011b04bf14",
+      "pid": 11040
+    }
+  ],
+  "originalSourceWorldFilesUnchanged": 48,
+  "mainJarSha256": "72D46493F7AE505E76C2EA5C9BD2E0B346203577B94937F3043DA77E708D341B",
+  "firstClientExit": -1,
+  "secondClientExit": 0,
+  "fixtureFailures": [
+    "Rotation1 violates pilot/forward propulsion constraints",
+    "Medium prototype lacked lift; native validator remained enabled"
+  ],
+  "observedDefects": [
+    "Dark strip hides faces",
+    "Idle blades foreshortened",
+    "Raised vehicle modules perched on thin supports",
+    "Only Dagobah outpost found in first sampled regions"
+  ]
+}

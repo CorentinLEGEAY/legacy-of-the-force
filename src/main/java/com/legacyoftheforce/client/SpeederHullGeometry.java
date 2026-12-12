@@ -13,8 +13,17 @@ final class SpeederHullGeometry {
     static List<Face> build(List<Module> modules){
         if(modules.isEmpty()||modules.size()>128)return List.of();
         var result=new ArrayList<Face>();
+        int floor=modules.stream().mapToInt(Module::y).min().orElse(0);
         for(var module:modules){
             var local=new ArrayList<Face>();var kind=module.kind();
+            if(module.y()>floor&&(kind.startsWith("seat_")||kind.startsWith("engine_")||kind.startsWith("stabilizer_")||kind.equals("cargo_crate")||kind.equals("battery_small")||kind.equals("body_cowling"))){
+                // Close the visible gap between the deck and elevated equipment. Keep the
+                // mechanical upper half exposed instead of perching each module on a thin pole.
+                float bottom=floor-module.y()-.03f;
+                bevel(local,-.47f,bottom,-.46f,.47f,-.2f,.46f,.09f,0,true);
+                for(float x:new float[]{-.48f,.44f})box(local,x,bottom+.08f,-.31f,x+.04f,-.24f,.31f,1,true);
+                box(local,-.32f,bottom+.03f,.46f,.32f,-.27f,.48f,2,true);
+            }
             if(kind.startsWith("chassis")){
                 // Joined deck tiles retain the builder's outline instead of imposing a fixed bike.
                 bevel(local,-.5f,-.35f,-.5f,.5f,-.1f,.5f,.1f,0,true);

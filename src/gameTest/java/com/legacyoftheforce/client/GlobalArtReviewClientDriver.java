@@ -1,0 +1,103 @@
+package com.legacyoftheforce.client;
+
+import com.google.gson.*;
+import com.legacyoftheforce.bosses.BossKind;
+import com.legacyoftheforce.quests.AdventureRole;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.CompletableFuture;
+import net.minecraft.client.*;
+import net.minecraft.core.*;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.phys.*;
+import net.neoforged.api.distmarker.Dist;
+import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.fml.common.EventBusSubscriber;
+import net.neoforged.neoforge.client.event.*;
+
+/** Batch of genuine framebuffers, not a gameplay bot or invented image gallery. */
+@EventBusSubscriber(modid="legacyoftheforce",value=Dist.CLIENT)
+public final class GlobalArtReviewClientDriver {
+    private record Case(String category,String key,String view){String name(){return category+"_"+key+"_"+view;}String command(){return category.equals("site")?"lotf_global_visit "+key:"lotf_global_art "+category+" "+key+" "+view;}}
+    private static final List<Case> CASES=new ArrayList<>();
+    static{
+        if(Boolean.getBoolean("lotf.validation.globalSitesOnly")){
+            for(var planet:com.legacyoftheforce.planets.PlanetId.values())CASES.add(new Case("site",planet.key(),"quarter"));
+        }else{
+        for(var kind:BossKind.values())for(var view:List.of("front","rear","quarter"))CASES.add(new Case("boss",kind.path,view));
+        for(var role:AdventureRole.values())for(var view:List.of("front","quarter"))CASES.add(new Case("person",role.key(),view));
+        for(var size:List.of("small","medium","large"))for(var view:List.of("front","side","quarter"))CASES.add(new Case("speeder",size,view));
+        for(var ui:List.of("profile","journal","workshop","garage"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
+        if(Boolean.getBoolean("lotf.validation.globalRemainingOnly"))CASES.removeIf(c->!c.category.equals("speeder")&&!c.category.equals("ui"));
+        if(Boolean.getBoolean("lotf.validation.globalChangedOnly"))CASES.removeIf(c->c.category.equals("person"));
+        }
+    }
+    private static int index,joined,ticks,minFps,maxFps,failures;private static long frames;
+    private static boolean sent,marked,finished,expected;private static BlockPos at;
+    private static CompletableFuture<Void> capture;
+    private static final JsonArray results=new JsonArray();
+    private static boolean enabled(){return Boolean.getBoolean("lotf.validation.globalArt");}
+    @SubscribeEvent public static void message(ClientChatReceivedEvent.System event){
+        if(!enabled()||!event.getMessage().getString().startsWith("LOTF_GLOBAL_ART "))return;
+        event.setCanceled(true);var parts=event.getMessage().getString().split(" ");
+        if(!sent||!parts[1].equals(CASES.get(index).name()))throw new IllegalStateException("Photo marker mismatch");
+        at=new BlockPos(Integer.parseInt(parts[2]),Integer.parseInt(parts[3]),Integer.parseInt(parts[4]));
+        ticks=0;frames=0;minFps=Integer.MAX_VALUE;maxFps=0;marked=true;
+    }
+    @SubscribeEvent public static void frame(RenderFrameEvent.Post event){if(enabled()&&marked&&ticks>30)frames++;}
+    private static void write(Minecraft mc,String file,JsonObject proof){
+        try{var out=mc.gameDirectory.toPath().resolve("validation/global-art");Files.createDirectories(out);Files.writeString(out.resolve(file),new GsonBuilder().setPrettyPrinting().create().toJson(proof),StandardOpenOption.CREATE_NEW);}catch(java.io.IOException error){throw new IllegalStateException(error);}
+    }
+    @SubscribeEvent public static void tick(ClientTickEvent.Post event){
+        if(!enabled()||finished)return;
+        var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null||mc.getOverlay()!=null)return;
+        if(++joined<160)return;
+        if(index==CASES.size()){
+            var proof=new JsonObject();proof.addProperty("passed",failures==0);proof.addProperty("cases",results.size());proof.addProperty("failures",failures);proof.add("results",results);
+            write(mc,"review.json",proof);finished=true;mc.stop();return;
+        }
+        var next=CASES.get(index);
+        if(!sent){
+            mc.player.closeContainer();mc.options.hideGui=!next.category.equals("ui");mc.options.setCameraType(CameraType.FIRST_PERSON);mc.options.fov().set(45);
+            mc.options.guiScale().set(next.view.equals("scale3")?3:2);mc.resizeDisplay();
+            ClientConfig.PROFILE.set(ClientConfig.Profile.CINEMATIC);
+            mc.getConnection().sendCommand(next.command());sent=true;return;
+        }
+        if(!marked){if(joined>1200){
+            var failure=new JsonObject();failure.addProperty("passed",false);failure.addProperty("failedCase",next.name());failure.addProperty("reason","No server photo marker; inspect server fixture failure");failure.add("completed",results);
+            write(mc,"interrupted.json",failure);finished=true;mc.stop();
+        }return;}
+        if(capture!=null){
+            if(!capture.isDone())return;capture.join();capture=null;
+            var proof=new JsonObject();proof.addProperty("case",next.name());proof.addProperty("scope","Staged native frozen-subject art review, not combat or paid crafting");
+            proof.addProperty("pid",ProcessHandle.current().pid());proof.addProperty("artifactSha256",System.getProperty("lotf.validation.designJar"));proof.addProperty("source",System.getProperty("lotf.validation.designSource"));
+            proof.addProperty("display",System.getProperty("lotf.dev.display"));proof.addProperty("dimension",mc.level.dimension().location().toString());
+            proof.addProperty("screen",mc.screen==null?"world":mc.screen.getClass().getSimpleName());proof.addProperty("expectedSubjectOrScreen",expected);
+            proof.addProperty("nativeFrames",frames);proof.addProperty("minimumDisplayedFps",minFps);proof.addProperty("maximumDisplayedFps",maxFps);
+            proof.addProperty("guiScale",mc.options.guiScale().get());proof.addProperty("programsReady",PrecisionMaterialRenderTypes.programsReady());
+            proof.addProperty("x",mc.player.getX());proof.addProperty("y",mc.player.getY());proof.addProperty("z",mc.player.getZ());
+            proof.addProperty("windowWidth",mc.getWindow().getWidth());proof.addProperty("windowHeight",mc.getWindow().getHeight());
+            if(!expected)failures++;results.add(proof);write(mc,next.name()+".json",proof);
+            index++;marked=false;sent=false;joined=160;return;
+        }
+        ticks++;
+        if(next.category.equals("ui")&&(ticks==30||ticks==70)&&mc.screen==null){
+            if(next.key.equals("profile"))mc.getConnection().sendCommand("lotf profile menu");
+            else if(next.key.equals("journal"))mc.getConnection().sendCommand("lotf journal");
+            else mc.gameMode.useItemOn(mc.player,InteractionHand.MAIN_HAND,new BlockHitResult(Vec3.atCenterOf(at),Direction.UP,at,false));
+        }
+        if(ticks>30){minFps=Math.min(minFps,mc.getFps());maxFps=Math.max(maxFps,mc.getFps());}
+        expected=false;
+        if(next.category.equals("ui"))expected=mc.screen!=null&&mc.screen.getClass().getSimpleName().equals(switch(next.key){case "profile"->"SkillScreen";case "journal"->"QuestJournalScreen";case "workshop"->"SaberWorkshopScreen";default->"SpeederGarageScreen";});
+        else if(next.category.equals("site"))expected=mc.level.dimension().location().toString().equals("legacyoftheforce:"+next.key);
+        else{
+            String type="legacyoftheforce:"+(next.category.equals("person")?"person_"+next.key:next.category.equals("speeder")?"speeder":next.key);
+            for(var entity:mc.level.entitiesForRendering())if(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals(type)&&entity.distanceToSqr(mc.player)<144)expected=true;
+        }
+        if(ticks<100||frames<120||!expected&&ticks<240)return;
+        var file="global_"+next.name()+".png";var path=mc.gameDirectory.toPath().resolve("screenshots").resolve(file);
+        if(Files.exists(path))throw new IllegalStateException("Preserve previous native photograph");
+        capture=new CompletableFuture<>();Screenshot.grab(mc.gameDirectory,file,mc.getMainRenderTarget(),result->{if(Files.isRegularFile(path))capture.complete(null);else capture.completeExceptionally(new IllegalStateException("Native PNG missing"));});
+    }
+}

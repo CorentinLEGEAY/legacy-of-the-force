@@ -13,15 +13,17 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 
 /** Fresh-generation decoration only. Every read/write stays inside the generation chunk. */
 public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.Settings> {
-    public record Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts,int structureChance) implements FeatureConfiguration {
-        public Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts){this(planet,landmarkChance,maximumHeight,detailAttempts,18);}
+    public record Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts,int structureChance,int foundationDepth) implements FeatureConfiguration {
+        public Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts){this(planet,landmarkChance,maximumHeight,detailAttempts,18,8);}
+        public Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts,int structureChance){this(planet,landmarkChance,maximumHeight,detailAttempts,structureChance,8);}
         public static final Codec<Settings> CODEC=RecordCodecBuilder.<Settings>create(instance->instance.group(
                 Codec.STRING.validate(value->java.util.Arrays.stream(PlanetId.values()).anyMatch(p->p.key().equals(value))?
                         DataResult.success(value):DataResult.error(()->"Unknown planet: "+value)).fieldOf("planet").forGetter(Settings::planet),
                 Codec.intRange(1,64).fieldOf("landmark_chance").forGetter(Settings::landmarkChance),
                 Codec.intRange(8,36).fieldOf("maximum_height").forGetter(Settings::maximumHeight),
                 Codec.intRange(0,32).fieldOf("detail_attempts").forGetter(Settings::detailAttempts),
-                Codec.intRange(0,128).optionalFieldOf("structure_chance",18).forGetter(Settings::structureChance)).apply(instance,Settings::new));
+                Codec.intRange(0,128).optionalFieldOf("structure_chance",18).forGetter(Settings::structureChance),
+                Codec.intRange(1,16).optionalFieldOf("maximum_foundation_depth",8).forGetter(Settings::foundationDepth)).apply(instance,Settings::new));
     }
     public AlienLandscapeFeature(){super(Settings.CODEC);}
     @Override public boolean place(FeaturePlaceContext<Settings> context){
@@ -67,7 +69,7 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
                 case "dagobah"->"dagobah_shelf_fungus";case "tatooine"->"tatooine_desert_spine";default->null;};
             if(detail!=null)world.setBlock(pos,PlanetTerrainBlocks.state(detail),2);
         }
-        if(cfg.structureChance()>0&&random.nextInt(cfg.structureChance())==0
+        if(PlanetOutpostSites.selected(world.getSeed(),planet,chunk.x,chunk.z,cfg.structureChance())
                 &&placeOutpost(context,chunk,ground))return true;
         if(random.nextInt(cfg.landmarkChance())!=0)return true;
         int cx=7+random.nextInt(2),cz=7+random.nextInt(2),base=ground[cx*16+cz]+1;
@@ -105,21 +107,25 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
     private static boolean placeOutpost(FeaturePlaceContext<Settings> context,ChunkPos chunk,int[] ground){
         var world=context.level();var random=context.random();int low=Integer.MAX_VALUE,high=Integer.MIN_VALUE;
         for(int x=1;x<=13;x++)for(int z=1;z<=13;z++){int y=ground[x*16+z];low=Math.min(low,y);high=Math.max(high,y);}
-        int base=high+1;
-        if(high-low>3||base<world.getMinBuildHeight()+7||base+13>=world.getMaxBuildHeight())return false;
-        var layout=PlanetOutpostGeometry.build(context.config().planet(),random.nextInt(3),random.nextInt(4));
+        int rotation=random.nextInt(4),depth=context.config().foundationDepth();
+        var entrance=PlanetOutpostGeometry.entrance(context.config().planet(),rotation);
+        int base=ground[entrance.x()*16+entrance.z()]+1-entrance.y();
+        if(high-base+1>depth||base-low>depth||base<world.getMinBuildHeight()+depth+1||base+13>=world.getMaxBuildHeight())return false;
+        var layout=PlanetOutpostGeometry.build(context.config().planet(),random.nextInt(3),rotation);
         var pos=new BlockPos.MutableBlockPos();int ox=chunk.getMinBlockX(),oz=chunk.getMinBlockZ();
-        // Preflight the complete clearance before any mutation; preserve generated trunks,
-        // minerals, fluids and containers. These landmarks have no block entities or rewards.
+        // Preflight all clearance before mutation. Ordinary fresh terrain can be terraced,
+        // while trunks, ores, rare clusters and containers remain obstructions.
         for(int x=1;x<=13;x++)for(int z=1;z<=13;z++)for(int y=0;y<=12;y++){
             pos.set(ox+x,base+y,oz+z);var state=world.getBlockState(pos);
-            if(!state.getFluidState().isEmpty()||state.hasBlockEntity()
-                    ||!(state.isAir()||state.canBeReplaced()||state.is(BlockTags.LEAVES)))return false;
+            boolean underStilts=context.config().planet().equals("dagobah")&&y<entrance.y()&&state.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
+            if(!state.getFluidState().isEmpty()&&!underStilts||state.hasBlockEntity()
+                    ||!(underStilts||state.isAir()||state.canBeReplaced()||state.is(BlockTags.LEAVES)||isOutpostFlora(state)
+                    ||y<depth&&isOutpostGround(state)))return false;
         }
         for(var cell:layout)if(cell.y()==0){
             boolean supported=false;
-            for(int depth=1;depth<=6;depth++){
-                pos.set(ox+cell.x(),base-depth,oz+cell.z());var state=world.getBlockState(pos);
+            for(int down=1;down<=depth;down++){
+                pos.set(ox+cell.x(),base-down,oz+cell.z());var state=world.getBlockState(pos);
                 if(state.hasBlockEntity())return false;
                 if(state.isSolid()){supported=true;break;}
                 if(!state.getFluidState().isEmpty()&&!(context.config().planet().equals("dagobah")&&state.getFluidState().is(net.minecraft.tags.FluidTags.WATER)))return false;
@@ -128,17 +134,31 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
         }
         for(int x=1;x<=13;x++)for(int z=1;z<=13;z++)for(int y=0;y<=12;y++){
             pos.set(ox+x,base+y,oz+z);
-            if(!world.isEmptyBlock(pos))world.setBlock(pos,Blocks.AIR.defaultBlockState(),2);
+            if(!world.isEmptyBlock(pos)&&world.getFluidState(pos).isEmpty())world.setBlock(pos,Blocks.AIR.defaultBlockState(),2);
         }
         for(var cell:layout){
             var state=PlanetTerrainBlocks.state(cell.material());
             world.setBlock(pos.set(ox+cell.x(),base+cell.y(),oz+cell.z()),state,2);
-            if(cell.y()==0)for(int depth=1;depth<=6;depth++){
-                pos.set(ox+cell.x(),base-depth,oz+cell.z());
+            if(cell.y()==0)for(int down=1;down<=depth;down++){
+                pos.set(ox+cell.x(),base-down,oz+cell.z());
                 if(world.getBlockState(pos).isSolid())break;
                 world.setBlock(pos,state,2);
             }
         }
         return true;
+    }
+    private static boolean isOutpostFlora(net.minecraft.world.level.block.state.BlockState state){
+        // These ordinary decorative plants were placed earlier in this same fresh-generation
+        // pass. Treating them as solid obstructions prevented almost every outpost from spawning.
+        return PlanetTerrainBlocks.is(state,"ilum_glow_geode")||PlanetTerrainBlocks.is(state,"endor_lantern_fern")
+                ||PlanetTerrainBlocks.is(state,"dagobah_shelf_fungus")||PlanetTerrainBlocks.is(state,"tatooine_desert_spine");
+    }
+    private static final String[] OUTPOST_GROUND={"ilum_glacier_stone","ilum_rime","ilum_veined_ice","tatooine_dune_crust","tatooine_strata","tatooine_ochre_rock",
+            "endor_forest_humus","endor_rootstone","mustafar_ash_crust","mustafar_obsidian_strata","mustafar_emberstone","dagobah_peat","dagobah_rootstone","jedha_sacred_stone","jedha_strata","jedha_windstone"};
+    private static boolean isOutpostGround(net.minecraft.world.level.block.state.BlockState state){
+        if(state.is(BlockTags.DIRT)||state.is(BlockTags.SAND)||state.is(BlockTags.STONE_ORE_REPLACEABLES)||state.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
+                ||state.is(Blocks.SNOW_BLOCK)||state.is(Blocks.BASALT)||state.is(Blocks.BLACKSTONE)||state.is(Blocks.SANDSTONE)||state.is(Blocks.RED_SANDSTONE))return true;
+        for(var name:OUTPOST_GROUND)if(PlanetTerrainBlocks.is(state,name))return true;
+        return false;
     }
 }

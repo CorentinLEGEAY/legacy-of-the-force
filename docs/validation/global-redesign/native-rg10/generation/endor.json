@@ -1,0 +1,10 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": false,
+  "planet": "endor",
+  "serverPid": 21548,
+  "seed": 20261202,
+  "scannedChunks": 128,
+  "generationWallMs": 9966.039597000003,
+  "totalWallMs": 10180.5369
+}

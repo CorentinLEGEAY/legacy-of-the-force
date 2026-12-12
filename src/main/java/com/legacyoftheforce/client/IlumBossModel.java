@@ -13,6 +13,7 @@ final class IlumBossModel {
         head.addOrReplaceChild("visor",cube(112,0,-3,-5,-4.06f,6,1,0),PartPose.ZERO);
         var body=root.addOrReplaceChild("body",cube(16,16,-4,0,-2,8,12,4),PartPose.ZERO);
         body.addOrReplaceChild("belt",cube(96,0,-4.3f,8,-2.4f,8.6f,2,4.8f),PartPose.ZERO);
+        body.addOrReplaceChild("clasp",cube(96,96,-1,2,-3.45f,2,3,1),PartPose.ZERO);
         var right=root.addOrReplaceChild("right_arm",cube(40,16,-3,-2,-2,4,12,4),PartPose.offset(-5,2,0));
         var left=root.addOrReplaceChild("left_arm",cube(40,16,-1,-2,-2,4,12,4),PartPose.offset(5,2,0));
         right.addOrReplaceChild("gauntlet",cube(0,64,-3.3f,5,-2.3f,4.6f,4,4.6f),PartPose.ZERO);
@@ -48,11 +49,18 @@ final class IlumBossModel {
             case TEMPLE_GUARDIAN -> {helmet(head);head.addOrReplaceChild("crest",cube(96,96,-.7f,-13,-2,1.4f,5,5),PartPose.ZERO);body.addOrReplaceChild("tabard",cube(64,32,-2,0,-3.5f,4,15,1),PartPose.ZERO);}
             case RELIC_LORD -> {mask(head);crown(head,4);body.addOrReplaceChild("reliquary",cube(96,96,-2,2,-3.5f,4,4,2),PartPose.ZERO);left.addOrReplaceChild("relic_bracer",cube(0,96,-2,3,-3,6,4,6),PartPose.ZERO);}
         }
+        boolean masked=kind.dark()||kind==BossKind.GUARDIAN||kind==BossKind.RUINS_PROTECTOR||kind==BossKind.TEMPLE_GUARDIAN;
+        if(masked)mask(head);
+        head.addOrReplaceChild("eyes",masked?cube(112,0,-2.5f,-5.5f,-4.86f,1.5f,.5f,.08f).addBox(1,-5.5f,-4.86f,1.5f,.5f,.08f):CubeListBuilder.create(),PartPose.ZERO);
+        if(heavy)body.addOrReplaceChild("armour_trim",cube(96,16,-4.5f,.5f,-3.25f,9,.7f,.15f),PartPose.ZERO);
         return LayerDefinition.create(mesh,128,128).bakeRoot();
     }
     private static CubeListBuilder cube(int u,int v,float x,float y,float z,float w,float h,float d){return CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d);}
     private static void hood(PartDefinition head){head.addOrReplaceChild("hood",cube(64,32,-4.6f,-8.6f,-4.5f,9.2f,1,9).addBox(-4.6f,-7.6f,3.5f,9.2f,8,1).addBox(-4.6f,-7.6f,-4,1,7,8).addBox(3.6f,-7.6f,-4,1,7,8),PartPose.ZERO);}
-    private static void mask(PartDefinition head){head.addOrReplaceChild("mask",cube(0,96,-3,-6,-4.6f,6,5,1),PartPose.ZERO);}
+    private static void mask(PartDefinition head){
+        head.addOrReplaceChild("mask",cube(96,64,-3.4f,-6.5f,-4.7f,6.8f,6,1),PartPose.ZERO);
+        head.addOrReplaceChild("respirator",cube(96,0,-1,-3.7f,-5.1f,2,3,1).addBox(-3.9f,-4.5f,-4.6f,1,4,1).addBox(2.9f,-4.5f,-4.6f,1,4,1),PartPose.ZERO);
+    }
     private static void helmet(PartDefinition head){head.addOrReplaceChild("helmet",cube(0,96,-4.7f,-9,-4.7f,9.4f,2,9.4f).addBox(-4.7f,-7,-3,1,7,7).addBox(3.7f,-7,-3,1,7,7),PartPose.ZERO);}
     private static void crown(PartDefinition head,int points){var crown=cube(0,96,-4.5f,-9,-4.5f,9,2,9);for(int i=0;i<points;i++)crown.addBox(-4+i*8f/Math.max(1,points-1),-12-(i%2),-2,1.3f,4,3);head.addOrReplaceChild("crown",crown,PartPose.ZERO);}
     private IlumBossModel(){}

@@ -1,3 +1,12 @@
+## RG-10 — première revue native, corrections artistiques et de génération
+
+53 PNG originaux inspectés en partie, archivés avec observations dans `docs/validation/global-redesign/native-rg10/` : douze boss/trois angles, sept PNJ/deux angles, trois vues du petit véhicule. Les deux premiers harnais ont rencontré des prototypes invalides (orientation puis portance) ; aucune contrainte de production désactivée. Premier client −1 après timeout, second arrêt propre 0 avec interruption documentée. Pas de succès global annoncé.
+
+La recherche réelle des nouveaux lieux a trouvé seulement Dagobah (145 blocs exacts, après 74 chunks demandés), rien dans les cinq autres zones de 128 chunks. Corrections regroupées : yeux masqués/pose des lames, volumes sous les équipements supérieurs des speeders, flore ordinaire autorisée au placement, entrée ancrée à la surface et terrassement borné à 8 blocs par défaut (1–16 configurable). Les futurs sites d'Endor réservent une clairière déterministe partagée avec le générateur de troncs, selon le même réglage datapack ; aucun ancien chunk réécrit. Supports, réservations, troncs, minerais, cristaux rares et conteneurs restent protégés.
+
+Build de correction et 171 JUnit verts ; dernière extension cosmétique aux stabilisateurs/cargaisons compilée ensuite. Candidat RG-11 : CC9E8113311491FAA230EDB89268AE4D937913FC79E43CA762F8730CB196881D, 1.3.0-dev. Nouvelle copie avancée : 48 fichiers hors session.lock identiques sous verrou. Prochaine action : préflight des trois prototypes avant collecte native corrigée, recherche des six lieux naturellement générés, puis véritables combats/solo/interfaces et corrections. Objectif toujours actif, aucune qualité finale ni livraison 1.3 revendiquée.
+
+---
 ## RG-01 à RG-04 — refonte globale développée, campagne native restante
 
 12 décembre 2026, nouvel objectif actif : boss (skin et gameplay), mobs, planètes/structures/terrains, speeders et interfaces. Mini-plan et fichiers : `docs/16_REFONTE_GLOBALE.md`. Douze silhouettes/atlas128px et animations de boss, sept modèles/accessoires de PNJ, carrosseries modulaires partagées monde/garage, panneaux/boutons holographiques et HUD Force revus. Footwork serveur borné/configurable entre attaques, anticipations/parades conservées. Six architectures traversables et six reliefs enrichis ; génération uniquement dans les nouveaux chunks, appuis/volume et réservations préflightés, pas de butin gratuit.

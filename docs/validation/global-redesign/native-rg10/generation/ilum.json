@@ -1,0 +1,10 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": false,
+  "planet": "ilum",
+  "serverPid": 21548,
+  "seed": 20261202,
+  "scannedChunks": 128,
+  "generationWallMs": 12172.802298999995,
+  "totalWallMs": 12783.2288
+}

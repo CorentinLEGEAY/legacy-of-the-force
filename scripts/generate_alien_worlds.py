@@ -182,7 +182,7 @@ def worlds():
    dimension_type=DATA/'dimension_type/mustafar.json';value=json.loads(dimension_type.read_text())
    value['fixed_time']=11000;value['ambient_light']=.16;write(dimension_type,value)
   structure_chance={'ilum':18,'tatooine':12,'endor':10,'mustafar':14,'dagobah':10,'jedha':12}[planet]
-  write(DATA/f'worldgen/configured_feature/{planet}_alien_landscape.json',{'type':NS+'alien_landscape','config':{'planet':planet,'landmark_chance':chance,'maximum_height':height,'detail_attempts':details,'structure_chance':structure_chance}})
+  write(DATA/f'worldgen/configured_feature/{planet}_alien_landscape.json',{'type':NS+'alien_landscape','config':{'planet':planet,'landmark_chance':chance,'maximum_height':height,'detail_attempts':details,'structure_chance':structure_chance,'maximum_foundation_depth':8}})
   write(DATA/f'worldgen/placed_feature/{planet}_alien_landscape.json',{'feature':NS+planet+'_alien_landscape','placement':[]})
   for path in (DATA/'worldgen/biome').glob(planet+'_*.json'):
    value=json.loads(path.read_text());value['effects']['fog_color']=fog;value['effects']['sky_color']=sky

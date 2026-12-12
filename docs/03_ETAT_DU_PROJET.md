@@ -8,6 +8,8 @@ Candidat courant : **8FE9C75A901225B30ACB9EF3BBC43007176DDCF0FA4042C4F1DB2045F34
 
 Campagne groupée lancée : `scripts/test-boss-six-planets.ps1 -Run rg13`, six mondes isolés, deux vrais clients par planète, douze combats et oracles indépendants ; résultat non anticipé. Les sujets figés photographiés ne valident pas la tactique des boss. Prochaine tâche : collecter tous les résultats, corriger ensemble les défauts reproductibles et poursuivre la qualité des silhouettes, interfaces et accès aux structures. Objectif global toujours actif ; aucune livraison 1.3 annoncée.
 
+Site : galerie distincte `website/redesign.html`, 11 PNG originaux avec provenance/hashes, lien depuis la présentation existante. Vérification navigateur réelle : introduction, personnages, six mondes, interfaces, ouverture du PNG original et chargement des 12 images (emblème compris). Liens locaux et 11 hashes vérifiés par script. Aucun déploiement public, test mobile ou téléchargement 1.3 revendiqué. Aperçu local : `http://127.0.0.1:8765/redesign.html` tant que le serveur HTTP reste actif.
+
 ## RG-10 — première revue native, corrections artistiques et de génération
 
 53 PNG originaux inspectés en partie, archivés avec observations dans `docs/validation/global-redesign/native-rg10/` : douze boss/trois angles, sept PNJ/deux angles, trois vues du petit véhicule. Les deux premiers harnais ont rencontré des prototypes invalides (orientation puis portance) ; aucune contrainte de production désactivée. Premier client −1 après timeout, second arrêt propre 0 avec interruption documentée. Pas de succès global annoncé.

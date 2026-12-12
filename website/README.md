@@ -13,3 +13,5 @@ Le sélecteur planétaire est utilisable au clavier (flèches, Home/End). La gal
 `assets/captures.json` conserve les empreintes des12captures originales, le profil local source, le PID du client, la dimension et l'écran effectivement observés. Les images proviennent de Minecraft, dans une copie de démonstration ; elles ne certifient pas un nouveau parcours de survie/fabrication. Les collecteurs Java sont uniquement dans `src/gameTest`.
 
 Le téléchargement1.2.0 est explicitement présenté comme aperçu, avec sa limite de validation solo actuelle. La version livrée1.1.0 reste proposée séparément. État de vérification et session : `docs/15_PAGE_PRESENTATION.md`.
+
+`redesign.html` présente séparément les premières captures natives de la refonte1.3 en développement. Les PNG originaux sont copiés sans retouche dans `assets/redesign/` ; leur provenance et leurs SHA-256 sont conservés dans `captures.json` dans ce même dossier. Les limites des portraits figés, prototypes et menus sont explicites ; aucun téléchargement1.3 ni validation finale n'est annoncé. La galerie fonctionne sans JavaScript, avec liens vers les images complètes et mise en page responsive.

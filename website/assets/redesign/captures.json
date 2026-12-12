@@ -2,60 +2,70 @@
   "date": "2026-12-12",
   "images": [
     {
-      "sha256": "CFB8936E9AB686FB4DF1FD1BC80219409C8EA8C5298C40FD9DE34AFA57D7EF6C",
-      "image": "dagobah.png",
-      "nativeCapture": "run-global-client-rg12sites/screenshots/global_site_dagobah_quarter.png"
-    },
-    {
-      "sha256": "B864FB1F2BBBEB1DD84BD1420EFDD32092ABDDF04F2EA5E6B0EFA7EA274E9557",
-      "image": "endor.png",
-      "nativeCapture": "run-global-client-rg12sites/screenshots/global_site_endor_quarter.png"
-    },
-    {
-      "sha256": "BA77FC8807430F5E686E09BFAC4B6EEE431C34474858C03E0A0221259935A05C",
       "image": "guardian.png",
-      "nativeCapture": "run-global-client-rg11/screenshots/global_boss_ilum_guardian_quarter.png"
+      "nativeCapture": "docs/validation/global-redesign/native-rg14b/screenshots/global_boss_ilum_guardian_quarter.png",
+      "sha256": "87C077B5C0EA8084E036F0A4EEB283C9DB61C446128CB7C73C41EDC5A525741F"
     },
     {
-      "sha256": "060C9B0D4E981D51C79B18A8E451F998B782C195BFEB32788AF3E256B8852941",
       "image": "hermit.png",
-      "nativeCapture": "run-global-client-rg11/screenshots/global_boss_dagobah_force_hermit_quarter.png"
+      "nativeCapture": "docs/validation/global-redesign/native-rg14b/screenshots/global_boss_dagobah_force_hermit_quarter.png",
+      "sha256": "F462A6756B1FBBA36EB8370A05DB12D2CBD3FC23B08141FE3ACE55F9FB38F3FF"
     },
     {
-      "sha256": "F863450C6A42970AD7B1267E54E1B0FC55A45B4C567D9FDF6A522BB90E50DF12",
-      "image": "ilum.png",
-      "nativeCapture": "run-global-client-rg12sites/screenshots/global_site_ilum_quarter.png"
-    },
-    {
-      "sha256": "91F951BDFFBD8CCDC8F87A065F348F33E03414C558834D4A21779926825EB3EF",
-      "image": "jedha.png",
-      "nativeCapture": "run-global-client-rg12sites/screenshots/global_site_jedha_quarter.png"
-    },
-    {
-      "sha256": "6DFF03C423EC73A8A0620006D45114DFC2D32C097FFDCB6F90C1F05173AC2332",
-      "image": "journal.png",
-      "nativeCapture": "run-global-client-rg12/screenshots/global_ui_journal_scale2.png"
-    },
-    {
-      "sha256": "B32B6F9D3AEEBDC3BE9E38FE0A8D52C33BB72641A894761733A6ACF18A9A8034",
-      "image": "mustafar.png",
-      "nativeCapture": "run-global-client-rg12sites/screenshots/global_site_mustafar_quarter.png"
-    },
-    {
-      "sha256": "A5B6D21201BE5019060AC1B243EB00AEDD045241AAEF20868CA558809B4FEAB3",
-      "image": "profile.png",
-      "nativeCapture": "run-global-client-rg12/screenshots/global_ui_profile_scale2.png"
-    },
-    {
-      "sha256": "0B2798D019581728500100BD76B59E6C714A98D73F6AE0F520F481C2F335D44F",
       "image": "speeder.png",
-      "nativeCapture": "run-global-client-rg11/screenshots/global_speeder_small_quarter.png"
+      "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_speeder_small_quarter.png",
+      "sha256": "7BE34F63971B19D37A17599817CDE6A91E6858DED3CA536FF114D3ACFB2033ED"
     },
     {
-      "sha256": "ADFA0B447CD2367885853257EAE402ED280A5320F6BFCC1064F9AB5B21669686",
+      "image": "profile.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_profile_scale2.png",
+      "sha256": "3F18E3A82DF3B43351650D797C75335E256288DCDE03BAF43CD47E12CB071488"
+    },
+    {
+      "image": "journal.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg12/ui-rg12/screenshots/global_ui_journal_scale2.png",
+      "sha256": "6DFF03C423EC73A8A0620006D45114DFC2D32C097FFDCB6F90C1F05173AC2332"
+    },
+    {
+      "image": "models.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_models_scale2.png",
+      "sha256": "CEFD47B4F16BE54B048BAD1B678161254D37A6443A3A6D78F30AAB149ABF7FA5"
+    },
+    {
+      "image": "garage.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_garage_courier_scale2.png",
+      "sha256": "953BBFBE686A3CBC5F6610286440AB93315075A9442C35A55BBFD8EDA5CBB01A"
+    },
+    {
+      "image": "ilum.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg15c/global_site_ilum_quarter.png",
+      "sha256": "0FA697EF584646B0626C2479121677F09166E3C8DC91992AAE4A9C8D29DE5F9A"
+    },
+    {
       "image": "tatooine.png",
-      "nativeCapture": "run-global-client-rg12sites/screenshots/global_site_tatooine_quarter.png"
+      "nativeCapture": "docs/validation/global-redesign/native-rg15c/global_site_tatooine_quarter.png",
+      "sha256": "3A0E5C2FDCA156480EAAB0830D1102877B217515517300E65963A672614689FC"
+    },
+    {
+      "image": "endor.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg15c/global_site_endor_quarter.png",
+      "sha256": "A2A50D8DDFE7C0C69DBBC777BC9F7D0F0EE679DBBA4DA0188FFA8C54E7016B75"
+    },
+    {
+      "image": "mustafar.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg15c/global_site_mustafar_quarter.png",
+      "sha256": "51ADF00545B99306F8B295E0F5AAFC3211EF20D0176037F21D45D05898944BAE"
+    },
+    {
+      "image": "dagobah.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg15c/global_site_dagobah_quarter.png",
+      "sha256": "833EDEAF637F7DDE7743D060F2A58083F90AF0CE2C74091A876A63CDCD7F5B4C"
+    },
+    {
+      "image": "jedha.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg15c/global_site_jedha_quarter.png",
+      "sha256": "1242153FDB5CA71365F2C5F20A674175DF1B4804741DC4AEBE92A458DB014FE9"
     }
   ],
-  "scope": "Unedited native Minecraft images, development 1.3. Staged characters and prototype; actual menus; naturally generated sites. Not final aesthetic approval or combat proof."
+  "scope": "Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, vehicle and menus RG15b, natural sites RG15c, unchanged journal RG12. Not final aesthetic approval, combat or driving proof."
 }

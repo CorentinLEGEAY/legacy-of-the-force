@@ -1,0 +1,125 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "client-process.json",
+      "bytes": 397,
+      "sha256": "B9D4143F836058A72014F83372208627677970F4707A2E2C55863CA5028CD2E8"
+    },
+    {
+      "path": "client.log",
+      "bytes": 9742,
+      "sha256": "9BA6E6DDB99C2CB8DE153BA1DD44BFE19D3CE29CA1C718D84F303905B52F717D"
+    },
+    {
+      "path": "global_site_dagobah_quarter.png",
+      "bytes": 1154041,
+      "sha256": "833EDEAF637F7DDE7743D060F2A58083F90AF0CE2C74091A876A63CDCD7F5B4C"
+    },
+    {
+      "path": "global_site_endor_quarter.png",
+      "bytes": 1346511,
+      "sha256": "A2A50D8DDFE7C0C69DBBC777BC9F7D0F0EE679DBBA4DA0188FFA8C54E7016B75"
+    },
+    {
+      "path": "global_site_ilum_quarter.png",
+      "bytes": 1312872,
+      "sha256": "0FA697EF584646B0626C2479121677F09166E3C8DC91992AAE4A9C8D29DE5F9A"
+    },
+    {
+      "path": "global_site_jedha_quarter.png",
+      "bytes": 1519541,
+      "sha256": "1242153FDB5CA71365F2C5F20A674175DF1B4804741DC4AEBE92A458DB014FE9"
+    },
+    {
+      "path": "global_site_mustafar_quarter.png",
+      "bytes": 1151247,
+      "sha256": "51ADF00545B99306F8B295E0F5AAFC3211EF20D0176037F21D45D05898944BAE"
+    },
+    {
+      "path": "global_site_tatooine_quarter.png",
+      "bytes": 1502103,
+      "sha256": "3A0E5C2FDCA156480EAAB0830D1102877B217515517300E65963A672614689FC"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1208,
+      "sha256": "2118AA0B687AF481E6D5881EF7BB2B6FCF72408877CAA989A7352411BBE83A78"
+    },
+    {
+      "path": "reload/session-11784/dagobah.json",
+      "bytes": 254,
+      "sha256": "39827CCE7986014D6D5D59E7A8364BFD701C35A249A8D680EF9BBDFD1D96C6F1"
+    },
+    {
+      "path": "reload/session-11784/endor.json",
+      "bytes": 252,
+      "sha256": "4F5E3743EEB250F794A711FC2EDD215C1EA87E4365CF9341E6774A8EBE7BD1C5"
+    },
+    {
+      "path": "reload/session-11784/ilum.json",
+      "bytes": 250,
+      "sha256": "8BC5C8165EA4B322C8AF7395041FBCE025F20AFDA3776CF68C7A62791316566A"
+    },
+    {
+      "path": "reload/session-11784/jedha.json",
+      "bytes": 252,
+      "sha256": "303E53D30CABE4E67ED7F4564B7F191466FB45C2AC26D4E5FE8A7415B92B15F8"
+    },
+    {
+      "path": "reload/session-11784/mustafar.json",
+      "bytes": 254,
+      "sha256": "6749C143E28D3EFE9506BF39F2C4EB06D7F66151D6269A40D76A23B15225CBB0"
+    },
+    {
+      "path": "reload/session-11784/tatooine.json",
+      "bytes": 255,
+      "sha256": "3DD6008E3FC42305CFBD1CCA13E764AA7516838582B1A596854A1AE2D246C976"
+    },
+    {
+      "path": "review.json",
+      "bytes": 4467,
+      "sha256": "868C3DA07A4CB7C7D1946925890BCC151F293DE036F453F4A65177CBE7000EF2"
+    },
+    {
+      "path": "server.log",
+      "bytes": 11914,
+      "sha256": "FD8AEBDFA633FE87882ED0796C7542412A85C9638E9CBF6EFC54752CA5449E1A"
+    },
+    {
+      "path": "site_dagobah_quarter.json",
+      "bytes": 644,
+      "sha256": "E367C9B2D3503DFEED27656E574EF76D9183FBE70DCE939F45E1AAA65F3934D9"
+    },
+    {
+      "path": "site_endor_quarter.json",
+      "bytes": 640,
+      "sha256": "5FCBB4B2226C32D2F67C06602F300400EFB0B53B4D8E249BBEC5F0086F459C13"
+    },
+    {
+      "path": "site_ilum_quarter.json",
+      "bytes": 639,
+      "sha256": "C85A4DDA693168F6CBAD6E47ADCBD0FD33EFCE41BC60C574549F24A4A056F8E1"
+    },
+    {
+      "path": "site_jedha_quarter.json",
+      "bytes": 641,
+      "sha256": "EBA5558750BEBB7E3A40A4535F3064D1CE82ABDA96F3FB512D4B277F89CCAA6C"
+    },
+    {
+      "path": "site_mustafar_quarter.json",
+      "bytes": 646,
+      "sha256": "F03F5F2B5FF3407C1B1F467C61C412A5857EF3DD69FEC91B53F125FCED1567BE"
+    },
+    {
+      "path": "site_tatooine_quarter.json",
+      "bytes": 647,
+      "sha256": "7287435946003EC2413298DF8A15A31F7C5AE1953E2C8C4D3DD98CB948BB1CB1"
+    },
+    {
+      "path": "website-check.json",
+      "bytes": 393,
+      "sha256": "7CE744557B9737D011695734E0A1DEA7744497CFBDE8512E4CDB0FD8588D587D"
+    }
+  ]
+}

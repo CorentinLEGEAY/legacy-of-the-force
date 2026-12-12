@@ -1,0 +1,22 @@
+{
+  "case": "site_ilum_quarter",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 10744,
+  "artifactSha256": "38B677211C097828F959E962F061728D51FDBD202A6F637010D356CA3A7B1371",
+  "source": "7f0f034236c76f7746723b026fd3a14c074fed32",
+  "display": "3",
+  "dimension": "legacyoftheforce:ilum",
+  "screen": "world",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 524,
+  "minimumDisplayedFps": 144,
+  "maximumDisplayedFps": 144,
+  "guiScale": 2,
+  "programsReady": true,
+  "x": 1637.5,
+  "y": 103.37999999523163,
+  "z": 1568.5,
+  "onGround": false,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

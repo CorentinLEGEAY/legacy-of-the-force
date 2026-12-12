@@ -1,0 +1,41 @@
+"""Copy reviewed original framebuffers; no resizing, cropping or image modification."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+
+ROOT = Path(__file__).resolve().parents[1]
+ARCHIVE = ROOT / 'docs/validation/global-redesign'
+
+
+def main():
+    sources = {
+        'guardian': 'native-rg14b/screenshots/global_boss_ilum_guardian_quarter.png',
+        'hermit': 'native-rg14b/screenshots/global_boss_dagobah_force_hermit_quarter.png',
+        'speeder': 'native-rg15b/global_speeder_small_quarter.png',
+        'profile': 'native-rg15b/global_ui_profile_scale2.png',
+        'journal': 'native-rg12/ui-rg12/screenshots/global_ui_journal_scale2.png',
+        'models': 'native-rg15b/global_ui_models_scale2.png',
+        'garage': 'native-rg15b/global_ui_garage_courier_scale2.png',
+    }
+    for planet in ('ilum', 'tatooine', 'endor', 'mustafar', 'dagobah', 'jedha'):
+        sources[planet] = f'native-rg15c/global_site_{planet}_quarter.png'
+    # Validate every input before changing the gallery. Originals remain in their archives.
+    images = []
+    for name, relative in sources.items():
+        source = ARCHIVE / relative
+        data = source.read_bytes()
+        assert data[:8] == b'\x89PNG\r\n\x1a\n', source
+        assert (int.from_bytes(data[16:20], 'big'), int.from_bytes(data[20:24], 'big')) == (1280, 720), source
+        images.append(dict(image=name+'.png', nativeCapture=source.relative_to(ROOT).as_posix(),
+                           sha256=hashlib.sha256(data).hexdigest().upper()))
+    output = ROOT / 'website/assets/redesign'
+    for name, relative in sources.items():
+        shutil.copyfile(ARCHIVE / relative, output / (name+'.png'))
+    (output / 'captures.json').write_text(json.dumps(dict(date='2026-12-12', images=images,
+        scope='Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, vehicle and menus RG15b, natural sites RG15c, unchanged journal RG12. Not final aesthetic approval, combat or driving proof.'), indent=2)+'\n', encoding='utf-8')
+    print(f'Copied {len(images)} original captures with SHA-256 provenance')
+
+
+if __name__ == '__main__':
+    main()

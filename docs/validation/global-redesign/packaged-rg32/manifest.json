@@ -1,0 +1,80 @@
+{
+  "scope": "Pinned standalone NeoForge installed JAR, two fresh native JVMs; saved water flow and Ilum loading, no client gameplay claim. Prior installed JAR retained by SHA-256 before replacement.",
+  "files": [
+    {
+      "path": "installation/server.properties",
+      "bytes": 1639,
+      "sha256": "EB2B201CF7B1C8A4E86CA33107C6EBFD58F3E0C2DCF92D8ECEF1325A62FE25ED"
+    },
+    {
+      "path": "installation/user_jvm_args.txt",
+      "bytes": 339,
+      "sha256": "60908CCC470BC913341006FB076BAF75B1CE2D9C132B837AEC133E8D98474278"
+    },
+    {
+      "path": "packaged-rg32p-launcher.log",
+      "bytes": 218,
+      "sha256": "943BD08DB0C13BFE88EB941B8E54602F78D78BCB7A5ACDEB320CF343088997D5"
+    },
+    {
+      "path": "packaged-rg32p-oracle-error.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "packaged-rg32p-oracle.json",
+      "bytes": 371,
+      "sha256": "3A4670FA2BFB351B78FD235410F9016E44212E35AF6D0BFE785DF6249C0D2865"
+    },
+    {
+      "path": "packaged-rg32p-phase1-console.log",
+      "bytes": 30223,
+      "sha256": "35133CC80EB409DBCB001F96D0258415D787E08BEA09EA9B2AFFD078E678F1F8"
+    },
+    {
+      "path": "packaged-rg32p-phase1.log",
+      "bytes": 20399,
+      "sha256": "5D420E24A3BE17EEB8335911FBFD8AB342C2234B30618FE3B79538E517949E52"
+    },
+    {
+      "path": "packaged-rg32p-phase2-console.log",
+      "bytes": 29392,
+      "sha256": "E0556F070542502E883FC3B7776B9D870912A6BF55818813F72A674A63716F2F"
+    },
+    {
+      "path": "packaged-rg32p-phase2.log",
+      "bytes": 19316,
+      "sha256": "3F6AEB3B38F04D21D1DEF21FBE48E35C0E30984F6D4FC291E8CDD3585ECBC2A8"
+    },
+    {
+      "path": "packaged-rg32p-result.json",
+      "bytes": 1600,
+      "sha256": "ED1C243D0C82AE9A53C0A2D3A473BE6253D37A2B00C41270E2B179DA29D4C803"
+    },
+    {
+      "path": "world/level.dat",
+      "bytes": 2168,
+      "sha256": "54916339E2B5E7F4750B3BE90D71CF63DCABFEF6D1B23E3AE185DC1CBCB9E714"
+    },
+    {
+      "path": "world/region/r.-1.-1.mca",
+      "bytes": 815104,
+      "sha256": "22295DA8F67677D9701E30C098BA81BA8B5F75E131081EBD309404F828A3E33D"
+    },
+    {
+      "path": "world/region/r.-1.0.mca",
+      "bytes": 872448,
+      "sha256": "68A1A9F4BD1A0A044721D19C9A7DFC3507B5EE466EE14289ED79F6909D9A66CE"
+    },
+    {
+      "path": "world/region/r.0.-1.mca",
+      "bytes": 872448,
+      "sha256": "08A1D05D1CCC15CF4EEC60F36E213506F12E9E064B82BEDA78683219CBE9DE47"
+    },
+    {
+      "path": "world/region/r.0.0.mca",
+      "bytes": 937984,
+      "sha256": "B284DBD3AA9BC3E9C1336B5A71F129EBA4BA9745E51299524C58A847658818A9"
+    }
+  ]
+}

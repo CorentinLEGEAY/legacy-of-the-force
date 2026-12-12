@@ -1,8 +1,14 @@
+## RG32 — JAR corrigé installé et sauvegardé — 12 décembre 2026
+
+`test-packaged-server.ps1 -Run rg32p` puis oracle indépendant verts, deux JVM NeoForge autonomes arrêtées0 sans fermeture forcée ; écoulement natif sauvegardé/relu, Ilum chargé, aucun harnais distribué et mixins dédiés/client séparés. JAR1011A240… réellement installé, archive15fichiers `packaged-rg32/`. Ancien D896… conservé par empreinte avant désactivation normale. Solo rg32s en cours, client976 sur écran3 en français ; première victoire et passage au Givre observés, aucun succès final anticipé.
+
+Correction de décompte documentaire : comparaison ZIP = **1767entrées non-répertoire**, tandis que l'audit des sorties préparées en compare1766 (le manifeste JAR est supplémentaire). Le delta ne contient toujours que les deux classes de combat.
+
 ## RG32n — coin réel reproduit et deux combats contrôlés verts — 12 décembre 2026
 
 Natif dédié vert : SHARDS produit deux vraies entités dans le coin reproduit de RG31 et refuse le lancement vers une boîte libre derrière un obstacle ; SIGHT préfère la cible visible ; Gardien/Givre terminent leurs deux combats contrôlés. Arrêt serveur normal0 et toutes dimensions sauvées. Quatre NBT, logs/configuration sous `combat-rg32n/`. Ce sont des acteurs contrôlés et une scène synthétique déclarée, pas deux sockets.
 
-Candidat **1011A2400D0C1A1D85143A5951178761B070595CBB6F54D1F36C54325E31D124**,181JUnit verts. Comparaison ZIP avec D896… archivé : seuls `BossDuelTactics.class` et `IlumBossEntity.class` diffèrent ;1766entrées comparées, monde/speeders/client/ressources byte-identiques (`rg32-separated/delta-from-d896.json`). Les preuves de marche/rendu de ces composants inchangés restent rattachées à leur candidat d'origine ; les combats du Givre doivent être repris. Solo frais rg32s prévu, français/écran3/1280×720, tutoriel de souris désactivé dans ce seul profil de test. Après succès : relecture puis deux clientsIlum, sans nouvelle modification de production pendant ces collectes.
+Candidat **1011A2400D0C1A1D85143A5951178761B070595CBB6F54D1F36C54325E31D124**,181JUnit verts. Comparaison ZIP avec D896… archivé : seuls `BossDuelTactics.class` et `IlumBossEntity.class` diffèrent ;1767entrées comparées, monde/speeders/client/ressources byte-identiques (`rg32-separated/delta-from-d896.json`). Les preuves de marche/rendu de ces composants inchangés restent rattachées à leur candidat d'origine ; les combats du Givre doivent être repris. Solo frais rg32s prévu, français/écran3/1280×720, tutoriel de souris désactivé dans ce seul profil de test. Après succès : relecture puis deux clientsIlum, sans nouvelle modification de production pendant ces collectes.
 
 ## RG32 — volumes des deux projectiles, correction après contrôle natif — 12 décembre 2026
 

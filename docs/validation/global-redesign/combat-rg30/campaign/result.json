@@ -1,0 +1,25 @@
+{
+  "jarSha256": "D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A",
+  "stopped": false,
+  "run": "rg30",
+  "cases": [
+    {
+      "passed": true,
+      "planet": "dagobah",
+      "oracleExit": 0,
+      "scenarioExit": 0,
+      "run": "rg3005"
+    },
+    {
+      "passed": true,
+      "planet": "jedha",
+      "oracleExit": 0,
+      "scenarioExit": 0,
+      "run": "rg3006"
+    }
+  ],
+  "frozenInputs": true,
+  "complete": false,
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat",
+  "source": "1dca26b5aab168e4ddbd824566aaa2adda831248"
+}

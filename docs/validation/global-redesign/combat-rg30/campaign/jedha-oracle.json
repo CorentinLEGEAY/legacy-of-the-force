@@ -1,0 +1,31 @@
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "jedha",
+  "nativePids": [
+    21544,
+    27504,
+    28428
+  ],
+  "bosses": [
+    {
+      "kind": "temple_guardian",
+      "phaseTwoEffect": "temple_ward",
+      "damagingSignature": "TEMPLE_WAVE",
+      "contributors": 2
+    },
+    {
+      "kind": "relic_lord",
+      "phaseTwoEffect": "relic_drain_damage",
+      "damagingSignature": "RELIC_STORM",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 3400,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0,
+  "normallyWornOutSabers": 0,
+  "rareIdentitiesPreserved": 4,
+  "temporaryEncounterEntitiesCleared": true
+}

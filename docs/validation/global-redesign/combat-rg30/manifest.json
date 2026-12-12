@@ -1,0 +1,276 @@
+{
+  "date": "2026-12-12",
+  "scope": "Original two-case native campaign, including failures; no discarded attempt or retouched framebuffer",
+  "files": [
+    {
+      "path": "campaign/artifact-final.json",
+      "bytes": 157,
+      "sha256": "48A4663E97741FF40A0F60F6D5901CDB94106D0945866AD7A82B6B87E7CAA7B9"
+    },
+    {
+      "path": "campaign/artifact-initial.json",
+      "bytes": 157,
+      "sha256": "48A4663E97741FF40A0F60F6D5901CDB94106D0945866AD7A82B6B87E7CAA7B9"
+    },
+    {
+      "path": "campaign/candidate-inputs.json",
+      "bytes": 46597,
+      "sha256": "BA499CE7DDB4E3BD7BFF215F66ED7004A03BB4CABD68AA820C03F3830FF9BCE4"
+    },
+    {
+      "path": "campaign/dagobah-oracle-error.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "campaign/dagobah-oracle.json",
+      "bytes": 789,
+      "sha256": "B4EDABCD44441CCF0CD818141D89BC95BD91AAA80EA6D0786BBCAAD26026A9C1"
+    },
+    {
+      "path": "campaign/dagobah-session.log",
+      "bytes": 340,
+      "sha256": "953139F92643C52BAEC0D2BBC94C1540446453A43ADE7CC1BCCD11E71FA8DE5D"
+    },
+    {
+      "path": "campaign/jedha-oracle-error.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "campaign/jedha-oracle.json",
+      "bytes": 779,
+      "sha256": "27E5A1A45D7DC64065F4F7A8277C4D48DF3969A607B40B0339C6D72E08BFEC8E"
+    },
+    {
+      "path": "campaign/jedha-session.log",
+      "bytes": 340,
+      "sha256": "003186F1814E8DC5874EFAEE6A157D929DDCD6E95B01E27D7A500D06B7AACFE8"
+    },
+    {
+      "path": "campaign/result.json",
+      "bytes": 610,
+      "sha256": "B70CF67FCC0EB400D6B04B20DDF77B6CA98A4FDDF891C08FCB4D206A3F0BF380"
+    },
+    {
+      "path": "dagobah/client-one/client.log",
+      "bytes": 16867,
+      "sha256": "2E5AF4972B4B1B764AAB92BEEF2373E48A0BB649DCD2CBF81B6C0EF56128B57B"
+    },
+    {
+      "path": "dagobah/client-one/screenshots/boss-force_hermit-phase1.png",
+      "bytes": 331028,
+      "sha256": "DCCE4AB0212BCEFCC338930EE9D90E4D6D381B30263641E6F493A0CD90A3F67F"
+    },
+    {
+      "path": "dagobah/client-one/screenshots/boss-force_hermit-phase2.png",
+      "bytes": 284687,
+      "sha256": "34AC9CCD78EFAFFE21CE296322D299BC0FBAC2C66038C90881EF74C6F78368A6"
+    },
+    {
+      "path": "dagobah/client-one/screenshots/boss-force_hermit-phase3.png",
+      "bytes": 271829,
+      "sha256": "7F5E744ED9D44841914FCBB84F90ABEEFECF6ACC8360E1A8D74A9E75593D7E32"
+    },
+    {
+      "path": "dagobah/client-one/screenshots/boss-illusion_master-phase1.png",
+      "bytes": 291963,
+      "sha256": "BC0BF2D0714F4045521A255DA9850409115E1E6530CAAF96A354E713E56BD9BD"
+    },
+    {
+      "path": "dagobah/client-one/screenshots/boss-illusion_master-phase2.png",
+      "bytes": 207638,
+      "sha256": "3B886828D272D7A8B3E368DB47B1AA7B2B7CFF46DD8B75EF1893A925A72CA059"
+    },
+    {
+      "path": "dagobah/client-one/screenshots/boss-illusion_master-phase3.png",
+      "bytes": 197925,
+      "sha256": "1461C125C106D56984667BAB9AEF7FF09A81526F99B031CDD1CDA822210C26CB"
+    },
+    {
+      "path": "dagobah/client-one/validation/boss-network-client.nbt",
+      "bytes": 1020,
+      "sha256": "767B3D638D4E4DF8D3F5BF290CD8DF1A654D00EFB06A8A43ABC0C66142A724F7"
+    },
+    {
+      "path": "dagobah/client-two/client.log",
+      "bytes": 17142,
+      "sha256": "EB30F7D9AB01DC23942690EDD2DF2B92926AEFF17F2859D3F364FEF918657FF8"
+    },
+    {
+      "path": "dagobah/client-two/screenshots/boss-force_hermit-phase1.png",
+      "bytes": 334186,
+      "sha256": "D7C501DF1E8CAB86FF15CA0818E9E01060BC22AB3103A4389CB9340F68ABF569"
+    },
+    {
+      "path": "dagobah/client-two/screenshots/boss-force_hermit-phase2.png",
+      "bytes": 276940,
+      "sha256": "1B845CAB9727899D36C70ED6EF2449EBC18F1946199E37C7E1C010AA386A1E14"
+    },
+    {
+      "path": "dagobah/client-two/screenshots/boss-force_hermit-phase3.png",
+      "bytes": 311527,
+      "sha256": "6327591EC5F6917A4F976E1BCFC6011AE05CA8829EB8BF73A752C946AA620092"
+    },
+    {
+      "path": "dagobah/client-two/screenshots/boss-illusion_master-phase1.png",
+      "bytes": 352616,
+      "sha256": "3DFE8F7714DA660D628C2B51237350A21BABE83E1AC029F2A4FF9293BF44A3F8"
+    },
+    {
+      "path": "dagobah/client-two/screenshots/boss-illusion_master-phase2.png",
+      "bytes": 196790,
+      "sha256": "50BC9F1D2BDF9994FE24532ED1996A12D45BFDE528052C854C7489AF6DDDA1DA"
+    },
+    {
+      "path": "dagobah/client-two/screenshots/boss-illusion_master-phase3.png",
+      "bytes": 190944,
+      "sha256": "5212FFC1AA9B71384BFB49B5A0851B63596917B493D64426B73B29BC03362337"
+    },
+    {
+      "path": "dagobah/client-two/validation/boss-network-client.nbt",
+      "bytes": 1386,
+      "sha256": "16D8B837D5A128F87430FEC57754CDE0A9C3F04809CC00FA38769ACD5187F745"
+    },
+    {
+      "path": "dagobah/processes.json",
+      "bytes": 644,
+      "sha256": "1820E2E58CC18CBEC1889B16763527AE1B0455B5E9394E6E8CABCD4D1CDFABBD"
+    },
+    {
+      "path": "dagobah/server-players/1bb6a541-6980-38fc-a853-181de9eb31d8.dat",
+      "bytes": 2784,
+      "sha256": "79A68849D12FCEA04E3FC69FA4F8564BFB67C90E36213D6AD3DA2684D26ACED7"
+    },
+    {
+      "path": "dagobah/server-players/9713e147-c047-3ed9-aaac-6df18d3deefa.dat",
+      "bytes": 2385,
+      "sha256": "AD3E450C23FC3852D80142EB1C2AF10BF0E2FD37040D7FC97A0AB1A0618929E4"
+    },
+    {
+      "path": "dagobah/server-validation/boss-network-server.nbt",
+      "bytes": 6308,
+      "sha256": "9CFEB973F7DE02C208F2C2B8D35CD70DDEED6BA37D9ED8A1AD97A1562A6E7D9C"
+    },
+    {
+      "path": "dagobah/server.log",
+      "bytes": 77579,
+      "sha256": "BFC6C241B94319810FA472269ACA1BBEA26909115827E953F80BDBCA592140FD"
+    },
+    {
+      "path": "dagobah/server.properties",
+      "bytes": 1627,
+      "sha256": "B5C3BCDFCC00C40427DD0EB470580B5CE3D03CFB974965FF1D0A54735442892D"
+    },
+    {
+      "path": "jedha/client-one/client.log",
+      "bytes": 17198,
+      "sha256": "20C2360E2FB9D501E9BEEAD8F77EBA9377CB677A18CC148C8CBB9DB53D3BA857"
+    },
+    {
+      "path": "jedha/client-one/screenshots/boss-relic_lord-phase1.png",
+      "bytes": 352964,
+      "sha256": "9124417CD8BAABAA9BDE8DBA65B064254C943E8AC10EF1771183AFD8FDAEFA0F"
+    },
+    {
+      "path": "jedha/client-one/screenshots/boss-relic_lord-phase2.png",
+      "bytes": 198912,
+      "sha256": "B8DB1E461709C217CFC390C7EE4D5FB5F6FB79116A0526BCDB310D271A159CCD"
+    },
+    {
+      "path": "jedha/client-one/screenshots/boss-relic_lord-phase3.png",
+      "bytes": 191491,
+      "sha256": "D484DB659A3A8C6663A767BBC86F8990C38588AB3E8474BB3331E28C174A6CE1"
+    },
+    {
+      "path": "jedha/client-one/screenshots/boss-temple_guardian-phase1.png",
+      "bytes": 342661,
+      "sha256": "7C266FEB7E6A1E09D4A2F376E00A67F5BF56123CE1BE38E6CFD225FA78855C72"
+    },
+    {
+      "path": "jedha/client-one/screenshots/boss-temple_guardian-phase2.png",
+      "bytes": 164307,
+      "sha256": "ACA118D18840C291D40F8D8AA0E17935CCE5B013E28BAB3AB83BD8CFFC7D71CA"
+    },
+    {
+      "path": "jedha/client-one/screenshots/boss-temple_guardian-phase3.png",
+      "bytes": 215669,
+      "sha256": "AFF8C05ED4620B28D4E614A46BABF6BE2D4E5F986567C0D329FD7ABDA4CA072C"
+    },
+    {
+      "path": "jedha/client-one/validation/boss-network-client.nbt",
+      "bytes": 1015,
+      "sha256": "6F4531F3141144F90703903D4753D2E2973B8785B2EFA9F86678050389422612"
+    },
+    {
+      "path": "jedha/client-two/client.log",
+      "bytes": 17455,
+      "sha256": "7D8810D945AE1537C989B24433834CC61AA474559C72112B1C128D07667D86C1"
+    },
+    {
+      "path": "jedha/client-two/screenshots/boss-relic_lord-phase1.png",
+      "bytes": 403461,
+      "sha256": "77A78BBDF8426DC9AC17DC6E9460F874B3E867EDA03087AFBE8B90066FF178D1"
+    },
+    {
+      "path": "jedha/client-two/screenshots/boss-relic_lord-phase2.png",
+      "bytes": 170117,
+      "sha256": "6DDEB6024612873B9DD90C77933119E34999D537F8F5CBF35792D32AA894F343"
+    },
+    {
+      "path": "jedha/client-two/screenshots/boss-relic_lord-phase3.png",
+      "bytes": 114140,
+      "sha256": "0D34BCE157CFEF4B5D0E883CF66A6414EFDA1E58E2B945947F70E507DC49F92C"
+    },
+    {
+      "path": "jedha/client-two/screenshots/boss-temple_guardian-phase1.png",
+      "bytes": 425006,
+      "sha256": "B823D0532F09147C77E722B22808080DFE82989AE3355381A44CF6A661B472C6"
+    },
+    {
+      "path": "jedha/client-two/screenshots/boss-temple_guardian-phase2.png",
+      "bytes": 143669,
+      "sha256": "C9AAB5F0CC5F11C1CCEC6D34E24E4D259E1C7ADB13960DC88BE81F085CA7A167"
+    },
+    {
+      "path": "jedha/client-two/screenshots/boss-temple_guardian-phase3.png",
+      "bytes": 201893,
+      "sha256": "5A5B88875BA6CDD291316C1B5052A29577FC4DA2F1712DD99F1B5893292F1946"
+    },
+    {
+      "path": "jedha/client-two/validation/boss-network-client.nbt",
+      "bytes": 1191,
+      "sha256": "9C124A4EA9658E94B2DE6BAF531D53ADA5EDA320DA9E4C437D7BB014DDD8FB66"
+    },
+    {
+      "path": "jedha/processes.json",
+      "bytes": 642,
+      "sha256": "98670F79C8024E5F4E02CC3FA7354AAC51053D2C885EAFC89CA96EDB9A09C2D6"
+    },
+    {
+      "path": "jedha/server-players/1bb6a541-6980-38fc-a853-181de9eb31d8.dat",
+      "bytes": 2512,
+      "sha256": "57D6426FAE3EE7A72EBF543DD33707909555941D4EC33EEA9479B3E4F66A3171"
+    },
+    {
+      "path": "jedha/server-players/9713e147-c047-3ed9-aaac-6df18d3deefa.dat",
+      "bytes": 2399,
+      "sha256": "A3B9D12FB6934A20BE3EDB2EBF81611ED868FEC7825BFDDBD2AD2E5393A3E578"
+    },
+    {
+      "path": "jedha/server-validation/boss-network-server.nbt",
+      "bytes": 6186,
+      "sha256": "8DBE335644744638234B815533F59FB0179AB9BEC1D3F0727B3FBFF6206C0010"
+    },
+    {
+      "path": "jedha/server.log",
+      "bytes": 90526,
+      "sha256": "6375D0EEBB20AFD6F49187D03BE0938D57C435BBA52CD033BE8ED2B24C42EFB7"
+    },
+    {
+      "path": "jedha/server.properties",
+      "bytes": 1627,
+      "sha256": "CA70B1D2F86D0734E0A00DB40E0732D000247BF740E45E6F8E105A7672818E78"
+    }
+  ]
+}

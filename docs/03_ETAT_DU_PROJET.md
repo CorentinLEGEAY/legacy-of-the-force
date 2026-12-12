@@ -1,3 +1,9 @@
+## RG30 — deux paires réseau validées sur le candidat courant — 12 décembre 2026
+
+Dagobah rg3005 et Jedha rg3006 vertes : scénarios0/oracles indépendants0, quatre combats réels, deux contributeurs par victoire, effets phase2/signatures causant des dégâts observés, XP/butin/identités rares exacts, aucune victoire en attente et temporaires nettoyés.24PNG natifs et six processus distincts ; clients/serveurs arrêtés normalement sans fermeture forcée. Résultat final `frozenInputs=true`, JAR D896… et254classes inchangés. Sources de lancement1dca26b ; commits suivants uniquement documentation/présentation et futur lanceur solo, pas les classes chargées. Archive `combat-rg30/` conserve les données originales et empreintes.
+
+La confirmation native d'inscription au socle corrige bien le parcours des deux bots, sans élargir les permissions de production. Les quatre autres paires RG26 portent sur A941… : ne pas les additionner silencieusement pour déclarer douze combats réseau du nouveau JAR. Contrôle solo/relecture à poursuivre ; aucune clôture1.3 ni approbation artistique finale.
+
 ## RG31 — préparation du contrôle solo, lancement différé — 12 décembre 2026
 
 Référence : exigences solo/sauvegarde de modules/bosses/SPEC.md et docs/05_TESTS_ET_SECURITE.md. Mini-plan du lanceur `scripts/test-boss-solo.ps1` : Python installé découvert comme les autres scripts, affichage3 explicite et fenêtre1280×720, source/JAR/écran conservés dans le résultat natif. Analyse syntaxique PowerShell verte. Aucun changement de production ni compilation pendant RG30 ; solo pas encore lancé pour laisser la paire réseau seule à l'écran. Après collecte réseau : rg31 depuis les seules métadonnées de monde dédié rg2601, puis rg31r copie complète du solo arrêté avec Recover. Exiger les oracles natifs et les vrais codes de sortie ; aucune victoire/relecture annoncée d'avance.

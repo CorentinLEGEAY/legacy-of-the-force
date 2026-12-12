@@ -1,0 +1,31 @@
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "dagobah",
+  "nativePids": [
+    15416,
+    20392,
+    22584
+  ],
+  "bosses": [
+    {
+      "kind": "force_hermit",
+      "phaseTwoEffect": "perception_trial",
+      "damagingSignature": "MIRE_WAVE",
+      "contributors": 2
+    },
+    {
+      "kind": "illusion_master",
+      "phaseTwoEffect": "mental_spike_damage",
+      "damagingSignature": "SHADOW_CHORUS",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 2800,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0,
+  "normallyWornOutSabers": 0,
+  "rareIdentitiesPreserved": 5,
+  "temporaryEncounterEntitiesCleared": true
+}

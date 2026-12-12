@@ -1,0 +1,18 @@
+{
+  "complete": false,
+  "cases": [
+    {
+      "scenarioExit": 1,
+      "run": "rg3301",
+      "oracleExit": null,
+      "passed": false,
+      "planet": "ilum"
+    }
+  ],
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat",
+  "run": "rg33",
+  "jarSha256": "1011A2400D0C1A1D85143A5951178761B070595CBB6F54D1F36C54325E31D124",
+  "frozenInputs": true,
+  "stopped": false,
+  "source": "7c56b9e33c62c31b800426160ff4a95302a80777"
+}

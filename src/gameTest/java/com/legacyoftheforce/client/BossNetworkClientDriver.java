@@ -44,6 +44,7 @@ public final class BossNetworkClientDriver {
     private static final boolean SOLO=Boolean.getBoolean("lotf.validation.bossSolo"), RECOVER=Boolean.getBoolean("lotf.validation.bossSoloRecover");
     private static int foodCount,fluidStage;private static long fluidAfter;private static CompoundTag fluidPrediction;
     private static BlockPos altar;
+    private static final BossArenaWalkRecovery SIGHT_ROUTE=new BossArenaWalkRecovery();
     private static UUID joiningEncounter, joinedEncounter;
     private static IlumBossEntity previous;
     private static Seen pendingIcePush;private static long pendingIceAt;
@@ -169,7 +170,8 @@ public final class BossNetworkClientDriver {
             // The real arena is a nine-block square. A radius-3.4 circle kept these
             // clients away from a boss using its corners until their credit expired.
             double edge=Math.max(Math.abs(offset.x),Math.abs(offset.z));
-            if(edge>3.9) { edgeRecoveryTicks++;face(mc,center.add(0,1,0));controls(mc,true,false,false);return; }
+            double safeEdge=4.5-mc.player.getBbWidth()/2-.1;
+            if(edge>safeEdge) { edgeRecoveryTicks++;face(mc,center.add(0,1,0));controls(mc,true,false,false);return; }
             if(CAMPAIGN&&boss.kind()==BossKind.DESERT_EXILE&&boss.phase()==3&&!SIGNATURES.contains(boss.getUUID())){
                 // Stock fixture: Sand Ring reaches six blocks but deliberately spares the inner 42%.
                 // Walk into its visible ring for this damage probe; never alter position or health.
@@ -183,6 +185,7 @@ public final class BossNetworkClientDriver {
             // Give fast shards room to become visible and counterable by this real client.
             boolean awaitShards=target==boss&&boss.kind()==BossKind.FROST_LORD&&boss.phase()==2&&!seen.iceInteracted;
             controls(mc,distance>(awaitShards?4.8:2.15),distance<(awaitShards?4.2:1.45),false);
+            if(target==boss&&SIGHT_ROUTE.step(mc,target,altar,ticks)){lineOfSightRecoveryTicks++;cache(mc);return;}
             if(!mc.player.hasLineOfSight(target))sidestepOccluder(mc,target);
             if(target==ice && !seen.iceInteracted && ticks-seen.lastIcePush>=40) {
                 // Native orientation precedes the command; a fast projectile cannot wait for next tick's movement packet.
@@ -247,7 +250,8 @@ public final class BossNetworkClientDriver {
         boolean alreadyJumping=mc.options.keyJump.isDown();mc.options.keyJump.setDown(jump);if(jump&&!alreadyJumping)jumpInputTicks++;
     }
     private static void cache(Minecraft mc) {
-        var tag=new CompoundTag();tag.putUUID("owner",mc.player.getUUID());tag.putString("dimension",mc.level.dimension().location().toString());tag.put("Inventory",mc.player.getInventory().save(new ListTag()));tag.putFloat("health",mc.player.getHealth());cached=tag;
+        var tag=new CompoundTag();tag.putUUID("owner",mc.player.getUUID());tag.putString("dimension",mc.level.dimension().location().toString());tag.put("Inventory",mc.player.getInventory().save(new ListTag()));tag.putFloat("health",mc.player.getHealth());
+        var position=new ListTag();for(double axis:new double[]{mc.player.getX(),mc.player.getY(),mc.player.getZ()})position.add(DoubleTag.valueOf(axis));tag.put("Pos",position);cached=tag;
     }
     private static void finish(Minecraft mc) throws Exception {
         require(cached!=null && SEEN.size()==2 && SEEN.values().stream().allMatch(s->s.phases.containsAll(Set.of(1,2,3)) && (CAMPAIGN?PHASE_TWO.contains(s.id)&&SIGNATURES.contains(s.id):s.ice) && s.signature && s.defeated),"Both client-observed fights must finish all mechanics before disconnect");
@@ -257,5 +261,5 @@ public final class BossNetworkClientDriver {
         proof.putInt("edgeRecoveryTicks",edgeRecoveryTicks);proof.putInt("jumpInputTicks",jumpInputTicks);proof.putInt("lineOfSightRecoveryTicks",lineOfSightRecoveryTicks);
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/boss-network-client.nbt"),proof,262144);finished=true;LegacyOfTheForce.LOGGER.info("BOSS_NETWORK_CLIENT_PASS");mc.stop();
     }
-    private static void attackTiming(CompoundTag proof){proof.putInt("bossAttackPeriodTicks",CAMPAIGN?60:45);proof.putInt("bossAttackPhaseTicks",CAMPAIGN?attackPhase:0);proof.putInt("lineOfSightRecoveryTicks",lineOfSightRecoveryTicks);}
+    private static void attackTiming(CompoundTag proof){proof.putInt("bossAttackPeriodTicks",CAMPAIGN?60:45);proof.putInt("bossAttackPhaseTicks",CAMPAIGN?attackPhase:0);proof.putInt("lineOfSightRecoveryTicks",lineOfSightRecoveryTicks);proof.putInt("sightRoutePlans",SIGHT_ROUTE.plans());proof.put("sightRoute",SIGHT_ROUTE.diagnostics());}
 }

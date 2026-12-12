@@ -1,3 +1,9 @@
+## RG33 rouge / RG34 — pilote réseau bloqué derrière un obstacle — 12 décembre 2026
+
+RG33 Ilum rouge, entrées1011…/254classes figées vérifiées : Gardien vaincu mais second acteur non éligible. Dernière contribution tick1159 contre victoire vers2820, au-delà de600 ; dégâts cumulés59,21 ne suffisent pas à prolonger le crédit. Client2 comptabilise1650ticks de récupération de visibilité ; dernier état serveur ligne de vue bloquée, position élevée devant l'obstacle. Le serveur refuse correctement la récompense, aucun relâchement des critères. Deux clients et serveur arrêtés normalement, échec et données conservés sous `combat-rg33/`.
+
+Mini-plan du seul harnais : `BossArenaWalkRecovery.java` remplace l'oscillation prolongée par recherche bornée sur81cases du vrai sol d'arène ; support/volume joueur et rayon de vue natifs, chemins cardinaux, touches marche/saut uniquement, replanification au plus une fois par seconde, échec explicite après10secondes bloquées. Marge d'arène calculée à partir de la largeur physique du joueur, sans dépasser les vrais murs. `BossNetworkClientDriver` utilise ce parcours lorsque la vue du boss est bloquée, conserve positions et diagnostics de parcours dans ses preuves. Aucun setter de position/vitesse, téléportation, dégagement de blocs ni commande serveur de permission. Compilation GameTest verte, JAR1011… inchangé ;255classes de harnais exclues. Reprise ciblée RG34 nécessaire, succès non anticipé. Les181JUnit de production restent ceux du build inchangé.
+
 ## RG32 — solo et nouvelle ouverture validés — 12 décembre 2026
 
 Solo rg32s, client/serveur intégré976, français/écran3/1280×720 : deux victoires réelles, oracle natif vert. Gardien4parades/2ripostes payées, Givre4/2 ; interactions glace réelles et signatures, XP1600/alignementnet0, deux reliques/huit cellules, aucune victoire en attente. Équipement/niveau/placement initiaux préparés, mobs ambiants désactivés ; pas une aventure continue.

@@ -1,0 +1,576 @@
+{
+  "run": "rg35",
+  "jarSha256": "7F7BFCA16852D39A20121221430133F7067221F26B9714E0B16B9745B4B36E8A",
+  "source": "b8d1ea8cd3da9fb2e7aeab51e89e5425eea9013e",
+  "scope": "Original staged frozen-subject native captures. Collection integrity only; inspect images and combat separately.",
+  "images": 50,
+  "clientExit": 0,
+  "serverSaved": true,
+  "files": [
+    {
+      "path": "screenshots/global_boss_ilum_guardian_front.png",
+      "bytes": 113144,
+      "sha256": "33C6D88F1556BDE957E9F1F48D7680006F0FBCA36DE36DD57515C772E290F634"
+    },
+    {
+      "path": "screenshots/global_boss_ilum_guardian_rear.png",
+      "bytes": 109135,
+      "sha256": "848C8F0FEC661605C0CF6A73F18A6EA033B0BB082CB15AD00AC8F2C6955AFDC9"
+    },
+    {
+      "path": "screenshots/global_boss_ilum_guardian_quarter.png",
+      "bytes": 182983,
+      "sha256": "223C17FDD40DB2F0D0201244133151218402C77C735BB2092F6C4705822C9EA6"
+    },
+    {
+      "path": "screenshots/global_boss_ilum_frost_lord_front.png",
+      "bytes": 113041,
+      "sha256": "46340C781891ACCAF19241A885D0165799A06DB86E511C873CC0259D6E5A7329"
+    },
+    {
+      "path": "screenshots/global_boss_ilum_frost_lord_rear.png",
+      "bytes": 113681,
+      "sha256": "AF736FC335D3B8E078247B6F8634A7107CD0FB000C42EB89E8D3632575AC2162"
+    },
+    {
+      "path": "screenshots/global_boss_ilum_frost_lord_quarter.png",
+      "bytes": 182166,
+      "sha256": "A067D03E8512EE75F4A418D61A2638AA4A81D9EC0FA560E98285758C926A1129"
+    },
+    {
+      "path": "screenshots/global_boss_tatooine_wandering_knight_front.png",
+      "bytes": 110831,
+      "sha256": "DCB8C8C6CA4585A0220631C6EF6A5E3D9D7320FC61B7A1A17796CF930EB6C733"
+    },
+    {
+      "path": "screenshots/global_boss_tatooine_wandering_knight_rear.png",
+      "bytes": 108295,
+      "sha256": "9ECBA8B8D0C9A4979F8231FD8BF043E4601B819824D094252D9650A727D49F87"
+    },
+    {
+      "path": "screenshots/global_boss_tatooine_wandering_knight_quarter.png",
+      "bytes": 181582,
+      "sha256": "6A80D8BA7FB03A0A3493F9395FA35804009394918DB00CA906CBB3B7017E01FF"
+    },
+    {
+      "path": "screenshots/global_boss_tatooine_desert_exile_front.png",
+      "bytes": 110774,
+      "sha256": "69D866CCC67EAE2BB801076D19EC0FF2BD61D6103FE123D4489EFA7C6B645DC3"
+    },
+    {
+      "path": "screenshots/global_boss_tatooine_desert_exile_rear.png",
+      "bytes": 108531,
+      "sha256": "597228EB8A0FB8C14A4F6BE33820D45AF804BC625F68A452F77DAF3A642E711B"
+    },
+    {
+      "path": "screenshots/global_boss_tatooine_desert_exile_quarter.png",
+      "bytes": 181338,
+      "sha256": "DD9BA3E1F8DED99BD34731AE84B0025BD359F0833FD9B5C28ECA3FDCE214B168"
+    },
+    {
+      "path": "screenshots/global_boss_endor_nature_keeper_front.png",
+      "bytes": 111841,
+      "sha256": "E1B993BC1EE5E39FCA35FF778F94DB9CAE2845AF6AFBB2E2BD1987339001E552"
+    },
+    {
+      "path": "screenshots/global_boss_endor_nature_keeper_rear.png",
+      "bytes": 110369,
+      "sha256": "87508533FF379B8DBEE4365FD7A85AE74784BDB22E4DDFA3CA5843AFB6F1A987"
+    },
+    {
+      "path": "screenshots/global_boss_endor_nature_keeper_quarter.png",
+      "bytes": 182653,
+      "sha256": "C8C9267553CB8F283B658029620152B59D4C1C64A4D775EFFC56A0C8CED591E6"
+    },
+    {
+      "path": "screenshots/global_boss_endor_night_assassin_front.png",
+      "bytes": 111155,
+      "sha256": "DB1658ED88C9AA2AC1803808A0C9DD8E555400B0C1280FE916CE61A2896D4E9E"
+    },
+    {
+      "path": "screenshots/global_boss_endor_night_assassin_rear.png",
+      "bytes": 109042,
+      "sha256": "C1B0F82B824EB04B83328B9E523F2205CC9C97B47E1FD2F4B9CD4A136BEA7C76"
+    },
+    {
+      "path": "screenshots/global_boss_endor_night_assassin_quarter.png",
+      "bytes": 181656,
+      "sha256": "2C2661AAA9AD015380C127D6DF9BBF2B16F9A50DAB3222A2E3F9DFC4DFC916C9"
+    },
+    {
+      "path": "screenshots/global_boss_mustafar_ruins_protector_front.png",
+      "bytes": 111081,
+      "sha256": "0FF054ED5E63EFF58517A2F5730B452DD5AA273A5427C970F5C1A87AA7C1B565"
+    },
+    {
+      "path": "screenshots/global_boss_mustafar_ruins_protector_rear.png",
+      "bytes": 108812,
+      "sha256": "3F8FAE6024D6FA15629B4A2EBD62D1925AD7A5E53F65A15901C3D5AA697B2B5F"
+    },
+    {
+      "path": "screenshots/global_boss_mustafar_ruins_protector_quarter.png",
+      "bytes": 181821,
+      "sha256": "59AAF141D7B1DB5051A5D86C3647ED549B83602134B740CD10A1B9D703FA0BC3"
+    },
+    {
+      "path": "screenshots/global_boss_mustafar_flame_lord_front.png",
+      "bytes": 110895,
+      "sha256": "8D26AF72EF679AE822E82C03C75DAF1C9189A3E68A247CD8C2135BAAAB649A7B"
+    },
+    {
+      "path": "screenshots/global_boss_mustafar_flame_lord_rear.png",
+      "bytes": 108683,
+      "sha256": "9F8DB09B9FCB2DC88BF2B59E9AA1971B3A772103D796A806ADDC2AF90A96B885"
+    },
+    {
+      "path": "screenshots/global_boss_mustafar_flame_lord_quarter.png",
+      "bytes": 181666,
+      "sha256": "70ADB7A58260464E679FB9E9DF7B66013ED8D78952247C28C5900C465E142A4D"
+    },
+    {
+      "path": "screenshots/global_boss_dagobah_force_hermit_front.png",
+      "bytes": 112284,
+      "sha256": "0F73EDD29EFB88A98563FB4009EFF4D9D5BAE864F58E92D0943A4475F6ACD80B"
+    },
+    {
+      "path": "screenshots/global_boss_dagobah_force_hermit_rear.png",
+      "bytes": 108099,
+      "sha256": "D9494E17685B80C0A850688904CFFB1703303F9CD8B80911B198F177088FC043"
+    },
+    {
+      "path": "screenshots/global_boss_dagobah_force_hermit_quarter.png",
+      "bytes": 181616,
+      "sha256": "63030CEFA8B820A95827F7368DEA2B1AEA0D7CD78AD8661C416DABD97D52A663"
+    },
+    {
+      "path": "screenshots/global_boss_dagobah_illusion_master_front.png",
+      "bytes": 109206,
+      "sha256": "7FA006A5B3BE72602AE6A858E171995626CB234B5EF633E27FC80A94DC6A5B4E"
+    },
+    {
+      "path": "screenshots/global_boss_dagobah_illusion_master_rear.png",
+      "bytes": 109738,
+      "sha256": "33841293C7E16B6B80D655335D2B4265A3F0972DDDEB74E0EB9DA5C96B267D1D"
+    },
+    {
+      "path": "screenshots/global_boss_dagobah_illusion_master_quarter.png",
+      "bytes": 180368,
+      "sha256": "AC9C29670DAA8BE58EC39939517110664988D2B60BA4ADC4BB25DBDBED64C73F"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_temple_guardian_front.png",
+      "bytes": 113045,
+      "sha256": "E0F061C0053CCE6E2F84F998E414FCD2E97DFBC857FE1C9035EB54F73992E98B"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_temple_guardian_rear.png",
+      "bytes": 110630,
+      "sha256": "3CAB95FB82A73A1D003E3646B872F59148DC3F3117D47EF5CBEE3AA28CD058E4"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_temple_guardian_quarter.png",
+      "bytes": 183330,
+      "sha256": "0ECF5441196D80AE4F179C5CE2A652E27C1CE8490DCB5B9C4D305AAC3445D708"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_relic_lord_front.png",
+      "bytes": 111059,
+      "sha256": "69540CEC3E654E76DA531E0052E6D7D2248A092AE8939CDF897AFAA02DBB1706"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_relic_lord_rear.png",
+      "bytes": 109248,
+      "sha256": "9145BBE97468A126C412DAD1012CABB4226C5F9268A7C2AFB23E08035D5C62A3"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_relic_lord_quarter.png",
+      "bytes": 180983,
+      "sha256": "BD98B38A2ACC643D056A3563CE4E47B46ED763D39C61A9F1301BFEFD1C7C81DB"
+    },
+    {
+      "path": "screenshots/global_person_jedi_front.png",
+      "bytes": 108006,
+      "sha256": "49B3C0AA12EBDB855CCF69946895971F1BDBACE93ACCA4E8DE2EE16233861B46"
+    },
+    {
+      "path": "screenshots/global_person_jedi_quarter.png",
+      "bytes": 177191,
+      "sha256": "DBDEE1AAF5A846F116A1FEAB55FE384D8D70EA01FF37A636FCED38A1F3934195"
+    },
+    {
+      "path": "screenshots/global_person_hermit_front.png",
+      "bytes": 110020,
+      "sha256": "AA9A79193251B9460755BB65F7F4492EA1ABB2C03F7CF44BFC550F2DACAF094A"
+    },
+    {
+      "path": "screenshots/global_person_hermit_quarter.png",
+      "bytes": 177670,
+      "sha256": "71C75D60E887C5B1A66A32F133E56146DF23FF77043374E6468F936843DD20E4"
+    },
+    {
+      "path": "screenshots/global_person_sith_front.png",
+      "bytes": 106431,
+      "sha256": "9235902684A10C184AC11C85CD10355AA71B0715AF648D9086E18F52E846DC85"
+    },
+    {
+      "path": "screenshots/global_person_sith_quarter.png",
+      "bytes": 176870,
+      "sha256": "21B22CD75A36303B412D2185E84E6258616C99F637EAE7DCF4E068437560482C"
+    },
+    {
+      "path": "screenshots/global_person_explorer_front.png",
+      "bytes": 106527,
+      "sha256": "5852EAB44DFC454D9CC52C81B105B95116E92362CA4C816FEEC93B15E71D361C"
+    },
+    {
+      "path": "screenshots/global_person_explorer_quarter.png",
+      "bytes": 175381,
+      "sha256": "CADD7CC5EC7537A6B2BD1C2EE6FA8F55074A88DA65755856D76A6EC76B837C46"
+    },
+    {
+      "path": "screenshots/global_person_merchant_front.png",
+      "bytes": 106813,
+      "sha256": "875A4E15B2BC8CBB02D7477DA821BB4B232A308E06C3607FC9D9E5F87178C366"
+    },
+    {
+      "path": "screenshots/global_person_merchant_quarter.png",
+      "bytes": 176737,
+      "sha256": "0D69275A9542FAB891CFABC70B2A227D6B47AA81312F51D434C7E0CE7C4AED65"
+    },
+    {
+      "path": "screenshots/global_person_pilot_front.png",
+      "bytes": 109009,
+      "sha256": "0ECD9C5FEFABE521D34D77584BA9F20BD5CE335F81814DA08C5FB426ADEEB161"
+    },
+    {
+      "path": "screenshots/global_person_pilot_quarter.png",
+      "bytes": 175872,
+      "sha256": "11F31184B617F4866398879977724546EFE8CD3FB2588B91483266805D00231F"
+    },
+    {
+      "path": "screenshots/global_person_hunter_front.png",
+      "bytes": 107684,
+      "sha256": "6EA35BC6E6B0071D53F29FA84088B12CD40E821517B263C9017F82E1B3739B0B"
+    },
+    {
+      "path": "screenshots/global_person_hunter_quarter.png",
+      "bytes": 174909,
+      "sha256": "BB4E6ACCF0D0D464ABB9D0F1195DD7994FC64997AC2AB1A6FE6ED57968CCCACB"
+    },
+    {
+      "path": "validation/boss_dagobah_force_hermit_front.json",
+      "bytes": 637,
+      "sha256": "D88172F26DBC45D9A0BDA12C1CED97AD228F94C4E83325358DE18C27C1563D80"
+    },
+    {
+      "path": "validation/boss_dagobah_force_hermit_quarter.json",
+      "bytes": 639,
+      "sha256": "7C0BB3A339B88111C06648C426B7BEB1A6DE95D9D6674F5285C695BAB81CDA7F"
+    },
+    {
+      "path": "validation/boss_dagobah_force_hermit_rear.json",
+      "bytes": 637,
+      "sha256": "8650DD98882A91B2D9529F7029973FB2A511519EE41D941E530EAF1906269156"
+    },
+    {
+      "path": "validation/boss_dagobah_illusion_master_front.json",
+      "bytes": 640,
+      "sha256": "79E58039937EF65DA5A7A351AA11D2C88F455439127B4C01E8A700257D15D717"
+    },
+    {
+      "path": "validation/boss_dagobah_illusion_master_quarter.json",
+      "bytes": 642,
+      "sha256": "48D14D2F04478CEC21BFF5B631A1C11A9C96A5E63FC384E54FF2114F61B7326B"
+    },
+    {
+      "path": "validation/boss_dagobah_illusion_master_rear.json",
+      "bytes": 640,
+      "sha256": "91E114219FFD16AF7092FBEF470784AE9FB714BCC05DF77DB6DA033952C90F7F"
+    },
+    {
+      "path": "validation/boss_endor_nature_keeper_front.json",
+      "bytes": 636,
+      "sha256": "781583006E91EAE64C594A8D30D848E3451C87E20800A524A8C6CC858FB8FAAB"
+    },
+    {
+      "path": "validation/boss_endor_nature_keeper_quarter.json",
+      "bytes": 638,
+      "sha256": "85147C48C5751A26C82B74E19D92DD7944E32D6F0F43FB0186AA04A748BB8DDF"
+    },
+    {
+      "path": "validation/boss_endor_nature_keeper_rear.json",
+      "bytes": 636,
+      "sha256": "5AAA144AE932C2F5ED00BE0396F8DC1A0029A33FF307B03FD725E9C35643B836"
+    },
+    {
+      "path": "validation/boss_endor_night_assassin_front.json",
+      "bytes": 637,
+      "sha256": "DDBC89D93B6C8706209B93CAD5F3E9453128A8DB0A7CE3B0356D165AAE9EB4F1"
+    },
+    {
+      "path": "validation/boss_endor_night_assassin_quarter.json",
+      "bytes": 639,
+      "sha256": "CF26992654061F144D293FD5B8A41D4B6FE5C879706CBA0CEFB71BB2DBC0A7BA"
+    },
+    {
+      "path": "validation/boss_endor_night_assassin_rear.json",
+      "bytes": 637,
+      "sha256": "04C46983464DB30F4A01166D2579D95E17A5E2F836214ED0BA1B4587925FFD59"
+    },
+    {
+      "path": "validation/boss_ilum_frost_lord_front.json",
+      "bytes": 632,
+      "sha256": "5550144A8D87FEB07A699ECF4C6BB160E3C8494A254FD8D05D6661D210F029CC"
+    },
+    {
+      "path": "validation/boss_ilum_frost_lord_quarter.json",
+      "bytes": 634,
+      "sha256": "0C0DB851EBD30C3B83B9794892EDA3830F6BAEBFEAC7D334FC8FEB1E3DE27EFE"
+    },
+    {
+      "path": "validation/boss_ilum_frost_lord_rear.json",
+      "bytes": 632,
+      "sha256": "BCB625D5FCE6EFB7DBBDD4F9CADEAABBC8732D30A877E89D16E62B3ED3255A40"
+    },
+    {
+      "path": "validation/boss_ilum_guardian_front.json",
+      "bytes": 630,
+      "sha256": "CB7488860DC2478C22DA04EB34E0BDA8D1438D88F90A61593BE6761D587FEBE5"
+    },
+    {
+      "path": "validation/boss_ilum_guardian_quarter.json",
+      "bytes": 632,
+      "sha256": "DCE5BF636182BE8674428808FEC2D08B32383F08263F22578556C7EF2CC78C6A"
+    },
+    {
+      "path": "validation/boss_ilum_guardian_rear.json",
+      "bytes": 630,
+      "sha256": "DF2847391D818D8350C2804714A8932882631BE7A67227D1B504BBFBE9FDA353"
+    },
+    {
+      "path": "validation/boss_jedha_relic_lord_front.json",
+      "bytes": 633,
+      "sha256": "5FA559F2DB3CC041414B578ED41BE4FB7981634CD17D881B8585FA6DFD7789DB"
+    },
+    {
+      "path": "validation/boss_jedha_relic_lord_quarter.json",
+      "bytes": 635,
+      "sha256": "4E8EDD58A63B9ECFA0F5E446920E48F3B04B9FBCD8EB86E324AAA4BF1B29E548"
+    },
+    {
+      "path": "validation/boss_jedha_relic_lord_rear.json",
+      "bytes": 633,
+      "sha256": "BE518E3C4A839BB4886335E5CE63E7933725EFCEBF3CC056B739667C739DF2F1"
+    },
+    {
+      "path": "validation/boss_jedha_temple_guardian_front.json",
+      "bytes": 638,
+      "sha256": "2CBB078B7587700BDAB424C2B088CDB513A0CE42842198F73C7787F1FF1A13B3"
+    },
+    {
+      "path": "validation/boss_jedha_temple_guardian_quarter.json",
+      "bytes": 640,
+      "sha256": "D66256C2F6DB535CDF441FF389CDA5FFE908EB004666E2F9E7F66F215814BF43"
+    },
+    {
+      "path": "validation/boss_jedha_temple_guardian_rear.json",
+      "bytes": 638,
+      "sha256": "1C877714AF80E14A9FF4AFDE6F4E7F1CA26E15230543FE868986C70781AE48DE"
+    },
+    {
+      "path": "validation/boss_mustafar_flame_lord_front.json",
+      "bytes": 636,
+      "sha256": "FEA5BBDD433A3E25B9BD9123BFCB5422EBFDDCAB648A01ACD65FD7FD8B25423C"
+    },
+    {
+      "path": "validation/boss_mustafar_flame_lord_quarter.json",
+      "bytes": 638,
+      "sha256": "E3493055B409BF219B5344D7AB1BC9852E8601CCC75C6C3B15176219DEC4FD91"
+    },
+    {
+      "path": "validation/boss_mustafar_flame_lord_rear.json",
+      "bytes": 636,
+      "sha256": "4617B2AA4E806FB8212FEFE1DC4A63567F2D4D502D2FB21183DC4C2EBF459EB4"
+    },
+    {
+      "path": "validation/boss_mustafar_ruins_protector_front.json",
+      "bytes": 641,
+      "sha256": "53F2EDC9B9898499A974BDC0809E8613A9FBC4E068BF76C4DAA2F3A94F10E1C0"
+    },
+    {
+      "path": "validation/boss_mustafar_ruins_protector_quarter.json",
+      "bytes": 643,
+      "sha256": "6681F1B144230DBEDF46FFB4F29F0CBEC92AF0ACF255FCCD16C1DE4B3A8D9928"
+    },
+    {
+      "path": "validation/boss_mustafar_ruins_protector_rear.json",
+      "bytes": 641,
+      "sha256": "FF2ADE35F6964E0A4CD56682A3CC4776F903ED4ACF840A844FBC7230C290B549"
+    },
+    {
+      "path": "validation/boss_tatooine_desert_exile_front.json",
+      "bytes": 638,
+      "sha256": "13D196E234CADFD41380FC2571BD7599F852AB01657D0D6A59B123F8F7F8F4EB"
+    },
+    {
+      "path": "validation/boss_tatooine_desert_exile_quarter.json",
+      "bytes": 640,
+      "sha256": "0F98B89006B4F27210FDF19405699CB36419B4991600ED384CF0C7B9F3D7B9E4"
+    },
+    {
+      "path": "validation/boss_tatooine_desert_exile_rear.json",
+      "bytes": 638,
+      "sha256": "F2A8CF6FD0921EC0D78C11C3E533B398D60C32EDE260376F100D5ED94AB06C72"
+    },
+    {
+      "path": "validation/boss_tatooine_wandering_knight_front.json",
+      "bytes": 642,
+      "sha256": "0427C26B5A70DAB0DEAFF1AA7C178C6F3496CE395DC8241A7112C97D8E47D1A0"
+    },
+    {
+      "path": "validation/boss_tatooine_wandering_knight_quarter.json",
+      "bytes": 644,
+      "sha256": "4A39C73EDE657D648D5EF61B8B8FE14BD25BC168513594B230B0428F63A75274"
+    },
+    {
+      "path": "validation/boss_tatooine_wandering_knight_rear.json",
+      "bytes": 642,
+      "sha256": "5D1724D240C9DB6EAD2F237DEA33AC235A4A152390C87A8D3EBCD0B5A5D97905"
+    },
+    {
+      "path": "validation/person_explorer_front.json",
+      "bytes": 627,
+      "sha256": "1F5A55F7CA32A3D4B1A9EED6A3E685053D316C999F39D730CE19E6D8CBBEF2FF"
+    },
+    {
+      "path": "validation/person_explorer_quarter.json",
+      "bytes": 629,
+      "sha256": "C678F8A491CF194EB44FF102BF7E121E65EE11E16557739CC7817E6DD51E31C8"
+    },
+    {
+      "path": "validation/person_hermit_front.json",
+      "bytes": 625,
+      "sha256": "A5BF8954C271AAD5D64BD03DB6672BDFF2A502DDF3953FD70695CCD5922A03B7"
+    },
+    {
+      "path": "validation/person_hermit_quarter.json",
+      "bytes": 627,
+      "sha256": "37098427C635A9222FD3F78268754E6549BDA7FEF12A4DBBB3C9E7CA0A6A93B0"
+    },
+    {
+      "path": "validation/person_hunter_front.json",
+      "bytes": 625,
+      "sha256": "00C53822287E9AEB8D90721E52D96F0F28259B2AA23583F04B4DCF6564D82C65"
+    },
+    {
+      "path": "validation/person_hunter_quarter.json",
+      "bytes": 627,
+      "sha256": "6AF9DC8F3F643EE754632AD740E305D9D14244E7A992C112D89EB1C33D46CDA4"
+    },
+    {
+      "path": "validation/person_jedi_front.json",
+      "bytes": 623,
+      "sha256": "066374459C735A75F235FC220A3BE79D44A3CB6539617C86EB8DA3E763365D30"
+    },
+    {
+      "path": "validation/person_jedi_quarter.json",
+      "bytes": 625,
+      "sha256": "E028D74DE5188740912DD17659484EF0B1C56527294170F4D9BF191429CDD59F"
+    },
+    {
+      "path": "validation/person_merchant_front.json",
+      "bytes": 627,
+      "sha256": "6F19E1244EF97559417F2FFDF38B23695A3028ADE203F18D48958A2CC41CE182"
+    },
+    {
+      "path": "validation/person_merchant_quarter.json",
+      "bytes": 629,
+      "sha256": "25B758AED7F8B78A20A31676B3C83F8F6CA033DA8492DD44BC8BBD61092A3743"
+    },
+    {
+      "path": "validation/person_pilot_front.json",
+      "bytes": 624,
+      "sha256": "CF3D0D18CCE1363156721E1A6C24F6F5A3A44125D29C31FAA1825300D0B007A1"
+    },
+    {
+      "path": "validation/person_pilot_quarter.json",
+      "bytes": 626,
+      "sha256": "EDACFDA3443821114551159818C6C612A8C22BF1367E58FDA04AAC0AD9E7EE49"
+    },
+    {
+      "path": "validation/person_sith_front.json",
+      "bytes": 623,
+      "sha256": "8FBA540332C44E0F72E588CED5AED862D55D8510ED89A26892E36DD4F171D3CE"
+    },
+    {
+      "path": "validation/person_sith_quarter.json",
+      "bytes": 625,
+      "sha256": "1DF97CB8E63AD0AF23C1747D9A27E0A9D7C8B3EF26577B757B16ABFB39C08DA2"
+    },
+    {
+      "path": "validation/review.json",
+      "bytes": 36277,
+      "sha256": "5B597663CED6389209CE6C861A5F872A17C3B4F08F5CE69419D2D72298C87CB4"
+    },
+    {
+      "path": "record/BossCostumeParts.java",
+      "bytes": 15692,
+      "sha256": "B71595F0E4F7EDE0DFFC052833FCA158F05E6A170354DA6DFF22667C2F5C0FB6"
+    },
+    {
+      "path": "record/client-console.log",
+      "bytes": 7934,
+      "sha256": "6F0D0CDEEE4D71DCE6670C3398618874EE80AFCA89E35477C221EE9B1DE91AF0"
+    },
+    {
+      "path": "record/client-process.json",
+      "bytes": 396,
+      "sha256": "6D333299078E06F70B0BF333BE4A8F05FF83259D3058A139EAB3593A0D54CF64"
+    },
+    {
+      "path": "record/client.args",
+      "bytes": 479,
+      "sha256": "AAF6918B48A05469B20E6A989B95D320A46C5BF9AF48D1F348AB1EE1F2E4A02A"
+    },
+    {
+      "path": "record/CombatFeedbackDisplay.java",
+      "bytes": 1389,
+      "sha256": "974439FA7F6815D27C1EF51E87122C03AEB483B1C7DFE39E6D545DBF31C260AF"
+    },
+    {
+      "path": "record/junit.json",
+      "bytes": 62,
+      "sha256": "C38FAC1EC07F5595222C3C2DBA0A8B72C020C72E29FAF3E2FA6F94C7CFFA74DC"
+    },
+    {
+      "path": "record/launcher.log",
+      "bytes": 123,
+      "sha256": "6C2E6296B06955000563287C03B882FA3C424081BE12C4B4A7E5CC23C204A884"
+    },
+    {
+      "path": "record/server.init.gradle",
+      "bytes": 218,
+      "sha256": "06C6F8567C2961B7458DEF08C514C5DEE6C52B58764BB453071B122C58D89C2A"
+    },
+    {
+      "path": "record/source-world.json",
+      "bytes": 5752,
+      "sha256": "6E89B811EC8A44CEA6B07AB02224BEDDA32D7D5FC6473788CB0AAB57C8B53FFD"
+    },
+    {
+      "path": "record/tracked-source.patch",
+      "bytes": 39194,
+      "sha256": "E08417F0D5DBA416F91D5D3813EE7A420BA103A9F0B027ADE68A054742A12840"
+    },
+    {
+      "path": "client.log",
+      "bytes": 9742,
+      "sha256": "4EF31BACCFDE55D6F98767B16CBB106BCF94A7571AAE985FD668E92FEED63056"
+    },
+    {
+      "path": "server.log",
+      "bytes": 14137,
+      "sha256": "20EE95D7B636AB75B6287457C3B09F40C7C58D1D0E64CE99B6109877E314753E"
+    }
+  ]
+}

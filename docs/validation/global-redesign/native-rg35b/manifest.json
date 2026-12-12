@@ -1,0 +1,136 @@
+{
+  "run": "rg35b",
+  "jarSha256": "90C75C76A7D46003E55FE24D04F6F91903047E3BAF34713F94D1196BFD8AA962",
+  "source": "3d2bbe87c2f97b01e2473a8fe235f13ce077f2cd",
+  "scope": "Original staged frozen-subject native captures. Collection integrity only; inspect images and combat separately.",
+  "images": 6,
+  "clientExit": 0,
+  "serverSaved": true,
+  "files": [
+    {
+      "path": "screenshots/global_boss_endor_nature_keeper_front.png",
+      "bytes": 112243,
+      "sha256": "9002FE3761E9719BDB46FD47A2D5CC1991EC60A90B0B48C0A2EC594841FB41AD"
+    },
+    {
+      "path": "screenshots/global_boss_endor_nature_keeper_rear.png",
+      "bytes": 109951,
+      "sha256": "42D4A6E416E3E66D4F3A41F949A024B7F8A8A4F772524B3CC459AB87D971BD24"
+    },
+    {
+      "path": "screenshots/global_boss_endor_nature_keeper_quarter.png",
+      "bytes": 182425,
+      "sha256": "D82D82D743F82FD6F2822E8132101310EC2EBC091C6A5B4FF743F02CF6105408"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_temple_guardian_front.png",
+      "bytes": 114137,
+      "sha256": "D01F0C6D60E97E5F6B843E07658253E9AB69A4763705580A66DF79611C36CFE9"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_temple_guardian_rear.png",
+      "bytes": 110956,
+      "sha256": "7C9F832593E4134B90892340951755AA4904D460FF8D26F721A1AD5630DAA5E9"
+    },
+    {
+      "path": "screenshots/global_boss_jedha_temple_guardian_quarter.png",
+      "bytes": 183097,
+      "sha256": "75917A91ABE8F97FB06FD65E55B4BBAAB408080A2B44501A660B18E915F28D4D"
+    },
+    {
+      "path": "validation/boss_endor_nature_keeper_front.json",
+      "bytes": 636,
+      "sha256": "2FB8A74F53DBCE85E4D7F54265AB8A24D845684D3426213C7B99FED422CE157B"
+    },
+    {
+      "path": "validation/boss_endor_nature_keeper_quarter.json",
+      "bytes": 638,
+      "sha256": "EFE6AE2CE209C6B3A288336722AA40E21E6371AEA3FC08B5084ED7E0D718FD37"
+    },
+    {
+      "path": "validation/boss_endor_nature_keeper_rear.json",
+      "bytes": 636,
+      "sha256": "1FEC03F9F8F998A626ED6D615F0688A58E825174BDA1CD29E60EC7D550570399"
+    },
+    {
+      "path": "validation/boss_jedha_temple_guardian_front.json",
+      "bytes": 638,
+      "sha256": "78FEBB25B1E7B0534E524909DB7B0F8423065CBE0BF7F26C618DF649802DBF4B"
+    },
+    {
+      "path": "validation/boss_jedha_temple_guardian_quarter.json",
+      "bytes": 640,
+      "sha256": "5545E525F4685D90D5523D30F1285E529A9147E295E6373A1D3765B50F1A74C8"
+    },
+    {
+      "path": "validation/boss_jedha_temple_guardian_rear.json",
+      "bytes": 638,
+      "sha256": "7B1D65AA7A5C49A58E5C85CDF75ABB8DF70C62831915115221041C151C90EE47"
+    },
+    {
+      "path": "validation/review.json",
+      "bytes": 4436,
+      "sha256": "E47BD6DC86321A7258C2469D40B573D95251812EDCBF498A08D33AD98A3F4175"
+    },
+    {
+      "path": "record/artifact.json",
+      "bytes": 157,
+      "sha256": "832DC1F9C04DC26A283D66474973D51C4A6442CC6A723B3F3F7B07F8E31C32EF"
+    },
+    {
+      "path": "record/build.log",
+      "bytes": 1153,
+      "sha256": "E12655E0D16E5CE870AE54EE840EC9651CAC95F86727DF3DDE726F15AED7C39D"
+    },
+    {
+      "path": "record/client-console.log",
+      "bytes": 7935,
+      "sha256": "60D168978C32D880554E0FC5DF09999FF1327D29934219E2DABC06E18EA9DF2D"
+    },
+    {
+      "path": "record/client-process.json",
+      "bytes": 397,
+      "sha256": "FDB9D617D0B94EFF9FDB512A4DDB48DFE2D31BA09206AFDAB087D932FA1C03D5"
+    },
+    {
+      "path": "record/client.args",
+      "bytes": 479,
+      "sha256": "AAF6918B48A05469B20E6A989B95D320A46C5BF9AF48D1F348AB1EE1F2E4A02A"
+    },
+    {
+      "path": "record/launcher.log",
+      "bytes": 123,
+      "sha256": "1A2E2EEDAE2A39BB09FDCE4F20840556154334CDC00C4ED9CE537836432332E6"
+    },
+    {
+      "path": "record/production-delta.json",
+      "bytes": 1120,
+      "sha256": "8E4044E5E33E43B538932F0FA799BF9F475FDB6F4ADF6F6C4914B42C531C591F"
+    },
+    {
+      "path": "record/server.init.gradle",
+      "bytes": 219,
+      "sha256": "8E052BCE641B6E0E11110486375FFD4F88662AAB237AEC3BC1627A83F878CDCD"
+    },
+    {
+      "path": "record/source-world.json",
+      "bytes": 5753,
+      "sha256": "FBFE27191F2E01A0C5691E91233387F3E4E934814B275E31B0381DB52B5E00B2"
+    },
+    {
+      "path": "record/tracked-source.patch",
+      "bytes": 8092,
+      "sha256": "235F420C1F07323B5D8081F8AFA6E4D7AB41C5CAAA010083E0602D4FED7C8F4B"
+    },
+    {
+      "path": "client.log",
+      "bytes": 9743,
+      "sha256": "E1D882B04183C952AF9F823852DCE2FD2FAF5E725A9CA94B47AA014943CE5D17"
+    },
+    {
+      "path": "server.log",
+      "bytes": 12477,
+      "sha256": "C7FFB5C16959C6A078A82ED1D43941C65C135F9FFA6C718218C181EB826C1A80"
+    }
+  ]
+}

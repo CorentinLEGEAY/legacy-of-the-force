@@ -85,8 +85,9 @@ final class BossCostumeParts {
         piece(r.head,"root_circlet",0,96,-4.4f,-8.4f,-3.5f,8.8f,1.1f,7);
         for(int side:new int[]{-1,1}){
             var antler=piece(r.head,"antler_"+side,0,96,-.65f,-7,0,1.3f,7,1.3f,PartPose.offsetAndRotation(side*4,-7.3f,.6f,-.16f,0,side*.24f));
-            piece(antler,"front_branch",0,96,-.5f,-5.6f,-3.5f,1,1.1f,4.2f,PartPose.rotation(-.22f,0,0));
-            piece(antler,"upper_branch",0,96,-.45f,-8.2f,.15f,.9f,3.3f,.9f,PartPose.rotation(0,0,-side*.45f));
+            // Branches rotate at their junction, rather than around the base of the antler.
+            piece(antler,"front_branch",0,96,-.5f,-.55f,-3.5f,1,1.1f,4.2f,PartPose.offsetAndRotation(0,-4.8f,.65f,-.22f,0,0));
+            piece(antler,"upper_branch",0,96,-.45f,-3.3f,-.45f,.9f,3.3f,.9f,PartPose.offsetAndRotation(0,-5,.65f,0,0,-side*.45f));
         }
         for(int i=0;i<3;i++){
             piece(r.body,"bark_panel_"+i,0,64,-4.4f+i*3,1,-2.9f,2.7f,6.5f,1.3f,PartPose.rotation(0,0,(i-1)*.07f));
@@ -165,8 +166,10 @@ final class BossCostumeParts {
         piece(r.head,"forehead_ridge",0,96,-.6f,-8.8f,-4.9f,1.2f,4.4f,.7f);
         piece(r.head,"jaw_guard",0,96,-3.1f,-2.2f,-4.9f,6.2f,1.3f,.7f);
         for(int side:new int[]{-1,1}){
-            piece(r.head,"halo_side_"+side,96,96,-.5f,-4.5f,0,1,6,1.2f,PartPose.offsetAndRotation(side*5.2f,-8.5f,1.8f,0,0,side*.38f));
-            piece(r.head,"halo_arch_"+side,0,96,-.5f,-4,0,1,5,1.3f,PartPose.offsetAndRotation(side*3.3f,-11.2f,1.8f,0,0,side*.8f));
+            var support=piece(r.head,"halo_side_"+side,0,96,-.5f,-7,0,1,7.8f,1.2f,
+                    PartPose.offsetAndRotation(side*4.4f,-7.3f,1.8f,0,0,side*.28f));
+            piece(support,"halo_arch",0,96,-.5f,-4,0,1,4.7f,1.3f,
+                    PartPose.offsetAndRotation(0,-6.5f,0,0,0,-side*1.05f));
         }
         plate(r.body,"ceremonial_left",-2.5f,3.6f,-3,3.5f,6.8f,.9f,0,0,-.12f);
         plate(r.body,"ceremonial_right",2.5f,3.6f,-3,3.5f,6.8f,.9f,0,0,.12f);

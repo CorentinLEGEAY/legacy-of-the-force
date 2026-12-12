@@ -1,0 +1,22 @@
+{
+  "case": "boss_endor_nature_keeper_quarter",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 26928,
+  "artifactSha256": "90C75C76A7D46003E55FE24D04F6F91903047E3BAF34713F94D1196BFD8AA962",
+  "source": "3d2bbe87c2f97b01e2473a8fe235f13ce077f2cd",
+  "display": "3",
+  "dimension": "minecraft:overworld",
+  "screen": "world",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 529,
+  "minimumDisplayedFps": 147,
+  "maximumDisplayedFps": 150,
+  "guiScale": 2,
+  "programsReady": true,
+  "x": 1004.0,
+  "y": 120.8,
+  "z": 995.7,
+  "onGround": false,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

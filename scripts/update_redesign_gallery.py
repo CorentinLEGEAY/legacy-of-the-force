@@ -10,8 +10,14 @@ ARCHIVE = ROOT / 'docs/validation/global-redesign'
 
 def main():
     sources = {
-        'guardian': 'native-rg14b/screenshots/global_boss_ilum_guardian_quarter.png',
-        'hermit': 'native-rg14b/screenshots/global_boss_dagobah_force_hermit_quarter.png',
+        'guardian': 'native-rg35/screenshots/global_boss_ilum_guardian_quarter.png',
+        'hermit': 'native-rg35/screenshots/global_boss_dagobah_force_hermit_quarter.png',
+        'flame': 'native-rg35/screenshots/global_boss_mustafar_flame_lord_quarter.png',
+        'relic': 'native-rg35/screenshots/global_boss_jedha_relic_lord_quarter.png',
+        'keeper': 'native-rg35b/screenshots/global_boss_endor_nature_keeper_quarter.png',
+        'temple': 'native-rg35b/screenshots/global_boss_jedha_temple_guardian_quarter.png',
+        'pilot': 'native-rg35/screenshots/global_person_pilot_quarter.png',
+        'merchant': 'native-rg35/screenshots/global_person_merchant_quarter.png',
         'speeder': 'native-rg15b/global_speeder_small_quarter.png',
         'duo': 'native-rg19/screenshots/global_speeder_medium_quarter.png',
         'cargo': 'native-rg19/screenshots/global_speeder_large_quarter.png',
@@ -41,7 +47,7 @@ def main():
     for name, relative in sources.items():
         shutil.copyfile(ARCHIVE / relative, output / (name+'.png'))
     (output / 'captures.json').write_text(json.dumps(dict(date='2026-12-12', images=images,
-        scope='Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Real socket combat RG30 uses initial equipment and between-fight placement fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval.'), indent=2)+'\n', encoding='utf-8')
+        scope='Unedited native Minecraft framebuffers, development 1.3. Character portraits RG35 and corrected Endor/Jedha RG35b; staged frozen subjects, not combat. Courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Real socket combat RG30 precedes the second costume pass and uses initial equipment and between-fight placement fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval.'), indent=2)+'\n', encoding='utf-8')
     print(f'Copied {len(images)} original captures with SHA-256 provenance')
 
 

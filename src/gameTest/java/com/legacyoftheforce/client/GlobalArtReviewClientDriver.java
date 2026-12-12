@@ -42,6 +42,14 @@ public final class GlobalArtReviewClientDriver {
         if(Boolean.getBoolean("lotf.validation.globalIncludeSites"))
             for(var planet:com.legacyoftheforce.planets.PlanetId.values())CASES.add(new Case("site",planet.key(),"quarter"));
         }
+        String selection=System.getProperty("lotf.validation.globalSubjects","");
+        if(!selection.isEmpty()){
+            var requested=new HashSet<>(List.of(selection.split(",")));
+            var available=new HashSet<String>();
+            for(var c:CASES)available.add(c.category+"_"+c.key);
+            if(!available.containsAll(requested))throw new IllegalArgumentException("Unknown or excluded art review subject: "+selection);
+            CASES.removeIf(c->!requested.contains(c.category+"_"+c.key));
+        }
     }
     private static int index,joined,ticks,minFps,maxFps,failures,completionWait;private static long frames;
     private static boolean sent,marked,finished,expected,prototypeCheckSent,templateChosen;private static BlockPos at;

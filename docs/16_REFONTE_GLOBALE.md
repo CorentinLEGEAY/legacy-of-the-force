@@ -1,10 +1,10 @@
 # Refonte globale — boss, habitants, mondes, speeders et interfaces
 
-## Lot artistique RG35 en revue — 12 décembre 2026
+## Lot artistique RG35/RG35b — 12 décembre 2026
 
-Le nouveau candidat **7F7BFCA16852D39A20121221430133F7067221F26B9714E0B16B9745B4B36E8A** contient une seconde construction des douze costumes de boss et des sept métiers : silhouettes, volumes assemblés, équipements, tissus articulés et poignées mécaniques. Les atlas originaux restent inchangés. Le bandeau répétitif de confirmation de coup est condensé seulement lorsque la carte de sabre est effectivement affichée ; narration et messages d'erreur sont conservés.
+Le candidat corrigé **90C75C76A7D46003E55FE24D04F6F91903047E3BAF34713F94D1196BFD8AA962** contient une seconde construction des douze costumes de boss et des sept métiers : silhouettes, volumes assemblés, équipements, tissus articulés et poignées mécaniques. Les atlas originaux restent inchangés. Le bandeau répétitif de confirmation de coup est condensé seulement lorsque la carte de sabre est effectivement affichée ; narration et messages d'erreur sont conservés.
 
-Build et compilation GameTest réussis ; audit du JAR :1770sorties préparées identiques,255classes de harnais exclues. Revue native groupée RG35 en cours sur écran3 ; aucun résultat visuel final anticipé. Les preuves de combat précédentes portent sur le checkpoint1011A240… : solo/relecture RG32, coin de projectiles natif RG32n, serveur installé RG32p et deux clients Ilum RG34. Elles ne constituent pas encore une revue des animations RG35. Les six marches RG29 et combats Dagobah/Jedha RG30 restent identifiés par leurs candidats d'origine.
+Build et compilation GameTest réussis,181JUnit ; audit du JAR :1770sorties préparées identiques,255classes de harnais exclues. Cinquante portraits natifs RG35 inspectés sur écran3 ; raccords des bois d'Endor/halo de Jedha corrigés puis six vues RG35b inspectées. Deux clients de revue et leurs serveurs arrêtés normalement0, toutes dimensions sauvées. Archives `native-rg35/` et `native-rg35b/`, galerie27captures sans retouche. Le delta strict vers1011… concerne seulement13classes client, sans changement des ressources ni règles autoritaires. Les preuves de combat précédentes portent sur le checkpoint1011A240… : solo/relecture RG32, coin de projectiles natif RG32n, serveur installé RG32p et deux clients Ilum RG34. Elles ne constituent pas encore une revue des animations RG35. La reprise de combat Ilum RG36 est la prochaine vérification. Les six marches RG29 et combats Dagobah/Jedha RG30 restent identifiés par leurs candidats d'origine.
 
 ## État historique après RG29/RG30 — 12 décembre 2026
 

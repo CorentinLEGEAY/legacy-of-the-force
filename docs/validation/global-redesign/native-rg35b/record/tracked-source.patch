@@ -1,0 +1,80 @@
+diff --git a/docs/03_ETAT_DU_PROJET.md b/docs/03_ETAT_DU_PROJET.md
+index 0ba8bbb..a966d9b 100644
+--- a/docs/03_ETAT_DU_PROJET.md
++++ b/docs/03_ETAT_DU_PROJET.md
+@@ -1,4 +1,8 @@
+-## RG35 — lot de costumes et lisibilité développé, rendu à collecter — 12 décembre 2026
++## RG35 — cinquante portraits inspectés, deux raccords à corriger — 12 décembre 2026
++
++Revue rg35 terminée :50captures1280×720 originales (36boss/14habitants), client22552 et serveur arrêtés normalement0, toutes dimensions sauvées. Intégrité/oracle de collecte vert ;113fichiers archivés sous `native-rg35/`. Les cinquante images ont été consultées. Visages et accessoires rendus, sabres raccordés, silhouettes plus distinctes ; deux défauts observés : fourches des bois d'Endor et segments supérieurs du halo de Jedha détachés de leur support. Ce succès de collecte n'est donc pas une validation artistique complète.
++
++Correction regroupée dans `BossCostumeParts.java` : pivots des branches replacés à leurs jonctions ; arcs du halo désormais enfants de leurs montants avec chevauchement aux joints. Reprise visuelle limitée à ces deux boss via nouveau filtre `-Subjects` du collecteur, après build. Les cinquante images7F7B… restent conservées ; aucune retouche pour cacher le défaut. Ensuite : combat Ilum sur le candidat corrigé pour articulation/feedback, puis galerie actualisée et commit des preuves. Les décors/terrains et véhicules de ce lot ne changent pas.
+ 
+ Développement regroupé réalisé dans IlumBossModel/BossCostumeParts : douze assemblages distincts (plaques superposées, manches/capuches, antlers ramifiés, halo de temple, casque fermé et conduits thermiques, reliquaire dorsal, bracers asymétriques, robe et manteaux coupés en pans). Les poignées utilisent noyau, facettes octogonales, bagues et émetteur ; lames et portée restent celles du rendu/combat existants. Cols et départs de tissu sont attachés aux joints ; pans inférieurs de cape articulés, marges de frustum uniquement visuelles. Les yeux gardent des ouvertures et accents par personnage. Aucun atlas/asset officiel copié ; les PNG originaux existants ne sont pas modifiés.
+ 
+diff --git a/scripts/launch-global-art-review-client.ps1 b/scripts/launch-global-art-review-client.ps1
+index f26df8e..563e2ea 100644
+--- a/scripts/launch-global-art-review-client.ps1
++++ b/scripts/launch-global-art-review-client.ps1
+@@ -1,4 +1,4 @@
+-param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$IncludeSites,[switch]$FleetOnly,[switch]$WalkOnly,[switch]$CharactersOnly,[switch]$StopServerWhenDone)
++param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$IncludeSites,[switch]$FleetOnly,[switch]$WalkOnly,[switch]$CharactersOnly,[ValidatePattern('^(boss|person|speeder|ui|site)_[a-z0-9_]+$')][string[]]$Subjects=@(),[switch]$StopServerWhenDone)
+ $ErrorActionPreference='Stop'
+ if($WalkOnly -and ($SitesOnly -or $RemainingOnly -or $ChangedOnly -or $UiOnly -or $PolishOnly -or $DevelopmentOnly -or $IncludeSites -or $FleetOnly)){throw 'Native walking needs its own exclusive review scope.'}
+ if($CharactersOnly -and ($WalkOnly -or $SitesOnly -or $RemainingOnly -or $ChangedOnly -or $UiOnly -or $PolishOnly -or $DevelopmentOnly -or $IncludeSites -or $FleetOnly)){throw 'Character review needs its own exclusive capture scope.'}
+@@ -36,6 +36,7 @@ foreach($arg in @('-Xms256M','-Xmx2048M','-Dlotf.dev.display=3',"-Dlotf.validati
+ if($WalkOnly){$arguments.Insert($main,'-Dlotf.validation.globalWalk=true')}
+ if($SitesOnly){$arguments.Insert($main,'-Dlotf.validation.globalSitesOnly=true')}
+ if($CharactersOnly){$arguments.Insert($main,'-Dlotf.validation.globalCharactersOnly=true')}
++if($Subjects.Count){$arguments.Insert($main,'-Dlotf.validation.globalSubjects='+($Subjects -join ','))}
+ if($RemainingOnly){$arguments.Insert($main,'-Dlotf.validation.globalRemainingOnly=true')}
+ if($ChangedOnly){$arguments.Insert($main,'-Dlotf.validation.globalChangedOnly=true')}
+ if($UiOnly){$arguments.Insert($main,'-Dlotf.validation.globalUiOnly=true')}
+diff --git a/src/gameTest/java/com/legacyoftheforce/client/GlobalArtReviewClientDriver.java b/src/gameTest/java/com/legacyoftheforce/client/GlobalArtReviewClientDriver.java
+index d00aa88..18af768 100644
+--- a/src/gameTest/java/com/legacyoftheforce/client/GlobalArtReviewClientDriver.java
++++ b/src/gameTest/java/com/legacyoftheforce/client/GlobalArtReviewClientDriver.java
+@@ -42,6 +42,14 @@ public final class GlobalArtReviewClientDriver {
+         if(Boolean.getBoolean("lotf.validation.globalIncludeSites"))
+             for(var planet:com.legacyoftheforce.planets.PlanetId.values())CASES.add(new Case("site",planet.key(),"quarter"));
+         }
++        String selection=System.getProperty("lotf.validation.globalSubjects","");
++        if(!selection.isEmpty()){
++            var requested=new HashSet<>(List.of(selection.split(",")));
++            var available=new HashSet<String>();
++            for(var c:CASES)available.add(c.category+"_"+c.key);
++            if(!available.containsAll(requested))throw new IllegalArgumentException("Unknown or excluded art review subject: "+selection);
++            CASES.removeIf(c->!requested.contains(c.category+"_"+c.key));
++        }
+     }
+     private static int index,joined,ticks,minFps,maxFps,failures,completionWait;private static long frames;
+     private static boolean sent,marked,finished,expected,prototypeCheckSent,templateChosen;private static BlockPos at;
+diff --git a/src/main/java/com/legacyoftheforce/client/BossCostumeParts.java b/src/main/java/com/legacyoftheforce/client/BossCostumeParts.java
+index 05fafd1..89e5468 100644
+--- a/src/main/java/com/legacyoftheforce/client/BossCostumeParts.java
++++ b/src/main/java/com/legacyoftheforce/client/BossCostumeParts.java
+@@ -85,8 +85,9 @@ final class BossCostumeParts {
+         piece(r.head,"root_circlet",0,96,-4.4f,-8.4f,-3.5f,8.8f,1.1f,7);
+         for(int side:new int[]{-1,1}){
+             var antler=piece(r.head,"antler_"+side,0,96,-.65f,-7,0,1.3f,7,1.3f,PartPose.offsetAndRotation(side*4,-7.3f,.6f,-.16f,0,side*.24f));
+-            piece(antler,"front_branch",0,96,-.5f,-5.6f,-3.5f,1,1.1f,4.2f,PartPose.rotation(-.22f,0,0));
+-            piece(antler,"upper_branch",0,96,-.45f,-8.2f,.15f,.9f,3.3f,.9f,PartPose.rotation(0,0,-side*.45f));
++            // Branches rotate at their junction, rather than around the base of the antler.
++            piece(antler,"front_branch",0,96,-.5f,-.55f,-3.5f,1,1.1f,4.2f,PartPose.offsetAndRotation(0,-4.8f,.65f,-.22f,0,0));
++            piece(antler,"upper_branch",0,96,-.45f,-3.3f,-.45f,.9f,3.3f,.9f,PartPose.offsetAndRotation(0,-5,.65f,0,0,-side*.45f));
+         }
+         for(int i=0;i<3;i++){
+             piece(r.body,"bark_panel_"+i,0,64,-4.4f+i*3,1,-2.9f,2.7f,6.5f,1.3f,PartPose.rotation(0,0,(i-1)*.07f));
+@@ -165,8 +166,10 @@ final class BossCostumeParts {
+         piece(r.head,"forehead_ridge",0,96,-.6f,-8.8f,-4.9f,1.2f,4.4f,.7f);
+         piece(r.head,"jaw_guard",0,96,-3.1f,-2.2f,-4.9f,6.2f,1.3f,.7f);
+         for(int side:new int[]{-1,1}){
+-            piece(r.head,"halo_side_"+side,96,96,-.5f,-4.5f,0,1,6,1.2f,PartPose.offsetAndRotation(side*5.2f,-8.5f,1.8f,0,0,side*.38f));
+-            piece(r.head,"halo_arch_"+side,0,96,-.5f,-4,0,1,5,1.3f,PartPose.offsetAndRotation(side*3.3f,-11.2f,1.8f,0,0,side*.8f));
++            var support=piece(r.head,"halo_side_"+side,0,96,-.5f,-7,0,1,7.8f,1.2f,
++                    PartPose.offsetAndRotation(side*4.4f,-7.3f,1.8f,0,0,side*.28f));
++            piece(support,"halo_arch",0,96,-.5f,-4,0,1,4.7f,1.3f,
++                    PartPose.offsetAndRotation(0,-6.5f,0,0,0,-side*1.05f));
+         }
+         plate(r.body,"ceremonial_left",-2.5f,3.6f,-3,3.5f,6.8f,.9f,0,0,-.12f);
+         plate(r.body,"ceremonial_right",2.5f,3.6f,-3,3.5f,6.8f,.9f,0,0,.12f);

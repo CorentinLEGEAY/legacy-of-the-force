@@ -1,0 +1,22 @@
+{
+  "case": "person_pilot_quarter",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 22552,
+  "artifactSha256": "7F7BFCA16852D39A20121221430133F7067221F26B9714E0B16B9745B4B36E8A",
+  "source": "b8d1ea8cd3da9fb2e7aeab51e89e5425eea9013e",
+  "display": "3",
+  "dimension": "minecraft:overworld",
+  "screen": "world",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 529,
+  "minimumDisplayedFps": 149,
+  "maximumDisplayedFps": 150,
+  "guiScale": 2,
+  "programsReady": true,
+  "x": 1004.0,
+  "y": 120.8,
+  "z": 995.7,
+  "onGround": false,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

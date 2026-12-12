@@ -1,0 +1,21 @@
+{
+  "baseline": "1011A2400D0C1A1D85143A5951178761B070595CBB6F54D1F36C54325E31D124",
+  "candidate": "90C75C76A7D46003E55FE24D04F6F91903047E3BAF34713F94D1196BFD8AA962",
+  "changed": [
+    "com/legacyoftheforce/client/AdventurePersonModel$1.class",
+    "com/legacyoftheforce/client/AdventurePersonModel.class",
+    "com/legacyoftheforce/client/AdventurePersonRenderer.class",
+    "com/legacyoftheforce/client/BossCostumeParts$1.class",
+    "com/legacyoftheforce/client/BossCostumeParts$Rig.class",
+    "com/legacyoftheforce/client/BossCostumeParts.class",
+    "com/legacyoftheforce/client/CombatFeedbackDisplay.class",
+    "com/legacyoftheforce/client/IlumBossModel$1.class",
+    "com/legacyoftheforce/client/IlumBossModel.class",
+    "com/legacyoftheforce/client/IlumBossRenderer$1.class",
+    "com/legacyoftheforce/client/IlumBossRenderer$Model.class",
+    "com/legacyoftheforce/client/IlumBossRenderer.class",
+    "com/legacyoftheforce/client/SaberHud.class"
+  ],
+  "allChangesClientClasses": true,
+  "scope": "ZIP byte comparison only; prior gameplay proof is not a visual review of new classes"
+}

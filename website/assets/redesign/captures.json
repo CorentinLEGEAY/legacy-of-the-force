@@ -3,13 +3,43 @@
   "images": [
     {
       "image": "guardian.png",
-      "nativeCapture": "docs/validation/global-redesign/native-rg14b/screenshots/global_boss_ilum_guardian_quarter.png",
-      "sha256": "87C077B5C0EA8084E036F0A4EEB283C9DB61C446128CB7C73C41EDC5A525741F"
+      "nativeCapture": "docs/validation/global-redesign/native-rg35/screenshots/global_boss_ilum_guardian_quarter.png",
+      "sha256": "223C17FDD40DB2F0D0201244133151218402C77C735BB2092F6C4705822C9EA6"
     },
     {
       "image": "hermit.png",
-      "nativeCapture": "docs/validation/global-redesign/native-rg14b/screenshots/global_boss_dagobah_force_hermit_quarter.png",
-      "sha256": "F462A6756B1FBBA36EB8370A05DB12D2CBD3FC23B08141FE3ACE55F9FB38F3FF"
+      "nativeCapture": "docs/validation/global-redesign/native-rg35/screenshots/global_boss_dagobah_force_hermit_quarter.png",
+      "sha256": "63030CEFA8B820A95827F7368DEA2B1AEA0D7CD78AD8661C416DABD97D52A663"
+    },
+    {
+      "image": "flame.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg35/screenshots/global_boss_mustafar_flame_lord_quarter.png",
+      "sha256": "70ADB7A58260464E679FB9E9DF7B66013ED8D78952247C28C5900C465E142A4D"
+    },
+    {
+      "image": "relic.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg35/screenshots/global_boss_jedha_relic_lord_quarter.png",
+      "sha256": "BD98B38A2ACC643D056A3563CE4E47B46ED763D39C61A9F1301BFEFD1C7C81DB"
+    },
+    {
+      "image": "keeper.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg35b/screenshots/global_boss_endor_nature_keeper_quarter.png",
+      "sha256": "D82D82D743F82FD6F2822E8132101310EC2EBC091C6A5B4FF743F02CF6105408"
+    },
+    {
+      "image": "temple.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg35b/screenshots/global_boss_jedha_temple_guardian_quarter.png",
+      "sha256": "75917A91ABE8F97FB06FD65E55B4BBAAB408080A2B44501A660B18E915F28D4D"
+    },
+    {
+      "image": "pilot.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg35/screenshots/global_person_pilot_quarter.png",
+      "sha256": "11F31184B617F4866398879977724546EFE8CD3FB2588B91483266805D00231F"
+    },
+    {
+      "image": "merchant.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg35/screenshots/global_person_merchant_quarter.png",
+      "sha256": "0D69275A9542FAB891CFABC70B2A227D6B47AA81312F51D434C7E0CE7C4AED65"
     },
     {
       "image": "speeder.png",
@@ -107,5 +137,5 @@
       "sha256": "1242153FDB5CA71365F2C5F20A674175DF1B4804741DC4AEBE92A458DB014FE9"
     }
   ],
-  "scope": "Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Real socket combat RG30 uses initial equipment and between-fight placement fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
+  "scope": "Unedited native Minecraft framebuffers, development 1.3. Character portraits RG35 and corrected Endor/Jedha RG35b; staged frozen subjects, not combat. Courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Real socket combat RG30 precedes the second costume pass and uses initial equipment and between-fight placement fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
 }

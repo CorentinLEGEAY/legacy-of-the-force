@@ -1,0 +1,439 @@
+diff --git a/docs/03_ETAT_DU_PROJET.md b/docs/03_ETAT_DU_PROJET.md
+index 2900e87..bc16928 100644
+--- a/docs/03_ETAT_DU_PROJET.md
++++ b/docs/03_ETAT_DU_PROJET.md
+@@ -1,3 +1,13 @@
++## RG35 — lot de costumes et lisibilité développé, rendu à collecter — 12 décembre 2026
++
++Développement regroupé réalisé dans IlumBossModel/BossCostumeParts : douze assemblages distincts (plaques superposées, manches/capuches, antlers ramifiés, halo de temple, casque fermé et conduits thermiques, reliquaire dorsal, bracers asymétriques, robe et manteaux coupés en pans). Les poignées utilisent noyau, facettes octogonales, bagues et émetteur ; lames et portée restent celles du rendu/combat existants. Cols et départs de tissu sont attachés aux joints ; pans inférieurs de cape articulés, marges de frustum uniquement visuelles. Les yeux gardent des ouvertures et accents par personnage. Aucun atlas/asset officiel copié ; les PNG originaux existants ne sont pas modifiés.
++
++AdventurePersonModel/Renderer : sept métiers avec équipements en volume, bottes, panneaux de manteau suivant les jambes, sacs/rouleaux/sangles, casque et fixations de visière du pilote, équipement de terrain du chasseur. Ce sont des éléments de costume, pas de nouveaux objets/inventaires ni fonctions d'oxygène/armes. Factions, dialogues, tailles physiques et sauvegardes inchangés.
++
++SaberHud/CombatFeedbackDisplay : message répétitif `combo_hit` replié seulement si les valeurs projetées du sabre viennent réellement d'être rendues ; messages conservés si HUD absent/masqué, écran ouvert ou narration active. Événement NeoForge21.1.265 consulté dans son sources.jar ; filtre LOWEST après les consommateurs ordinaires, aucun paquet/coût/dégât modifié. Harnais `-CharactersOnly` ajouté pour une collecte groupée de50portraits natifs (36boss/14habitants), séparée des véhicules/menus inchangés.
++
++Compilation/tests/rendu de ce lot à exécuter. Ne pas présenter ces silhouettes comme validées sur la seule présence du code. Prochain : build/compileGameTest, préparation d'une copie rg35, serveur de revue puis `launch-global-art-review-client.ps1 -Run rg35 -CharactersOnly -StopServerWhenDone`, inspection des50images ; ensuite combat natif pour poses/feedback. Le checkpoint1011… reste conservé, objectif actif.
++
+ ## RG34 vert / RG35 — checkpoint jouable et nouvelle passe de silhouettes — 12 décembre 2026
+ 
+ Ilum rg3401 vert : scénario0/oracle indépendant0, deux vrais clients1252/27696 et serveur22104, deux contributeurs à chacune des deux victoires, signatures/interactions glace, XP/butin/identités exacts, temporaires nettoyés et aucune victoire en attente.12PNG natifs. Trois arrêts normaux0, entrées1011…/255classes figées ; campagne partielle d'une planète, pas «six planètes complètes». Pilotes :42/16plans de récupération,148/91ticks concernés ; aucun assouplissement de la contribution600ticks. Archive `combat-rg34/`. Le rafraîchissement du chemin vaut20ticks par épisode ; une nouvelle cible ou interruption remet l'épisode à zéro, ce n'est pas une cadence globale de journalisation.
+diff --git a/docs/16_REFONTE_GLOBALE.md b/docs/16_REFONTE_GLOBALE.md
+index 2dfb190..3e075f8 100644
+--- a/docs/16_REFONTE_GLOBALE.md
++++ b/docs/16_REFONTE_GLOBALE.md
+@@ -1,8 +1,14 @@
+ # Refonte globale — boss, habitants, mondes, speeders et interfaces
+ 
+-## État de la refonte après RG29/RG30 — 12 décembre 2026
++## Lot artistique RG35 en revue — 12 décembre 2026
+ 
+-Le candidat courant est **1.3.0-dev / D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A**. La refonte reste en cours ; les rubriques suivantes conservent l'historique des lots, leurs échecs et leurs reprises.
++Le nouveau candidat **7F7BFCA16852D39A20121221430133F7067221F26B9714E0B16B9745B4B36E8A** contient une seconde construction des douze costumes de boss et des sept métiers : silhouettes, volumes assemblés, équipements, tissus articulés et poignées mécaniques. Les atlas originaux restent inchangés. Le bandeau répétitif de confirmation de coup est condensé seulement lorsque la carte de sabre est effectivement affichée ; narration et messages d'erreur sont conservés.
++
++Build et compilation GameTest réussis ; audit du JAR :1770sorties préparées identiques,255classes de harnais exclues. Revue native groupée RG35 en cours sur écran3 ; aucun résultat visuel final anticipé. Les preuves de combat précédentes portent sur le checkpoint1011A240… : solo/relecture RG32, coin de projectiles natif RG32n, serveur installé RG32p et deux clients Ilum RG34. Elles ne constituent pas encore une revue des animations RG35. Les six marches RG29 et combats Dagobah/Jedha RG30 restent identifiés par leurs candidats d'origine.
++
++## État historique après RG29/RG30 — 12 décembre 2026
++
++Le candidat de ce checkpoint était **1.3.0-dev / D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A**. Les rubriques suivantes conservent l'historique des lots, leurs échecs et leurs reprises.
+ 
+ | Domaine | Preuve acquise | Limite |
+ |---|---|---|
+diff --git a/scripts/launch-global-art-review-client.ps1 b/scripts/launch-global-art-review-client.ps1
+index 3f64df4..f26df8e 100644
+--- a/scripts/launch-global-art-review-client.ps1
++++ b/scripts/launch-global-art-review-client.ps1
+@@ -1,6 +1,7 @@
+-param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$IncludeSites,[switch]$FleetOnly,[switch]$WalkOnly,[switch]$StopServerWhenDone)
++param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$IncludeSites,[switch]$FleetOnly,[switch]$WalkOnly,[switch]$CharactersOnly,[switch]$StopServerWhenDone)
+ $ErrorActionPreference='Stop'
+ if($WalkOnly -and ($SitesOnly -or $RemainingOnly -or $ChangedOnly -or $UiOnly -or $PolishOnly -or $DevelopmentOnly -or $IncludeSites -or $FleetOnly)){throw 'Native walking needs its own exclusive review scope.'}
++if($CharactersOnly -and ($WalkOnly -or $SitesOnly -or $RemainingOnly -or $ChangedOnly -or $UiOnly -or $PolishOnly -or $DevelopmentOnly -or $IncludeSites -or $FleetOnly)){throw 'Character review needs its own exclusive capture scope.'}
+ . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
+ $repoPath=[IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
+ $profile=Join-Path $repoPath "run-global-client-$Run"
+@@ -34,6 +35,7 @@ $artFlag=(-not $WalkOnly).ToString().ToLowerInvariant()
+ foreach($arg in @('-Xms256M','-Xmx2048M','-Dlotf.dev.display=3',"-Dlotf.validation.globalArt=$artFlag","-Dlotf.validation.designSource=$source","-Dlotf.validation.designJar=$hash")){$arguments.Insert($main,$arg)}
+ if($WalkOnly){$arguments.Insert($main,'-Dlotf.validation.globalWalk=true')}
+ if($SitesOnly){$arguments.Insert($main,'-Dlotf.validation.globalSitesOnly=true')}
++if($CharactersOnly){$arguments.Insert($main,'-Dlotf.validation.globalCharactersOnly=true')}
+ if($RemainingOnly){$arguments.Insert($main,'-Dlotf.validation.globalRemainingOnly=true')}
+ if($ChangedOnly){$arguments.Insert($main,'-Dlotf.validation.globalChangedOnly=true')}
+ if($UiOnly){$arguments.Insert($main,'-Dlotf.validation.globalUiOnly=true')}
+diff --git a/src/gameTest/java/com/legacyoftheforce/client/GlobalArtReviewClientDriver.java b/src/gameTest/java/com/legacyoftheforce/client/GlobalArtReviewClientDriver.java
+index 2c8dc24..d00aa88 100644
+--- a/src/gameTest/java/com/legacyoftheforce/client/GlobalArtReviewClientDriver.java
++++ b/src/gameTest/java/com/legacyoftheforce/client/GlobalArtReviewClientDriver.java
+@@ -30,6 +30,7 @@ public final class GlobalArtReviewClientDriver {
+         for(var size:List.of("starter","small","medium","large"))for(var view:List.of("front","side","quarter"))CASES.add(new Case("speeder",size,view));
+         for(var ui:List.of("profile","journal","workshop","garage","models","garage_courier","garage_duo","garage_cargo"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
+         if(Boolean.getBoolean("lotf.validation.globalRemainingOnly"))CASES.removeIf(c->!c.category.equals("speeder")&&!c.category.equals("ui"));
++        if(Boolean.getBoolean("lotf.validation.globalCharactersOnly"))CASES.removeIf(c->!c.category.equals("boss")&&!c.category.equals("person"));
+         if(Boolean.getBoolean("lotf.validation.globalChangedOnly"))CASES.removeIf(c->c.category.equals("person"));
+         if(Boolean.getBoolean("lotf.validation.globalUiOnly"))CASES.removeIf(c->!c.category.equals("ui"));
+         if(Boolean.getBoolean("lotf.validation.globalPolishOnly"))CASES.removeIf(c->!(c.category.equals("boss")&&c.view.equals("quarter")
+diff --git a/src/main/java/com/legacyoftheforce/client/AdventurePersonModel.java b/src/main/java/com/legacyoftheforce/client/AdventurePersonModel.java
+index 5a3d522..9545362 100644
+--- a/src/main/java/com/legacyoftheforce/client/AdventurePersonModel.java
++++ b/src/main/java/com/legacyoftheforce/client/AdventurePersonModel.java
+@@ -5,40 +5,132 @@ import com.legacyoftheforce.quests.AdventureRole;
+ import net.minecraft.client.model.HumanoidModel;
+ import net.minecraft.client.model.geom.*;
+ import net.minecraft.client.model.geom.builders.*;
++import net.minecraft.util.Mth;
+ 
+-/** Distinct silhouettes on native humanoid joints; original 64px costume UVs. */
++/** Original occupational clothing and mounted props; no equipment or inventory is synthesized. */
+ final class AdventurePersonModel extends HumanoidModel<AdventurePersonEntity> {
+-    AdventurePersonModel(AdventureRole role){super(bake(role));}
++    private final AdventureRole role;
++    AdventurePersonModel(AdventureRole role){super(bake(role));this.role=role;}
+     private static ModelPart bake(AdventureRole role){
+-        var root=new MeshDefinition();var parts=root.getRoot();
+-        var head=parts.addOrReplaceChild("head",box(0,0,-4,-8,-4,8,8,8),PartPose.ZERO);
+-        parts.addOrReplaceChild("hat",CubeListBuilder.create(),PartPose.ZERO);
+-        var body=parts.addOrReplaceChild("body",box(16,16,-4,0,-2,8,12,4),PartPose.ZERO);
+-        parts.addOrReplaceChild("right_arm",box(40,16,-3,-2,-2,4,12,4),PartPose.offset(-5,2,0));
+-        parts.addOrReplaceChild("left_arm",box(40,16,-1,-2,-2,4,12,4),PartPose.offset(5,2,0));
+-        parts.addOrReplaceChild("right_leg",box(0,16,-2,0,-2,4,12,4),PartPose.offset(-1.9f,12,0));
+-        parts.addOrReplaceChild("left_leg",box(0,16,-2,0,-2,4,12,4),PartPose.offset(1.9f,12,0));
+-        if(role==AdventureRole.JEDI||role==AdventureRole.HERMIT||role==AdventureRole.SITH){
+-            head.addOrReplaceChild("hood",box(16,32,-4.5f,-8.5f,-4,9,1,8).addBox(-4.5f,-7.5f,3,9,8,1).addBox(-4.5f,-7.5f,-4,1,7,7).addBox(3.5f,-7.5f,-4,1,7,7),PartPose.ZERO);
+-            body.addOrReplaceChild("robe",box(16,32,-4.5f,9,-2.5f,9,7,5),PartPose.ZERO);
+-            if(role==AdventureRole.HERMIT)body.addOrReplaceChild("roll",box(0,32,-4,1,2.1f,8,4,4),PartPose.ZERO);
+-        }else{
+-            body.addOrReplaceChild("utility_belt",box(0,32,-4.3f,8,-2.3f,8.6f,2,4.6f),PartPose.ZERO);
+-            if(role==AdventureRole.EXPLORER){
+-                body.addOrReplaceChild("pack",box(0,32,-3,1,2,6,8,4),PartPose.ZERO);
+-                head.addOrReplaceChild("cap",box(16,32,-4.3f,-8.4f,-4.2f,8.6f,2,8.4f).addBox(-4,-6.5f,-6,8,1,2),PartPose.ZERO);
+-            }else if(role==AdventureRole.MERCHANT){
+-                body.addOrReplaceChild("satchel",box(0,32,-5.5f,6,-3,4,5,4),PartPose.ZERO);
+-                head.addOrReplaceChild("head_wrap",box(16,32,-4.4f,-8.4f,-4.4f,8.8f,2,8.8f),PartPose.ZERO);
+-            }else if(role==AdventureRole.PILOT){
+-                head.addOrReplaceChild("flight_helmet",box(0,32,-4.5f,-8.5f,-3.5f,9,1,8).addBox(-5,-6,-2,1,5,5).addBox(4,-6,-2,1,5,5),PartPose.ZERO);
+-                body.addOrReplaceChild("flight_rig",box(0,32,-2,2,-3,4,4,1),PartPose.ZERO);
+-            }else if(role==AdventureRole.HUNTER){
+-                body.addOrReplaceChild("armour",box(0,32,-4.4f,0,-3,8.8f,7,1),PartPose.ZERO);
+-                head.addOrReplaceChild("scarf",box(16,32,-4.3f,-2.5f,-4.4f,8.6f,2.5f,1),PartPose.ZERO);
++        var mesh=new MeshDefinition();var root=mesh.getRoot();
++        var head=root.addOrReplaceChild("head",box(0,0,-4,-8,-4,8,8,8),PartPose.ZERO);
++        root.addOrReplaceChild("hat",CubeListBuilder.create(),PartPose.ZERO);
++        var body=root.addOrReplaceChild("body",box(16,16,-4,0,-2,8,12,4),PartPose.ZERO);
++        var right=root.addOrReplaceChild("right_arm",box(40,16,-3,-2,-2,4,12,4),PartPose.offset(-5,2,0));
++        var left=root.addOrReplaceChild("left_arm",box(40,16,-1,-2,-2,4,12,4),PartPose.offset(5,2,0));
++        var rightLeg=root.addOrReplaceChild("right_leg",box(0,16,-2,0,-2,4,12,4),PartPose.offset(-1.9f,12,0));
++        var leftLeg=root.addOrReplaceChild("left_leg",box(0,16,-2,0,-2,4,12,4),PartPose.offset(1.9f,12,0));
++        boot(rightLeg,-.15f);boot(leftLeg,.15f);
++        band(body,"belt_front_left",-4.2f,8.5f,-2.5f,4.2f,1.3f,.5f);
++        band(body,"belt_front_right",0,8.5f,-2.5f,4.2f,1.3f,.5f);
++        switch(role){
++            case JEDI -> {
++                hood(head,0);
++                fabric(body,"shoulder_mantle",-5,-.4f,1.7f,10,5.5f,1.1f);
++                fabric(left,"folded_shawl",-1.5f,-2.6f,-2.8f,5.1f,4.5f,5.5f);
++                fabric(body,"crossed_lapel",-1,-.2f,-2.75f,2,10.5f,.7f,PartPose.rotation(0,0,-.35f));
++                coatTail(leftLeg,7.5f);coatTail(rightLeg,8.5f);
++                band(right,"cuff",-3.2f,6.6f,-2.2f,4.4f,1.2f,2);
++            }
++            case HERMIT -> {
++                hood(head,.3f);
++                fabric(body,"weathered_poncho",-5.2f,-.5f,-2.5f,10.4f,5.6f,5);
++                fabric(body,"blanket_roll",-4.4f,1,2.4f,8.8f,3.3f,3.4f,PartPose.rotation(0,0,.07f));
++                band(body,"roll_binding_left",-2.7f,.8f,5.65f,.7f,3.7f,.35f);
++                band(body,"roll_binding_right",2,.8f,5.65f,.7f,3.7f,.35f);
++                fabric(body,"pouch",3.6f,7,-1.4f,2.5f,3.8f,2.8f);
++                band(left,"staff_upper",.5f,-10.7f,-3,1,16,1);
++                band(left,"staff_lower",.5f,5.3f,-3,1,16,1);
++                coatTail(leftLeg,8.3f);coatTail(rightLeg,7.5f);
++            }
++            case SITH -> {
++                hood(head,-.2f);
++                fabric(body,"high_collar",-4.8f,-2,1.8f,9.6f,4.5f,1.7f);
++                fabric(body,"left_lapel",-4.2f,.2f,-2.7f,2.5f,8.6f,.9f,PartPose.rotation(0,0,-.08f));
++                fabric(body,"right_lapel",1.7f,.2f,-2.7f,2.5f,8.6f,.9f,PartPose.rotation(0,0,.08f));
++                band(body,"fastener",-.65f,3.2f,-3.1f,1.3f,2.6f,.6f);
++                coatTail(leftLeg,10.2f);coatTail(rightLeg,10.2f);
++                band(right,"forearm_guard",-3.25f,3.5f,-2.4f,4.5f,4.8f,1.1f);
++                band(left,"forearm_guard",-1.25f,3.5f,-2.4f,4.5f,4.8f,1.1f);
++            }
++            case EXPLORER -> {
++                fabric(head,"field_cap",-4.3f,-8.4f,-4.2f,8.6f,1.8f,8.4f);
++                fabric(head,"sun_brim",-4.4f,-6.8f,-6.4f,8.8f,.7f,2.5f);
++                fabric(body,"pack_lower",-3.2f,4.8f,2.2f,6.4f,5.7f,3.4f);
++                fabric(body,"pack_upper",-2.8f,1,2.2f,5.6f,3.6f,3.1f);
++                band(body,"shoulder_strap_left",-3.1f,-.3f,-2.65f,.75f,9.5f,.55f);
++                band(body,"shoulder_strap_right",2.35f,-.3f,-2.65f,.75f,9.5f,.55f);
++                fabric(body,"rolled_map",3.3f,2.3f,3.1f,1.6f,7.7f,1.6f,PartPose.rotation(0,0,-.12f));
++                band(body,"map_band",3.15f,6,2.95f,1.9f,.7f,1.9f);
++                kneepad(leftLeg);kneepad(rightLeg);
++            }
++            case MERCHANT -> {
++                fabric(head,"cloth_wrap",-4.5f,-8.5f,-4.4f,9,1.9f,8.8f);
++                fabric(head,"wrap_fold",-4.2f,-9,-3.7f,8.4f,.9f,7.8f,PartPose.rotation(0,.04f,-.07f));
++                fabric(left,"shoulder_shawl",-1.6f,-2.8f,-2.7f,5.4f,4.9f,5.4f);
++                fabric(body,"shawl_tail",1.7f,3,2.25f,3.8f,13,.75f,PartPose.rotation(.04f,0,-.06f));
++                fabric(body,"leather_satchel",-6.1f,5.8f,-1.2f,3.1f,5.1f,3.4f);
++                fabric(body,"satchel_flap",-6.25f,5.6f,-1.5f,3.4f,1.2f,.55f);
++                band(body,"satchel_buckle",-5.1f,7,-1.8f,.75f,1,.4f);
++                band(body,"cross_body_strap",-1,0,-2.7f,.9f,10,.5f,PartPose.rotation(0,0,-.45f));
++                fabric(body,"small_pouch",3.6f,7.2f,-1.3f,2.2f,3.2f,2.7f);
++            }
++            case PILOT -> {
++                band(head,"helmet_roof",-4.4f,-8.6f,-3.8f,8.8f,1.2f,7.8f);
++                band(head,"ear_cup_left",-5,-6.4f,-1.8f,1.4f,4.8f,4.6f);
++                band(head,"ear_cup_right",3.6f,-6.4f,-1.8f,1.4f,4.8f,4.6f);
++                part(head,"visor_glass",8,10,-3.3f,-6.1f,-4.28f,6.6f,2.4f,.12f,PartPose.ZERO);
++                band(head,"visor_rim_left",-3.7f,-6.35f,-4.45f,.45f,3,.35f);
++                band(head,"visor_rim_right",3.25f,-6.35f,-4.45f,.45f,3,.35f);
++                band(head,"visor_mount_left",-4.6f,-5.7f,-4.3f,1.2f,1.6f,3);
++                band(head,"visor_mount_right",3.4f,-5.7f,-4.3f,1.2f,1.6f,3);
++                fabric(body,"chest_harness",-2.4f,1.3f,-3,4.8f,5.2f,1.1f);
++                band(body,"harness_strap_left",-3.1f,-.3f,-2.7f,.75f,9,.5f);
++                band(body,"harness_strap_right",2.35f,-.3f,-2.7f,.75f,9,.5f);
++                for(int side:new int[]{-1,1}){
++                    fabric(body,"flight_pack_"+side,side*2.35f-.9f,1,2.2f,1.8f,8.2f,2.3f);
++                    band(body,"pack_cap_"+side,side*2.35f-1,1,2.1f,2,.75f,2.5f);
++                }
++                kneepad(leftLeg);kneepad(rightLeg);
++            }
++            case HUNTER -> {
++                fabric(head,"face_scarf",-4.2f,-2.9f,-4.3f,8.4f,2.9f,.6f);
++                band(head,"rangefinder_stem",4.1f,-9.6f,.2f,.65f,5,.65f);
++                band(head,"rangefinder_head",3.5f,-9.8f,-1,1.8f,.85f,1.9f);
++                band(left,"armour_cap",-.8f,-2.8f,-2.7f,4.8f,3,5.2f);
++                fabric(body,"vest_left",-4.3f,.8f,-2.85f,3.7f,6.8f,.9f);
++                fabric(body,"vest_right",.6f,.8f,-2.85f,3.7f,6.8f,.9f);
++                for(int i=0;i<3;i++)band(body,"field_tool_"+i,-3.1f+i*2.5f,7.5f,-3.1f,1.2f,2.7f,1.2f);
++                fabric(body,"field_pack",-2.7f,1.7f,2.1f,5.4f,7,3.1f);
++                kneepad(leftLeg);kneepad(rightLeg);
+             }
+         }
+-        return LayerDefinition.create(root,64,64).bakeRoot();
++        return LayerDefinition.create(mesh,64,64).bakeRoot();
++    }
++    @Override public void setupAnim(AdventurePersonEntity person,float swing,float amount,float age,float yaw,float pitch){
++        super.setupAnim(person,swing,amount,age,yaw,pitch);
++        float idle=ClientConfig.REDUCED_MOTION.get()?0:Mth.sin(age*.055f)*.018f;
++        if(role==AdventureRole.MERCHANT){rightArm.xRot-=.18f;leftArm.xRot-=.1f;}
++        else if(role==AdventureRole.HERMIT)leftArm.xRot-=.12f;
++        else if(role==AdventureRole.PILOT)rightArm.zRot+=.04f;
++        rightArm.xRot+=idle;leftArm.xRot-=idle;
++    }
++    private static void boot(PartDefinition leg,float outward){
++        band(leg,"boot_toe",outward-2.05f,8.4f,-2.7f,4.1f,3.6f,2.6f);
++        band(leg,"boot_heel",outward-2.05f,8.4f,-.1f,4.1f,3.6f,2.4f);
++    }
++    private static void hood(PartDefinition head,float rise){
++        fabric(head,"hood_roof",-4.6f,-8.8f-rise,-4.5f,9.2f,1.2f,8.9f);
++        fabric(head,"hood_back",-4.6f,-7.7f,3.4f,9.2f,8.4f,1.2f);
++        fabric(head,"hood_left",-4.6f,-7.6f,-4,1.1f,7.8f,8);
++        fabric(head,"hood_right",3.5f,-7.6f,-4,1.1f,7.8f,8);
+     }
++    private static void coatTail(PartDefinition leg,float length){fabric(leg,"coat_front",-2.05f,-.1f,-2.55f,4.1f,length,.6f);fabric(leg,"coat_back",-2.05f,-.1f,2,4.1f,Math.max(1,length-1),.6f);}
++    private static void kneepad(PartDefinition leg){band(leg,"knee_pad",-1.75f,4.4f,-2.65f,3.5f,2.2f,.8f);}
++    private static void fabric(PartDefinition p,String n,float x,float y,float z,float w,float h,float d){fabric(p,n,x,y,z,w,h,d,PartPose.ZERO);}
++    private static void fabric(PartDefinition p,String n,float x,float y,float z,float w,float h,float d,PartPose pose){part(p,n,16,32,x,y,z,w,h,d,pose);}
++    private static void band(PartDefinition p,String n,float x,float y,float z,float w,float h,float d){band(p,n,x,y,z,w,h,d,PartPose.ZERO);}
++    private static void band(PartDefinition p,String n,float x,float y,float z,float w,float h,float d,PartPose pose){part(p,n,0,32,x,y,z,w,h,d,pose);}
++    private static void part(PartDefinition p,String n,int u,int v,float x,float y,float z,float w,float h,float d,PartPose pose){p.addOrReplaceChild(n,box(u,v,x,y,z,w,h,d),pose);}
+     private static CubeListBuilder box(int u,int v,float x,float y,float z,float w,float h,float d){return CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d);}
+ }
+diff --git a/src/main/java/com/legacyoftheforce/client/AdventurePersonRenderer.java b/src/main/java/com/legacyoftheforce/client/AdventurePersonRenderer.java
+index aba7ead..0f7d8b9 100644
+--- a/src/main/java/com/legacyoftheforce/client/AdventurePersonRenderer.java
++++ b/src/main/java/com/legacyoftheforce/client/AdventurePersonRenderer.java
+@@ -5,5 +5,8 @@ import net.minecraft.resources.ResourceLocation;
+ /** Original locally authored costumes on Minecraft's standard articulated humanoid. */
+ public final class AdventurePersonRenderer extends HumanoidMobRenderer<AdventurePersonEntity,AdventurePersonModel> {
+     public AdventurePersonRenderer(EntityRendererProvider.Context context,com.legacyoftheforce.quests.AdventureRole role){super(context,new AdventurePersonModel(role),.35f);}
++    @Override public boolean shouldRender(AdventurePersonEntity person,net.minecraft.client.renderer.culling.Frustum frustum,double x,double y,double z){
++        return super.shouldRender(person,frustum,x,y,z)||person.distanceToSqr(x,y,z)<=4096&&frustum.isVisible(person.getBoundingBox().inflate(.35,.25,.35));
++    }
+     @Override public ResourceLocation getTextureLocation(AdventurePersonEntity person){return ResourceLocation.fromNamespaceAndPath("legacyoftheforce","textures/entity/people/"+person.role().key()+".png");}
+ }
+diff --git a/src/main/java/com/legacyoftheforce/client/IlumBossModel.java b/src/main/java/com/legacyoftheforce/client/IlumBossModel.java
+index 21dfffc..5b5b0be 100644
+--- a/src/main/java/com/legacyoftheforce/client/IlumBossModel.java
++++ b/src/main/java/com/legacyoftheforce/client/IlumBossModel.java
+@@ -5,63 +5,38 @@ import net.minecraft.client.model.geom.ModelPart;
+ import net.minecraft.client.model.geom.PartPose;
+ import net.minecraft.client.model.geom.builders.*;
+ 
+-/** Authored 128px UV layout shared by twelve distinct, articulated costumes. */
++/** Native humanoid joints with separately authored, articulated costume assemblies. */
+ final class IlumBossModel {
+-    static ModelPart bake(BossKind kind) {
++    static ModelPart bake(BossKind kind){
+         var mesh=new MeshDefinition();var root=mesh.getRoot();
+         var head=root.addOrReplaceChild("head",cube(0,0,-4,-8,-4,8,8,8),PartPose.ZERO);
+-        head.addOrReplaceChild("visor",cube(112,0,-3,-5,-4.06f,6,1,0),PartPose.ZERO);
++        head.addOrReplaceChild("visor",CubeListBuilder.create(),PartPose.ZERO);
+         var body=root.addOrReplaceChild("body",cube(16,16,-4,0,-2,8,12,4),PartPose.ZERO);
+-        body.addOrReplaceChild("belt",cube(96,0,-4.3f,8,-2.4f,8.6f,2,4.8f),PartPose.ZERO);
+-        body.addOrReplaceChild("clasp",cube(96,96,-1,2,-3.45f,2,3,1),PartPose.ZERO);
++        // Split faces keep every side inside the dark hardware UV patch.
++        body.addOrReplaceChild("belt",cube(96,0,-4.3f,8.4f,-2.5f,4.3f,1.5f,.4f)
++                .addBox(0,8.4f,-2.5f,4.3f,1.5f,.4f).addBox(-4.3f,8.4f,2.1f,4.3f,1.5f,.4f)
++                .addBox(0,8.4f,2.1f,4.3f,1.5f,.4f).addBox(-4.3f,8.4f,-2.5f,.4f,1.5f,5)
++                .addBox(3.9f,8.4f,-2.5f,.4f,1.5f,5),PartPose.ZERO);
+         var right=root.addOrReplaceChild("right_arm",cube(40,16,-3,-2,-2,4,12,4),PartPose.offset(-5,2,0));
+         var left=root.addOrReplaceChild("left_arm",cube(40,16,-1,-2,-2,4,12,4),PartPose.offset(5,2,0));
+         right.addOrReplaceChild("gauntlet",cube(0,64,-3.3f,5,-2.3f,4.6f,4,4.6f),PartPose.ZERO);
+         left.addOrReplaceChild("gauntlet",cube(0,64,-1.3f,5,-2.3f,4.6f,4,4.6f),PartPose.ZERO);
+-        right.addOrReplaceChild("hilt",cube(96,0,-1.8f,7.6f,-.5f,1.6f,1.6f,4).addBox(-2.2f,7.2f,-1.6f,2.4f,2.4f,1.4f),PartPose.ZERO);
+         right.addOrReplaceChild("blade",cube(0,0,-1.4f,8,-18,.8f,.8f,18),PartPose.ZERO);
+-        for(boolean l:new boolean[]{true,false}){
+-            var leg=root.addOrReplaceChild(l?"left_leg":"right_leg",cube(0,32,-2,0,-2,4,12,4),PartPose.offset(l?1.9f:-1.9f,12,0));
+-            leg.addOrReplaceChild("boot",cube(0,64,-2.2f,7,-2.7f,4.4f,5,5),PartPose.ZERO);
+-        }
+-        boolean heavy=kind==BossKind.GUARDIAN||kind==BossKind.RUINS_PROTECTOR||kind==BossKind.TEMPLE_GUARDIAN;
+-        if(heavy){
+-            body.addOrReplaceChild("breastplate",cube(0,64,-4.6f,.2f,-3.2f,9.2f,7,2),PartPose.ZERO);
+-            right.addOrReplaceChild("pauldron",cube(0,64,-4,-3,-3,6,4,6),PartPose.rotation(0,0,.12f));
+-            left.addOrReplaceChild("pauldron",cube(0,64,-2,-3,-3,6,4,6),PartPose.rotation(0,0,-.12f));
+-        }else{
+-            right.addOrReplaceChild("shoulder",cube(64,32,-3.5f,-2.4f,-2.5f,5,4,5),PartPose.ZERO);
+-        }
+-        root.addOrReplaceChild("cape",cube(64,64,-5,-1,0,10,16,1),PartPose.offsetAndRotation(0,1,2.5f,.12f,0,0));
+-        root.addOrReplaceChild("tabard_left",cube(64,32,-2,0,-.5f,4,9,1),PartPose.offset(2.4f,10,-2.5f));
+-        root.addOrReplaceChild("tabard_right",cube(64,32,-2,0,-.5f,4,9,1),PartPose.offset(-2.4f,10,-2.5f));
+-        switch(kind){
+-            case GUARDIAN -> {hood(head);head.addOrReplaceChild("crystal_crest",cube(96,96,-1,-11,-1,2,4,2),PartPose.rotation(0,0,.15f));}
+-            case FROST_LORD -> {crown(head,5);body.addOrReplaceChild("frost_cuirass",cube(0,64,-5,-1,-3,10,6,6),PartPose.ZERO);}
+-            case WANDERING_KNIGHT -> {hood(head);body.addOrReplaceChild("sash",cube(64,32,-1,0,-3,2,10,1),PartPose.rotation(0,0,-.38f));body.addOrReplaceChild("satchel",cube(96,96,3,7,-3,3,4,3),PartPose.ZERO);}
+-            case DESERT_EXILE -> {hood(head);mask(head);head.addOrReplaceChild("turban",cube(0,96,-5,-9,-5,10,3,10),PartPose.ZERO);left.addOrReplaceChild("sand_mantle",cube(64,32,-2,-3,-3,6,6,6),PartPose.ZERO);}
+-            case NATURE_KEEPER -> {crown(head,3);body.addOrReplaceChild("bark",cube(0,64,-4.5f,1,-2.8f,9,6,1.5f),PartPose.ZERO);head.addOrReplaceChild("antler_left",cube(96,96,4,-13,0,1,6,1).addBox(4,-13,-2,1,1,3),PartPose.rotation(0,0,-.2f));head.addOrReplaceChild("antler_right",cube(96,96,-5,-13,0,1,6,1).addBox(-5,-13,-2,1,1,3),PartPose.rotation(0,0,.2f));}
+-            case NIGHT_ASSASSIN -> {hood(head);mask(head);right.addOrReplaceChild("blade_brace",cube(96,0,-3.5f,3,-2.5f,1,5,1),PartPose.ZERO);body.addOrReplaceChild("bandolier",cube(96,0,-1,0,-2.6f,2,10,1),PartPose.rotation(0,0,.48f));}
+-            case RUINS_PROTECTOR -> {helmet(head);body.addOrReplaceChild("vented_plate",cube(96,96,-2,1,-3.4f,4,6,1),PartPose.ZERO);}
+-            case FLAME_LORD -> {mask(head);crown(head,2);right.addOrReplaceChild("obsidian_spike",cube(0,96,-4,-6,-2,2,5,4),PartPose.rotation(0,0,.18f));left.addOrReplaceChild("obsidian_spike",cube(0,96,2,-6,-2,2,5,4),PartPose.rotation(0,0,-.18f));}
+-            case FORCE_HERMIT -> {hood(head);head.addOrReplaceChild("beard",cube(64,32,-2,-2,-4.4f,4,5,1),PartPose.ZERO);body.addOrReplaceChild("pouch",cube(96,96,3,7,-3,3,4,3),PartPose.ZERO);left.addOrReplaceChild("staff",cube(96,32,.4f,-13,-3,1.2f,35,1.2f),PartPose.ZERO);}
+-            case ILLUSION_MASTER -> {hood(head);mask(head);head.addOrReplaceChild("mirror_fan",cube(0,96,-6,-11,2,12,4,2),PartPose.ZERO);body.addOrReplaceChild("talisman",cube(96,96,-1,2,-3,2,3,1),PartPose.ZERO);}
+-            case TEMPLE_GUARDIAN -> {helmet(head);head.addOrReplaceChild("crest",cube(96,96,-.7f,-13,-2,1.4f,5,5),PartPose.ZERO);body.addOrReplaceChild("tabard",cube(64,32,-2,0,-3.5f,4,15,1),PartPose.ZERO);}
+-            case RELIC_LORD -> {mask(head);crown(head,4);body.addOrReplaceChild("reliquary",cube(96,96,-2,2,-3.5f,4,4,2),PartPose.ZERO);left.addOrReplaceChild("relic_bracer",cube(0,96,-2,3,-3,6,4,6),PartPose.ZERO);}
+-        }
++        var rightLeg=root.addOrReplaceChild("right_leg",cube(0,32,-2,0,-2,4,12,4),PartPose.offset(-1.9f,12,0));
++        var leftLeg=root.addOrReplaceChild("left_leg",cube(0,32,-2,0,-2,4,12,4),PartPose.offset(1.9f,12,0));
++        for(var leg:new PartDefinition[]{rightLeg,leftLeg})leg.addOrReplaceChild("boot",cube(0,64,-2.2f,7,-2.7f,4.4f,5,5),PartPose.ZERO);
++        var cape=root.addOrReplaceChild("cape",CubeListBuilder.create(),PartPose.offsetAndRotation(0,1,2.2f,.1f,0,0));
++        cape.addOrReplaceChild("hem",CubeListBuilder.create(),PartPose.offset(0,7.1f,.1f));
++        var tabardLeft=root.addOrReplaceChild("tabard_left",CubeListBuilder.create(),PartPose.offset(2.4f,10,-2.5f));
++        var tabardRight=root.addOrReplaceChild("tabard_right",CubeListBuilder.create(),PartPose.offset(-2.4f,10,-2.5f));
++        BossCostumeParts.dress(kind,new BossCostumeParts.Rig(head,body,right,left,leftLeg,rightLeg,cape,tabardLeft,tabardRight));
+         boolean masked=kind.dark()||kind==BossKind.GUARDIAN||kind==BossKind.RUINS_PROTECTOR||kind==BossKind.TEMPLE_GUARDIAN;
+-        if(masked)mask(head);
+-        head.addOrReplaceChild("eyes",masked?cube(112,0,-2.5f,-5.5f,-4.86f,1.5f,.5f,.08f).addBox(1,-5.5f,-4.86f,1.5f,.5f,.08f):CubeListBuilder.create(),PartPose.ZERO);
+-        if(heavy)body.addOrReplaceChild("armour_trim",cube(96,16,-4.5f,.5f,-3.25f,9,.7f,.15f),PartPose.ZERO);
++        head.addOrReplaceChild("eyes",masked?cube(112,0,-2.5f,-5.5f,-4.86f,1.5f,.5f,.08f)
++                .addBox(1,-5.5f,-4.86f,1.5f,.5f,.08f):CubeListBuilder.create(),PartPose.ZERO);
+         return LayerDefinition.create(mesh,128,128).bakeRoot();
+     }
+-    private static CubeListBuilder cube(int u,int v,float x,float y,float z,float w,float h,float d){return CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d);}
+-    private static void hood(PartDefinition head){head.addOrReplaceChild("hood",cube(64,32,-4.6f,-8.6f,-4.5f,9.2f,1,9).addBox(-4.6f,-7.6f,3.5f,9.2f,8,1).addBox(-4.6f,-7.6f,-4,1,7,8).addBox(3.6f,-7.6f,-4,1,7,8),PartPose.ZERO);}
+-    private static void mask(PartDefinition head){
+-        head.addOrReplaceChild("mask",cube(96,64,-3.4f,-6.5f,-4.7f,6.8f,6,1),PartPose.ZERO);
+-        head.addOrReplaceChild("respirator",cube(96,0,-1,-3.7f,-5.1f,2,3,1).addBox(-3.9f,-4.5f,-4.6f,1,4,1).addBox(2.9f,-4.5f,-4.6f,1,4,1),PartPose.ZERO);
++    private static CubeListBuilder cube(int u,int v,float x,float y,float z,float w,float h,float d){
++        return CubeListBuilder.create().texOffs(u,v).addBox(x,y,z,w,h,d);
+     }
+-    private static void helmet(PartDefinition head){head.addOrReplaceChild("helmet",cube(0,96,-4.7f,-9,-4.7f,9.4f,2,9.4f).addBox(-4.7f,-7,-3,1,7,7).addBox(3.7f,-7,-3,1,7,7),PartPose.ZERO);}
+-    private static void crown(PartDefinition head,int points){var crown=cube(0,96,-4.5f,-9,-4.5f,9,2,9);for(int i=0;i<points;i++)crown.addBox(-4+i*8f/Math.max(1,points-1),-12-(i%2),-2,1.3f,4,3);head.addOrReplaceChild("crown",crown,PartPose.ZERO);}
+     private IlumBossModel(){}
+ }
+diff --git a/src/main/java/com/legacyoftheforce/client/IlumBossRenderer.java b/src/main/java/com/legacyoftheforce/client/IlumBossRenderer.java
+index 0b70387..2a66e3e 100644
+--- a/src/main/java/com/legacyoftheforce/client/IlumBossRenderer.java
++++ b/src/main/java/com/legacyoftheforce/client/IlumBossRenderer.java
+@@ -25,6 +25,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
+     }
+     @Override public boolean shouldRender(IlumBossEntity boss, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
+         if (super.shouldRender(boss, frustum, x, y, z)) return true;
++        if(boss.distanceToSqr(x,y,z)<=4096&&frustum.isVisible(boss.getBoundingBox().inflate(.4,.3,.4)))return true;
+         if (kind.sacred() && boss.distanceToSqr(x, y, z) <= 16384) {
+             var beam = boss.beamProjection(); var end = new net.minecraft.world.phys.Vec3(beam.getDouble("x"), beam.getDouble("y"), beam.getDouble("z"));
+             if (beam.getInt("schemaVersion") == 1 && Double.isFinite(end.lengthSqr()) && boss.position().distanceToSqr(end) <= 144
+@@ -42,7 +43,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
+     }
+     @Override public ResourceLocation getTextureLocation(IlumBossEntity boss) { return material; }
+     public static final class Model extends HierarchicalModel<IlumBossEntity> {
+-        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, visor, eyes;
++        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, visor, eyes, cape, capeHem, tabardLeft, tabardRight;
+         private final BossKind kind;
+         Model(BossKind kind) {
+             this.kind = kind;
+@@ -50,6 +51,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
+             eyes=head.getChild("eyes");
+             arm = root.getChild("right_arm"); otherArm = root.getChild("left_arm"); blade = arm.getChild("blade");
+             leftLeg = root.getChild("left_leg"); rightLeg = root.getChild("right_leg");
++            cape=root.getChild("cape");capeHem=cape.getChild("hem");tabardLeft=root.getChild("tabard_left");tabardRight=root.getChild("tabard_right");
+         }
+         @Override public ModelPart root() { return root; }
+         @Override public void setupAnim(IlumBossEntity entity, float swing, float amount, float age, float yaw, float pitch) {
+@@ -60,9 +62,11 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
+             arm.zRot = entity.attack() == BossAttack.GUARD ? -.7f : -.1f;
+             otherArm.xRot = entity.attack() == BossAttack.PULL || entity.attack() == BossAttack.SHARDS ? -1.3f : -arm.xRot * .2f;
+             float motion = ClientConfig.REDUCED_MOTION.get() ? 0 : 1;
+-            root.getChild("cape").xRot = .12f + Math.min(.38f, amount * .4f) + Mth.sin(age * .07f) * .025f * motion;
+-            root.getChild("tabard_left").xRot = Math.max(0, -leftLeg.xRot) * .55f;
+-            root.getChild("tabard_right").xRot = Math.max(0, -rightLeg.xRot) * .55f;
++            float clothWeight=kind==BossKind.FROST_LORD||kind==BossKind.RUINS_PROTECTOR?.55f:kind==BossKind.ILLUSION_MASTER?1.05f:.8f;
++            cape.xRot+=Math.min(.32f,amount*.34f)*clothWeight+Mth.sin(age*.07f)*.018f*motion;
++            capeHem.xRot+=Math.min(.2f,amount*.22f)*clothWeight+Mth.sin(age*.07f-1)*.025f*motion;
++            tabardLeft.xRot+=Math.max(0,-leftLeg.xRot)*.55f;
++            tabardRight.xRot+=Math.max(0,-rightLeg.xRot)*.55f;
+             arm.yRot = entity.windup() > 0 ? -.35f : .05f;
+             if (entity.attack() == BossAttack.SAND_GUST || entity.attack() == BossAttack.REPULSE || entity.attack() == BossAttack.SANDSTORM) otherArm.xRot = -1.5f;
+             if (entity.attack() == BossAttack.CROSSCUT) { arm.zRot = -.8f; arm.xRot = -1.7f; }
+@@ -77,6 +81,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
+             float strike=Mth.sin(Mth.sqrt(Math.max(0,attackTime))*Mth.PI);
+             arm.xRot-=strike*1.6f;arm.yRot-=strike*.65f;
+             root.getChild("body").yRot=-strike*.18f;
++            cape.yRot-=strike*.10f;tabardLeft.yRot-=strike*.07f;tabardRight.yRot-=strike*.07f;
+         }
+         @Override public void renderToBuffer(PoseStack poses, VertexConsumer vertices, int light, int overlay, int color) {
+             blade.visible = false; visor.visible = false;eyes.visible=false;
+@@ -106,7 +111,13 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
+             eyes.visible=true;poses.pushPose();
+             try{
+                 root.translateAndRotate(poses);head.translateAndRotate(poses);
+-                eyes.render(poses,vertices,15728880,overlay,kind.dark()?0xffff927f:0xff9aebf4);
++                int eyeColor=switch(kind){
++                    case FROST_LORD -> 0xffc7e9ff;
++                    case FLAME_LORD -> 0xffffb16d;
++                    case ILLUSION_MASTER,RELIC_LORD -> 0xffd5b6ff;
++                    default -> kind.dark()?0xffff927f:0xff9aebf4;
++                };
++                eyes.render(poses,vertices,15728880,overlay,eyeColor);
+             }finally{poses.popPose();eyes.visible=false;}
+         }
+     }
+diff --git a/src/main/java/com/legacyoftheforce/client/SaberHud.java b/src/main/java/com/legacyoftheforce/client/SaberHud.java
+index 41f07ff..9927b2a 100644
+--- a/src/main/java/com/legacyoftheforce/client/SaberHud.java
++++ b/src/main/java/com/legacyoftheforce/client/SaberHud.java
+@@ -13,6 +13,8 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
+ 
+ /** Cosmetic countdowns never announce availability before the server projects a zero cooldown. */
+ public final class SaberHud {
++    private static long lastVitalsRender;
++    static boolean isShowingVitals(){long age=System.nanoTime()-lastVitalsRender;return lastVitalsRender!=0&&age>=0&&age<500_000_000L;}
+     private SaberViewSnapshot snapshot;
+     private net.minecraft.client.multiplayer.ClientLevel world;
+     private net.minecraft.client.player.LocalPlayer owner;
+@@ -24,9 +26,9 @@ public final class SaberHud {
+     }
+     public void tick(ClientTickEvent.Post event){
+         var minecraft=Minecraft.getInstance();
+-        if(owner!=minecraft.player||world!=minecraft.level){snapshot=null;owner=minecraft.player;world=minecraft.level;}
++        if(owner!=minecraft.player||world!=minecraft.level){snapshot=null;lastVitalsRender=0;owner=minecraft.player;world=minecraft.level;}
+     }
+-    public void logout(ClientPlayerNetworkEvent.LoggingOut event){snapshot=null;world=null;owner=null;}
++    public void logout(ClientPlayerNetworkEvent.LoggingOut event){snapshot=null;world=null;owner=null;lastVitalsRender=0;}
+     private Component timer(int ticks){
+         if(ticks==0)return Component.translatable("saberhud.legacyoftheforce.ready");
+         long elapsed=Math.max(0,System.nanoTime()-receivedAt)/50_000_000L;
+@@ -69,6 +71,7 @@ public final class SaberHud {
+         HolographicTheme.instrument(graphics,6,top,cardWidth,height+14);top+=7;
+         for(var line:lines){graphics.drawWordWrap(minecraft.font,line,14,top,width,HolographicTheme.TEXT);top+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;}
+         HudLayout.combatBottom(top+7);
++        if(value.available()&&System.nanoTime()-receivedAt<4_000_000_000L)lastVitalsRender=System.nanoTime();
+     }
+     private static int height(List<Component> lines,int width,Minecraft minecraft){
+         int height=0;for(var line:lines)height+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;return height;

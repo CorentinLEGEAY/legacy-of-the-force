@@ -10,3 +10,9 @@ Images PNG originales, non retouchées, produites par `Screenshot.grab` dans de 
 - `server-final.log` : dernière session serveur et arrêt/sauvegarde. Ce seul arrêt ne certifie pas une nouvelle relecture des structures après redémarrage.
 
 Les champs FPS ponctuels ne constituent pas un benchmark. Les indicateurs `passed` contrôlent la collecte et son contexte ; ils ne constituent pas une approbation esthétique. Les trois sorties client valent 0. La tactique des boss, le parcours solo et la finition artistique globale demeurent à vérifier. Aucun de ces fichiers ne modifie les sauvegardes sources ni ne constitue une release.
+
+## Relecture des régions arrêtées
+
+`saved-region-check.json`, ajouté après le manifeste initial, compare les **1265 blocs** des six lieux aux fichiers Anvil sauvegardés, via le décodeur Python indépendant de `check-ilum-worlds.py`. Le verrou du monde a été sondé avant lecture. Résultat : six cas verts, tous les blocs attendus présents. L'exporteur CLI utilise volontairement la géométrie de production : ce n'est pas une seconde implémentation indépendante du design. Ce contrôle prouve l'enregistrement sur disque, pas une nouvelle ouverture serveur ni la traversée des entrées.
+
+Reproduction depuis la racine, Java21 et Python disponibles : compiler `PlanetOutpostGeometry.java` et `GlobalOutpostLayoutDump.java` avec `javac -d <dossier-classes>`, puis exécuter `python scripts/check-global-outpost-saves.py run-global-rg12/world --java <java21.exe> --classes <dossier-classes>`. Monde obligatoirement arrêté. Les hashes des régions et des références figurent dans le résultat.

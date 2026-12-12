@@ -1,0 +1,141 @@
+{
+  "date": "2026-12-12",
+  "scope": "Original five-case native campaign, including failures; no discarded attempt or retouched framebuffer",
+  "files": [
+    {
+      "path": "campaign/endor-oracle-error.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "campaign/endor-oracle.json",
+      "bytes": 769,
+      "sha256": "50A64449C9006BCCB38FD25E8787C1756EF3F2E3224A0046DE2864866D41FAA4"
+    },
+    {
+      "path": "campaign/endor-session.log",
+      "bytes": 339,
+      "sha256": "C66C7BD5CDD50ACB37418517F9F4FCC3CCCFE5C109B75FF63F349BB55209E7D1"
+    },
+    {
+      "path": "campaign/original-case-processes.json",
+      "bytes": 641,
+      "sha256": "B8DE9E8ABA4B535C93EACBE789B8FECD8A852DABE27532457D47194E9764F47F"
+    },
+    {
+      "path": "campaign/result.json",
+      "bytes": 332,
+      "sha256": "A8028A0A0CA15FADD7C0C2515B8049F65806576AD8507A58DE85E39975E0523A"
+    },
+    {
+      "path": "endor/client-one/client.log",
+      "bytes": 17115,
+      "sha256": "F3D5F2A4C32AEA8A8DEFA7CD0E0E299A670303C6C48150A07D618E2A345B5247"
+    },
+    {
+      "path": "endor/client-one/screenshots/boss-nature_keeper-phase1.png",
+      "bytes": 228040,
+      "sha256": "8667879570CA46D9F8452E3AA24EE021F1A2795BEFD24BEB22DEF71A67303B94"
+    },
+    {
+      "path": "endor/client-one/screenshots/boss-nature_keeper-phase2.png",
+      "bytes": 135182,
+      "sha256": "C23EDB5B9D727D745C2DB0FD9D0CC074FBC1C05BB0911A203C622676527D4EE8"
+    },
+    {
+      "path": "endor/client-one/screenshots/boss-nature_keeper-phase3.png",
+      "bytes": 302499,
+      "sha256": "D8A80F1294E9AD1D4D8CB38280F3FFBFC12DC14C25F9D171C9E7627C478A6BB9"
+    },
+    {
+      "path": "endor/client-one/screenshots/boss-night_assassin-phase1.png",
+      "bytes": 272686,
+      "sha256": "77691335B6D8415940452E24A44529A1837DFEEF194239C1940E2D759E9AC602"
+    },
+    {
+      "path": "endor/client-one/screenshots/boss-night_assassin-phase2.png",
+      "bytes": 197157,
+      "sha256": "6395849D0523AEEE02D68ADE56984B4705648A45A576FCBC576DCA830D153792"
+    },
+    {
+      "path": "endor/client-one/screenshots/boss-night_assassin-phase3.png",
+      "bytes": 165535,
+      "sha256": "2A645A94758D7D6388E10F3419797501D64FA0B8072E9CF51BC504C99A4B3A40"
+    },
+    {
+      "path": "endor/client-one/validation/boss-network-client.nbt",
+      "bytes": 1318,
+      "sha256": "D8D43567B240E667F7C5B156D7793F66E8486BED1B7C0CF6127ED15985FE5456"
+    },
+    {
+      "path": "endor/client-two/client.log",
+      "bytes": 16756,
+      "sha256": "A240BE7FB2BE88B81A546D7AC7D346B56B9057716B942EE4FB48F0143534720C"
+    },
+    {
+      "path": "endor/client-two/screenshots/boss-nature_keeper-phase1.png",
+      "bytes": 222206,
+      "sha256": "2E2108627820527D4B63B311E4F040F828610638FAA3ECD6FAC14BCCFA3E90C6"
+    },
+    {
+      "path": "endor/client-two/screenshots/boss-nature_keeper-phase2.png",
+      "bytes": 138702,
+      "sha256": "BC3D4D8DF683588DFB48867F0A40C855F2A535B01143E9C4BB2771AF95D28804"
+    },
+    {
+      "path": "endor/client-two/screenshots/boss-nature_keeper-phase3.png",
+      "bytes": 272007,
+      "sha256": "AC5F30E98304C7DBAB3C18B87B4D48D3C5F53EE02A8233FA654D6464688A07AE"
+    },
+    {
+      "path": "endor/client-two/screenshots/boss-night_assassin-phase1.png",
+      "bytes": 259103,
+      "sha256": "4979138573DD7B87E2866346E6CD687DD9ED98DB95E199F9AC1499A6BAFF1F86"
+    },
+    {
+      "path": "endor/client-two/screenshots/boss-night_assassin-phase2.png",
+      "bytes": 189171,
+      "sha256": "1D256E88EE5BEA5A93DD9B090535F3A88D08B7BE1A35BAB79ABB06FB399671AC"
+    },
+    {
+      "path": "endor/client-two/screenshots/boss-night_assassin-phase3.png",
+      "bytes": 48643,
+      "sha256": "07365DAFA7F317EC9E6416941FDD143907030D324B86666EB3C9BCB9C46F8E5E"
+    },
+    {
+      "path": "endor/client-two/validation/boss-network-client.nbt",
+      "bytes": 992,
+      "sha256": "DEC5ACDE04169F5254F58CD12E18FD95110541BD5EDC8BCF00E7542B836FA56D"
+    },
+    {
+      "path": "endor/processes.json",
+      "bytes": 641,
+      "sha256": "B8DE9E8ABA4B535C93EACBE789B8FECD8A852DABE27532457D47194E9764F47F"
+    },
+    {
+      "path": "endor/server-players/1bb6a541-6980-38fc-a853-181de9eb31d8.dat",
+      "bytes": 2374,
+      "sha256": "BE125785CE483F1F013B97C75FA184A0396D0741DA10DCC54A46F6C331D17C6C"
+    },
+    {
+      "path": "endor/server-players/9713e147-c047-3ed9-aaac-6df18d3deefa.dat",
+      "bytes": 2842,
+      "sha256": "0D2148E6A63CAC1F46D3218861CC21B9E51C5FAF0A76F98253F9742F83C8CEC6"
+    },
+    {
+      "path": "endor/server-validation/boss-network-server.nbt",
+      "bytes": 6926,
+      "sha256": "D9EB2A5FBDFAC27257DBC83D51F14952DFB523E069F97B285D228FF7B6C8F7A5"
+    },
+    {
+      "path": "endor/server.log",
+      "bytes": 64002,
+      "sha256": "AA327ABC1DA175BB1CF0B1146E8A4D2070EC555EC62E840204F8541274804ABE"
+    },
+    {
+      "path": "endor/server.properties",
+      "bytes": 1627,
+      "sha256": "1E732BDDD12EB0BA974B2454FDA3BDCB27618BCD04F6491DBB2B0979B5CA6C85"
+    }
+  ]
+}

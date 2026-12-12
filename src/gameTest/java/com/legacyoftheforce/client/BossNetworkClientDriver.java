@@ -38,7 +38,7 @@ public final class BossNetworkClientDriver {
     }
     private static long ticks,lastAction,lastUse,lastAttack,lastGuard,forceAt,lastFood;
     private static int attacks,guards,forces,menuClicks,itemUses;
-    private static int edgeRecoveryTicks,jumpInputTicks;
+    private static int edgeRecoveryTicks,jumpInputTicks,attackPhase;
     private static double endurance=100;
     private static boolean connected,finished,failed,eating,backedUp;
     private static final boolean SOLO=Boolean.getBoolean("lotf.validation.bossSolo"), RECOVER=Boolean.getBoolean("lotf.validation.bossSoloRecover");
@@ -71,7 +71,7 @@ public final class BossNetworkClientDriver {
             if(SOLO && Files.exists(mc.gameDirectory.toPath().resolve("saves/BossValidation/validation/boss-network-failed.nbt"))) throw new IllegalStateException("Integrated validator failed; preserve proof");
             if(connected && mc.getConnection()==null) { finish(mc);return; }
             if(mc.player==null || mc.level==null || mc.gameMode==null || mc.getConnection()==null) return;
-            connected=true;cache(mc);
+            connected=true;attackPhase=mc.player.getGameProfile().getName().equals("ForceTesterTwo")?20:0;cache(mc);
             if(SOLO && Files.exists(mc.gameDirectory.toPath().resolve("saves/BossValidation/validation/"+(RECOVER ? "boss-solo-recovered.nbt" : "boss-network-server.nbt")))) {
                 controls(mc,false,false,false);
                 if(RECOVER) {
@@ -177,13 +177,17 @@ public final class BossNetworkClientDriver {
             boolean waitMechanic=CAMPAIGN
                     ?boss.phase()==2&&!PHASE_TWO.contains(boss.getUUID())||boss.phase()==3&&!SIGNATURES.contains(boss.getUUID())
                     :boss.phase()==2&&(!seen.ice||!seen.iceInteracted)||boss.phase()==3&&!seen.signature;
-            if((target==ice || !waitMechanic) && ticks-lastAttack>=45 && endurance>=22 && mc.player.hasLineOfSight(target) && target.getBoundingBox().distanceToSqr(mc.player.getEyePosition())<=7) {
+            // These clients often converged on the same tick after a shared phase signal.
+            // Vanilla ignores an equal/weaker hit during its damage cooldown. Cooperate
+            // through normal input timing; never bypass that immunity on the server.
+            boolean attackTurn=!CAMPAIGN||target==ice||Math.floorMod(mc.level.getGameTime()-attackPhase,60)<3;
+            if((target==ice || !waitMechanic) && attackTurn && ticks-lastAttack>=45 && endurance>=22 && mc.player.hasLineOfSight(target) && target.getBoundingBox().distanceToSqr(mc.player.getEyePosition())<=7) {
                 mc.gameMode.attack(mc.player,target);mc.player.swing(InteractionHand.MAIN_HAND);attacks++;lastAttack=ticks;lastAction=ticks;endurance-=8;
             }
             cache(mc);
         } catch(Exception failure) {
             failed=true;controls(mc,false,false,false);if(mc.player!=null && mc.level!=null) cache(mc);
-            try { var proof=new CompoundTag();proof.putString("error",failure.toString());if(cached!=null) proof.put("lastPlayer",cached);proof.putInt("attacks",attacks);proof.putInt("guards",guards);proof.putInt("forces",forces);proof.putDouble("estimatedEndurance",endurance);var battles=new ListTag();SEEN.values().forEach(s->battles.add(s.tag()));proof.put("battles",battles);AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/boss-network-client-failed.nbt"),proof,262144); }
+            try { var proof=new CompoundTag();attackTiming(proof);proof.putString("error",failure.toString());if(cached!=null) proof.put("lastPlayer",cached);proof.putInt("attacks",attacks);proof.putInt("guards",guards);proof.putInt("forces",forces);proof.putDouble("estimatedEndurance",endurance);var battles=new ListTag();SEEN.values().forEach(s->battles.add(s.tag()));proof.put("battles",battles);AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/boss-network-client-failed.nbt"),proof,262144); }
             catch(Exception snapshotFailure) { failure.addSuppressed(snapshotFailure); }
             LegacyOfTheForce.LOGGER.error("BOSS_NETWORK_CLIENT_FAILED",failure);
         }
@@ -213,10 +217,11 @@ public final class BossNetworkClientDriver {
     }
     private static void finish(Minecraft mc) throws Exception {
         require(cached!=null && SEEN.size()==2 && SEEN.values().stream().allMatch(s->s.phases.containsAll(Set.of(1,2,3)) && (CAMPAIGN?PHASE_TWO.contains(s.id)&&SIGNATURES.contains(s.id):s.ice) && s.signature && s.defeated),"Both client-observed fights must finish all mechanics before disconnect");
-        var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("planet",BossNetworkRoute.planet());proof.putBoolean("campaign",CAMPAIGN);proof.put("lastPlayer",cached);var battles=new ListTag();SEEN.values().forEach(s->battles.add(s.tag()));proof.put("battles",battles);
+        var proof=new CompoundTag();attackTiming(proof);proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("planet",BossNetworkRoute.planet());proof.putBoolean("campaign",CAMPAIGN);proof.put("lastPlayer",cached);var battles=new ListTag();SEEN.values().forEach(s->battles.add(s.tag()));proof.put("battles",battles);
         if(Boolean.getBoolean("lotf.validation.bossFluids")) { require(fluidStage==2,"Native fluid rollback scenario required");proof.put("fluidPrediction",fluidPrediction); }
         proof.putInt("attacks",attacks);proof.putInt("guards",guards);proof.putInt("forces",forces);proof.putInt("menuClicks",menuClicks);proof.putInt("itemUses",itemUses);
         proof.putInt("edgeRecoveryTicks",edgeRecoveryTicks);proof.putInt("jumpInputTicks",jumpInputTicks);
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/boss-network-client.nbt"),proof,262144);finished=true;LegacyOfTheForce.LOGGER.info("BOSS_NETWORK_CLIENT_PASS");mc.stop();
     }
+    private static void attackTiming(CompoundTag proof){proof.putInt("bossAttackPeriodTicks",CAMPAIGN?60:45);proof.putInt("bossAttackPhaseTicks",CAMPAIGN?attackPhase:0);}
 }

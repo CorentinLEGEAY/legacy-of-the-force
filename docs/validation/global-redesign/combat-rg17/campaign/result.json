@@ -1,0 +1,15 @@
+{
+  "stopped": false,
+  "complete": false,
+  "cases": [
+    {
+      "oracleExit": 0,
+      "run": "rg1703",
+      "scenarioExit": 0,
+      "planet": "endor",
+      "passed": true
+    }
+  ],
+  "scope": "Adapter for one observed targeted native Endor case; underlying process/oracle files preserved",
+  "run": "rg17"
+}

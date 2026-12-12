@@ -153,6 +153,7 @@ public final class BossNetworkValidation {
         var data=actor.getMainHandItem().get(SaberContent.ASSEMBLY.get());tag.putBoolean("saberProfile",data!=null&&data.active()&&SaberStats.calculate(data,SaberCatalog.parts()).isPresent());
         if(actor.hasData(SaberContent.ENDURANCE))tag.put("endurance",actor.getData(SaberContent.ENDURANCE).serializeNBT(actor.registryAccess()));
         if(target!=null){tag.putUUID("target",target.getUUID());tag.putBoolean("targetAlive",target.isAlive());tag.putBoolean("targetInvulnerable",target.isInvulnerable());
+            tag.putInt("targetDamageCooldownTicks",target.invulnerableTime);tag.putFloat("targetHealth",target.getHealth());
             tag.putBoolean("lineOfSight",actor.hasLineOfSight(target));tag.putDouble("eyeDistanceSquared",target.getBoundingBox().distanceToSqr(actor.getEyePosition()));
             tag.putBoolean("protectionAllows",new com.legacyoftheforce.core.security.VanillaProtectedWorldService().mayAttack(actor,target));}
         return tag;

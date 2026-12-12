@@ -29,8 +29,8 @@ public final class GlobalArtReviewScenes {
         event.getDispatcher().register(Commands.literal("lotf_global_check").requires(s->s.hasPermission(4)).executes(ctx->{
             var server=ctx.getSource().getServer();var directory=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize();
             if(!Boolean.getBoolean("lotf.validation.globalArt")||!directory.getParent().getFileName().toString().matches("run-global-rg[a-z0-9]+"))throw new IllegalStateException("Isolated review world required");
-            for(var size:List.of("small","medium","large"))GlobalSpeederArtFixture.create(server.overworld(),new UUID(1,1),STAGE.above(),size);
-            server.sendSystemMessage(Component.literal("LOTF_GLOBAL_PROTOTYPES_VALID 3"));return 1;
+            for(var size:List.of("starter","small","medium","large"))GlobalSpeederArtFixture.create(server.overworld(),new UUID(1,1),STAGE.above(),size);
+            server.sendSystemMessage(Component.literal("LOTF_GLOBAL_PROTOTYPES_VALID 4"));return 1;
         }));
         event.getDispatcher().register(Commands.literal("lotf_global_art").requires(s->s.hasPermission(4))
                 .then(Commands.argument("category",StringArgumentType.word()).then(Commands.argument("key",StringArgumentType.word())

@@ -27,11 +27,13 @@ public final class GlobalArtReviewClientDriver {
         }else{
         for(var kind:BossKind.values())for(var view:List.of("front","rear","quarter"))CASES.add(new Case("boss",kind.path,view));
         for(var role:AdventureRole.values())for(var view:List.of("front","quarter"))CASES.add(new Case("person",role.key(),view));
-        for(var size:List.of("small","medium","large"))for(var view:List.of("front","side","quarter"))CASES.add(new Case("speeder",size,view));
+        for(var size:List.of("starter","small","medium","large"))for(var view:List.of("front","side","quarter"))CASES.add(new Case("speeder",size,view));
         for(var ui:List.of("profile","journal","workshop","garage"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
         if(Boolean.getBoolean("lotf.validation.globalRemainingOnly"))CASES.removeIf(c->!c.category.equals("speeder")&&!c.category.equals("ui"));
         if(Boolean.getBoolean("lotf.validation.globalChangedOnly"))CASES.removeIf(c->c.category.equals("person"));
         if(Boolean.getBoolean("lotf.validation.globalUiOnly"))CASES.removeIf(c->!c.category.equals("ui"));
+        if(Boolean.getBoolean("lotf.validation.globalPolishOnly"))CASES.removeIf(c->!(c.category.equals("boss")&&c.view.equals("quarter")
+                ||c.category.equals("speeder")||c.category.equals("ui")&&List.of("profile","garage").contains(c.key)));
         }
     }
     private static int index,joined,ticks,minFps,maxFps,failures;private static long frames;
@@ -49,6 +51,18 @@ public final class GlobalArtReviewClientDriver {
     @SubscribeEvent public static void frame(RenderFrameEvent.Post event){if(enabled()&&marked&&ticks>30)frames++;}
     private static void write(Minecraft mc,String file,JsonObject proof){
         try{var out=mc.gameDirectory.toPath().resolve("validation/global-art");Files.createDirectories(out);Files.writeString(out.resolve(file),new GsonBuilder().setPrettyPrinting().create().toJson(proof),StandardOpenOption.CREATE_NEW);}catch(java.io.IOException error){throw new IllegalStateException(error);}
+    }
+    private static JsonArray garageLabelOverflows(Minecraft mc){
+        var failures=new JsonArray();
+        for(var part:com.legacyoftheforce.speeder.SpeederContent.PART_NAMES)checkLabel(mc,failures,"part_short_"+part,70);
+        for(var status:com.legacyoftheforce.speeder.SpeederGarageMenu.Status.values())checkLabel(mc,failures,"status_short_"+status.name().toLowerCase(Locale.ROOT),130);
+        for(var error:com.legacyoftheforce.speeder.BlueprintValidator.Error.values())checkLabel(mc,failures,"status_short_error_"+error.name().toLowerCase(Locale.ROOT),130);
+        checkLabel(mc,failures,"rotate_short",30);return failures;
+    }
+    private static void checkLabel(Minecraft mc,JsonArray failures,String suffix,int available){
+        var key="speeder.legacyoftheforce."+suffix;var text=net.minecraft.network.chat.Component.translatable(key);
+        int width=mc.font.width(text);
+        if(text.getString().equals(key)||width>available){var failure=new JsonObject();failure.addProperty("key",key);failure.addProperty("pixels",width);failure.addProperty("available",available);failures.add(failure);}
     }
     @SubscribeEvent public static void tick(ClientTickEvent.Post event){
         if(!enabled()||finished)return;
@@ -80,6 +94,7 @@ public final class GlobalArtReviewClientDriver {
             proof.addProperty("x",mc.player.getX());proof.addProperty("y",mc.player.getY());proof.addProperty("z",mc.player.getZ());
             proof.addProperty("onGround",mc.player.onGround());
             proof.addProperty("windowWidth",mc.getWindow().getWidth());proof.addProperty("windowHeight",mc.getWindow().getHeight());
+            if(next.category.equals("ui")&&next.key.equals("garage"))proof.add("garageLabelOverflows",garageLabelOverflows(mc));
             if(!expected)failures++;results.add(proof);write(mc,next.name()+".json",proof);
             index++;marked=false;sent=false;joined=160;return;
         }
@@ -98,6 +113,7 @@ public final class GlobalArtReviewClientDriver {
             for(var entity:mc.level.entitiesForRendering())if(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals(type)&&entity.distanceToSqr(mc.player)<144)expected=true;
         }
         if(next.category.equals("ui"))expected&=Math.abs(mc.player.getY()-at.getY())<.1&&mc.level.getBlockState(mc.player.blockPosition().below()).isSolid();
+        if(next.category.equals("ui")&&next.key.equals("garage"))expected&=garageLabelOverflows(mc).isEmpty();
         if(ticks<100||frames<120||!expected&&ticks<240)return;
         var file="global_"+next.name()+".png";var path=mc.gameDirectory.toPath().resolve("screenshots").resolve(file);
         if(Files.exists(path))throw new IllegalStateException("Preserve previous native photograph");

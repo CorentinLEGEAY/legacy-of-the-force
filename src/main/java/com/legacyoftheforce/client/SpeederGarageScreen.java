@@ -49,7 +49,7 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         }).bounds(leftPos + 8, topPos + 20, 65, 14).build());
         addRenderableWidget(HolographicButton.builder(Component.literal("↗"),b->click(menu.gridWidth()<=5?2001:menu.gridWidth()<=9?2002:2000))
                 .bounds(leftPos+76,topPos+20,32,14).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.grid_help"))).build());
-        addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.rotate"), b -> click(55)).bounds(leftPos + 111, topPos + 20, 38, 14)
+        addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.rotate_short"), b -> click(55)).bounds(leftPos + 111, topPos + 20, 38, 14)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.rotation_help"))).build());
         addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.example"), b -> {
             layer = 1; layerButton.setMessage(Component.translatable("speeder.legacyoftheforce.layer", layer + 1, menu.gridHeight())); click(57);
@@ -115,7 +115,7 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
             int part = partPage * 4 + i; var button = partButtons.get(i);
             button.visible = !menu.diagnostic() && (i == 4 || part < SpeederContent.PART_NAMES.size());
             button.active = button.visible;
-            button.setMessage(i == 4 ? Component.translatable("speeder.legacyoftheforce.erase") : part < SpeederContent.PART_NAMES.size() ? new ItemStack(SpeederContent.part(part)).getHoverName() : Component.empty());
+            button.setMessage(i == 4 ? Component.translatable("speeder.legacyoftheforce.erase") : part < SpeederContent.PART_NAMES.size() ? Component.translatable("speeder.legacyoftheforce.part_short_"+SpeederContent.PART_NAMES.get(part)) : Component.empty());
         }
         modeButton.setMessage(Component.translatable("speeder.legacyoftheforce." + (menu.diagnostic() ? "design" : "diagnostic")));
         rechargeButton.visible = menu.diagnostic(); rechargeButton.active = menu.diagnostic() && menu.diagnosticStatus() == GarageDiagnostics.Status.READY;
@@ -167,7 +167,11 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         var stats = Component.translatable("speeder.legacyoftheforce.stats", String.format(Locale.ROOT, "%.1f", menu.mass()), String.format(Locale.ROOT, "%.1f", menu.thrust()));
         graphics.drawString(font, font.plainSubstrByWidth(stats.getString(), 140), 8, 106, 0xc9f5ff, false);
         String key = menu.status() != SpeederGarageMenu.Status.EDITING ? menu.status().name().toLowerCase(Locale.ROOT) : "error_" + menu.error().name().toLowerCase(Locale.ROOT);
-        graphics.drawString(font, font.plainSubstrByWidth(Component.translatable("speeder.legacyoftheforce." + key).getString(), 140), 8, 117, 0xffd085, false);
+        boolean valid=menu.status()==SpeederGarageMenu.Status.SAVED||menu.status()==SpeederGarageMenu.Status.BUILD_BUILT
+                ||menu.status()==SpeederGarageMenu.Status.EDITING&&menu.error()==BlueprintValidator.Error.NONE;
+        graphics.fill(8,116,148,128,valid?0xff153c3d:0xff352e20);
+        graphics.fill(8,116,10,128,valid?0xff74ded1:0xffffcf86);
+        graphics.drawString(font, Component.translatable("speeder.legacyoftheforce.status_short_"+key), 13, 118, valid?0xffa7f2e7:0xffffd085, false);
         graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xd5e9e9, false);
     }
     private void handlingTooltip(GuiGraphics g,int mouseX,int mouseY){

@@ -41,13 +41,14 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
     }
     @Override public ResourceLocation getTextureLocation(IlumBossEntity boss) { return material; }
     public static final class Model extends HierarchicalModel<IlumBossEntity> {
-        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, visor, eyes;
+        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, bladeCore, bladeHalo, visor, eyes;
         private final BossKind kind;
         Model(BossKind kind) {
             this.kind = kind;
             root = IlumBossModel.bake(kind); head = root.getChild("head"); visor = head.getChild("visor");
             eyes=head.getChild("eyes");
             arm = root.getChild("right_arm"); otherArm = root.getChild("left_arm"); blade = arm.getChild("blade");
+            bladeCore=arm.getChild("blade_core");bladeHalo=arm.getChild("blade_halo");
             leftLeg = root.getChild("left_leg"); rightLeg = root.getChild("right_leg");
         }
         @Override public ModelPart root() { return root; }
@@ -78,12 +79,12 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             root.getChild("body").yRot=-strike*.18f;
         }
         @Override public void renderToBuffer(PoseStack poses, VertexConsumer vertices, int light, int overlay, int color) {
-            blade.visible = false; visor.visible = false;eyes.visible=false;
+            blade.visible = false;bladeCore.visible=false;bladeHalo.visible=false; visor.visible = false;eyes.visible=false;
             root.render(poses, vertices, light, overlay, color);
             // Uncovered faces keep their authored eyes; the old universal dark strip hid them.
         }
-        void renderBlade(PoseStack poses, VertexConsumer vertices, int overlay) {
-            blade.visible = true;
+        void renderBlade(PoseStack poses, VertexConsumer coreVertices,VertexConsumer glowVertices, int overlay) {
+            blade.visible=true;bladeCore.visible=true;bladeHalo.visible=true;
             poses.pushPose();
             try {
                 root.translateAndRotate(poses); arm.translateAndRotate(poses);
@@ -96,8 +97,13 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
                     case GUARDIAN -> 0xff54dfff;
                     default -> 0xffff5068;
                 };
-                blade.render(poses, vertices, 15728880, overlay, color);
-            } finally { poses.popPose(); blade.visible = false; }
+                // Opaque white center and separate colored shells preserve a readable blade
+                // without a shaderpack. Fixed geometry adds no animated flicker or shake.
+                bladeCore.render(poses,coreVertices,15728880,overlay,0xfffffff4);
+                blade.render(poses,glowVertices,15728880,overlay,0xa0000000|(color&0xffffff));
+                int alpha=Math.clamp(Math.round(34*VisualQuality.halo()),0,70);
+                if(alpha>0)bladeHalo.render(poses,glowVertices,15728880,overlay,(alpha<<24)|(color&0xffffff));
+            } finally { poses.popPose();blade.visible=false;bladeCore.visible=false;bladeHalo.visible=false; }
         }
         void renderEyes(PoseStack poses,VertexConsumer vertices,int overlay){
             eyes.visible=true;poses.pushPose();

@@ -30,5 +30,21 @@ class SpeederHullGeometryTest {
         assertEquals(copy,modules);assertTrue(mesh.size()<128*80);assertThrows(UnsupportedOperationException.class,()->mesh.clear());
         modules.add(modules.getFirst());assertTrue(SpeederHullGeometry.build(modules).isEmpty());
     }
+    @Test void fairingsDoNotFillEmptyBaysOrInventTowersUnderSidewaysAttachments(){
+        var sparse=SpeederHullGeometry.build(List.of(new SpeederHullGeometry.Module("chassis_light",0,0,0,0),
+                new SpeederHullGeometry.Module("chassis_light",2,0,0,0)));
+        assertTrue(sparse.stream().flatMap(f->List.of(f.a(),f.b(),f.c(),f.d()).stream()).noneMatch(p->p.x()>.6&&p.x()<1.4));
+        var elevated=SpeederHullGeometry.build(List.of(new SpeederHullGeometry.Module("chassis_light",0,0,0,0),
+                new SpeederHullGeometry.Module("seat_pilot",0,2,0,0)));
+        assertTrue(elevated.stream().flatMap(f->List.of(f.a(),f.b(),f.c(),f.d()).stream()).noneMatch(p->p.y()>.1&&p.y()<1.4));
+    }
+    @Test void joinedDecksHaveFewerCapsAndOnlyExposedBowsEmitLight(){
+        var single=SpeederHullGeometry.build(List.of(new SpeederHullGeometry.Module("chassis_light",0,0,0,0)));
+        var pair=SpeederHullGeometry.build(List.of(new SpeederHullGeometry.Module("chassis_light",0,0,0,0),
+                new SpeederHullGeometry.Module("chassis_light",0,0,1,0)));
+        assertTrue(pair.size()<single.size()*2);
+        assertEquals(single.stream().filter(SpeederHullGeometry.Face::emissive).count(),pair.stream().filter(SpeederHullGeometry.Face::emissive).count());
+        for(var face:pair)if(face.emissive())assertTrue(face.a().z()<-.8&&face.c().z()<-.8);
+    }
     private static double normalY(SpeederHullGeometry.Face f){var a=f.a();var b=f.b();var c=f.c();return (b.z()-a.z())*(c.x()-a.x())-(b.x()-a.x())*(c.z()-a.z());}
 }

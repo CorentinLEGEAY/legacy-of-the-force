@@ -2,27 +2,30 @@ package com.legacyoftheforce.client;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 /** Local bodywork in grid units. Never consulted by vehicle physics or validation. */
 final class SpeederHullGeometry {
     record Module(String kind,int x,int y,int z,int rotation) {}
     record Point(float x,float y,float z) {}
     record Face(Point a,Point b,Point c,Point d,int zone,boolean metal,boolean emissive) {}
+    private record Cell(int x,int y,int z) {}
     private static final int[][] SIDES={{0,3,2,1},{4,5,6,7},{0,4,7,3},{1,2,6,5},{0,1,5,4},{3,7,6,2}};
 
     static List<Face> build(List<Module> modules){
         if(modules.isEmpty()||modules.size()>128)return List.of();
         var result=new ArrayList<Face>();
+        Set<Cell> occupied=new HashSet<>();
+        for(var module:modules)occupied.add(new Cell(module.x,module.y,module.z));
         int floor=modules.stream().mapToInt(Module::y).min().orElse(0);
         for(var module:modules){
             var local=new ArrayList<Face>();var kind=module.kind();
-            if(module.y()>floor&&(kind.startsWith("seat_")||kind.startsWith("engine_")||kind.startsWith("stabilizer_")||kind.equals("cargo_crate")||kind.equals("battery_small")||kind.equals("body_cowling"))){
-                // Close the visible gap between the deck and elevated equipment. Keep the
-                // mechanical upper half exposed instead of perching each module on a thin pole.
-                float bottom=floor-module.y()-.03f;
-                bevel(local,-.47f,bottom,-.46f,.47f,-.2f,.46f,.09f,0,true);
-                for(float x:new float[]{-.48f,.44f})box(local,x,bottom+.08f,-.31f,x+.04f,-.24f,.31f,1,true);
-                box(local,-.32f,bottom+.03f,.46f,.32f,-.27f,.48f,2,true);
+            if(module.y()>floor&&occupied.contains(new Cell(module.x,module.y-1,module.z))
+                    &&(kind.startsWith("seat_")||kind.startsWith("engine_")||kind.startsWith("stabilizer_")||kind.equals("cargo_crate")||kind.equals("battery_small")||kind.equals("body_cowling"))){
+                // Adapt the immediate mount, never invent a solid tower down to the lowest
+                // cell under a component attached sideways in the player's construction.
+                taperedMount(local);
             }
             if(kind.startsWith("chassis")){
                 // Joined deck tiles retain the builder's outline instead of imposing a fixed bike.
@@ -30,6 +33,16 @@ final class SpeederHullGeometry {
                 box(local,-.47f,-.09f,-.47f,.47f,-.04f,.47f,1,false);
                 box(local,-.08f,-.035f,-.48f,.08f,-.02f,.48f,2,true);
                 for(float x:new float[]{-.39f,.39f})box(local,x-.025f,-.03f,-.39f,x+.025f,0,-.34f,2,true);
+                // Only exposed deck edges receive skirts. Joined bays retain a continuous
+                // center deck; a sparse custom outline never acquires filled-in extra cells.
+                if(!neighbour(occupied,module,0,-1))bow(local);
+                if(!neighbour(occupied,module,0,1))bevel(local,-.43f,-.29f,.42f,.43f,-.11f,.61f,.06f,1,true);
+                for(int side:new int[]{-1,1})if(!neighbour(occupied,module,side,0)){
+                    float x=side<0?-.56f:.41f;
+                    bevel(local,x,-.3f,-.43f,x+.15f,-.05f,.43f,.04f,0,true);
+                    for(int i=0;i<3;i++)box(local,side<0?-.568f:.56f,-.22f,-.22f+i*.17f,
+                            side<0?-.56f:.568f,-.12f,-.13f+i*.17f,-1,false);
+                }
             }else if(kind.equals("body_cowling")){
                 wedge(local,-.48f,-.32f,-.5f,.48f,.22f,.48f,0);
                 wedge(local,-.31f,-.29f,-.48f,.31f,.25f,.42f,1);
@@ -67,6 +80,27 @@ final class SpeederHullGeometry {
             for(var face:local)result.add(new Face(transform(face.a,module),transform(face.b,module),transform(face.c,module),transform(face.d,module),face.zone,face.metal,face.emissive));
         }
         return List.copyOf(result);
+    }
+    private static boolean neighbour(Set<Cell> cells,Module module,int x,int z){
+        for(int i=0;i<Math.floorMod(module.rotation,4);i++){int next=-z;z=x;x=next;}
+        return cells.contains(new Cell(module.x+x,module.y,module.z+z));
+    }
+    private static void taperedMount(List<Face> out){
+        var points=new Point[]{new Point(-.44f,-1.03f,-.4f),new Point(.44f,-1.03f,-.4f),
+                new Point(.29f,-.23f,-.22f),new Point(-.29f,-.23f,-.22f),
+                new Point(-.44f,-1.03f,.4f),new Point(.44f,-1.03f,.4f),
+                new Point(.29f,-.23f,.22f),new Point(-.29f,-.23f,.22f)};
+        for(var side:SIDES)face(out,points[side[0]],points[side[1]],points[side[2]],points[side[3]],1,true,false);
+        // Twin sills show how the body meets the deck without enclosing the whole bay.
+        for(float x:new float[]{-.46f,.39f})box(out,x,-1.02f,-.35f,x+.07f,-.91f,.35f,2,true);
+    }
+    private static void bow(List<Face> out){
+        var points=new Point[]{new Point(-.23f,-.28f,-.85f),new Point(.23f,-.28f,-.85f),
+                new Point(.23f,-.16f,-.85f),new Point(-.23f,-.16f,-.85f),
+                new Point(-.49f,-.31f,-.32f),new Point(.49f,-.31f,-.32f),
+                new Point(.49f,-.045f,-.32f),new Point(-.49f,-.045f,-.32f)};
+        for(var side:SIDES)face(out,points[side[0]],points[side[1]],points[side[2]],points[side[3]],0,true,false);
+        box(out,-.17f,-.235f,-.858f,.17f,-.19f,-.85f,3,false,true);
     }
     private static Point transform(Point p,Module module){
         float x=p.x,z=p.z;

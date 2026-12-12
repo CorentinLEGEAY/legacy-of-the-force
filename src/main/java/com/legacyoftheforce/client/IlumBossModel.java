@@ -20,6 +20,8 @@ final class IlumBossModel {
         left.addOrReplaceChild("gauntlet",cube(0,64,-1.3f,5,-2.3f,4.6f,4,4.6f),PartPose.ZERO);
         right.addOrReplaceChild("hilt",cube(96,0,-1.8f,7.6f,-.5f,1.6f,1.6f,4).addBox(-2.2f,7.2f,-1.6f,2.4f,2.4f,1.4f),PartPose.ZERO);
         right.addOrReplaceChild("blade",cube(0,0,-1.4f,8,-18,.8f,.8f,18),PartPose.ZERO);
+        right.addOrReplaceChild("blade_core",cube(0,0,-1.17f,8.23f,-18.04f,.34f,.34f,18.04f),PartPose.ZERO);
+        right.addOrReplaceChild("blade_halo",cube(0,0,-1.75f,7.65f,-18.15f,1.5f,1.5f,18.15f),PartPose.ZERO);
         for(boolean l:new boolean[]{true,false}){
             var leg=root.addOrReplaceChild(l?"left_leg":"right_leg",cube(0,32,-2,0,-2,4,12,4),PartPose.offset(l?1.9f:-1.9f,12,0));
             leg.addOrReplaceChild("boot",cube(0,64,-2.2f,7,-2.7f,4.4f,5,5),PartPose.ZERO);

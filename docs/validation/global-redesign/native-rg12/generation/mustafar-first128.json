@@ -1,0 +1,10 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": false,
+  "planet": "mustafar",
+  "serverPid": 1516,
+  "seed": 20261202,
+  "scannedChunks": 128,
+  "generationWallMs": 15050.499700000004,
+  "totalWallMs": 16306.0828
+}

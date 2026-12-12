@@ -1,0 +1,22 @@
+{
+  "case": "site_dagobah_quarter",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 20960,
+  "artifactSha256": "8FE9C75A901225B30ACB9EF3BBC43007176DDCF0FA4042C4F1DB2045F340FFB5",
+  "source": "6edd3f1b8310464eaddf2705ae8082bfd9500749",
+  "display": "3",
+  "dimension": "legacyoftheforce:dagobah",
+  "screen": "world",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 525,
+  "minimumDisplayedFps": 144,
+  "maximumDisplayedFps": 144,
+  "guiScale": 2,
+  "programsReady": true,
+  "x": 1767.0,
+  "y": 74.0,
+  "z": 1817.0,
+  "onGround": false,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

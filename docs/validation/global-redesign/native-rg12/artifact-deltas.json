@@ -1,0 +1,22 @@
+[
+  {
+    "beforeSha256": "CC9E8113311491FAA230EDB89268AE4D937913FC79E43CA762F8730CB196881D",
+    "afterSha256": "254B41DC53E40FCF730458439689A2B79ABF5C4D98E19AE3F458C5FF4396032C",
+    "changedEntries": [
+      "com/legacyoftheforce/planets/AlienLandscapeFeature.class",
+      "com/legacyoftheforce/planets/DagobahLandscapeFeature.class",
+      "com/legacyoftheforce/planets/MustafarLandscapeFeature.class",
+      "com/legacyoftheforce/planets/PlanetOutpostSites.class"
+    ],
+    "clientClassesAndAssetsUnchanged": true
+  },
+  {
+    "beforeSha256": "254B41DC53E40FCF730458439689A2B79ABF5C4D98E19AE3F458C5FF4396032C",
+    "afterSha256": "8FE9C75A901225B30ACB9EF3BBC43007176DDCF0FA4042C4F1DB2045F340FFB5",
+    "changedEntries": [
+      "com/legacyoftheforce/planets/AlienLandscapeFeature$Settings.class",
+      "com/legacyoftheforce/planets/AlienLandscapeFeature.class"
+    ],
+    "clientClassesAndAssetsUnchanged": true
+  }
+]

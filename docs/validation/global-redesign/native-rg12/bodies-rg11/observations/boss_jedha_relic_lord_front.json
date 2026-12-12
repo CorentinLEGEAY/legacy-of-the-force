@@ -1,0 +1,21 @@
+{
+  "case": "boss_jedha_relic_lord_front",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 1456,
+  "artifactSha256": "CC9E8113311491FAA230EDB89268AE4D937913FC79E43CA762F8730CB196881D",
+  "source": "396b2143a133b637cccb985aeadc3b3c77fcad47",
+  "display": "3",
+  "dimension": "minecraft:overworld",
+  "screen": "world",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 505,
+  "minimumDisplayedFps": 144,
+  "maximumDisplayedFps": 144,
+  "guiScale": 2,
+  "programsReady": true,
+  "x": 1000.5,
+  "y": 120.8,
+  "z": 995.7,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

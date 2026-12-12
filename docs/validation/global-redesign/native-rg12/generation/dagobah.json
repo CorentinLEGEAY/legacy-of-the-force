@@ -1,0 +1,19 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": true,
+  "startChunkIndex": 256,
+  "planet": "dagobah",
+  "serverPid": 21876,
+  "seed": 20261202,
+  "scannedChunks": 46,
+  "generationWallMs": 3656.1382000000003,
+  "totalWallMs": 3695.5783,
+  "chunkX": 109,
+  "chunkZ": 114,
+  "baseY": 65,
+  "variant": 0,
+  "rotation": 1,
+  "exactNativeBlocks": 145,
+  "structureReferences": 0,
+  "generatedRatherThanPasted": true
+}

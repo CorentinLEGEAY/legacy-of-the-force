@@ -1,0 +1,19 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": true,
+  "startChunkIndex": 256,
+  "planet": "ilum",
+  "serverPid": 21876,
+  "seed": 20261202,
+  "scannedChunks": 26,
+  "generationWallMs": 2811.497700000001,
+  "totalWallMs": 2838.0912,
+  "chunkX": 105,
+  "chunkZ": 113,
+  "baseY": 105,
+  "variant": 1,
+  "rotation": 3,
+  "exactNativeBlocks": 222,
+  "structureReferences": 0,
+  "generatedRatherThanPasted": true
+}

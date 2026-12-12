@@ -1,0 +1,22 @@
+{
+  "case": "ui_workshop_scale3",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 21244,
+  "artifactSha256": "254B41DC53E40FCF730458439689A2B79ABF5C4D98E19AE3F458C5FF4396032C",
+  "source": "4c446d2dcf1c92bc812fd94a25e5bc3cecc7ae6b",
+  "display": "3",
+  "dimension": "minecraft:overworld",
+  "screen": "SaberWorkshopScreen",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 403,
+  "minimumDisplayedFps": 115,
+  "maximumDisplayedFps": 139,
+  "guiScale": 3,
+  "programsReady": true,
+  "x": 1000.5,
+  "y": 121.0,
+  "z": 997.5,
+  "onGround": true,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

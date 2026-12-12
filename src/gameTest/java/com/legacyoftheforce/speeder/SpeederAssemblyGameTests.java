@@ -29,10 +29,18 @@ public final class SpeederAssemblyGameTests {
     }
     @GameTest(template="empty_large",timeoutTicks=200)
     public static void lowCourierAssemblyPaysItsEightRealModules(GameTestHelper helper) throws Exception {
+        paidDesign(helper,SpeederDesigns.COURIER_ACTION,8);
+    }
+    @GameTest(template="empty_large",timeoutTicks=200)
+    public static void duoAssemblyPaysItsTwelveRealModules(GameTestHelper helper) throws Exception {paidDesign(helper,SpeederDesigns.DUO_ACTION,12);}
+    @GameTest(template="empty_large",timeoutTicks=200)
+    public static void cargoAssemblyPaysItsSeventeenRealModules(GameTestHelper helper) throws Exception {paidDesign(helper,SpeederDesigns.CARGO_ACTION,17);}
+    private static void paidDesign(GameTestHelper helper,int action,int count) throws Exception {
         var setup=setup(helper);var actor=setup.actor();var level=helper.getLevel();
-        var courier=SpeederDesigns.courier(setup.blueprint());actor.getMainHandItem().set(SpeederContent.BLUEPRINT.get(),courier);
+        var courier=SpeederDesigns.fromAction(setup.blueprint(),action);actor.getMainHandItem().set(SpeederContent.BLUEPRINT.get(),courier);
         for(int i=1;i<actor.getInventory().getContainerSize();i++)actor.getInventory().setItem(i,ItemStack.EMPTY);
         var validation=BlueprintValidator.inspect(courier,SpeederCatalog.definitions(),SpeederConfig.limits());
+        helper.assertTrue(validation.bill().values().stream().mapToInt(Integer::intValue).sum()==count,"Every real module appears in the paid bill");
         helper.assertTrue(validation.valid(),"Native catalog must accept the production courier");
         int slot=1;for(var entry:validation.bill().entrySet())actor.getInventory().setItem(slot++,new ItemStack(SpeederContent.part(SpeederContent.index(entry.getKey())),entry.getValue()));
         var path=level.getServer().getWorldPath(LevelResource.ROOT).resolve("validation/courier-assembly-"+actor.getUUID());

@@ -61,7 +61,7 @@ public final class GlobalArtReviewScenes {
                         subject=GlobalSpeederArtFixture.create(level,actor.getUUID(),STAGE.above(),key);
                     }else if(category.equals("ui")){
                         if(key.equals("workshop"))level.setBlock(STAGE.above(),com.legacyoftheforce.lightsaber.SaberContent.WORKSHOP.get().defaultBlockState(),2);
-                        else if(List.of("garage","models","garage_courier").contains(key))level.setBlock(STAGE.above(),com.legacyoftheforce.speeder.SpeederContent.GARAGE.get().defaultBlockState(),2);
+                        else if(List.of("garage","models","garage_courier","garage_duo","garage_cargo").contains(key))level.setBlock(STAGE.above(),com.legacyoftheforce.speeder.SpeederContent.GARAGE.get().defaultBlockState(),2);
                         else if(!List.of("profile","journal").contains(key))throw new IllegalArgumentException("Unknown UI");
                     }else throw new IllegalArgumentException("Unknown category");
                     if(subject!=null){

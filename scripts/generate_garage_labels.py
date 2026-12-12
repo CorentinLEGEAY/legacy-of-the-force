@@ -70,10 +70,12 @@ MODELS = {
     'models_title': ('Charger un modèle', 'Load a design'),
     'model_basic': ('Base : 4 pièces', 'Basic: 4 parts'),
     'model_courier': ('Moto basse', 'Low courier'),
+    'model_duo': ('Transport duo', 'Two-seater'),
+    'model_cargo': ('Cargaison', 'Cargo hauler'),
     'models_warning': ('Remplace le brouillon non enregistré. Aucun matériau fourni.', 'Replaces the unsaved draft. No materials included.'),
     'models_help': (
-        'Choisissez un point de départ. Le modèle remplace les pièces du brouillon ; le plan tenu reste intact jusqu’à son enregistrement.\n\nBase : quatre pièces pour apprendre.\nMoto : silhouette basse, moteurs latéraux et poste central.\n\nAucun matériau offert. Enregistrez puis assemblez avec les vraies pièces demandées au garage.',
-        'Choose a starting point. The design replaces draft modules; the held blueprint stays unchanged until saved.\n\nBasic: four parts for learning.\nCourier: low body, side engines and a central pilot.\n\nNo free materials. Save, then assemble with the real parts required by the garage.'),
+        'Le modèle remplace le brouillon. Le plan tenu reste intact jusqu’à son enregistrement.\n\nBase : 4 pièces. Moto : 8 pièces.\nDuo : 2 places, 12 pièces.\nCargo : 2 places, 3 caisses, 17 pièces.\n\nEnregistrez, puis assemblez avec les pièces réelles. Aucun matériau offert.',
+        'A design replaces the draft. The held blueprint stays unchanged until saved.\n\nBasic: 4 parts. Courier: 8 parts.\nDuo: 2 seats, 12 parts.\nCargo: 2 seats, 3 crates, 17 parts.\n\nSave, then assemble with real parts. No free materials.'),
 }
 
 

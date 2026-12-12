@@ -1191,7 +1191,9 @@
   "speeder.legacyoftheforce.model_basic": "Basic: 4 parts",
   "speeder.legacyoftheforce.model_courier": "Low courier",
   "speeder.legacyoftheforce.models_warning": "Replaces the unsaved draft. No materials included.",
-  "speeder.legacyoftheforce.models_help": "Choose a starting point. The design replaces draft modules; the held blueprint stays unchanged until saved.\n\nBasic: four parts for learning.\nCourier: low body, side engines and a central pilot.\n\nNo free materials. Save, then assemble with the real parts required by the garage.",
+  "speeder.legacyoftheforce.models_help": "A design replaces the draft. The held blueprint stays unchanged until saved.\n\nBasic: 4 parts. Courier: 8 parts.\nDuo: 2 seats, 12 parts.\nCargo: 2 seats, 3 crates, 17 parts.\n\nSave, then assemble with real parts. No free materials.",
   "profile.legacyoftheforce.energy_title": "Force energy",
-  "profile.legacyoftheforce.alignment_title": "Alignment"
+  "profile.legacyoftheforce.alignment_title": "Alignment",
+  "speeder.legacyoftheforce.model_duo": "Two-seater",
+  "speeder.legacyoftheforce.model_cargo": "Cargo hauler"
 }

@@ -43,13 +43,30 @@ public final class BlueprintGameTests {
         });
     }
     @GameTest(template="empty",timeoutTicks=100)
+    public static void duoTemplateUsesTwoSeatsAndTheUtilityEnvelope(GameTestHelper helper){twoSeatTemplate(helper,SpeederDesigns.DUO_ACTION,12,SpeederClass.UTILITY);}
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void cargoTemplateUsesTheHeavyEnvelopeWithoutFreeCrates(GameTestHelper helper){twoSeatTemplate(helper,SpeederDesigns.CARGO_ACTION,17,SpeederClass.HEAVY);}
+    private static void twoSeatTemplate(GameTestHelper helper,int action,int count,SpeederClass expectedClass){
+        var actor=actor(helper,null);var menu=menu(helper,actor);var original=actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get());
+        var before=actor.getInventory().save(new net.minecraft.nbt.ListTag());
+        helper.assertTrue(menu.clickMenuButton(actor,action),"The actual server menu must accept the production design");
+        helper.assertTrue(menu.vehicleClass()==expectedClass&&menu.seats()==2&&menu.error()==BlueprintValidator.Error.NONE,"Actual class, connections, intake and seat clearance must pass");
+        helper.assertTrue(before.equals(actor.getInventory().save(new net.minecraft.nbt.ListTag())),"A design changes no physical blueprint or materials until saved");
+        helper.runAfterDelay(6,()->{
+            helper.assertTrue(menu.clickMenuButton(actor,56),"Save through the existing verified barrier");
+            var plan=actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get()).plan().orElseThrow();
+            helper.assertTrue(plan.modules().size()==count&&plan.id().equals(original.plan().orElseThrow().id()),"Save exactly the design references on the same paper");
+            helper.assertTrue(actor.getInventory().getItem(1).isEmpty(),"Saving never supplies parts");helper.succeed();
+        });
+    }
+    @GameTest(template="empty",timeoutTicks=100)
     public static void courierTemplateRejectsCarriedItemsAndUnknownActions(GameTestHelper helper){
         var actor=actor(helper,null);var menu=menu(helper,actor);
         var before=actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get());
         menu.setCarried(new ItemStack(net.minecraft.world.item.Items.IRON_INGOT));
         helper.assertFalse(menu.clickMenuButton(actor,SpeederDesigns.COURIER_ACTION),"Carried items cannot be hidden behind a template change");
         helper.assertTrue(menu.getCarried().getCount()==1&&before.equals(actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get())),"Refused actions keep the real cursor and blueprint");
-        helper.assertFalse(menu.clickMenuButton(actor,69),"Unknown menu actions remain rejected");helper.succeed();
+        helper.assertFalse(menu.clickMenuButton(actor,71),"Unknown menu actions remain rejected");helper.succeed();
     }
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void realGarageSavesAReusableDesignWithoutCreatingOrConsumingParts(GameTestHelper helper) {

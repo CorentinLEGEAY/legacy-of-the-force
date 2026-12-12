@@ -1191,7 +1191,9 @@
   "speeder.legacyoftheforce.model_basic": "Base : 4 pièces",
   "speeder.legacyoftheforce.model_courier": "Moto basse",
   "speeder.legacyoftheforce.models_warning": "Remplace le brouillon non enregistré. Aucun matériau fourni.",
-  "speeder.legacyoftheforce.models_help": "Choisissez un point de départ. Le modèle remplace les pièces du brouillon ; le plan tenu reste intact jusqu’à son enregistrement.\n\nBase : quatre pièces pour apprendre.\nMoto : silhouette basse, moteurs latéraux et poste central.\n\nAucun matériau offert. Enregistrez puis assemblez avec les vraies pièces demandées au garage.",
+  "speeder.legacyoftheforce.models_help": "Le modèle remplace le brouillon. Le plan tenu reste intact jusqu’à son enregistrement.\n\nBase : 4 pièces. Moto : 8 pièces.\nDuo : 2 places, 12 pièces.\nCargo : 2 places, 3 caisses, 17 pièces.\n\nEnregistrez, puis assemblez avec les pièces réelles. Aucun matériau offert.",
   "profile.legacyoftheforce.energy_title": "Énergie de Force",
-  "profile.legacyoftheforce.alignment_title": "Alignement"
+  "profile.legacyoftheforce.alignment_title": "Alignement",
+  "speeder.legacyoftheforce.model_duo": "Transport duo",
+  "speeder.legacyoftheforce.model_cargo": "Cargaison"
 }

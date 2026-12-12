@@ -1,0 +1,220 @@
+{
+  "scope": "Real integrated solo Ilum battles and separate-JVM native owner save reload; initial equipment/level/placement fixtures, ambient spawning disabled; not a continuous survival adventure.",
+  "files": [
+    {
+      "path": "rg39s/client-server.log",
+      "bytes": 50286,
+      "sha256": "229EB8095B3A536B535E6CF54B6BDB96275D7E3FFD327C4D2B09E162877BDF11"
+    },
+    {
+      "path": "rg39s/client-validation/boss-network-client.nbt",
+      "bytes": 1297,
+      "sha256": "E05B9B16E30B905A6D5934DE530B5FA277EB715A3354DE6A0FF6EDD3D231B2C9"
+    },
+    {
+      "path": "rg39s/options.txt",
+      "bytes": 185,
+      "sha256": "56A6A5EECE640DB4794F878904998EDA61819249F2867E04331BF4F6453E6F7C"
+    },
+    {
+      "path": "rg39s/process/boss-solo-rg39s-console.log",
+      "bytes": 44029,
+      "sha256": "2BFF8AFCC92AB5558D230D5E8E65B33AAD5CD6F00CA838AD2FA6653F8AE43B57"
+    },
+    {
+      "path": "rg39s/process/boss-solo-rg39s-oracle.json",
+      "bytes": 581,
+      "sha256": "C2F0F86587843619FDF6669B6A06C14A25F60865AD6BFD546E2E1E2F4C3ECC56"
+    },
+    {
+      "path": "rg39s/process/boss-solo-rg39s-result.json",
+      "bytes": 439,
+      "sha256": "37FFDEF1657766F07A0909172C5EB665190C9C7943D8BC4201517D86FC7CAE7D"
+    },
+    {
+      "path": "rg39s/world/data/legacyoftheforce/bosses/arenas/97810a6e-6d9a-389e-84c2-e82a21c0d266.nbt",
+      "bytes": 253,
+      "sha256": "2500AD34E1AF152F540EC3F7918132B97437317537CAE1EAB7A26F1DE4E53CC0"
+    },
+    {
+      "path": "rg39s/world/data/legacyoftheforce/bosses/arenas/9c83d25f-9db3-3eb4-a81b-04e99280aa9f.nbt",
+      "bytes": 251,
+      "sha256": "2206503221B8CF6DB6E6A24EB7E508FEC2DD5D518D063B42ACE56DF5C9BC4B2E"
+    },
+    {
+      "path": "rg39s/world/data/legacyoftheforce/bosses/loot/74c215e8-5b5a-3db8-989f-f4bed9747f9f.nbt",
+      "bytes": 1106,
+      "sha256": "884301D5C18BF1FAE56581420242469E39BE899334F5CEA5131C1E0A9CA51F0D"
+    },
+    {
+      "path": "rg39s/world/data/legacyoftheforce/rewards/checkpoints/74c215e8-5b5a-3db8-989f-f4bed9747f9f.nbt",
+      "bytes": 449,
+      "sha256": "D1EB1C799BA9923AA48184D79CD9F0DDDA8B3769B474BFB48B52A970A3E63FB6"
+    },
+    {
+      "path": "rg39s/world/data/legacyoftheforce/rewards/receipts/943/9436a744-f2b3-3ba2-95bb-686c3aac5d02.nbt",
+      "bytes": 121,
+      "sha256": "9EE5CAF60E87E81A7ACD96F48C108EF8B9BBAA831F0471D35A8FE934794E4787"
+    },
+    {
+      "path": "rg39s/world/data/legacyoftheforce/rewards/receipts/f3b/f3bdc83a-ffcc-3aea-8a7e-e0000334481d.nbt",
+      "bytes": 121,
+      "sha256": "F44ADB7886E19C4248E8554FAAE9D25BE6112152E17A1ACB968B91595862986D"
+    },
+    {
+      "path": "rg39s/world/dimensions/legacyoftheforce/ilum/entities/r.-1.-1.mca",
+      "bytes": 12288,
+      "sha256": "984180F7769C62A5566682FFF16D6E8F070009BDF472417387C6DDC39A2AE4ED"
+    },
+    {
+      "path": "rg39s/world/dimensions/legacyoftheforce/ilum/entities/r.0.-1.mca",
+      "bytes": 12288,
+      "sha256": "C659DD53EF8F8F66C4318F7A7C83141B9CDE560AC1B04D91DD8770AA9FB0A8EB"
+    },
+    {
+      "path": "rg39s/world/dimensions/legacyoftheforce/ilum/region/r.-1.-1.mca",
+      "bytes": 3690496,
+      "sha256": "2FA7E19238F99D691247598BD5F90D3A9EE10E9EBB5C7501B5B157C5BABEDDAC"
+    },
+    {
+      "path": "rg39s/world/dimensions/legacyoftheforce/ilum/region/r.-1.0.mca",
+      "bytes": 557056,
+      "sha256": "9AEDFA0C218A05E5E457D46D3CDD9CBA4C6FC79B8E5E932A3DDC54FE8939D5C3"
+    },
+    {
+      "path": "rg39s/world/dimensions/legacyoftheforce/ilum/region/r.0.-1.mca",
+      "bytes": 2768896,
+      "sha256": "6D0CC76DF6671725EBB1586C81474683B5F0416EC588767FFAFCD14E64AF3280"
+    },
+    {
+      "path": "rg39s/world/dimensions/legacyoftheforce/ilum/region/r.0.0.mca",
+      "bytes": 499712,
+      "sha256": "216761B1552D6A86A2EC4FD5EE9170AC6971EB120E78CAB24F05BEF389992979"
+    },
+    {
+      "path": "rg39s/world/level.dat",
+      "bytes": 4629,
+      "sha256": "4B8ECD160BAFFCA62B01E94C41D83B53DAC3B97843DA7F166D88F02E1EF25EEC"
+    },
+    {
+      "path": "rg39s/world/playerdata/74c215e8-5b5a-3db8-989f-f4bed9747f9f.dat",
+      "bytes": 2627,
+      "sha256": "C794E06B5463A04A6F34B95C8820F814B8C68AFAF97FAA53B594A25DE17BE017"
+    },
+    {
+      "path": "rg39s/world/validation/boss-network-server.nbt",
+      "bytes": 5206,
+      "sha256": "2FB93E23120D0F1D4C6BB5D5A64320C811C063E080ECDD49AB93A77FD1EF0F51"
+    },
+    {
+      "path": "rg39sr/client-server.log",
+      "bytes": 16145,
+      "sha256": "A7E7D90C3F2C6C765401C465E54D981FBFEB200796C77AB049EA64F925C95CF4"
+    },
+    {
+      "path": "rg39sr/client-validation/boss-solo-recovery-client.nbt",
+      "bytes": 960,
+      "sha256": "7EA9BA1ED43332EBDB963A098091D115DD382005DA17009C2A1EDA6FA396ED23"
+    },
+    {
+      "path": "rg39sr/options.txt",
+      "bytes": 185,
+      "sha256": "56A6A5EECE640DB4794F878904998EDA61819249F2867E04331BF4F6453E6F7C"
+    },
+    {
+      "path": "rg39sr/process/boss-solo-rg39sr-console.log",
+      "bytes": 12956,
+      "sha256": "AE4919DF91109535AA6044816B63F17270B463F7C5F1B27EFF143FC37EE00AE3"
+    },
+    {
+      "path": "rg39sr/process/boss-solo-rg39sr-oracle.json",
+      "bytes": 877,
+      "sha256": "27EE8FD1E86423D24AC6B84582EB13A20E8948DB3848E38668C3F1A01370ECBF"
+    },
+    {
+      "path": "rg39sr/process/boss-solo-rg39sr-result.json",
+      "bytes": 439,
+      "sha256": "AB08D5E3592B10DD62E208A6D02BAE2BB1909C78E5D4B6EFF214342FDA9BFC84"
+    },
+    {
+      "path": "rg39sr/world/data/legacyoftheforce/bosses/arenas/97810a6e-6d9a-389e-84c2-e82a21c0d266.nbt",
+      "bytes": 253,
+      "sha256": "2500AD34E1AF152F540EC3F7918132B97437317537CAE1EAB7A26F1DE4E53CC0"
+    },
+    {
+      "path": "rg39sr/world/data/legacyoftheforce/bosses/arenas/9c83d25f-9db3-3eb4-a81b-04e99280aa9f.nbt",
+      "bytes": 251,
+      "sha256": "2206503221B8CF6DB6E6A24EB7E508FEC2DD5D518D063B42ACE56DF5C9BC4B2E"
+    },
+    {
+      "path": "rg39sr/world/data/legacyoftheforce/bosses/loot/74c215e8-5b5a-3db8-989f-f4bed9747f9f.nbt",
+      "bytes": 1106,
+      "sha256": "884301D5C18BF1FAE56581420242469E39BE899334F5CEA5131C1E0A9CA51F0D"
+    },
+    {
+      "path": "rg39sr/world/data/legacyoftheforce/rewards/checkpoints/74c215e8-5b5a-3db8-989f-f4bed9747f9f.nbt",
+      "bytes": 449,
+      "sha256": "D1EB1C799BA9923AA48184D79CD9F0DDDA8B3769B474BFB48B52A970A3E63FB6"
+    },
+    {
+      "path": "rg39sr/world/data/legacyoftheforce/rewards/receipts/943/9436a744-f2b3-3ba2-95bb-686c3aac5d02.nbt",
+      "bytes": 121,
+      "sha256": "9EE5CAF60E87E81A7ACD96F48C108EF8B9BBAA831F0471D35A8FE934794E4787"
+    },
+    {
+      "path": "rg39sr/world/data/legacyoftheforce/rewards/receipts/f3b/f3bdc83a-ffcc-3aea-8a7e-e0000334481d.nbt",
+      "bytes": 121,
+      "sha256": "F44ADB7886E19C4248E8554FAAE9D25BE6112152E17A1ACB968B91595862986D"
+    },
+    {
+      "path": "rg39sr/world/dimensions/legacyoftheforce/ilum/entities/r.-1.-1.mca",
+      "bytes": 12288,
+      "sha256": "984180F7769C62A5566682FFF16D6E8F070009BDF472417387C6DDC39A2AE4ED"
+    },
+    {
+      "path": "rg39sr/world/dimensions/legacyoftheforce/ilum/entities/r.0.-1.mca",
+      "bytes": 12288,
+      "sha256": "C659DD53EF8F8F66C4318F7A7C83141B9CDE560AC1B04D91DD8770AA9FB0A8EB"
+    },
+    {
+      "path": "rg39sr/world/dimensions/legacyoftheforce/ilum/region/r.-1.-1.mca",
+      "bytes": 3690496,
+      "sha256": "2FA7E19238F99D691247598BD5F90D3A9EE10E9EBB5C7501B5B157C5BABEDDAC"
+    },
+    {
+      "path": "rg39sr/world/dimensions/legacyoftheforce/ilum/region/r.-1.0.mca",
+      "bytes": 557056,
+      "sha256": "9AEDFA0C218A05E5E457D46D3CDD9CBA4C6FC79B8E5E932A3DDC54FE8939D5C3"
+    },
+    {
+      "path": "rg39sr/world/dimensions/legacyoftheforce/ilum/region/r.0.-1.mca",
+      "bytes": 2772992,
+      "sha256": "FCA1B43EDFF773DAF7F0776F574DF4F2C0F2A858F5C6ADC13C8AB35CE64BDD6C"
+    },
+    {
+      "path": "rg39sr/world/dimensions/legacyoftheforce/ilum/region/r.0.0.mca",
+      "bytes": 499712,
+      "sha256": "216761B1552D6A86A2EC4FD5EE9170AC6971EB120E78CAB24F05BEF389992979"
+    },
+    {
+      "path": "rg39sr/world/level.dat",
+      "bytes": 4633,
+      "sha256": "177A2BB787E53FA488DF57A49D038A2DC3A108011D848873D336B85BEC0CFAB1"
+    },
+    {
+      "path": "rg39sr/world/playerdata/74c215e8-5b5a-3db8-989f-f4bed9747f9f.dat",
+      "bytes": 2630,
+      "sha256": "090047EBD0C54FB16E9B6EF14B414FCA5CF85241629A9F491169FC5BABE17832"
+    },
+    {
+      "path": "rg39sr/world/validation/boss-network-server.nbt",
+      "bytes": 5206,
+      "sha256": "2FB93E23120D0F1D4C6BB5D5A64320C811C063E080ECDD49AB93A77FD1EF0F51"
+    },
+    {
+      "path": "rg39sr/world/validation/boss-solo-recovered.nbt",
+      "bytes": 2672,
+      "sha256": "043D5B14E3782372D6F46F15CBA6BCE85AFE2FFFB176C06F04CD3284B64F1D7B"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "complete": false,
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat",
+  "frozenInputs": true,
+  "cases": [
+    {
+      "planet": "tatooine",
+      "passed": true,
+      "scenarioExit": 0,
+      "run": "rg3802",
+      "oracleExit": 0
+    },
+    {
+      "planet": "endor",
+      "passed": true,
+      "scenarioExit": 0,
+      "run": "rg3803",
+      "oracleExit": 0
+    },
+    {
+      "planet": "mustafar",
+      "passed": true,
+      "scenarioExit": 0,
+      "run": "rg3804",
+      "oracleExit": 0
+    },
+    {
+      "planet": "dagobah",
+      "passed": true,
+      "scenarioExit": 0,
+      "run": "rg3805",
+      "oracleExit": 0
+    },
+    {
+      "planet": "jedha",
+      "passed": true,
+      "scenarioExit": 0,
+      "run": "rg3806",
+      "oracleExit": 0
+    }
+  ],
+  "jarSha256": "37FEEF6065D4C63767030578470CBAF68BB8E602CCBEA9735CA02C6965B0584F",
+  "stopped": false,
+  "source": "2d245b1302dbfd7a5c4ca61d5600124dc60e8f67",
+  "run": "rg38"
+}

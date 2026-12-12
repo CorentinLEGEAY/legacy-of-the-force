@@ -1,0 +1,10 @@
+version:3955
+onboardAccessibility:false
+renderDistance:3
+simulationDistance:5
+maxFps:30
+pauseOnLostFocus:false
+fullscreen:false
+enableVsync:false
+lang:fr_fr
+tutorialStep:none

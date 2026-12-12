@@ -78,13 +78,13 @@
     },
     {
       "image": "combat_hermit.png",
-      "nativeCapture": "docs/validation/global-redesign/combat-rg30/dagobah/client-one/screenshots/boss-force_hermit-phase2.png",
-      "sha256": "34AC9CCD78EFAFFE21CE296322D299BC0FBAC2C66038C90881EF74C6F78368A6"
+      "nativeCapture": "docs/validation/global-redesign/combat-rg38/dagobah/client-one/screenshots/boss-force_hermit-phase3.png",
+      "sha256": "CEE1156121A348779E89A1BFD513D7FFED428B30CDD11D56EA3D5056C0780A86"
     },
     {
       "image": "combat_guardian.png",
-      "nativeCapture": "docs/validation/global-redesign/combat-rg30/jedha/client-one/screenshots/boss-temple_guardian-phase3.png",
-      "sha256": "AFF8C05ED4620B28D4E614A46BABF6BE2D4E5F986567C0D329FD7ABDA4CA072C"
+      "nativeCapture": "docs/validation/global-redesign/combat-rg38/jedha/client-one/screenshots/boss-temple_guardian-phase2.png",
+      "sha256": "F5E02A478D0E7706E9A2AE1D63144236589C888A01784907590653774DF8A9B8"
     },
     {
       "image": "combat_ilum.png",
@@ -147,5 +147,5 @@
       "sha256": "1242153FDB5CA71365F2C5F20A674175DF1B4804741DC4AEBE92A458DB014FE9"
     }
   ],
-  "scope": "Unedited native Minecraft framebuffers, development 1.3. Character portraits RG35 and corrected Endor/Jedha RG35b; staged frozen subjects, not combat. Ilum combat RG37 shows the second costume pass and narrower HUD. Dagobah/Jedha combat RG30 precedes this costume pass. Both real socket combat campaigns use initial equipment and between-fight placement fixtures. Courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
+  "scope": "Unedited native Minecraft framebuffers, development 1.3. Character portraits RG35 and corrected Endor/Jedha RG35b; staged frozen subjects, not combat. Real socket combat RG37/RG38 shows the second costume pass and narrower HUD on candidate37FEEF60. Initial equipment and between-fight placement fixtures apply. Courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
 }

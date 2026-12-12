@@ -1,0 +1,70 @@
+{
+  "scope": "Pinned standalone NeoForge installed JAR, two fresh native JVMs; saved water flow and Ilum loading, no client gameplay claim. Prior installed JAR retained by SHA-256 before replacement.",
+  "files": [
+    {
+      "path": "installation/server.properties",
+      "bytes": 1639,
+      "sha256": "67377A1CCBCBAC1DB76BAC6FEB27DE73D796FBDBC00C02C5CE94FE29C9DEF254"
+    },
+    {
+      "path": "installation/user_jvm_args.txt",
+      "bytes": 339,
+      "sha256": "60908CCC470BC913341006FB076BAF75B1CE2D9C132B837AEC133E8D98474278"
+    },
+    {
+      "path": "packaged-rg38p-oracle.json",
+      "bytes": 371,
+      "sha256": "547D988E425A3E71C81E2F6CFF6B155E027EFE896C5F2085692C65B4E9E3EE8C"
+    },
+    {
+      "path": "packaged-rg38p-phase1-console.log",
+      "bytes": 30222,
+      "sha256": "7553CC40D33167A4ACBA16EB48D77186A0E4E89DA001E2A91C7D6FE3E3AD359C"
+    },
+    {
+      "path": "packaged-rg38p-phase1.log",
+      "bytes": 20398,
+      "sha256": "D3C69F122748D1DBD5C38E2B3006B43640D885AFA5869E9D5DB05D15FCB2BC0D"
+    },
+    {
+      "path": "packaged-rg38p-phase2-console.log",
+      "bytes": 29392,
+      "sha256": "A6E75EF69FF22CCFD94FBA1C279033C2ABCC127C9CDE03F336069CFE1C7FAC39"
+    },
+    {
+      "path": "packaged-rg38p-phase2.log",
+      "bytes": 19316,
+      "sha256": "7FBB8E25FC28173C18B67D894FA3890904E0668E3B279331BC419050B691C20D"
+    },
+    {
+      "path": "packaged-rg38p-result.json",
+      "bytes": 1600,
+      "sha256": "5B4333570106ABFC5FA6FD05B35ACCC35F493BA4AF98FCD75F29C8BB02774174"
+    },
+    {
+      "path": "world/level.dat",
+      "bytes": 2171,
+      "sha256": "C104458764F4175BEDFE939EDD6F2017E9164F39262EDEB0775059F2506EDD73"
+    },
+    {
+      "path": "world/region/r.-1.-1.mca",
+      "bytes": 815104,
+      "sha256": "B642D575C957366534E6029BFE2791D9D669D60C5F99CB7447927124332102C9"
+    },
+    {
+      "path": "world/region/r.-1.0.mca",
+      "bytes": 872448,
+      "sha256": "B32101CA5BEDC28E3971FC8BAA3AB8439C52EB8D055091838371BA18E135843D"
+    },
+    {
+      "path": "world/region/r.0.-1.mca",
+      "bytes": 872448,
+      "sha256": "A38BECF9AB1E233D1DEEF7F1B7D3909B7C6B69FA2A627B2C81884CD991DCB878"
+    },
+    {
+      "path": "world/region/r.0.0.mca",
+      "bytes": 937984,
+      "sha256": "190F283ABD755712010FB70C37399069E8C14F6256892EFF0C0E53BB36840117"
+    }
+  ]
+}

@@ -1,0 +1,127 @@
+[12déc.2026 18:51:21.706] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.265, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui]
+[12déc.2026 18:51:21.711] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13+9-LTS
+[12déc.2026 18:51:21.713] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[12déc.2026 18:51:21.856] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver
+[12déc.2026 18:51:21.910] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/.tools/neoforge-prod-21.1.265/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER
+[12déc.2026 18:51:22.324] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.265:server]
+[12déc.2026 18:51:22.348] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.265-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries\net\neoforged\neoforge\21.1.265\neoforge-21.1.265-universal.jar]], reader: mod manifest]
+[12déc.2026 18:51:22.363] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "legacyoftheforce-1.3.0-dev.jar" [locator: {mods folder locator at C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\.tools\neoforge-prod-21.1.265\mods}, reader: mod manifest]
+[12déc.2026 18:51:22.465] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[12déc.2026 18:51:22.465] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.265-universal.jar, locator: jarinjar, reader: mod manifest]
+[12déc.2026 18:51:22.465] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.265.jar" [parent: neoforge-21.1.265-universal.jar, locator: jarinjar, reader: mod manifest]
+[12déc.2026 18:51:22.466] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Legacy of the Force 1.3.0-dev (legacyoftheforce)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.265 (neoforge)
+[12déc.2026 18:51:22.838] [main/WARN] [mixin/]: Compatibility level JAVA_21 specified by legacyoftheforce.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13).
+[12déc.2026 18:51:22.839] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[12déc.2026 18:51:22.853] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui]
+[12déc.2026 18:51:22.908] [main/INFO] [mixin/]: Preparing mixins for MixinEnvironment[DEFAULT]
+[12déc.2026 18:51:22.908] [main/INFO] [mixin/]: Selecting config legacyoftheforce.mixins.json
+[12déc.2026 18:51:22.911] [main/INFO] [mixin/]: Selecting config legacyoftheforce.lightsaber.mixins.json
+[12déc.2026 18:51:22.911] [main/INFO] [mixin/]: Selecting config legacyoftheforce.force.mixins.json
+[12déc.2026 18:51:22.912] [main/INFO] [mixin/]: Selecting config legacyoftheforce.client.mixins.json
+[12déc.2026 18:51:22.912] [main/INFO] [mixin/]: Selecting config neoforge.mixins.json
+[12déc.2026 18:51:22.912] [main/INFO] [mixin/]: Selecting config mixinextras.init.mixins.json
+[12déc.2026 18:51:22.999] [main/INFO] [mixin/]: Preparing legacyoftheforce.mixins.json (3)
+[12déc.2026 18:51:23.046] [main/INFO] [mixin/]: Preparing legacyoftheforce.lightsaber.mixins.json (20)
+[12déc.2026 18:51:23.250] [main/INFO] [mixin/]: Preparing legacyoftheforce.force.mixins.json (2)
+[12déc.2026 18:51:23.253] [main/INFO] [mixin/]: Preparing legacyoftheforce.client.mixins.json (3)
+[12déc.2026 18:51:23.253] [main/INFO] [mixin/]: Preparing neoforge.mixins.json (2)
+[12déc.2026 18:51:23.258] [main/INFO] [mixin/]: Preparing mixinextras.init.mixins.json (0)
+[12déc.2026 18:51:23.273] [main/INFO] [mixin/]: Prepared 27 mixins in 0,363 sec (13,4ms avg) (0ms load, 0ms transform, 0ms plugin)
+[12déc.2026 18:51:24.433] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12déc.2026 18:51:24.446] [main/INFO] [mixin/]: Mixing MappedRegistryAccessor from neoforge.mixins.json into net.minecraft.core.MappedRegistry
+[12déc.2026 18:51:24.586] [main/INFO] [mixin/]: Mixing RareItemMovementMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.Entity
+[12déc.2026 18:51:24.594] [main/INFO] [mixin/]: Mixing MobSuspensionMovementMixin from legacyoftheforce.force.mixins.json into net.minecraft.world.entity.Entity
+[12déc.2026 18:51:24.642] [main/INFO] [mixin/]: Mixing PlayerMenuStateMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.player.Player
+[12déc.2026 18:51:24.657] [main/INFO] [mixin/]: Mixing RareDeathEquipmentMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.player.Player
+[12déc.2026 18:51:24.722] [main/INFO] [mixin/]: Mixing RareDeathDropsMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.LivingEntity
+[12déc.2026 18:51:24.768] [main/INFO] [mixin/]: Mixing RareItemPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.item.ItemEntity
+[12déc.2026 18:51:24.773] [main/INFO] [mixin/]: Mixing ItemOwnershipAccessor from legacyoftheforce.force.mixins.json into net.minecraft.world.entity.item.ItemEntity
+[12déc.2026 18:51:24.978] [main/INFO] [mixin/]: Mixing ArenaBucketPickupMixin from legacyoftheforce.mixins.json into net.minecraft.world.level.block.LiquidBlock
+[12déc.2026 18:51:25.000] [main/INFO] [mixin/]: Mixing RareDispenserMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.DispenserBlock
+[12déc.2026 18:51:25.072] [main/INFO] [mixin/]: Mixing RareDispenserMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.DropperBlock
+[12déc.2026 18:51:25.123] [main/INFO] [mixin/]: Mixing ArenaBucketPickupMixin from legacyoftheforce.mixins.json into net.minecraft.world.level.block.PowderSnowBlock
+[12déc.2026 18:51:25.211] [main/INFO] [mixin/]: Mixing ArenaFluidFlowMixin from legacyoftheforce.mixins.json into net.minecraft.world.level.material.FlowingFluid
+[12déc.2026 18:51:25.313] [main/INFO] [mixin/]: Mixing StorageInventoryLockMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.entity.BaseContainerBlockEntity
+[12déc.2026 18:51:25.473] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.Mob
+[12déc.2026 18:51:25.541] [main/INFO] [mixin/]: Mixing BlockEntityTypeAccessor from neoforge.mixins.json into net.minecraft.world.level.block.entity.BlockEntityType
+[12déc.2026 18:51:25.589] [main/INFO] [mixin/]: Mixing PersonalMenuDropMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.inventory.AbstractContainerMenu
+[12déc.2026 18:51:25.591] [main/INFO] [mixin/]: Mixing ExternalMenuCloseMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.inventory.AbstractContainerMenu
+[12déc.2026 18:51:25.788] [main/INFO] [mixin/]: Mixing HopperStorageLockMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.entity.HopperBlockEntity
+[12déc.2026 18:51:25.791] [main/INFO] [mixin/]: Mixing HopperRarePickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.entity.HopperBlockEntity
+[12déc.2026 18:51:26.194] [main/INFO] [mixin/]: Mixing RareDeathEntryMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.server.level.ServerPlayer
+[12déc.2026 18:51:26.676] [main/INFO] [mixin/]: Mixing ArenaBucketMixin from legacyoftheforce.mixins.json into net.minecraft.world.item.BucketItem
+[12déc.2026 18:51:26.983] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.animal.allay.Allay
+[12déc.2026 18:51:27.606] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.animal.Dolphin
+[12déc.2026 18:51:27.643] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.raid.Raider
+[12déc.2026 18:51:27.661] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.animal.Fox
+[12déc.2026 18:51:27.718] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.animal.Panda
+[12déc.2026 18:51:27.735] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.monster.piglin.Piglin
+[12déc.2026 18:51:27.743] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.monster.Pillager
+[12déc.2026 18:51:27.807] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.npc.Villager
+[12déc.2026 18:51:27.839] [main/INFO] [mixin/]: Mixing PersonalMenuCloseMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.inventory.InventoryMenu
+[12déc.2026 18:51:29.163] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.265, for MC 1.21.1
+[12déc.2026 18:51:29.420] [modloading-worker-0/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: infrastructure loaded (Minecraft 1.21.1)
+[12déc.2026 18:51:29.876] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12déc.2026 18:51:30.024] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/.tools/neoforge-prod-21.1.265/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23118!/assets/.mcassetsroot' uses unexpected schema
+[12déc.2026 18:51:30.024] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/.tools/neoforge-prod-21.1.265/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23118!/data/.mcassetsroot' uses unexpected schema
+[12déc.2026 18:51:31.374] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1362 recipes
+[12déc.2026 18:51:31.546] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1402 advancements
+[12déc.2026 18:51:31.549] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded saber finish prices
+[12déc.2026 18:51:31.550] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded seven optional adventure people
+[12déc.2026 18:51:31.554] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 12 optional quest guides
+[12déc.2026 18:51:31.556] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 17 speeder module definitions
+[12déc.2026 18:51:31.558] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 25 saber part definitions
+[12déc.2026 18:51:31.560] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 18 power definitions
+[12déc.2026 18:51:31.981] [main/INFO] [mixin/]: Mixing RareDeathRespawnMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.server.players.PlayerList
+[12déc.2026 18:51:32.012] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[12déc.2026 18:51:32.012] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[12déc.2026 18:51:32.012] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[12déc.2026 18:51:32.012] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[12déc.2026 18:51:32.068] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on 127.0.0.1:25589
+[12déc.2026 18:51:32.137] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using default channel type
+[12déc.2026 18:51:32.170] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12déc.2026 18:51:32.170] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[12déc.2026 18:51:32.170] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12déc.2026 18:51:32.170] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[12déc.2026 18:51:32.261] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "jar-smoke-rg38p"
+[12déc.2026 18:51:32.446] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[12déc.2026 18:51:32.668] [Worker-Main-4/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12déc.2026 18:51:32.739] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 293 ms
+[12déc.2026 18:51:32.740] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (0.556s)! For help, type "help"
+[12déc.2026 18:51:32.787] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[12déc.2026 18:51:32.906] [Server thread/INFO] [mixin/]: Mixing NativeRareAutomationMixin from legacyoftheforce.lightsaber.mixins.json into net.neoforged.neoforge.items.VanillaInventoryCodeHooks
+[12déc.2026 18:51:32.913] [Server thread/INFO] [mixin/]: Mixing RareInvWrapperMixin from legacyoftheforce.lightsaber.mixins.json into net.neoforged.neoforge.items.wrapper.InvWrapper
+[12déc.2026 18:51:32.919] [Server thread/INFO] [mixin/]: Mixing CompoundStorageAccessor from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.CompoundContainer
+[12déc.2026 18:51:34.433] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: [Not Secure] [Server] LOTF_JAR_FLOW_PASS_2
+[12déc.2026 18:51:34.434] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: The time is 72
+[12déc.2026 18:51:34.434] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Reward journal recovered; profiles synchronized.
+[12déc.2026 18:51:34.665] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping the server
+[12déc.2026 18:51:34.715] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[12déc.2026 18:51:34.716] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[12déc.2026 18:51:34.716] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[12déc.2026 18:51:34.766] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/minecraft:overworld
+[12déc.2026 18:51:34.786] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:jedha
+[12déc.2026 18:51:34.793] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:mustafar
+[12déc.2026 18:51:34.800] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/minecraft:the_end
+[12déc.2026 18:51:34.806] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:dagobah
+[12déc.2026 18:51:34.812] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:tatooine
+[12déc.2026 18:51:34.818] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/minecraft:the_nether
+[12déc.2026 18:51:34.823] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:endor
+[12déc.2026 18:51:34.830] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:ilum
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (jar-smoke-rg38p): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (jedha): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (mustafar): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (dagobah): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (tatooine): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (endor): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (ilum): All chunks are saved
+[12déc.2026 18:51:34.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12déc.2026 18:51:34.860] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: connection request gates cleared

@@ -1,0 +1,5 @@
+PREPARED: native launch metadata and pinned client assets.
+STARTED: native ForceTesterOne PID=10744
+STARTED: native ForceTesterTwo PID=28220
+OBSERVED: two actual fights/loot complete; retaining both clients connected fifteen more seconds.
+OBSERVED: server and both native client proofs. Run the independent verifier before validation.

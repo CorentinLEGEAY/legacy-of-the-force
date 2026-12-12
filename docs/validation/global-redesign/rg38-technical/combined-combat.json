@@ -1,0 +1,210 @@
+{
+  "scope": "Six native planet pairs across completed partial campaigns; initial gear/placement fixtures, no terminal voyage or survival-from-zero claim. Image review and aesthetic judgment remain separate.",
+  "jarSha256": "37FEEF6065D4C63767030578470CBAF68BB8E602CCBEA9735CA02C6965B0584F",
+  "sameCompiledHarness": true,
+  "harnessClasses": 255,
+  "planets": 6,
+  "bosses": 12,
+  "nativeFramebuffers": 72,
+  "normalNativeProcesses": 18,
+  "cases": [
+    {
+      "campaign": "rg37",
+      "run": "rg3701",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "ilum",
+      "nativePids": [
+        21092,
+        28200,
+        31124
+      ],
+      "bosses": [
+        {
+          "kind": "guardian",
+          "phaseTwoEffect": "arena_objects",
+          "damagingSignature": "HEAVY",
+          "contributors": 2
+        },
+        {
+          "kind": "frost_lord",
+          "phaseTwoEffect": "arena_objects",
+          "damagingSignature": "NOVA",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 1600,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 0,
+      "rareIdentitiesPreserved": 6,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "campaign": "rg38",
+      "run": "rg3802",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "tatooine",
+      "nativePids": [
+        19268,
+        22588,
+        25628
+      ],
+      "bosses": [
+        {
+          "kind": "wandering_knight",
+          "phaseTwoEffect": "vault_displacement",
+          "damagingSignature": "CROSSCUT",
+          "contributors": 2
+        },
+        {
+          "kind": "desert_exile",
+          "phaseTwoEffect": "sandstorm",
+          "damagingSignature": "SAND_RING",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 2200,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 0,
+      "rareIdentitiesPreserved": 4,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "campaign": "rg38",
+      "run": "rg3803",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "endor",
+      "nativePids": [
+        7120,
+        24016,
+        26360
+      ],
+      "bosses": [
+        {
+          "kind": "nature_keeper",
+          "phaseTwoEffect": "root_snare",
+          "damagingSignature": "CANOPY_WAVE",
+          "contributors": 2
+        },
+        {
+          "kind": "night_assassin",
+          "phaseTwoEffect": "shadow_double",
+          "damagingSignature": "AMBUSH",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 2400,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 0,
+      "rareIdentitiesPreserved": 6,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "campaign": "rg38",
+      "run": "rg3804",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "mustafar",
+      "nativePids": [
+        20288,
+        24848,
+        26728
+      ],
+      "bosses": [
+        {
+          "kind": "ruins_protector",
+          "phaseTwoEffect": "TERRAIN_SEAL",
+          "damagingSignature": "RUIN_BREAKER",
+          "contributors": 2
+        },
+        {
+          "kind": "flame_lord",
+          "phaseTwoEffect": "HEAT_POOL",
+          "damagingSignature": "ERUPTION",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 3000,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 0,
+      "rareIdentitiesPreserved": 4,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "campaign": "rg38",
+      "run": "rg3805",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "dagobah",
+      "nativePids": [
+        3212,
+        23968,
+        30672
+      ],
+      "bosses": [
+        {
+          "kind": "force_hermit",
+          "phaseTwoEffect": "perception_trial",
+          "damagingSignature": "MIRE_WAVE",
+          "contributors": 2
+        },
+        {
+          "kind": "illusion_master",
+          "phaseTwoEffect": "mental_spike_damage",
+          "damagingSignature": "SHADOW_CHORUS",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 2800,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 0,
+      "rareIdentitiesPreserved": 4,
+      "temporaryEncounterEntitiesCleared": true
+    },
+    {
+      "campaign": "rg38",
+      "run": "rg3806",
+      "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+      "planet": "jedha",
+      "nativePids": [
+        2196,
+        10744,
+        28220
+      ],
+      "bosses": [
+        {
+          "kind": "temple_guardian",
+          "phaseTwoEffect": "temple_ward",
+          "damagingSignature": "TEMPLE_WAVE",
+          "contributors": 2
+        },
+        {
+          "kind": "relic_lord",
+          "phaseTwoEffect": "relic_drain_damage",
+          "damagingSignature": "RELIC_STORM",
+          "contributors": 2
+        }
+      ],
+      "personalXpDelta": 3400,
+      "netAlignment": 0,
+      "exactSharedLoot": true,
+      "nativeFramebuffers": 12,
+      "pendingVictories": 0,
+      "normallyWornOutSabers": 0,
+      "rareIdentitiesPreserved": 4,
+      "temporaryEncounterEntitiesCleared": true
+    }
+  ]
+}

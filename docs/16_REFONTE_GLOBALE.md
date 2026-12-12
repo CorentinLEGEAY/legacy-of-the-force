@@ -1,6 +1,14 @@
 # Refonte globale — boss, habitants, mondes, speeders et interfaces
 
-## État courant RG37 / campagne RG38 — 12 décembre 2026
+## État courant après RG38/RG39 — 12 décembre 2026
+
+**Lot graphique intégré ; candidat de développement37FEEF6065D4C63767030578470CBAF68BB8E602CCBEA9735CA02C6965B0584F.** Douze costumes et sept métiers, silhouettes/assemblages articulés, HUD de combat plus étroit et retours répétitifs condensés. Les carrosseries, reliefs et six architectures des lots précédents restent intégrés. [Bilan avec preuves et limites](validation/global-redesign/BILAN_RG35_RG39.md).
+
+181JUnit verts,1770sorties préparées identiques au JAR/255classes de harnais exclues ;12combats/deux clients/six planètes sur le même candidat,72captures et18arrêts normaux0. JAR installé : deux démarrages/reprise verts. Solo Ilum actuel puis réouverture dans nouvelle JVM : progression/inventaire/journaux conservés, deux arrêts0. Les vues des costumes, du HUD anglais et du HUD français échelle3 ont été consultées. Galerie29images originales actualisée, archives des défauts et des reprises conservées.
+
+Appréciation artistique humaine, confort prolongé, narration et autres tailles/profils restent explicitement à examiner dans la procédure manuelle. Cela ne déclare ni aventure continue depuis zéro, ni validation globale P0–P7, ni version finale1.3 ; les JAR de `dist/` restent conservés. Le blocage historique d'arrêt RG15b reste sans cause racine établie.
+
+## Checkpoint RG37 / campagne RG38 — 12 décembre 2026
 
 Candidat **37FEEF6065D4C63767030578470CBAF68BB8E602CCBEA9735CA02C6965B0584F**,181JUnit verts et1770sorties préparées identiques. Les cartes Force/sabre/boss gardent un tiers central libre et une largeur160GUImaximum ; le HUD compact montre posture/forme. Le bandeau d'endurance est condensé seulement si ces informations viennent réellement d'être rendues. Les replis narration/HUD masqué/faible hauteur sont documentés et restent à contrôler manuellement.
 

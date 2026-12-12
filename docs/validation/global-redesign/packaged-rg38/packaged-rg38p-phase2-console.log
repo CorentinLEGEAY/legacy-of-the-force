@@ -1,0 +1,181 @@
+[18:51:21.706] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserver, --fml.neoForgeVersion, 21.1.265, --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoFormVersion, 20240808.144430, nogui] 
+[18:51:21.711] [main/INFO] [Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13+9-LTS 
+[18:51:21.713] [main/INFO] [Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0 
+[18:51:21.856] [main/INFO] [loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserver 
+[18:51:21.910] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/.tools/neoforge-prod-21.1.265/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ Service=ModLauncher Env=SERVER 
+[18:51:22.324] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "server-1.21.1-20240808.144430-srg.jar" [locator: production server provider +net.neoforged:neoforge:21.1.265:server] 
+[18:51:22.348] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "neoforge-21.1.265-universal.jar" [locator: PathBasedLocator[name=neoforge, paths=[libraries\net\neoforged\neoforge\21.1.265\neoforge-21.1.265-universal.jar]], reader: mod manifest] 
+[18:51:22.363] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found mod file "legacyoftheforce-1.3.0-dev.jar" [locator: {mods folder locator at C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\.tools\neoforge-prod-21.1.265\mods}, reader: mod manifest] 
+[18:51:22.465] [main/INFO] [loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection 
+[18:51:22.465] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found gamelibrary file "mixinextras-neoforge-0.5.5.jar" [parent: neoforge-21.1.265-universal.jar, locator: jarinjar, reader: mod manifest] 
+[18:51:22.465] [main/INFO] [loading.moddiscovery.ModDiscoverer/SCAN]: Found library file "net.neoforged.neoforge-coremods-21.1.265.jar" [parent: neoforge-21.1.265-universal.jar, locator: jarinjar, reader: mod manifest] 
+[18:51:22.466] [main/INFO] [loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Legacy of the Force 1.3.0-dev (legacyoftheforce)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.265 (neoforge) 
+[18:51:22.838] [main/WARN] [mixin/]: Compatibility level JAVA_21 specified by legacyoftheforce.mixins.json is higher than the maximum level supported by this version of mixin (JAVA_13). 
+[18:51:22.839] [main/INFO] [mixin/]: Compatibility level set to JAVA_21 
+[18:51:22.853] [main/INFO] [LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserver' with arguments [nogui] 
+[18:51:22.908] [main/INFO] [mixin/]: Preparing mixins for MixinEnvironment[DEFAULT] 
+[18:51:22.908] [main/INFO] [mixin/]: Selecting config legacyoftheforce.mixins.json 
+[18:51:22.911] [main/INFO] [mixin/]: Selecting config legacyoftheforce.lightsaber.mixins.json 
+[18:51:22.911] [main/INFO] [mixin/]: Selecting config legacyoftheforce.force.mixins.json 
+[18:51:22.912] [main/INFO] [mixin/]: Selecting config legacyoftheforce.client.mixins.json 
+[18:51:22.912] [main/INFO] [mixin/]: Selecting config neoforge.mixins.json 
+[18:51:22.912] [main/INFO] [mixin/]: Selecting config mixinextras.init.mixins.json 
+[18:51:22.999] [main/INFO] [mixin/]: Preparing legacyoftheforce.mixins.json (3) 
+[18:51:23.046] [main/INFO] [mixin/]: Preparing legacyoftheforce.lightsaber.mixins.json (20) 
+[18:51:23.250] [main/INFO] [mixin/]: Preparing legacyoftheforce.force.mixins.json (2) 
+[18:51:23.253] [main/INFO] [mixin/]: Preparing legacyoftheforce.client.mixins.json (3) 
+[18:51:23.253] [main/INFO] [mixin/]: Preparing neoforge.mixins.json (2) 
+[18:51:23.258] [main/INFO] [mixin/]: Preparing mixinextras.init.mixins.json (0) 
+[18:51:23.273] [main/INFO] [mixin/]: Prepared 27 mixins in 0,363 sec (13,4ms avg) (0ms load, 0ms transform, 0ms plugin) 
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[18:51:24] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[18:51:24] [main/INFO] [mixin/]: Mixing MappedRegistryAccessor from neoforge.mixins.json into net.minecraft.core.MappedRegistry
+[18:51:24] [main/INFO] [mixin/]: Mixing RareItemMovementMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.Entity
+[18:51:24] [main/INFO] [mixin/]: Mixing MobSuspensionMovementMixin from legacyoftheforce.force.mixins.json into net.minecraft.world.entity.Entity
+[18:51:24] [main/INFO] [mixin/]: Mixing PlayerMenuStateMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.player.Player
+[18:51:24] [main/INFO] [mixin/]: Mixing RareDeathEquipmentMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.player.Player
+[18:51:24] [main/INFO] [mixin/]: Mixing RareDeathDropsMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.LivingEntity
+[18:51:24] [main/INFO] [mixin/]: Mixing RareItemPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.item.ItemEntity
+[18:51:24] [main/INFO] [mixin/]: Mixing ItemOwnershipAccessor from legacyoftheforce.force.mixins.json into net.minecraft.world.entity.item.ItemEntity
+[18:51:24] [main/INFO] [mixin/]: Mixing ArenaBucketPickupMixin from legacyoftheforce.mixins.json into net.minecraft.world.level.block.LiquidBlock
+[18:51:25] [main/INFO] [mixin/]: Mixing RareDispenserMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.DispenserBlock
+[18:51:25] [main/INFO] [mixin/]: Mixing RareDispenserMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.DropperBlock
+[18:51:25] [main/INFO] [mixin/]: Mixing ArenaBucketPickupMixin from legacyoftheforce.mixins.json into net.minecraft.world.level.block.PowderSnowBlock
+[18:51:25] [main/INFO] [mixin/]: Mixing ArenaFluidFlowMixin from legacyoftheforce.mixins.json into net.minecraft.world.level.material.FlowingFluid
+[18:51:25] [main/INFO] [mixin/]: Mixing StorageInventoryLockMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.entity.BaseContainerBlockEntity
+[18:51:25] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.Mob
+[18:51:25] [main/INFO] [mixin/]: Mixing BlockEntityTypeAccessor from neoforge.mixins.json into net.minecraft.world.level.block.entity.BlockEntityType
+[18:51:25] [main/INFO] [mixin/]: Mixing PersonalMenuDropMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.inventory.AbstractContainerMenu
+[18:51:25] [main/INFO] [mixin/]: Mixing ExternalMenuCloseMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.inventory.AbstractContainerMenu
+[18:51:25] [main/INFO] [mixin/]: Mixing HopperStorageLockMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.entity.HopperBlockEntity
+[18:51:25] [main/INFO] [mixin/]: Mixing HopperRarePickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.level.block.entity.HopperBlockEntity
+[18:51:26] [main/INFO] [mixin/]: Mixing RareDeathEntryMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.server.level.ServerPlayer
+[18:51:26] [main/INFO] [mixin/]: Mixing ArenaBucketMixin from legacyoftheforce.mixins.json into net.minecraft.world.item.BucketItem
+[18:51:26] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.animal.allay.Allay
+[18:51:27] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.animal.Dolphin
+[18:51:27] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.raid.Raider
+[18:51:27] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.animal.Fox
+[18:51:27] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.animal.Panda
+[18:51:27] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.monster.piglin.Piglin
+[18:51:27] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.monster.Pillager
+[18:51:27] [main/INFO] [mixin/]: Mixing RareMobPickupMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.entity.npc.Villager
+[18:51:27] [main/INFO] [mixin/]: Mixing PersonalMenuCloseMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.inventory.InventoryMenu
+[18:51:29] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.265, for MC 1.21.1
+[18:51:29] [modloading-worker-0/INFO] [co.le.LegacyOfTheForce/]: Legacy of the Force: infrastructure loaded (Minecraft 1.21.1)
+[18:51:29] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[18:51:30] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/.tools/neoforge-prod-21.1.265/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23118!/assets/.mcassetsroot' uses unexpected schema
+[18:51:30] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/.tools/neoforge-prod-21.1.265/libraries/net/minecraft/server/1.21.1-20240808.144430/server-1.21.1-20240808.144430-srg.jar%23118!/data/.mcassetsroot' uses unexpected schema
+[18:51:31] [main/INFO] [minecraft/RecipeManager]: Loaded 1362 recipes
+[18:51:31] [main/INFO] [minecraft/AdvancementTree]: Loaded 1402 advancements
+[18:51:31] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded saber finish prices
+[18:51:31] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded seven optional adventure people
+[18:51:31] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded 12 optional quest guides
+[18:51:31] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded 17 speeder module definitions
+[18:51:31] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded 25 saber part definitions
+[18:51:31] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded 18 power definitions
+[18:51:31] [main/INFO] [mixin/]: Mixing RareDeathRespawnMixin from legacyoftheforce.lightsaber.mixins.json into net.minecraft.server.players.PlayerList
+[18:51:32] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[18:51:32] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[18:51:32] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[18:51:32] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[18:51:32] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25589
+[18:51:32] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using default channel type
+[18:51:32] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[18:51:32] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[18:51:32] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[18:51:32] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[18:51:32] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "jar-smoke-rg38p"
+[18:51:32] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[18:51:32] [Worker-Main-4/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 0%
+[18:51:32] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 293 ms
+[18:51:32] [Server thread/INFO] [minecraft/DedicatedServer]: Done (0.556s)! For help, type "help"
+[18:51:32] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[18:51:32] [Server thread/INFO] [mixin/]: Mixing NativeRareAutomationMixin from legacyoftheforce.lightsaber.mixins.json into net.neoforged.neoforge.items.VanillaInventoryCodeHooks
+[18:51:32] [Server thread/INFO] [mixin/]: Mixing RareInvWrapperMixin from legacyoftheforce.lightsaber.mixins.json into net.neoforged.neoforge.items.wrapper.InvWrapper
+[18:51:32] [Server thread/INFO] [mixin/]: Mixing CompoundStorageAccessor from legacyoftheforce.lightsaber.mixins.json into net.minecraft.world.CompoundContainer
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: [Not Secure] [Server] LOTF_JAR_FLOW_PASS_2
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: The time is 72
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Reward journal recovered; profiles synchronized.
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/minecraft:overworld
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:jedha
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:mustafar
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/minecraft:the_end
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:dagobah
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:tatooine
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/minecraft:the_nether
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:endor
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[jar-smoke-rg38p]'/legacyoftheforce:ilum
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (jar-smoke-rg38p): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (jedha): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (mustafar): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dagobah): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (tatooine): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (endor): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (ilum): All chunks are saved
+[18:51:34] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[18:51:34] [Server thread/INFO] [co.le.LegacyOfTheForce/]: Legacy of the Force: connection request gates cleared
+/*****************************************************************************************************************************************************************************************************************************************************/
+/*                                                                                                  SpongePowered MIXIN (Verbose debugging enabled)                                                                                                  */
+/*****************************************************************************************************************************************************************************************************************************************************/
+/*                                         Code source : union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/.tools/neoforge-prod-21.1.265/libraries/net/fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/sponge-mixin-0.16.4+mixin.0.8.7.jar%2373!/ */
+/*                                    Internal Version : 0.8.7                                                                                                                                                                                       */
+/*                                        Java Version : 21.0 (supports compatibility 6-21)                                                                                                                                                          */
+/*                         Default Compatibility Level : JAVA_16                                                                                                                                                                                     */
+/*                   Max Effective Compatibility Level : JAVA_13                                                                                                                                                                                     */
+/*                                Detected ASM Version : ASM 9.10.1 (ASM10_EXPERIMENTAL)                                                                                                                                                             */
+/*                          Detected ASM Supports Java : Up to Java 27 (class file version 71.0)                                                                                                                                                     */
+/*****************************************************************************************************************************************************************************************************************************************************/
+/*                                        Service Name : ModLauncher                                                                                                                                                                                 */
+/*                                 Mixin Service Class : org.spongepowered.asm.service.modlauncher.MixinServiceModLauncher                                                                                                                           */
+/*                       Global Property Service Class : org.spongepowered.asm.service.modlauncher.Blackboard                                                                                                                                        */
+/*                                 Logger Adapter Type : Log4j2 (via ModLauncher)                                                                                                                                                                    */
+/*****************************************************************************************************************************************************************************************************************************************************/
+/*                                         mixin.debug : <false>                                                                                                                                                                                     */
+/*                                  mixin.debug.export : - <false>                                                                                                                                                                                   */
+/*                           mixin.debug.export.filter : - - <null>                                                                                                                                                                                  */
+/*                        mixin.debug.export.decompile : - - <false>                                                                                                                                                                                 */
+/*                  mixin.debug.export.decompile.async : - - - <false>                                                                                                                                                                               */
+/* mixin.debug.export.decompile.mergeGenericSignatures : - - - <false>                                                                                                                                                                               */
+/*                                  mixin.debug.verify : - <false>                                                                                                                                                                                   */
+/*                                 mixin.debug.verbose : - <true>                                                                                                                                                                                    */
+/*                         mixin.debug.countInjections : - <false>                                                                                                                                                                                   */
+/*                                  mixin.debug.strict : - <false>                                                                                                                                                                                   */
+/*                           mixin.debug.strict.unique : - - <false>                                                                                                                                                                                 */
+/*                          mixin.debug.strict.targets : - - <false>                                                                                                                                                                                 */
+/*                                mixin.debug.profiler : - <false>                                                                                                                                                                                   */
+/*                           mixin.dumpTargetOnFailure : <false>                                                                                                                                                                                     */
+/*                                        mixin.checks : <false>                                                                                                                                                                                     */
+/*                             mixin.checks.interfaces : - <false>                                                                                                                                                                                   */
+/*                      mixin.checks.interfaces.strict : - - <false>                                                                                                                                                                                 */
+/*                             mixin.ignoreConstraints : <false>                                                                                                                                                                                     */
+/*                                       mixin.hotSwap : <false>                                                                                                                                                                                     */
+/*                                       mixin.env.obf : - <false>                                                                                                                                                                                   */
+/*                             mixin.env.disableRefMap : - <false>                                                                                                                                                                                   */
+/*                               mixin.env.remapRefMap : - <false>                                                                                                                                                                                   */
+/*                       mixin.env.refMapRemappingFile : - <>                                                                                                                                                                                        */
+/*                        mixin.env.refMapRemappingEnv : - <searge>                                                                                                                                                                                  */
+/*                      mixin.env.allowPermissiveMatch : - <false>                                                                                                                                                                                   */
+/*                            mixin.env.ignoreRequired : - <false>                                                                                                                                                                                   */
+/*                               mixin.env.compatLevel : - <false>                                                                                                                                                                                   */
+/*                          mixin.env.shiftByViolation : - <warn>                                                                                                                                                                                    */
+/*                      mixin.initialiserInjectionMode : <default>                                                                                                                                                                                   */
+/*               mixin.tunable.classReaderExpandFrames : - <false>                                                                                                                                                                                   */
+/*****************************************************************************************************************************************************************************************************************************************************/
+/*                                    UNSAFE_INJECTION : available=<true> enabled=<true>                                                                                                                                                             */
+/*                       INJECTORS_IN_INTERFACE_MIXINS : available=<true> enabled=<true>                                                                                                                                                             */
+/*****************************************************************************************************************************************************************************************************************************************************/
+/*                                       Detected Side : SERVER                                                                                                                                                                                      */
+/*****************************************************************************************************************************************************************************************************************************************************/
+

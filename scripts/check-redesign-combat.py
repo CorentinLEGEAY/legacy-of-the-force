@@ -40,6 +40,10 @@ def main():
             assert processes['observed'] and processes['serverExitCode'] == 0
             assert len(processes['clients']) == 2
             assert all(p['exitCode'] == 0 and not p['forced'] for p in processes['clients'])
+            for side in ('one', 'two'):
+                client_log = (ROOT / f'run-boss-network-client-{side}-{case["run"]}' / 'logs/latest.log').read_text(encoding='utf-8')
+                assert 'Development window display=3 monitor=' in client_log
+                assert 'BOSS_NETWORK_CLIENT_PASS' in client_log
             assert oracle['planet'] == case['planet'] and len(oracle['bosses']) == 2
             assert all(b['contributors'] == 2 and b['phaseTwoEffect'] and b['damagingSignature'] for b in oracle['bosses'])
             assert oracle['exactSharedLoot'] and oracle['pendingVictories'] == 0

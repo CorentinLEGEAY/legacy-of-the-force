@@ -1,0 +1,40 @@
+{
+  "recovered": true,
+  "pid": 31360,
+  "previousPid": 10096,
+  "owner": "74c215e8-5b5a-3db8-989f-f4bed9747f9f",
+  "inventoryPreserved": true,
+  "embeddedOwnerPreserved": true,
+  "journalsUnchanged": true,
+  "sourceCombat": {
+    "nativeClients": 1,
+    "serverPid": 10096,
+    "clientPids": [
+      10096
+    ],
+    "battles": [
+      {
+        "kind": "GUARDIAN",
+        "contributors": 1,
+        "parries": 4,
+        "paidCounters": 2,
+        "iceHits": 10,
+        "iceCounters": 0
+      },
+      {
+        "kind": "FROST_LORD",
+        "contributors": 1,
+        "parries": 4,
+        "paidCounters": 1,
+        "iceHits": 2,
+        "iceCounters": 1
+      }
+    ],
+    "personalXpDelta": 1600,
+    "netAlignment": 0,
+    "sharedRelics": 2,
+    "sharedCells": 8,
+    "pendingVictories": 0,
+    "nativeBucketRollbacks": 0
+  }
+}

@@ -1,6 +1,6 @@
 # Legacy of the Force
 
-**Refonte globale 1.3.0 en développement** : boss, habitants, carrosseries de speeders, interfaces et lieux planétaires. [Développements, preuves techniques et campagne native restante](docs/16_REFONTE_GLOBALE.md). Les captures de présentation ci-dessous proviennent encore de 1.2.0.
+**Refonte globale 1.3.0 en développement** : douze costumes de boss, sept métiers d'habitants, carrosseries de speeders, interfaces et nouveaux lieux planétaires. [Galerie de 29 captures originales en jeu](website/redesign.html) : portraits, duels, marche dans les refuges et conduite à deux. [Développements, preuves et limites](docs/16_REFONTE_GLOBALE.md). La page principale ci-dessous conserve ses captures 1.2.0 ; les JAR livrés dans `dist/` ne sont pas remplacés par ce candidat de développement.
 
 [Page de présentation du mod](website/index.html) : galerie de 12 captures natives, six planètes interactives, fonctionnalités et installation. Ouvrir le fichier localement ou [lancer l’aperçu web](website/README.md). [Session photo et vérifications](docs/15_PAGE_PRESENTATION.md).
 

@@ -1,3 +1,11 @@
+## RG18 — Jedha verte, angle de vue encore bloquant — 12 décembre 2026
+
+Campagne terminée avec l'espacement des frappes : Jedha rg1806 verte, deux combats, mécaniques, deux contributeurs et butin exact vérifiés par oracle0 ; clients23128/25260 et serveur26616 arrêtés normalement. Ilum rg1801 et Mustafar rg1804 restent rouges sur la contribution ; tous leurs processus s'arrêtent aussi proprement. Réconciliation `rg13+rg16+rg17+rg18` : quatre paires admissibles (Tatooine, Dagobah, Endor, Jedha), manquent Ilum et Mustafar. Archive `validation/global-redesign/combat-rg18/`. La cadence seule n'est donc pas le correctif complet.
+
+Diagnostic Ilum : dernier événement d'attaque sur le boss pour un joueur à1999, victoire à3118 ; inventaire/profil/endurance valides, dernier hit accepté, ligne de vue bloquée au relevé final. Les coups sur glace ne figurent pas dans ce compteur dédié au boss. Le client de test s'arrête actuellement à courte distance même sans ligne de vue et peut poursuivre la glace après l'effet requis. Correction préparée dans la copie Git isolée RG19 : chercher un angle latéral par touches natives et reprendre le boss après l'accusé de mécanique. Aucun assouplissement de l'immunité, de la portée, du crédit ou des dégâts serveur.
+
+Le même chantier RG19 développe les modèles réels Duo/Cargo et leur dialogue ; ils restent dans `codex/rg19-fleet` pendant cette campagne. Avant fusion : compiler/tester le lot, conserver les preuves, puis collecter les modèles en jeu et reprendre uniquement les deux paires manquantes. Objectif global actif.
+
 ## RG17 — Endor verte, cadence coopérative préparée — 12 décembre 2026
 
 Reprise ciblée rg1703 avec le seul observateur serveur : deux combats Endor réussis, deux contributeurs, butin exact, oracle0, clients23644/5104 et serveur0. Preuves originales `validation/global-redesign/combat-rg17/`. Les gardes ne sont pas désactivées ; les traces montrent profils/inventaires valides, attaques reçues, avec quelques annulations et des frappes parfois séparées d'un tick seulement. Le code1.21.1 épinglé refuse les dégâts égaux/inférieurs au précédent pendant sa fenêtre d'immunité. Cela explique une piste de synchronisation des bots, sans prouver que chaque échec RG16 a cette cause. Endor est passée **avant** le nouvel espacement.

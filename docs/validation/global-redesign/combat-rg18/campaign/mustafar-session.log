@@ -1,0 +1,8 @@
+PREPARED: native launch metadata and pinned client assets.
+STARTED: native ForceTesterOne PID=22448
+STARTED: native ForceTesterTwo PID=26520
+Exception: C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\test-boss-network.ps1:58
+Line |
+  58 |  …  paused') { throw 'Native server gameplay verification failed; inspec …
+     |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Native server gameplay verification failed; inspect preserved logs.

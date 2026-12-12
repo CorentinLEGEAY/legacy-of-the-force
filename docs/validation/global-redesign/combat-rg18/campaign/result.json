@@ -1,0 +1,29 @@
+{
+  "complete": false,
+  "run": "rg18",
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat",
+  "stopped": false,
+  "cases": [
+    {
+      "planet": "ilum",
+      "run": "rg1801",
+      "oracleExit": null,
+      "scenarioExit": 1,
+      "passed": false
+    },
+    {
+      "planet": "mustafar",
+      "run": "rg1804",
+      "oracleExit": null,
+      "scenarioExit": 1,
+      "passed": false
+    },
+    {
+      "planet": "jedha",
+      "run": "rg1806",
+      "oracleExit": 0,
+      "scenarioExit": 0,
+      "passed": true
+    }
+  ]
+}

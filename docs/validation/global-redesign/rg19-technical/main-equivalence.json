@@ -1,0 +1,8 @@
+{
+  "branchSha256": "1BFEADBF22E294A34FD99FD860AEC307A9F40FC69B31C6102BB40F1F50997DED",
+  "mainSha256": "328FD3FE425771B8CD6F20F7C247B945495B0746049C897E3CF1256F638D1244",
+  "allClassesIdentical": true,
+  "allResourceDataEquivalent": true,
+  "formattingOnlyCount": 864,
+  "scope": "Only text line endings and ZIP directory bookkeeping differ; branch tests apply to identical code/resource data"
+}

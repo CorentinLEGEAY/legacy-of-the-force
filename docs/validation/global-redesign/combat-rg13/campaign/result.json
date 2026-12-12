@@ -1,0 +1,43 @@
+{
+  "complete": false,
+  "run": "rg13",
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat",
+  "cases": [
+    {
+      "scenarioExit": 1,
+      "oracleExit": null,
+      "run": "rg1301",
+      "planet": "ilum",
+      "passed": false
+    },
+    {
+      "scenarioExit": 0,
+      "oracleExit": 0,
+      "run": "rg1302",
+      "planet": "tatooine",
+      "passed": true
+    },
+    {
+      "scenarioExit": 1,
+      "oracleExit": null,
+      "run": "rg1303",
+      "planet": "endor",
+      "passed": false
+    },
+    {
+      "scenarioExit": 1,
+      "oracleExit": null,
+      "run": "rg1304",
+      "planet": "mustafar",
+      "passed": false
+    },
+    {
+      "scenarioExit": 1,
+      "oracleExit": null,
+      "run": "rg1305",
+      "planet": "dagobah",
+      "passed": false
+    }
+  ],
+  "stopped": true
+}

@@ -1,0 +1,24 @@
+{
+  "observed": false,
+  "serverExitCode": 0,
+  "clients": [
+    {
+      "forced": false,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-network-client-one-rg1304",
+      "name": "ForceTesterOne",
+      "pid": 23256,
+      "exitCode": 0
+    },
+    {
+      "forced": false,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-network-client-two-rg1304",
+      "name": "ForceTesterTwo",
+      "pid": 21888,
+      "exitCode": 0
+    }
+  ],
+  "finishedUtc": "2026-12-12T11:01:42.0846622Z",
+  "run": "rg1304",
+  "campaign": true,
+  "planet": "mustafar"
+}

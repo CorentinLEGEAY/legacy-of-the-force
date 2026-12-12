@@ -1,0 +1,24 @@
+{
+  "observed": false,
+  "run": "rg1301",
+  "clients": [
+    {
+      "pid": 732,
+      "name": "ForceTesterOne",
+      "exitCode": 0,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-network-client-one-rg1301",
+      "forced": false
+    },
+    {
+      "pid": 23828,
+      "name": "ForceTesterTwo",
+      "exitCode": 0,
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-network-client-two-rg1301",
+      "forced": false
+    }
+  ],
+  "campaign": true,
+  "planet": "ilum",
+  "finishedUtc": "2026-12-12T10:41:58.0576766Z",
+  "serverExitCode": 0
+}

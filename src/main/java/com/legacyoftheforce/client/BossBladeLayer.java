@@ -17,8 +17,7 @@ final class BossBladeLayer extends RenderLayer<IlumBossEntity, IlumBossRenderer.
     @Override public void render(PoseStack poses, MultiBufferSource buffers, int light, IlumBossEntity boss,
                                  float swing, float amount, float partialTick, float age, float yaw, float pitch) {
         if (boss.isInvisible()) return;
-        getParentModel().renderBlade(poses, buffers.getBuffer(RenderType.entityCutoutNoCull(MATERIAL)),
-                buffers.getBuffer(RenderType.entityTranslucentEmissive(MATERIAL)),
+        getParentModel().renderBlade(poses, buffers,MATERIAL,
                 LivingEntityRenderer.getOverlayCoords(boss, 0));
         getParentModel().renderEyes(poses,buffers.getBuffer(RenderType.entityCutoutNoCull(MATERIAL)),LivingEntityRenderer.getOverlayCoords(boss,0));
     }

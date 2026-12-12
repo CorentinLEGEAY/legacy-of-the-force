@@ -1,0 +1,446 @@
+{
+  "scope": "Original partial real two-client campaign: Tatooine passed; Ilum Endor Mustafar contribution failures; Dagobah native render crash and forced isolated server shutdown; Jedha not run.",
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "dagobah-forced-shutdown.json",
+      "sha256": "987D13513485ADEDA7A8A2A206977B233D4587B1F4020D29D23DC1837D1CA8BB",
+      "bytes": 340
+    },
+    {
+      "path": "dagobah-thread-dump-second.txt",
+      "sha256": "D06F17FC6D44E49435418F850CD6FEE941171DC11997B848DA63CBB84B55B42B",
+      "bytes": 32905
+    },
+    {
+      "path": "dagobah-thread-dump.txt",
+      "sha256": "0B1B8DDD4956158B7575BF6E9C31DF70198A783C5ABE921651D24F41A4AAFEFB",
+      "bytes": 33690
+    },
+    {
+      "path": "campaign/dagobah-session.log",
+      "sha256": "A127AEFB72423A2830A0C30A6C69A2AF770955FD6E382FF8F69D639DD6D8003B",
+      "bytes": 460
+    },
+    {
+      "path": "campaign/endor-session.log",
+      "sha256": "7A7CCDE427FFFA67535DA151C6D68F1712BEB3327E4B51ED8671B9D20F7B3062",
+      "bytes": 494
+    },
+    {
+      "path": "campaign/ilum-session.log",
+      "sha256": "E1E6F938C07466A36988C9612290CD462685B4DC5C494CBEE055B2AE7753F5B7",
+      "bytes": 492
+    },
+    {
+      "path": "campaign/mustafar-session.log",
+      "sha256": "62AF5A06A59C48BD0C47188788A5055BB7A8172F7C609854BC6C4AE7568ECB0F",
+      "bytes": 494
+    },
+    {
+      "path": "campaign/result.json",
+      "sha256": "DBA1D40B64278EF14EB0B3CFF7D3CE74873D13DCD0038F810D7A25F11DBFBB3E",
+      "bytes": 875
+    },
+    {
+      "path": "campaign/stop.requested",
+      "sha256": "9B2F579D17E39A6F88A00566DC316A26E65D794A05412E7A59533B98D5A384DA",
+      "bytes": 89
+    },
+    {
+      "path": "campaign/tatooine-oracle-error.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "bytes": 0
+    },
+    {
+      "path": "campaign/tatooine-oracle.json",
+      "sha256": "CDE581941DF05BDE8A6D8C41D791B88F3A1337AF0087ACB95169F0C7B15751CD",
+      "bytes": 777
+    },
+    {
+      "path": "campaign/tatooine-session.log",
+      "sha256": "5B4D38E5F3CC54C90960E6AF3B9A6D85899171B9277F810EA481F01641B73E44",
+      "bytes": 340
+    },
+    {
+      "path": "rg1301/process-result.json",
+      "sha256": "7BA605EF731B03752014CB10B88228FF28B2F82D4DB483673B48457A6FAE7568",
+      "bytes": 640
+    },
+    {
+      "path": "rg1301/server.log",
+      "sha256": "5F6492D5C2F3E376D2F0A3C672ECAADF90DF1757630A6D32BEAFE97659288275",
+      "bytes": 30008
+    },
+    {
+      "path": "rg1301/one/client.log",
+      "sha256": "C019FE5A98E08E3F0BFE8FA5208259180F977E95999829B47B30FE4128B4BE1D",
+      "bytes": 13660
+    },
+    {
+      "path": "rg1301/one/screenshots/boss-frost_lord-phase1.png",
+      "sha256": "16041176C5C7B35B30822C25F6C82AA80AA4F4433D19271E6D1C81AF97CEE2F0",
+      "bytes": 287946
+    },
+    {
+      "path": "rg1301/one/screenshots/boss-frost_lord-phase2.png",
+      "sha256": "B3C7A363B36AC8E596C167C3BDBE97E43D8CADED56F41C187F4646D9E268DA05",
+      "bytes": 159732
+    },
+    {
+      "path": "rg1301/one/screenshots/boss-frost_lord-phase3.png",
+      "sha256": "9489B7470124C107A28E9F529A3FAB01C82BF6599C60FD077DE4F0EC1A057E09",
+      "bytes": 148517
+    },
+    {
+      "path": "rg1301/one/screenshots/boss-guardian-phase1.png",
+      "sha256": "95D92C074C688B0CBDAD7F696D7868524B2AE18E21144E50CAF2FBF9688C24A8",
+      "bytes": 272513
+    },
+    {
+      "path": "rg1301/one/screenshots/boss-guardian-phase2.png",
+      "sha256": "1A57C47EB6DD3348F73B88747658CE88DDF82E7F2CD2F0033C7B4B4DA415C5E8",
+      "bytes": 299948
+    },
+    {
+      "path": "rg1301/one/screenshots/boss-guardian-phase3.png",
+      "sha256": "CFE830C5E673384220759C49185EEE6E6D9BF1C1FF78B75E93924881A9F4E59B",
+      "bytes": 218318
+    },
+    {
+      "path": "rg1301/one/validation/boss-network-client.nbt",
+      "sha256": "B92DB44C1D52F6A76A7524DD405D0C794EEE8E008212B8AEED9C0F5B510F5788",
+      "bytes": 1033
+    },
+    {
+      "path": "rg1301/server-proofs/boss-network-failed.nbt",
+      "sha256": "65D894ED3D107E891467EC1924F9CD3098720ACF83EAC3A892778323CC3867F7",
+      "bytes": 3634
+    },
+    {
+      "path": "rg1301/two/client.log",
+      "sha256": "51D4CEE21386B446AFC58F2EB196E3A386B11A799E4D521CD9D50A4B2CD829B4",
+      "bytes": 13243
+    },
+    {
+      "path": "rg1301/two/screenshots/boss-frost_lord-phase1.png",
+      "sha256": "53FF5EFBF2C983C9DB47DD79582E8B6848FF180D9D93AC8CCFDF418F0B84F542",
+      "bytes": 265490
+    },
+    {
+      "path": "rg1301/two/screenshots/boss-frost_lord-phase2.png",
+      "sha256": "C80DE493A8AA5F9E2A0C997E93DC301B07736CA1E5681B81C294EA0EF2E092F2",
+      "bytes": 144334
+    },
+    {
+      "path": "rg1301/two/screenshots/boss-frost_lord-phase3.png",
+      "sha256": "1C16542A3CE86A9ADFCA4165742F741B6DB9EE836143B03CD6F7B8E55F9ADF4C",
+      "bytes": 162372
+    },
+    {
+      "path": "rg1301/two/screenshots/boss-guardian-phase1.png",
+      "sha256": "FF91479B84A4F683CA838751A2A78CAEFA7FA6D31AC3EFA0E41ECF976C4FC753",
+      "bytes": 350398
+    },
+    {
+      "path": "rg1301/two/screenshots/boss-guardian-phase2.png",
+      "sha256": "4112D464FFB6C5855DDC578DEA9E3566D8FBCF63576F517513D74BDC79D24C0D",
+      "bytes": 286155
+    },
+    {
+      "path": "rg1301/two/screenshots/boss-guardian-phase3.png",
+      "sha256": "023D9761C4E8C599218ED879836836BE0C906DA6DF73F5A51AD3942CC8946543",
+      "bytes": 225488
+    },
+    {
+      "path": "rg1301/two/validation/boss-network-client.nbt",
+      "sha256": "68854BBDB3989CC8D5491B3492CC6EF013C207032FDAFE2CFC159CF64BD385BB",
+      "bytes": 942
+    },
+    {
+      "path": "rg1302/process-result.json",
+      "sha256": "A49C709DF2D24F94C2D3BE112867CFE3C9A27C87880ACCCF1211960BEA86BCAA",
+      "bytes": 645
+    },
+    {
+      "path": "rg1302/server.log",
+      "sha256": "16E68F059DE280116886D9F4488832AFFAA0F0A58CAC9109B1D103C4F7BD9500",
+      "bytes": 29097
+    },
+    {
+      "path": "rg1302/one/client.log",
+      "sha256": "FDCDD2551C0385AB40EDD95B8B37684AF1DF1E6C0FE8E954CC6129284F1CA695",
+      "bytes": 16782
+    },
+    {
+      "path": "rg1302/one/screenshots/boss-desert_exile-phase1.png",
+      "sha256": "5FE8FC0D2F87567AD8B0EAE078A23BDA239AEAF4EF40E294E3E52900C9E8AAB7",
+      "bytes": 264733
+    },
+    {
+      "path": "rg1302/one/screenshots/boss-desert_exile-phase2.png",
+      "sha256": "D5EAF962E2C9C638ECD5F4A1F885C7432465EF570A6A8E6D208AE68E123DA770",
+      "bytes": 76546
+    },
+    {
+      "path": "rg1302/one/screenshots/boss-desert_exile-phase3.png",
+      "sha256": "6982F8909522197ECAF14EF6824C418D2049BA2A6AC26E39902BD82FE43878BA",
+      "bytes": 208073
+    },
+    {
+      "path": "rg1302/one/screenshots/boss-wandering_knight-phase1.png",
+      "sha256": "D7B97DAD14E230B8456F5D9AE95DF7BE73B6AE5EE76A562F0D1234C1A7E7FE52",
+      "bytes": 300616
+    },
+    {
+      "path": "rg1302/one/screenshots/boss-wandering_knight-phase2.png",
+      "sha256": "227E8A9F50CCF947FC209EB238EC9D472CC044853C0F2A955097672A1CF56B76",
+      "bytes": 234165
+    },
+    {
+      "path": "rg1302/one/screenshots/boss-wandering_knight-phase3.png",
+      "sha256": "13605D1134B327A09BC1BCACF3ED0224A7044E9BED4C4C0AF3F11E4C36E8672E",
+      "bytes": 254913
+    },
+    {
+      "path": "rg1302/one/validation/boss-network-client.nbt",
+      "sha256": "F31B63D0D817A0D52A5E8AE6EB24428D4BD0E3E7E4783CC22DEEBB28A99E882C",
+      "bytes": 1143
+    },
+    {
+      "path": "rg1302/server-proofs/boss-network-server.nbt",
+      "sha256": "E8545F10390901AEA343D6D54C85E2A1850C3D7FD1977A5DB4FE82030F68F9BF",
+      "bytes": 6665
+    },
+    {
+      "path": "rg1302/two/client.log",
+      "sha256": "1610007484316BA5B101459BCF11CFE775BA8CDBF23FC0CFB4BCC346C9562276",
+      "bytes": 16794
+    },
+    {
+      "path": "rg1302/two/screenshots/boss-desert_exile-phase1.png",
+      "sha256": "AE6F37285BB6E443A6D1C71DDB26EFB669138B6D48AAA1F8807CEEC21CC8D8B1",
+      "bytes": 288110
+    },
+    {
+      "path": "rg1302/two/screenshots/boss-desert_exile-phase2.png",
+      "sha256": "8D721B2A0B7642B732FB30B8A05F0C6DD99DC5C7355128471C8789B0EA5AB68E",
+      "bytes": 152034
+    },
+    {
+      "path": "rg1302/two/screenshots/boss-desert_exile-phase3.png",
+      "sha256": "821F5868B82C6A988A619AC31995F174CDF90B24767C6BD82DF9EB51E5C25FAB",
+      "bytes": 220101
+    },
+    {
+      "path": "rg1302/two/screenshots/boss-wandering_knight-phase1.png",
+      "sha256": "1297A19C81A3FAF6F45CBE35CB6B27D80C3286FAE71533437602B98904316814",
+      "bytes": 349796
+    },
+    {
+      "path": "rg1302/two/screenshots/boss-wandering_knight-phase2.png",
+      "sha256": "2297DB8539B19471516E8551F6A1CB1D00CFC84EEEC242DFE6C2823D657102D2",
+      "bytes": 279497
+    },
+    {
+      "path": "rg1302/two/screenshots/boss-wandering_knight-phase3.png",
+      "sha256": "9B21C5D9006B4138BCB00A6BB82A2E772AD5BBEB01D694269AFF56C59B86FBC8",
+      "bytes": 78487
+    },
+    {
+      "path": "rg1302/two/validation/boss-network-client.nbt",
+      "sha256": "AB3CA1A65DD2DC2F7D35DB9DD74CAA722063C97E3AC3F1835F0B97D6BC8A2174",
+      "bytes": 1117
+    },
+    {
+      "path": "rg1303/process-result.json",
+      "sha256": "F5A74B7087639981070C322723BBDB615BE3D540513464A3E2FA0D5C1606FA12",
+      "bytes": 643
+    },
+    {
+      "path": "rg1303/server.log",
+      "sha256": "B7A6B1A8705C070735F7880F34669516F42CE1AC9EDA053637B2EC9E60134A33",
+      "bytes": 32292
+    },
+    {
+      "path": "rg1303/one/client.log",
+      "sha256": "9CC764F446110835AA17B7E1241964923E042DA0E696FF137BD5CD0648E40A8B",
+      "bytes": 12781
+    },
+    {
+      "path": "rg1303/one/screenshots/boss-nature_keeper-phase1.png",
+      "sha256": "28C2C010F20B3EE1D7B0BAA3040043CD396609C7604BC68203DD4776C7A83620",
+      "bytes": 207147
+    },
+    {
+      "path": "rg1303/one/screenshots/boss-nature_keeper-phase2.png",
+      "sha256": "4D0A5BE0BE1E99B483647E8B097BD16B25021A9B3B1E4BDE547810BBA20E17C5",
+      "bytes": 276450
+    },
+    {
+      "path": "rg1303/one/screenshots/boss-nature_keeper-phase3.png",
+      "sha256": "A5A246A8B5ABD59A687BC3282BE95491B0DD3BA647A124FC7D8F5F98D85B8E20",
+      "bytes": 210636
+    },
+    {
+      "path": "rg1303/one/screenshots/boss-night_assassin-phase1.png",
+      "sha256": "51F8672A3216E691F04A708E862B23EA35D9B025E7C4136B88DA7E1E8C053F81",
+      "bytes": 267216
+    },
+    {
+      "path": "rg1303/one/screenshots/boss-night_assassin-phase2.png",
+      "sha256": "51D6559D47DD58B726A465B8E7C2E17D109797943A7BCBBE5C44CD7C9086A46E",
+      "bytes": 273561
+    },
+    {
+      "path": "rg1303/one/screenshots/boss-night_assassin-phase3.png",
+      "sha256": "68BBF1265F32497D488AD8001AAC54756D507CF1E6B5E5A3BFBB7223E2EC9633",
+      "bytes": 35731
+    },
+    {
+      "path": "rg1303/one/validation/boss-network-client.nbt",
+      "sha256": "5A62E7894313BD3488F3059FA5E5A45C107B90F69368B62EA26D604C8AEB2F0B",
+      "bytes": 997
+    },
+    {
+      "path": "rg1303/server-proofs/boss-network-failed.nbt",
+      "sha256": "6BDD984D578F034DE008719E18C03295223CEA96C12582443F3C8EAD2DD7B0E0",
+      "bytes": 3653
+    },
+    {
+      "path": "rg1303/two/client.log",
+      "sha256": "3DCE0A592CE5DD5773AAB7271CD62BFDE9C5669B0072C447FE568297D2537A12",
+      "bytes": 13213
+    },
+    {
+      "path": "rg1303/two/screenshots/boss-nature_keeper-phase1.png",
+      "sha256": "C5B00F971812C52C595D88181B36AE45978D1B50056EE10CA8989FA481C2D13C",
+      "bytes": 251829
+    },
+    {
+      "path": "rg1303/two/screenshots/boss-nature_keeper-phase2.png",
+      "sha256": "10F54028F83FB81FABA1F9852E47F9C82F35E6F970ABD36A602F69B31A5BD25F",
+      "bytes": 248457
+    },
+    {
+      "path": "rg1303/two/screenshots/boss-nature_keeper-phase3.png",
+      "sha256": "0D1293B0707268B74AA25B742E759B4513C6189937018D60D0650920E37F85A8",
+      "bytes": 167288
+    },
+    {
+      "path": "rg1303/two/screenshots/boss-night_assassin-phase1.png",
+      "sha256": "B75FE279261EA116EEB9B2580250F051F2D1166BAEE46C0C30F90893B8E4BED3",
+      "bytes": 253803
+    },
+    {
+      "path": "rg1303/two/screenshots/boss-night_assassin-phase2.png",
+      "sha256": "4F194DBDC1D9F9FB2ED20ED562FD3C560838704519B96DDA0732D892B55CE31E",
+      "bytes": 245849
+    },
+    {
+      "path": "rg1303/two/screenshots/boss-night_assassin-phase3.png",
+      "sha256": "3DA04420CE5CA599DB9F0A1C776BB791F8D149EC293B8CD4FC7ACE8FA353F579",
+      "bytes": 55418
+    },
+    {
+      "path": "rg1303/two/validation/boss-network-client.nbt",
+      "sha256": "E1EA2DB1AA62CC81AB508696BFCD01AC10D40F4AE40FCA7D988674F7EFCFE130",
+      "bytes": 1175
+    },
+    {
+      "path": "rg1304/process-result.json",
+      "sha256": "CC3387AF16738B75A2C904EADF67F41348F156392BD5D1BE1BB6E563EB7EBBD4",
+      "bytes": 646
+    },
+    {
+      "path": "rg1304/server.log",
+      "sha256": "7D5B856202202556C820A66D1BC096D894FA6742291B8BFEB7DE40767244ACD8",
+      "bytes": 24517
+    },
+    {
+      "path": "rg1304/one/client.log",
+      "sha256": "F6E7601DDE5FE9DC778DE3A147A17A751E64521561DBE50DE14943D72939EAD5",
+      "bytes": 15193
+    },
+    {
+      "path": "rg1304/one/screenshots/boss-ruins_protector-phase1.png",
+      "sha256": "A23E7AA43C0A688FEBECBE63B74B6E586C10E78C6EBBFBEF333AC7FE11D6987C",
+      "bytes": 178036
+    },
+    {
+      "path": "rg1304/one/screenshots/boss-ruins_protector-phase2.png",
+      "sha256": "A49C36F491F9C5C74E69033B628CE7CDE40E312A7A4DEB1A8A3B5149F2597E76",
+      "bytes": 203587
+    },
+    {
+      "path": "rg1304/one/screenshots/boss-ruins_protector-phase3.png",
+      "sha256": "3BEC3D027D35B2E466F3302808F9F9EDA1F1E9D5321F54BF032F2C7A5DBA49B9",
+      "bytes": 61577
+    },
+    {
+      "path": "rg1304/one/validation/boss-network-client-failed.nbt",
+      "sha256": "E40243B80A137F85295AAB79AE010987FB2591F15EE73C1AD0DF0D280B02B2EF",
+      "bytes": 962
+    },
+    {
+      "path": "rg1304/server-proofs/boss-network-failed.nbt",
+      "sha256": "8D41D75341A58C2970511093F8689D8891463826837DF9F9A863C066F250D902",
+      "bytes": 3394
+    },
+    {
+      "path": "rg1304/two/client.log",
+      "sha256": "2ADFE1C05B248A8EF5CF875716A5E14C59E7DA6355CC3120BE659F853EA5A1F0",
+      "bytes": 15263
+    },
+    {
+      "path": "rg1304/two/screenshots/boss-ruins_protector-phase1.png",
+      "sha256": "B855A7F58A04E55E4730264B92D6586CE5584302BF2A348CF8206558ECA9152B",
+      "bytes": 176135
+    },
+    {
+      "path": "rg1304/two/screenshots/boss-ruins_protector-phase2.png",
+      "sha256": "F1E246D6C9ABA42F48A1918B7B8B44E118B3B3A9E72AF5FA264CA5CB35F45AAB",
+      "bytes": 154179
+    },
+    {
+      "path": "rg1304/two/screenshots/boss-ruins_protector-phase3.png",
+      "sha256": "821F10C4DA71FD6581F1081A51104C3CAA7A8F91238FF24319C8B860081BF1D4",
+      "bytes": 242876
+    },
+    {
+      "path": "rg1304/two/validation/boss-network-client-failed.nbt",
+      "sha256": "DE0D6CB62528CA63A8EF8B738A510AF3D4539DB5021BA0E783B8B53E9F84FD8B",
+      "bytes": 882
+    },
+    {
+      "path": "rg1305/server.log",
+      "sha256": "00C9716C7689E464E172A9DE93BA6FDEDBC29A637E804F6118B9ED23E1E4C189",
+      "bytes": 15668
+    },
+    {
+      "path": "rg1305/one/client.log",
+      "sha256": "7E34DF5DEF9A815C4586F3359F1E3693619C17881B2D23A99ED93E3EEEEB042D",
+      "bytes": 16360
+    },
+    {
+      "path": "rg1305/one/crash-reports/crash-2026-12-12_12.02.32-client.txt",
+      "sha256": "D5D244D089DB17D433B009CEACB2A3830D4C1DA13374BEF16A8DE47EE3FBA10B",
+      "bytes": 26757
+    },
+    {
+      "path": "rg1305/server-proofs/boss-network-failed.nbt",
+      "sha256": "18E184832D9422BE57A6D44F14BDD30898D7FFB9C1000629416C6E64BDCBDB7F",
+      "bytes": 2839
+    },
+    {
+      "path": "rg1305/two/client.log",
+      "sha256": "6C852E46A555371BCEB669E0E63564A8C4807DD94D3DC43B1E246511CD247797",
+      "bytes": 16210
+    },
+    {
+      "path": "rg1305/two/crash-reports/crash-2026-12-12_12.02.33-client.txt",
+      "sha256": "16147E7E922AD4A801B846766D8CB1293A543FB9741EB967D293E509C4D0628D",
+      "bytes": 26771
+    }
+  ]
+}

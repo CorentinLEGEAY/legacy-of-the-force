@@ -38,6 +38,7 @@ public final class BossNetworkClientDriver {
     }
     private static long ticks,lastAction,lastUse,lastAttack,lastGuard,forceAt,lastFood;
     private static int attacks,guards,forces,menuClicks,itemUses;
+    private static int edgeRecoveryTicks,jumpInputTicks;
     private static double endurance=100;
     private static boolean connected,finished,failed,eating,backedUp;
     private static final boolean SOLO=Boolean.getBoolean("lotf.validation.bossSolo"), RECOVER=Boolean.getBoolean("lotf.validation.bossSoloRecover");
@@ -147,8 +148,12 @@ public final class BossNetworkClientDriver {
                 return;
             }
             mc.options.keyUse.setDown(false);mc.player.getInventory().selected=0;
-            var center=Vec3.atBottomCenterOf(altar.north(3));double edge=mc.player.position().subtract(center).multiply(1,0,1).length();
-            if(edge>3.4) { face(mc,center.add(0,1,0));controls(mc,true,false,false);return; }
+            var center=Vec3.atBottomCenterOf(altar.north(3));
+            var offset=mc.player.position().subtract(center);
+            // The real arena is a nine-block square. A radius-3.4 circle kept these
+            // clients away from a boss using its corners until their credit expired.
+            double edge=Math.max(Math.abs(offset.x),Math.abs(offset.z));
+            if(edge>3.9) { edgeRecoveryTicks++;face(mc,center.add(0,1,0));controls(mc,true,false,false);return; }
             if(CAMPAIGN&&boss.kind()==BossKind.DESERT_EXILE&&boss.phase()==3&&!SIGNATURES.contains(boss.getUUID())){
                 // Stock fixture: Sand Ring reaches six blocks but deliberately spares the inner 42%.
                 // Walk into its visible ring for this damage probe; never alter position or health.
@@ -198,7 +203,11 @@ public final class BossNetworkClientDriver {
     private static void face(Minecraft mc,Vec3 target) {
         var delta=target.subtract(mc.player.getEyePosition());mc.player.setYRot((float)(Math.atan2(delta.z,delta.x)*180/Math.PI-90));mc.player.setXRot((float)(-Math.atan2(delta.y,Math.sqrt(delta.x*delta.x+delta.z*delta.z))*180/Math.PI));
     }
-    private static void controls(Minecraft mc,boolean forward,boolean back,boolean use) { mc.options.keyUp.setDown(forward);mc.options.keyDown.setDown(back);mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);mc.options.keyUse.setDown(use); }
+    private static void controls(Minecraft mc,boolean forward,boolean back,boolean use) {
+        mc.options.keyUp.setDown(forward);mc.options.keyDown.setDown(back);mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);mc.options.keyUse.setDown(use);
+        boolean jump=forward&&mc.player!=null&&mc.player.horizontalCollision&&mc.player.onGround();
+        mc.options.keyJump.setDown(jump);if(jump)jumpInputTicks++;
+    }
     private static void cache(Minecraft mc) {
         var tag=new CompoundTag();tag.putUUID("owner",mc.player.getUUID());tag.putString("dimension",mc.level.dimension().location().toString());tag.put("Inventory",mc.player.getInventory().save(new ListTag()));tag.putFloat("health",mc.player.getHealth());cached=tag;
     }
@@ -207,6 +216,7 @@ public final class BossNetworkClientDriver {
         var proof=new CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("planet",BossNetworkRoute.planet());proof.putBoolean("campaign",CAMPAIGN);proof.put("lastPlayer",cached);var battles=new ListTag();SEEN.values().forEach(s->battles.add(s.tag()));proof.put("battles",battles);
         if(Boolean.getBoolean("lotf.validation.bossFluids")) { require(fluidStage==2,"Native fluid rollback scenario required");proof.put("fluidPrediction",fluidPrediction); }
         proof.putInt("attacks",attacks);proof.putInt("guards",guards);proof.putInt("forces",forces);proof.putInt("menuClicks",menuClicks);proof.putInt("itemUses",itemUses);
+        proof.putInt("edgeRecoveryTicks",edgeRecoveryTicks);proof.putInt("jumpInputTicks",jumpInputTicks);
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/boss-network-client.nbt"),proof,262144);finished=true;LegacyOfTheForce.LOGGER.info("BOSS_NETWORK_CLIENT_PASS");mc.stop();
     }
 }

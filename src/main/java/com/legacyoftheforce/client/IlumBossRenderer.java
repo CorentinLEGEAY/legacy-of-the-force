@@ -6,6 +6,8 @@ import net.minecraft.client.model.HierarchicalModel;
 import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.entity.*;
+import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
@@ -83,7 +85,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             root.render(poses, vertices, light, overlay, color);
             // Uncovered faces keep their authored eyes; the old universal dark strip hid them.
         }
-        void renderBlade(PoseStack poses, VertexConsumer coreVertices,VertexConsumer glowVertices, int overlay) {
+        void renderBlade(PoseStack poses, MultiBufferSource buffers,ResourceLocation material, int overlay) {
             blade.visible=true;bladeCore.visible=true;bladeHalo.visible=true;
             poses.pushPose();
             try {
@@ -99,7 +101,10 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
                 };
                 // Opaque white center and separate colored shells preserve a readable blade
                 // without a shaderpack. Fixed geometry adds no animated flicker or shake.
-                bladeCore.render(poses,coreVertices,15728880,overlay,0xfffffff4);
+                // BufferSource may flush its shared builder when switching RenderType.
+                // Finish each pass before acquiring the next consumer.
+                bladeCore.render(poses,buffers.getBuffer(RenderType.entityCutoutNoCull(material)),15728880,overlay,0xfffffff4);
+                var glowVertices=buffers.getBuffer(RenderType.entityTranslucentEmissive(material));
                 blade.render(poses,glowVertices,15728880,overlay,0xa0000000|(color&0xffffff));
                 int alpha=Math.clamp(Math.round(34*VisualQuality.halo()),0,70);
                 if(alpha>0)bladeHalo.render(poses,glowVertices,15728880,overlay,(alpha<<24)|(color&0xffffff));

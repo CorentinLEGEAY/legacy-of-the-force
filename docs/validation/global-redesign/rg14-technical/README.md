@@ -1,5 +1,7 @@
 # RG14 — preuves techniques, rendu encore à observer
 
+**Mise à jour native : le candidat ci-dessous a provoqué deux crashs `Not building!` au dessin des lames sur Dagobah. Il ne doit pas être distribué.** L'audit statique et les tests verts ne prouvaient pas ce chemin de rendu. Traces : `../combat-rg13/`. Correction développée ensuite : terminer la passe opaque avant d'acquérir le buffer translucide ; nouveau candidat 558B5E4F…, vérification native suivante encore nécessaire.
+
 Candidat 1.3.0-dev : `55F79493521C399E1C39C31C971C3AFD398F22CD34B8FE494CC30C429072522F`. JAR local conservé sous `.tools/global-rg14/candidate.jar` ; aucun nouveau JAR copié dans `dist/`.
 
 - `junit-summary.json` : 173 tests, 47 suites, zéro échec/erreur/ignoré. Les nouveaux cas géométriques vérifient notamment qu'aucune baie vide n'est remplie et qu'un attachement latéral ne reçoit pas une tour artificielle jusqu'au sol. Un pont joint ne multiplie pas les proues internes.

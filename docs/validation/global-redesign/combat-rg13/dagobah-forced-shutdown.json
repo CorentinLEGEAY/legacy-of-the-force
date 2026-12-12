@@ -1,0 +1,8 @@
+{
+  "reason": "Two JVM thread dumps 40 seconds apart show CPU-bound ChunkMap.processUnloads during shutdown after both native render crashes. Shutdown already requested; no listening port.",
+  "pid": 23512,
+  "forced": true,
+  "savedShutdownVerified": false,
+  "world": "run-boss-rg1305",
+  "time": "2026-12-12T11:05:43.8909537Z"
+}

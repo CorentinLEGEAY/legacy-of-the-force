@@ -22,10 +22,10 @@ class BossDuelTacticsTest {
         assertEquals(2.65,melee.distanceTo(target),1e-8);assertEquals(6,ranged.distanceTo(target),1e-8);
         assertTrue(melee.x*reverse.x<0);
     }
-    @Test void frostClosesForDuelAndNovaButKeepsItsShardPhaseRanged(){
+    @Test void duelistsCloseForFinalAreaAttackButKeepMiddlePhaseRanged(){
         var arena=new AABB(-20,0,-20,20,10,20);var boss=new Vec3(0,1,4);var target=new Vec3(0,1,0);
-        for(int phase=1;phase<=3;phase++){
-            var goal=BossDuelTactics.destination(BossKind.FROST_LORD,phase,boss,target,arena,.35,2.65,6,.32,0).orElseThrow();
+        for(var kind:new BossKind[]{BossKind.FROST_LORD,BossKind.FORCE_HERMIT})for(int phase=1;phase<=3;phase++){
+            var goal=BossDuelTactics.destination(kind,phase,boss,target,arena,.35,2.65,6,.32,0).orElseThrow();
             assertEquals(phase==2?6:2.65,goal.distanceTo(target),1e-8);
         }
     }

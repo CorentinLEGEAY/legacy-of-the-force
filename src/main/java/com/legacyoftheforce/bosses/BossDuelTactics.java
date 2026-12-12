@@ -7,8 +7,10 @@ import net.minecraft.world.phys.Vec3;
 /** Bounded footwork goals; vanilla pathfinding and ArenaMovement still decide actual motion. */
 final class BossDuelTactics {
     static boolean prefersRange(BossKind kind,int phase){
-        // Frost duels first, casts shards in phase two, then closes for its nova.
-        return kind==BossKind.FROST_LORD?phase==2:kind==BossKind.DESERT_EXILE||kind==BossKind.FLAME_LORD||kind.swamp()||kind==BossKind.RELIC_LORD;
+        // These duelists keep their middle-phase Force setup at range, then close
+        // for the nova / mire wave rather than repeatedly casting beyond its reach.
+        return kind==BossKind.FROST_LORD||kind==BossKind.FORCE_HERMIT?phase==2
+                :kind==BossKind.DESERT_EXILE||kind==BossKind.FLAME_LORD||kind==BossKind.ILLUSION_MASTER||kind==BossKind.RELIC_LORD;
     }
     static Optional<Vec3> destination(BossKind kind,int phase,Vec3 boss,Vec3 target,AABB arena,double halfWidth,
             double closeRange,double rangedRange,double side,int beat){

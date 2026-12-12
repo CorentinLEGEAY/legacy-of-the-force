@@ -13,6 +13,7 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 
 /** Fresh-generation decoration only. Every read/write stays inside the generation chunk. */
 public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.Settings> {
+    private static final org.slf4j.Logger LOGGER=com.mojang.logging.LogUtils.getLogger();
     public record Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts,int structureChance,int foundationDepth) implements FeatureConfiguration {
         public Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts){this(planet,landmarkChance,maximumHeight,detailAttempts,18,8);}
         public Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts,int structureChance){this(planet,landmarkChance,maximumHeight,detailAttempts,structureChance,8);}
@@ -110,7 +111,8 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
         int rotation=random.nextInt(4),depth=context.config().foundationDepth();
         var entrance=PlanetOutpostGeometry.entrance(context.config().planet(),rotation);
         int base=ground[entrance.x()*16+entrance.z()]+1-entrance.y();
-        if(high-base+1>depth||base-low>depth||base<world.getMinBuildHeight()+depth+1||base+13>=world.getMaxBuildHeight())return false;
+        if(high-base+1>depth||base-low>depth||base<world.getMinBuildHeight()+depth+1||base+13>=world.getMaxBuildHeight())
+            return rejected(context,chunk,"terrain bounds",java.util.List.of(low,base,high,depth));
         var layout=PlanetOutpostGeometry.build(context.config().planet(),random.nextInt(3),rotation);
         var pos=new BlockPos.MutableBlockPos();int ox=chunk.getMinBlockX(),oz=chunk.getMinBlockZ();
         // Preflight all clearance before mutation. Ordinary fresh terrain can be terraced,
@@ -120,17 +122,18 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
             boolean underStilts=context.config().planet().equals("dagobah")&&y<entrance.y()&&state.getFluidState().is(net.minecraft.tags.FluidTags.WATER);
             if(!state.getFluidState().isEmpty()&&!underStilts||state.hasBlockEntity()
                     ||!(underStilts||state.isAir()||state.canBeReplaced()||state.is(BlockTags.LEAVES)||isOutpostFlora(state)
-                    ||y<depth&&isOutpostGround(state)))return false;
+                    ||y<depth&&isOutpostGround(state)))return rejected(context,chunk,"clearance",java.util.List.of(pos.immutable(),state));
         }
         for(var cell:layout)if(cell.y()==0){
             boolean supported=false;
             for(int down=1;down<=depth;down++){
                 pos.set(ox+cell.x(),base-down,oz+cell.z());var state=world.getBlockState(pos);
-                if(state.hasBlockEntity())return false;
+                if(state.hasBlockEntity())return rejected(context,chunk,"foundation container",pos.immutable());
                 if(state.isSolid()){supported=true;break;}
-                if(!state.getFluidState().isEmpty()&&!(context.config().planet().equals("dagobah")&&state.getFluidState().is(net.minecraft.tags.FluidTags.WATER)))return false;
+                if(!state.getFluidState().isEmpty()&&!(context.config().planet().equals("dagobah")&&state.getFluidState().is(net.minecraft.tags.FluidTags.WATER)))
+                    return rejected(context,chunk,"foundation fluid",java.util.List.of(pos.immutable(),state));
             }
-            if(!supported)return false;
+            if(!supported)return rejected(context,chunk,"foundation depth",pos.immutable());
         }
         for(int x=1;x<=13;x++)for(int z=1;z<=13;z++)for(int y=0;y<=12;y++){
             pos.set(ox+x,base+y,oz+z);
@@ -152,6 +155,10 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
         // pass. Treating them as solid obstructions prevented almost every outpost from spawning.
         return PlanetTerrainBlocks.is(state,"ilum_glow_geode")||PlanetTerrainBlocks.is(state,"endor_lantern_fern")
                 ||PlanetTerrainBlocks.is(state,"dagobah_shelf_fungus")||PlanetTerrainBlocks.is(state,"tatooine_desert_spine");
+    }
+    private static boolean rejected(FeaturePlaceContext<Settings> context,ChunkPos chunk,String reason,Object detail){
+        LOGGER.debug("Outpost {} chunk {} rejected: {} {}",context.config().planet(),chunk,reason,detail);
+        return false;
     }
     private static final String[] OUTPOST_GROUND={"ilum_glacier_stone","ilum_rime","ilum_veined_ice","tatooine_dune_crust","tatooine_strata","tatooine_ochre_rock",
             "endor_forest_humus","endor_rootstone","mustafar_ash_crust","mustafar_obsidian_strata","mustafar_emberstone","dagobah_peat","dagobah_rootstone","jedha_sacred_stone","jedha_strata","jedha_windstone"};

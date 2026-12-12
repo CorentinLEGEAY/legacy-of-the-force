@@ -43,6 +43,7 @@ public final class GlobalOutpostGenerationProbe {
                     var server=ctx.getSource().getServer();var path=server.getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).toAbsolutePath().normalize();
                     if(!Boolean.getBoolean("lotf.validation.globalArt")||!path.getParent().getFileName().toString().matches("run-global-rg[a-z0-9]+"))throw new IllegalStateException("Isolated review world required");
                     if(job!=null)throw new IllegalStateException("Generation probe already active");
+                    org.apache.logging.log4j.core.config.Configurator.setLevel("com.legacyoftheforce.planets.AlienLandscapeFeature",org.apache.logging.log4j.Level.DEBUG);
                     String planet=StringArgumentType.getString(ctx,"planet");var id=Arrays.stream(PlanetId.values()).filter(p->p.key().equals(planet)).findFirst().orElseThrow();
                     var layouts=new ArrayList<Layout>();
                     for(int variant=0;variant<3;variant++)for(int rotation=0;rotation<4;rotation++){
@@ -56,7 +57,8 @@ public final class GlobalOutpostGenerationProbe {
     @SubscribeEvent public static void tick(ServerTickEvent.Post event){
         if(job==null)return;var current=job;
         // Contiguous fresh region, one chunk per native server tick. Neighbor generation remains vanilla.
-        int cx=96+scanned%16,cz=96+scanned/16;long start=System.nanoTime();var chunk=current.level.getChunk(cx,cz);generationMs+=(System.nanoTime()-start)/1e6;scanned++;
+        int offset=Integer.getInteger("lotf.validation.generationOffset",0);
+        int cx=96+(scanned+offset)%16,cz=96+(scanned+offset)/16;long start=System.nanoTime();var chunk=current.level.getChunk(cx,cz);generationMs+=(System.nanoTime()-start)/1e6;scanned++;
         var pos=new BlockPos.MutableBlockPos();
         for(var layout:current.layouts){
             int ax=cx*16+layout.anchor.x(),az=cz*16+layout.anchor.z();
@@ -77,6 +79,7 @@ public final class GlobalOutpostGenerationProbe {
     private static boolean matches(ServerLevel level,BlockPos pos,String material){return level.getBlockState(pos).is(PlanetTerrainBlocks.state(material).getBlock());}
     private static JsonObject baseProof(Job current,boolean found){
         var proof=new JsonObject();proof.addProperty("scope","Native generation and exact prefab recognition; no artificial structure placement");proof.addProperty("found",found);
+        proof.addProperty("startChunkIndex",Integer.getInteger("lotf.validation.generationOffset",0));
         proof.addProperty("planet",current.planet);proof.addProperty("serverPid",ProcessHandle.current().pid());proof.addProperty("seed",current.level.getSeed());proof.addProperty("scannedChunks",scanned);
         proof.addProperty("generationWallMs",generationMs);proof.addProperty("totalWallMs",(System.nanoTime()-started)/1e6);return proof;
     }

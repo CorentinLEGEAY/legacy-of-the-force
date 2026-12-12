@@ -7,7 +7,6 @@ import net.minecraft.client.model.geom.*;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.entity.*;
 import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 
@@ -43,14 +42,13 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
     }
     @Override public ResourceLocation getTextureLocation(IlumBossEntity boss) { return material; }
     public static final class Model extends HierarchicalModel<IlumBossEntity> {
-        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, bladeCore, bladeHalo, visor, eyes;
+        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, visor, eyes;
         private final BossKind kind;
         Model(BossKind kind) {
             this.kind = kind;
             root = IlumBossModel.bake(kind); head = root.getChild("head"); visor = head.getChild("visor");
             eyes=head.getChild("eyes");
             arm = root.getChild("right_arm"); otherArm = root.getChild("left_arm"); blade = arm.getChild("blade");
-            bladeCore=arm.getChild("blade_core");bladeHalo=arm.getChild("blade_halo");
             leftLeg = root.getChild("left_leg"); rightLeg = root.getChild("right_leg");
         }
         @Override public ModelPart root() { return root; }
@@ -81,12 +79,11 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             root.getChild("body").yRot=-strike*.18f;
         }
         @Override public void renderToBuffer(PoseStack poses, VertexConsumer vertices, int light, int overlay, int color) {
-            blade.visible = false;bladeCore.visible=false;bladeHalo.visible=false; visor.visible = false;eyes.visible=false;
+            blade.visible = false; visor.visible = false;eyes.visible=false;
             root.render(poses, vertices, light, overlay, color);
             // Uncovered faces keep their authored eyes; the old universal dark strip hid them.
         }
-        void renderBlade(PoseStack poses, MultiBufferSource buffers,ResourceLocation material, int overlay) {
-            blade.visible=true;bladeCore.visible=true;bladeHalo.visible=true;
+        void renderBlade(PoseStack poses, MultiBufferSource buffers) {
             poses.pushPose();
             try {
                 root.translateAndRotate(poses); arm.translateAndRotate(poses);
@@ -99,16 +96,11 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
                     case GUARDIAN -> 0xff54dfff;
                     default -> 0xffff5068;
                 };
-                // Opaque white center and separate colored shells preserve a readable blade
-                // without a shaderpack. Fixed geometry adds no animated flicker or shake.
-                // BufferSource may flush its shared builder when switching RenderType.
-                // Finish each pass before acquiring the next consumer.
-                bladeCore.render(poses,buffers.getBuffer(RenderType.entityCutoutNoCull(material)),15728880,overlay,0xfffffff4);
-                var glowVertices=buffers.getBuffer(RenderType.entityTranslucentEmissive(material));
-                blade.render(poses,glowVertices,15728880,overlay,0xa0000000|(color&0xffffff));
-                int alpha=Math.clamp(Math.round(34*VisualQuality.halo()),0,70);
-                if(alpha>0)bladeHalo.render(poses,glowVertices,15728880,overlay,(alpha<<24)|(color&0xffffff));
-            } finally { poses.popPose();blade.visible=false;bladeCore.visible=false;bladeHalo.visible=false; }
+                // Model-part coordinates are pixels; the shared player blade uses blocks.
+                // One additive consumer provides the same white core, rounded tip and
+                // profile-dependent radial detail without changing the combat reach.
+                SaberBladeRenderer.render(poses,buffers,-1/16f,8.4f/16f,0,-1/16f,8.4f/16f,-18/16f,.025f,color&0xffffff);
+            } finally { poses.popPose(); }
         }
         void renderEyes(PoseStack poses,VertexConsumer vertices,int overlay){
             eyes.visible=true;poses.pushPose();

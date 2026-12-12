@@ -30,7 +30,7 @@ public final class GlobalSpeederArtFixture {
                 add(modules,"chassis_light",x,0,z,0);
             for(int x:new int[]{1,width-2})add(modules,"engine_standard",x,1,4,0);
             for(int x:new int[]{0,width-1}){add(modules,"thruster_vector",x,1,4,0);add(modules,"lamp_module",x,0,2,0);}
-            add(modules,"seat_pilot",center,1,2,0);add(modules,"seat_passenger",center-1,1,3,0);
+            add(modules,"seat_pilot",center,1,2,0);add(modules,"seat_passenger",center-2,1,3,0);
             add(modules,"battery_small",center,1,4,0);add(modules,"cargo_crate",center+1,1,4,0);
             for(int x:new int[]{center-1,center})add(modules,"body_cowling",x,1,0,0);
         }else throw new IllegalArgumentException("Unknown design");
@@ -47,7 +47,7 @@ public final class GlobalSpeederArtFixture {
             add(modules,"stabilizer_levitation",x,1,back,0);blueprint=blueprint.withModules(modules);
             validation=BlueprintValidator.inspect(blueprint,SpeederCatalog.definitions(),SpeederConfig.limits());
         }
-        if(!validation.valid())throw new IllegalStateException("Review prototype rejected by native validator: "+validation.error());
+        if(!validation.valid())throw new IllegalStateException("Review prototype "+size+" rejected by native validator: "+validation.error());
         var vehicle=new SpeederEntity(SpeederContent.VEHICLE.get(),world);
         vehicle.initialize(VehicleState.create(UUID.randomUUID(),owner,blueprint,new VehicleState.Pose(world.dimension().location(),position.getX()+.5,position.getY(),position.getZ()+.5),100));
         return vehicle;

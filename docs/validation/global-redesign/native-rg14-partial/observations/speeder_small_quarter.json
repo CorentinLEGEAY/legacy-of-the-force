@@ -1,0 +1,22 @@
+{
+  "case": "speeder_small_quarter",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 8988,
+  "artifactSha256": "558B5E4F38E1023C8313EF4112BDC2979D70B8CE2F6154F45E7974AEEA78908F",
+  "source": "0e0da26b71b3b91a58856582b3487d8f5c0b1af0",
+  "display": "3",
+  "dimension": "minecraft:overworld",
+  "screen": "world",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 511,
+  "minimumDisplayedFps": 144,
+  "maximumDisplayedFps": 144,
+  "guiScale": 2,
+  "programsReady": true,
+  "x": 1004.0,
+  "y": 119.7,
+  "z": 995.7,
+  "onGround": false,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

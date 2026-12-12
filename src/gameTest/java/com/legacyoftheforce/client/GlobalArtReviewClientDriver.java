@@ -37,7 +37,7 @@ public final class GlobalArtReviewClientDriver {
         }
     }
     private static int index,joined,ticks,minFps,maxFps,failures;private static long frames;
-    private static boolean sent,marked,finished,expected;private static BlockPos at;
+    private static boolean sent,marked,finished,expected,prototypeCheckSent;private static BlockPos at;
     private static CompletableFuture<Void> capture;
     private static final JsonArray results=new JsonArray();
     private static boolean enabled(){return Boolean.getBoolean("lotf.validation.globalArt");}
@@ -68,9 +68,16 @@ public final class GlobalArtReviewClientDriver {
         if(!enabled()||finished)return;
         var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null||mc.getOverlay()!=null)return;
         if(++joined<160)return;
+        if(Boolean.getBoolean("lotf.validation.globalPolishOnly")&&!prototypeCheckSent){
+            // Same ordered native connection as the photo commands. Root collector must
+            // also verify LOTF_GLOBAL_PROTOTYPES_VALID 4 in the independent server log.
+            mc.getConnection().sendCommand("lotf_global_check");prototypeCheckSent=true;return;
+        }
         if(index==CASES.size()){
             var proof=new JsonObject();proof.addProperty("passed",failures==0);proof.addProperty("cases",results.size());proof.addProperty("failures",failures);proof.add("results",results);
-            write(mc,"review.json",proof);finished=true;mc.stop();return;
+            write(mc,"review.json",proof);finished=true;
+            if(Boolean.getBoolean("lotf.validation.globalStopServer"))mc.getConnection().sendCommand("stop");
+            mc.stop();return;
         }
         var next=CASES.get(index);
         if(!sent){

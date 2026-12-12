@@ -1,0 +1,11 @@
+{
+  "planet": "mustafar",
+  "pid": 29700,
+  "dimension": "legacyoftheforce:mustafar",
+  "nativeFrames": 894,
+  "checkpoints": 16,
+  "screenshot": "outpost-walk-mustafar.png",
+  "passed": true,
+  "display": "3",
+  "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+}

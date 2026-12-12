@@ -1,0 +1,11 @@
+{
+  "scene": "speeder_small_side",
+  "scope": "Staged native art review; frozen subjects and demo vehicles, not paid crafting or combat",
+  "serverPid": 20208,
+  "dimension": "minecraft:overworld",
+  "cameraX": 1005.5,
+  "cameraY": 120.3,
+  "cameraZ": 1000.5,
+  "entityType": "legacyoftheforce:speeder",
+  "subject": "8b600043-1a74-45c9-82ac-9e854e33dac9"
+}

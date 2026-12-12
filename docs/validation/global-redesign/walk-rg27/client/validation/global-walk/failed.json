@@ -1,0 +1,7 @@
+{
+  "passed": false,
+  "error": "java.lang.IllegalStateException: Native walker stuck at (1575.5, 67.0, 1544.300000011921) next\u003dBlockPos{x\u003d1575, y\u003d68, z\u003d1543}",
+  "planetIndex": 4,
+  "waypoint": 5,
+  "stage": 2
+}

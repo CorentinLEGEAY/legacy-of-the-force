@@ -1,0 +1,11 @@
+{
+  "planet": "ilum",
+  "pid": 29700,
+  "dimension": "legacyoftheforce:ilum",
+  "nativeFrames": 306,
+  "checkpoints": 10,
+  "screenshot": "outpost-walk-ilum.png",
+  "passed": true,
+  "display": "3",
+  "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+}

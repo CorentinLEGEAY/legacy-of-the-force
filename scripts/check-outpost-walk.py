@@ -41,7 +41,7 @@ def verify(repo,run,java):
         assert proof['initialPlacementFixture'] and proof['initialHealthFoodFixture'] and proof['inheritedEffectsCleared'] and not proof['paidTravelCertified']
         assert not proof['memoryConnection'] and proof['endpoint'].startswith('/127.0.0.1:') and proof['operator']
         assert proof['dimension']==row['dimension']==f'legacyoftheforce:{planet}'
-        assert proof['verifiedHeadroomBeforeAndAfter'] and proof['layoutVersion']==2
+        assert proof['verifiedHeadroomBeforeAndAfter'] and proof['layoutVersion']==3
         points=proof['waypoints'];assert len(points)==proof['checkpoints']==row['checkpoints']
         assert 2<=len(points)<=32 and len(points)%2==0 and points[-1]==proof['origin']
         half=len(points)//2;assert points[half:]==list(reversed([proof['origin']]+points[:half-1]))

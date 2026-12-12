@@ -1,0 +1,11 @@
+{
+  "planet": "tatooine",
+  "pid": 29700,
+  "dimension": "legacyoftheforce:tatooine",
+  "nativeFrames": 465,
+  "checkpoints": 18,
+  "screenshot": "outpost-walk-tatooine.png",
+  "passed": true,
+  "display": "3",
+  "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+}

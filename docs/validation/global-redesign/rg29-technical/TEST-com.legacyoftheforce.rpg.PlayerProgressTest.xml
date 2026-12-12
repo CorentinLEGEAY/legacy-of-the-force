@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.rpg.PlayerProgressTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:19:05.078Z" hostname="DESKTOP-47D5994" time="0.003">
+  <properties/>
+  <testcase name="unversionedProfileMigratesIdempotently()" classname="com.legacyoftheforce.rpg.PlayerProgressTest" time="0.0"/>
+  <testcase name="unsupportedAndCorruptProfilesAreFrozenWithoutDataLoss()" classname="com.legacyoftheforce.rpg.PlayerProgressTest" time="0.002"/>
+  <testcase name="malformedSchemaTypeDoesNotSilentlyDowngrade()" classname="com.legacyoftheforce.rpg.PlayerProgressTest" time="0.0"/>
+  <testcase name="roundTripRetainsProgressAndUnrelatedKeys()" classname="com.legacyoftheforce.rpg.PlayerProgressTest" time="0.0"/>
+  <testcase name="channelingIsTransientAcrossProfileCopies()" classname="com.legacyoftheforce.rpg.PlayerProgressTest" time="0.0"/>
+  <testcase name="energyIsFiniteBoundedAndCannotBeCreatedBySpending()" classname="com.legacyoftheforce.rpg.PlayerProgressTest" time="0.0"/>
+  <system-out><![CDATA[[16:19:05] [Test worker/WARN] [co.le.rp.PlayerProgress/]: RPG profile schema -1 unsupported or invalid; original NBT preserved, mutations disabled
+[16:19:05] [Test worker/WARN] [co.le.rp.PlayerProgress/]: RPG profile schema 1 unsupported or invalid; original NBT preserved, mutations disabled
+[16:19:05] [Test worker/WARN] [co.le.rp.PlayerProgress/]: RPG profile schema 999 unsupported or invalid; original NBT preserved, mutations disabled
+[16:19:05] [Test worker/WARN] [co.le.rp.PlayerProgress/]: RPG profile schema 0 unsupported or invalid; original NBT preserved, mutations disabled
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

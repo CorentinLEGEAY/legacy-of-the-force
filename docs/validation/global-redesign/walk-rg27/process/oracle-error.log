@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\check-outpost-walk.py", line 81, in <module>
+    print(json.dumps(verify(Path(__file__).resolve().parents[1],args.run,args.java.resolve()),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\check-outpost-walk.py", line 26, in verify
+    assert process['exitCode']==0 and process['display']==3
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

@@ -4,7 +4,7 @@ import java.util.*;
 
 /** Ordinary, traversable landmarks. No loot, entity, crystal reward or retro-generation. */
 final class PlanetOutpostGeometry {
-    static final int VERSION=2;
+    static final int VERSION=3;
     record Cell(int x,int y,int z,String material) {}
     record Entrance(int x,int y,int z) {}
     static Entrance entrance(String planet,int rotation){
@@ -33,11 +33,17 @@ final class PlanetOutpostGeometry {
         }
         g.details(planet,variant);
         String pathMaterial=pathMaterial(planet);
-        for(var step:route(planet,0)){
+        var route=route(planet,0);
+        for(int index=0;index<route.size();index++){
+            var step=route.get(index);
             if(planet.equals("mustafar")||planet.equals("endor"))for(int y=0;y<step.y();y++)g.put(step.x(),y,step.z(),pathMaterial);
             g.put(step.x(),step.y(),step.z(),pathMaterial);
             g.cells.remove(new Position(step.x(),step.y()+1,step.z()));
             g.cells.remove(new Position(step.x(),step.y()+2,step.z()));
+            // Walking clearance alone traps a jumping player's head under low beams.
+            // Both traversal directions need the lower side of every rise cleared.
+            if(index>0&&route.get(index-1).y()>step.y()||index+1<route.size()&&route.get(index+1).y()>step.y())
+                g.cells.remove(new Position(step.x(),step.y()+3,step.z()));
         }
         var result=new ArrayList<Cell>();
         for(var entry:g.cells.entrySet()){

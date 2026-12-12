@@ -32,17 +32,17 @@ public final class BossHud {
                 ||current.isRemoved()||!current.isAlive()||current.distanceToSqr(minecraft.player)>32*32||minecraft.screen!=null||minecraft.options.hideGui||!ClientConfig.SHOW_HUD.get())return;
         var lines=new ArrayList<Component>();int phase=Math.clamp(current.phase(),0,3);
         lines.add(Component.translatable("bosshud.legacyoftheforce.phase",current.getDisplayName(),phase));
-        lines.add(Component.translatable("bosshud.legacyoftheforce."+(phase==0?"preparing":"observing")));
+        if(phase==0)lines.add(Component.translatable("bosshud.legacyoftheforce.preparing"));
         if(current.attack()!=BossAttack.NONE){
             lines.add(Component.literal(current.windup()>0?"[!] ":"[~] ").append(Component.translatable("boss.legacyoftheforce.attack."+current.attack().name().toLowerCase(Locale.ROOT))));
             if(current.windup()>0)lines.add(Component.translatable("bosshud.legacyoftheforce.windup",String.format(Locale.ROOT,"%.1f",Math.max(0,current.windup())/20d)));
         }
-        var graphics=event.getGuiGraphics();int width=Math.max(1,graphics.guiWidth()-12),top=HudLayout.top(),height=0;
+        var graphics=event.getGuiGraphics();int cardWidth=HudLayout.instrumentWidth(graphics.guiWidth()),width=Math.max(1,cardWidth-16),top=HudLayout.top(),height=0;
+        int x=graphics.guiWidth()-cardWidth-6;
         for(var line:lines)height+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;
         // Telegraphs are supplementary to the native bar; never cover health/food/hotbar.
-        if(top+height+64>graphics.guiHeight()-62)return;
-        if(ClientConfig.HIGH_CONTRAST.get())graphics.fill(3,top-3,graphics.guiWidth()-3,top+height+3,0xee10141c);
-        for(var line:lines){graphics.drawWordWrap(minecraft.font,line,6,top,width,current.windup()>0?0xffffd085:0xffd5e9e9);top+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;}
-        HudLayout.reserveTop(top+6);
+        if(top+height+14>graphics.guiHeight()-62)return;
+        HolographicTheme.instrument(graphics,x,top,cardWidth,height+14);top+=7;
+        for(var line:lines){graphics.drawWordWrap(minecraft.font,line,x+8,top,width,current.windup()>0?0xffffd085:HolographicTheme.TEXT);top+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;}
     }
 }

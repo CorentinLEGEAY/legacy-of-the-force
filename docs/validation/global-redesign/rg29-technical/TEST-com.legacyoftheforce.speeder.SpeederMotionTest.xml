@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.speeder.SpeederMotionTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:19:05.968Z" hostname="DESKTOP-47D5994" time="0.011">
+  <properties/>
+  <testcase name="accelerationUsesMassAndThrustAndProducesRealDisplacement()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.001"/>
+  <testcase name="batteryAccountingIsExactAndLastFractionCannotBuyAFreeTick()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.0"/>
+  <testcase name="sustainedDriveReverseAndSteeringRespectCaps()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.005"/>
+  <testcase name="rejectsNonFiniteOutOfRangeAndUnoccupiedCommands()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.001"/>
+  <testcase name="brakingThenReversingAndLogoutParkRatherThanAccelerating()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.0"/>
+  <testcase name="identicalInputStreamHasIdenticalResultsAndConservesCharge()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.004"/>
+  <testcase name="hoverConvergesWithoutFreeFlightOrBatteryRegeneration()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

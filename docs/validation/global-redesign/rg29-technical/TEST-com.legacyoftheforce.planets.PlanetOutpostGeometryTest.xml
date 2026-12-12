@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.planets.PlanetOutpostGeometryTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:18:59.335Z" hostname="DESKTOP-47D5994" time="0.075">
+  <properties/>
+  <testcase name="everyAuthoredRouteHasAContinuousFloorAndPlayerHeadroom()" classname="com.legacyoftheforce.planets.PlanetOutpostGeometryTest" time="0.049"/>
+  <testcase name="allVariantsStayInsideOneChunkAndThePlacementBudget()" classname="com.legacyoftheforce.planets.PlanetOutpostGeometryTest" time="0.021"/>
+  <testcase name="platformsHaveStairsAndDifferentWorldsHaveDifferentSilhouettes()" classname="com.legacyoftheforce.planets.PlanetOutpostGeometryTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

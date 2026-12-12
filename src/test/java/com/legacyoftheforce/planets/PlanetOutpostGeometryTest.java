@@ -29,6 +29,9 @@ class PlanetOutpostGeometryTest {
             for(int i=0;i<route.size();i++){
                 var p=route.get(i);assertTrue(occupied.contains(p.x()+":"+p.y()+":"+p.z()),planet+" missing walking floor");
                 for(int up=1;up<=2;up++)assertFalse(occupied.contains(p.x()+":"+(p.y()+up)+":"+p.z()),planet+" blocked headroom");
+                // Either direction must allow a player's head to rise onto a higher step.
+                if(i>0&&route.get(i-1).y()>p.y()||i+1<route.size()&&route.get(i+1).y()>p.y())
+                    assertFalse(occupied.contains(p.x()+":"+(p.y()+3)+":"+p.z()),planet+" blocked jump headroom at "+p);
                 if(i>0){var prior=route.get(i-1);assertEquals(1,Math.abs(p.x()-prior.x())+Math.abs(p.z()-prior.z()));assertTrue(Math.abs(p.y()-prior.y())<=1);}
             }
             for(var landing:PlanetOutpostGeometry.approach(planet,rotation))assertTrue(occupied.contains(landing.x()+":"+landing.y()+":"+landing.z()));

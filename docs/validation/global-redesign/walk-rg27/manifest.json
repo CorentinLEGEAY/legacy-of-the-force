@@ -1,0 +1,295 @@
+{
+  "scope": "Failed native walking campaign; four successful routes, Dagobah jump obstruction, Jedha not attempted. Client exit unrecorded after console-output collision; native server exit zero.",
+  "files": [
+    {
+      "path": "client/latest.log",
+      "bytes": 14024,
+      "sha256": "039C8DEA4B99D9FDA338B466E84F018F12891826648A874B475BC7F2084AEDFF"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-endor.png",
+      "bytes": 647292,
+      "sha256": "27D38075F469F1B2025DBFC4BE9A7610401F04B60BF72ACEDE3040F4C0A72BC6"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-ilum.png",
+      "bytes": 432260,
+      "sha256": "7FDB4EE57CF9BD360992969C8B5BC1DA17F63B87D660478100B8708FAB40F61F"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-mustafar.png",
+      "bytes": 596590,
+      "sha256": "7C1C1BF9EAC8013C3125AE5BB8E8F1C7B7CFCD611404F2960C62E47C6386BF12"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-tatooine.png",
+      "bytes": 550037,
+      "sha256": "47FD2AB606007A47DEF3DE948D129A933B025EF6B887635E3260A6ABD84395B9"
+    },
+    {
+      "path": "client/validation/global-walk/endor.json",
+      "bytes": 315,
+      "sha256": "15940DC2E3212A73019C038992D10863119657B0FE7C93307975D4B57B046FCC"
+    },
+    {
+      "path": "client/validation/global-walk/failed.json",
+      "bytes": 232,
+      "sha256": "2FEB780D485565B6B0DA7D7DBB1F492DA393F27323BDE52E01140847D651BCF4"
+    },
+    {
+      "path": "client/validation/global-walk/ilum.json",
+      "bytes": 312,
+      "sha256": "74F224119929B437F27693151C18D25945FD171C9AC130BB99A9995F8E3FD1F4"
+    },
+    {
+      "path": "client/validation/global-walk/mustafar.json",
+      "bytes": 324,
+      "sha256": "AF121C19AA9680F72B0FE18BFF31E48E9190E42BCC18F8168BAE5FA06920F121"
+    },
+    {
+      "path": "client/validation/global-walk/tatooine.json",
+      "bytes": 324,
+      "sha256": "EE6C036C16206554914FEC6AF4559912114DB2C8D07E6FC2AF410CF8555111FA"
+    },
+    {
+      "path": "process/client-console.log",
+      "bytes": 108,
+      "sha256": "3173167262A30A3A6D6AF098609A855067521B9F6A862871BD871A68F1F137B2"
+    },
+    {
+      "path": "process/client-process.json",
+      "bytes": 349,
+      "sha256": "7CC39E6E96B2FDEB5C3BBF5237231391873F30B1E70D086C3CD3DAD8C011F7CA"
+    },
+    {
+      "path": "process/client.args",
+      "bytes": 479,
+      "sha256": "AAF6918B48A05469B20E6A989B95D320A46C5BF9AF48D1F348AB1EE1F2E4A02A"
+    },
+    {
+      "path": "process/oracle-error.log",
+      "bytes": 603,
+      "sha256": "85FAD87084000D4D0C4957A4D36FCA515881A09615F7325521C5371F903780B2"
+    },
+    {
+      "path": "process/oracle.json",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "process/server-console.log",
+      "bytes": 11318,
+      "sha256": "AABFA9A3CE3AC42D55339AF2FB70DE0577A13F107CD29197F62598E7B7A97B08"
+    },
+    {
+      "path": "process/server.init.gradle",
+      "bytes": 218,
+      "sha256": "32B1B02C3B1018CFE0CAA215C1AC26B206D84CEBE915C1632FDB736C69734D1D"
+    },
+    {
+      "path": "process/source-world.json",
+      "bytes": 20372,
+      "sha256": "E1523FB8F456F7F28E5A0A3DE856FC0135DFCA575688FA5C5FD7C4110E202FED"
+    },
+    {
+      "path": "server/latest.log",
+      "bytes": 13185,
+      "sha256": "000BB2BAE5A559BC07D3DB7E5ED8F5AFC65BFC3F881F0654EADC4B65DA5FC573"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/speeder_small_front.json",
+      "bytes": 357,
+      "sha256": "54982952E32535110556D89B8FED284DE766B6B7AB684F45B9028EEA66E723E8"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/speeder_small_quarter.json",
+      "bytes": 359,
+      "sha256": "37FC9C46A96171C85BE0E025E374B4C74D272B44C8C6F80A2E77721FFE16A6B0"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/speeder_small_side.json",
+      "bytes": 357,
+      "sha256": "847B2D43A32661992820ECD0A179C3A0BB651112C7132D960D88310773DEDD3C"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/ui_garage_courier_scale2.json",
+      "bytes": 265,
+      "sha256": "F01A09EEB0B86A8C1623F365455E21D896C1C9CE9EA2BD2D43CFC515D2FE9A74"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/ui_garage_courier_scale3.json",
+      "bytes": 265,
+      "sha256": "5FBEE8CFFFCD48D79CD8C63ECD87651696DDB03C4DDFBB18AC9B9A33491521DF"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/ui_garage_scale2.json",
+      "bytes": 257,
+      "sha256": "0C75697DE8C48DF2E5BFE4C712428C9A71D76120F521E3C52DD39F1EA898F1E3"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/ui_garage_scale3.json",
+      "bytes": 257,
+      "sha256": "1A01B5BA46BDD8869B981FE1EFEBECDFE8A54E7A56C3068BD3B93F801BA3EFDE"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/ui_models_scale2.json",
+      "bytes": 257,
+      "sha256": "7029146515A13AD8AEBA0E57ECFA2B593A0AFAF47C9CD217998F00808EA4D0EA"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/ui_models_scale3.json",
+      "bytes": 257,
+      "sha256": "C658C3C5BC35E4081A56A9D99B90D2372F5FC52A6D7E4624FF82DCD94875C56B"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/ui_profile_scale2.json",
+      "bytes": 258,
+      "sha256": "996989D452CD42FF6038DEBB8E08410B34041198B2E1179794EDAC30584FDB52"
+    },
+    {
+      "path": "server/validation/global-art/session-20208/ui_profile_scale3.json",
+      "bytes": 258,
+      "sha256": "90358936EE6E9BD272E3CA242307FA98B81DAD945D26765B93988867818FB99F"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/speeder_small_front.json",
+      "bytes": 356,
+      "sha256": "B322E0C0A5A963D6A7C096B0DE803FA03CE4C387327C2EC72DA402E2EB65CAF6"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/speeder_small_quarter.json",
+      "bytes": 358,
+      "sha256": "2973EA68FF020A3C51B00975D2C42689A8EAA0332AA08D592D618251530B7E16"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/speeder_small_side.json",
+      "bytes": 356,
+      "sha256": "E8F9D8434152B6200618EBDF4D4B39A706EEB18FB1140B78FEB4CEC32E03C03C"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/ui_garage_courier_scale2.json",
+      "bytes": 264,
+      "sha256": "9438753E2B74FC0A186AA9829E79E818B050DBD6108783EA46C3E7956658F276"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/ui_garage_courier_scale3.json",
+      "bytes": 264,
+      "sha256": "C7B23EB5F6609FE143235C9A6E6C3D34BD235FF458EE7F61C60A0114F5E514C7"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/ui_garage_scale2.json",
+      "bytes": 256,
+      "sha256": "1B8D2C750D439992E1FD9303A9C8D4244082DEBC21C22B5A64A06A42E6CEFA98"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/ui_garage_scale3.json",
+      "bytes": 256,
+      "sha256": "434B92242B885F02AA81D41B14281DDFBC0D390D3F401F561E73D301F4212D1F"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/ui_models_scale2.json",
+      "bytes": 256,
+      "sha256": "E49EF231952DA4C0BA5AFB0FE7489C61F943C6E1B79462C6603E86DA557C03DC"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/ui_models_scale3.json",
+      "bytes": 256,
+      "sha256": "81D79626ECFDA010923415396D747453C3649A00EF1B958F01FAFBF2AE15412E"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/ui_profile_scale2.json",
+      "bytes": 257,
+      "sha256": "1369AD5AFC1B1ED1182F90F9A81BC7D8F3FDAE8F2DD08236FE0D5A63988CB4A7"
+    },
+    {
+      "path": "server/validation/global-art/session-2824/ui_profile_scale3.json",
+      "bytes": 257,
+      "sha256": "080B8CFD7924F8381AE75D3AB2EA3B04E80D2F2134BC3F0D571795DA28A9AD8B"
+    },
+    {
+      "path": "server/validation/global-generation/dagobah.json",
+      "bytes": 489,
+      "sha256": "8FDCD37A6AB471CD8A41C8099F56CF4BFD55F33A86504A49CFF8AE92558FF5AE"
+    },
+    {
+      "path": "server/validation/global-generation/endor.json",
+      "bytes": 481,
+      "sha256": "D79EE0ECE2FBE3564E563C06E1DA94A1F371EE80D94AB4B499C9919F980F30C5"
+    },
+    {
+      "path": "server/validation/global-generation/ilum.json",
+      "bytes": 481,
+      "sha256": "84C72BC68DDD68C152E895286838E870E857AAD8FB917DFDFC54B368DB64F8C3"
+    },
+    {
+      "path": "server/validation/global-generation/jedha.json",
+      "bytes": 481,
+      "sha256": "3CAD5CA5F597103A4AA75E516FE05E45630C8B9BCC97C299EB0D61F2CF73FC1E"
+    },
+    {
+      "path": "server/validation/global-generation/mustafar-attempt-0.json",
+      "bytes": 323,
+      "sha256": "E0EACB1E15BE24B26E910AD5DDCDC40DE6870E24B44822024BB8713923EA60BE"
+    },
+    {
+      "path": "server/validation/global-generation/mustafar.json",
+      "bytes": 494,
+      "sha256": "AE9ED07AD73D10815D338F54A652057FFFE6DC74AD1AB775D9F77E99170D8F46"
+    },
+    {
+      "path": "server/validation/global-generation/tatooine.json",
+      "bytes": 495,
+      "sha256": "F49E8A1B3B6464636ACA7DFB387DA0A65195319B9D95AEDC2CFCCBBD755735CD"
+    },
+    {
+      "path": "server/validation/global-reload/session-11784/dagobah.json",
+      "bytes": 254,
+      "sha256": "39827CCE7986014D6D5D59E7A8364BFD701C35A249A8D680EF9BBDFD1D96C6F1"
+    },
+    {
+      "path": "server/validation/global-reload/session-11784/endor.json",
+      "bytes": 252,
+      "sha256": "4F5E3743EEB250F794A711FC2EDD215C1EA87E4365CF9341E6774A8EBE7BD1C5"
+    },
+    {
+      "path": "server/validation/global-reload/session-11784/ilum.json",
+      "bytes": 250,
+      "sha256": "8BC5C8165EA4B322C8AF7395041FBCE025F20AFDA3776CF68C7A62791316566A"
+    },
+    {
+      "path": "server/validation/global-reload/session-11784/jedha.json",
+      "bytes": 252,
+      "sha256": "303E53D30CABE4E67ED7F4564B7F191466FB45C2AC26D4E5FE8A7415B92B15F8"
+    },
+    {
+      "path": "server/validation/global-reload/session-11784/mustafar.json",
+      "bytes": 254,
+      "sha256": "6749C143E28D3EFE9506BF39F2C4EB06D7F66151D6269A40D76A23B15225CBB0"
+    },
+    {
+      "path": "server/validation/global-reload/session-11784/tatooine.json",
+      "bytes": 255,
+      "sha256": "3DD6008E3FC42305CFBD1CCA13E764AA7516838582B1A596854A1AE2D246C976"
+    },
+    {
+      "path": "server/validation/global-walk/session-28884/endor.json",
+      "bytes": 9898,
+      "sha256": "5FAB153A3A5D0E4D8809E872AA163FBE775A2140110D660A01B4443696B23E8A"
+    },
+    {
+      "path": "server/validation/global-walk/session-28884/ilum.json",
+      "bytes": 4537,
+      "sha256": "1E2DB8F4CCF01053B98A895556EFFE871301770783467218FA9C21D801D28971"
+    },
+    {
+      "path": "server/validation/global-walk/session-28884/mustafar.json",
+      "bytes": 7163,
+      "sha256": "BE564A6F836D43D4A1AB9F088445164E10BF3DE68D99410E8E220E8955DC5A93"
+    },
+    {
+      "path": "server/validation/global-walk/session-28884/tatooine.json",
+      "bytes": 6315,
+      "sha256": "252A5F27035C7F4DF46034CADAB93E88C0DEC2A5449EEF5E666804366F8E57E1"
+    }
+  ]
+}

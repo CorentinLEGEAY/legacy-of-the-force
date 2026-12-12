@@ -47,6 +47,12 @@ public final class SaberHud {
         if(System.nanoTime()-receivedAt>=4_000_000_000L)lines.add(Component.translatable("saberhud.legacyoftheforce.waiting"));
         else if(!value.available())lines.add(Component.translatable("saberhud.legacyoftheforce.unavailable"));
         else {
+            if(HudLayout.bossBar()) {
+                lines.add(Component.translatable("saberhud.legacyoftheforce.compact",blade((value.equipment()&1)!=0?value.mainActive():value.offActive()),Math.round(value.endurance())));
+                lines.add(Component.translatable("saberhud.legacyoftheforce.compact_parry",window(value.parryTicks())));
+                lines.add(Component.translatable("saberhud.legacyoftheforce.compact_counter",window(value.counterTicks())));
+                if(value.attackTicks()>0)lines.add(Component.translatable("saberhud.legacyoftheforce.compact_attack",timer(value.attackTicks())));
+            } else {
             lines.add(Component.translatable("saberhud.legacyoftheforce."+((value.equipment()&1)!=0?"main":"off_only"),blade((value.equipment()&1)!=0?value.mainActive():value.offActive()),Math.round(value.endurance())));
             lines.add(Component.translatable("saberhud.legacyoftheforce.parry",window(value.parryTicks()),timer(value.guardTicks())));
             lines.add(Component.translatable("saberhud.legacyoftheforce.attack",timer(value.attackTicks()),window(value.counterTicks())));
@@ -54,14 +60,15 @@ public final class SaberHud {
                     Component.translatable("saber.legacyoftheforce.form_"+new String[]{"basic","precision","ward","momentum","twin"}[value.form()])));
             lines.add(Component.translatable("saberhud.legacyoftheforce.crystal",Component.translatable("saberhud.legacyoftheforce.crystal_"+value.crystalState()),value.bond(),value.condition()));
             if((value.equipment()&3)==3)lines.add(Component.translatable("saberhud.legacyoftheforce.secondary",blade(value.offActive())));
+            }
         }
-        var graphics=event.getGuiGraphics();int width=Math.max(1,graphics.guiWidth()-12),top=HudLayout.combatTop();
+        var graphics=event.getGuiGraphics();int cardWidth=HudLayout.instrumentWidth(graphics.guiWidth()),width=Math.max(1,cardWidth-16),top=HudLayout.combatTop();
         int minimum=Math.min(3,lines.size());
-        while(lines.size()>minimum&&top+height(lines,width,minecraft)>graphics.guiHeight()-62)lines.remove(lines.size()-1);
-        int height=height(lines,width,minecraft);if(top+height>graphics.guiHeight()-62)return;
-        if(ClientConfig.HIGH_CONTRAST.get())graphics.fill(3,top-3,graphics.guiWidth()-3,top+height+3,0xee10141c);
-        for(var line:lines){graphics.drawWordWrap(minecraft.font,line,6,top,width,0xffd5e9e9);top+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;}
-        HudLayout.combatBottom(top);
+        while(lines.size()>minimum&&top+height(lines,width,minecraft)+14>graphics.guiHeight()-62)lines.remove(lines.size()-1);
+        int height=height(lines,width,minecraft);if(top+height+14>graphics.guiHeight()-62)return;
+        HolographicTheme.instrument(graphics,6,top,cardWidth,height+14);top+=7;
+        for(var line:lines){graphics.drawWordWrap(minecraft.font,line,14,top,width,HolographicTheme.TEXT);top+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;}
+        HudLayout.combatBottom(top+7);
     }
     private static int height(List<Component> lines,int width,Minecraft minecraft){
         int height=0;for(var line:lines)height+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;return height;

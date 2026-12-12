@@ -52,9 +52,9 @@ $record=@{pid=$client.Id;profile=$profile;source=$source;jarSha256=$hash;display
 $record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $repoPath ".tools/global-$Run/client-process.json") -Encoding utf8
 Write-Output "STARTED native batch PID=$($client.Id), display3, $hash"
 $client.WaitForExit()
-[IO.File]::WriteAllText((Join-Path $repoPath ".tools/global-$Run/client-console.log"),$stdout.Result+$stderr.Result)
 $record.exitCode=$client.ExitCode;$record.finishedUtc=[DateTime]::UtcNow.ToString('O')
 $record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $repoPath ".tools/global-$Run/client-process.json") -Encoding utf8
+[IO.File]::WriteAllText((Join-Path $repoPath ".tools/global-$Run/client-console.log"),$stdout.Result+$stderr.Result)
 if($WalkOnly){
     $walkReview=Join-Path $profile 'validation/global-walk/review.json'
     if(-not(Test-Path -LiteralPath $walkReview) -or -not((Get-Content -LiteralPath $walkReview -Raw|ConvertFrom-Json).passed)){throw 'Native walk failed or incomplete; preserve client/server traces.'}

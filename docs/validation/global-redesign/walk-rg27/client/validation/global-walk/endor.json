@@ -1,0 +1,11 @@
+{
+  "planet": "endor",
+  "pid": 29700,
+  "dimension": "legacyoftheforce:endor",
+  "nativeFrames": 903,
+  "checkpoints": 26,
+  "screenshot": "outpost-walk-endor.png",
+  "passed": true,
+  "display": "3",
+  "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+}

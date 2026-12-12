@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.core.operation.AtomicNbtFileTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:18:59.500Z" hostname="DESKTOP-47D5994" time="4.938">
+  <properties/>
+  <testcase name="unsupportedCrossProviderAtomicMoveNeverFallsBackToCopyOrDelete()" classname="com.legacyoftheforce.core.operation.AtomicNbtFileTest" time="0.021"/>
+  <testcase name="actualNativeLockReleasedAfterTheFirstDeniedMoveRetriesAtomically()" classname="com.legacyoftheforce.core.operation.AtomicNbtFileTest" time="0.016"/>
+  <testcase name="actualWindowsSharingFailureLeavesTheOldAggregateIntact()" classname="com.legacyoftheforce.core.operation.AtomicNbtFileTest" time="0.058"/>
+  <testcase name="permanentNativeLockRemainsAnErrorAndNeverReplacesTheOldFile()" classname="com.legacyoftheforce.core.operation.AtomicNbtFileTest" time="0.012"/>
+  <testcase name="readersOnlySeeWholeAggregatesDuringRapidNativeReplacement()" classname="com.legacyoftheforce.core.operation.AtomicNbtFileTest" time="4.82"/>
+  <testcase name="oversizedPayloadCannotAlterTheOldAggregate()" classname="com.legacyoftheforce.core.operation.AtomicNbtFileTest" time="0.008"/>
+  <system-out><![CDATA[ATOMIC_NATIVE_LOCK_OBSERVED java.nio.file.AccessDeniedException reason=C:\Users\coren\AppData\Local\Temp\junit-9361555215339418029\nbt-14499374424676855962.tmp -> C:\Users\coren\AppData\Local\Temp\junit-9361555215339418029\state.nbt
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

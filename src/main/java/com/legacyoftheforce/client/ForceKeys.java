@@ -60,6 +60,10 @@ public final class ForceKeys {
     }
     private static final KeyMapping INSPECT = new KeyMapping("key.legacyoftheforce.force_inspect",InputConstants.Type.KEYSYM,GLFW.GLFW_KEY_UNKNOWN,"key.categories.legacyoftheforce");
     static int inspectionMode(){return !INSPECT.isDown()?0:Minecraft.getInstance().options.keyShift.isDown()?2:1;}
+    static net.minecraft.network.chat.Component selectedPowerCompactHint(){
+        return net.minecraft.network.chat.Component.translatable("forcehud.legacyoftheforce.compact_shortcut",
+                net.minecraft.network.chat.Component.translatable("power.legacyoftheforce."+POWERS[selectedPower]),POWER_CAST.getTranslatedKeyMessage());
+    }
     static net.minecraft.network.chat.Component selectedPowerHint(){
         return net.minecraft.network.chat.Component.translatable("forcehud.legacyoftheforce.shortcut",
                 net.minecraft.network.chat.Component.translatable("power.legacyoftheforce."+POWERS[selectedPower]),POWER_NEXT.getTranslatedKeyMessage(),POWER_CAST.getTranslatedKeyMessage());

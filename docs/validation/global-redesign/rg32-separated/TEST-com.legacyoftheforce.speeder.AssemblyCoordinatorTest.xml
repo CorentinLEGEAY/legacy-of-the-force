@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.speeder.AssemblyCoordinatorTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:00:27.148Z" hostname="DESKTOP-47D5994" time="0.423">
+  <properties/>
+  <testcase name="deathBetweenMemoryMutationAndPlayerWriteAbortsFromTheDurableBeforeImage()" classname="com.legacyoftheforce.speeder.AssemblyCoordinatorTest" time="0.039"/>
+  <testcase name="pendingRecordCannotBeReplacedAndMalformedReceiptCannotAdvance()" classname="com.legacyoftheforce.speeder.AssemblyCoordinatorTest" time="0.01"/>
+  <testcase name="closedReceiptDoesNotRespawnADestroyedVehicleOrResetChangedInventory()" classname="com.legacyoftheforce.speeder.AssemblyCoordinatorTest" time="0.046"/>
+  <testcase name="everyDurableCheckpointRecoversWithoutAnotherDebitOrVehicle()" classname="com.legacyoftheforce.speeder.AssemblyCoordinatorTest" time="0.304"/>
+  <testcase name="divergentInventoryAndUnknownSchemaAreRetainedInsteadOfOverwritten()" classname="com.legacyoftheforce.speeder.AssemblyCoordinatorTest" time="0.023"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

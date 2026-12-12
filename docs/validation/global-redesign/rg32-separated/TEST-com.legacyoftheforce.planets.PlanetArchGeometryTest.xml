@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.planets.PlanetArchGeometryTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:00:26.281Z" hostname="DESKTOP-47D5994" time="0.026">
+  <properties/>
+  <testcase name="everyAllowedHeightProducesOneAnchoredSixConnectedArchWithAnOpening()" classname="com.legacyoftheforce.planets.PlanetArchGeometryTest" time="0.026"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

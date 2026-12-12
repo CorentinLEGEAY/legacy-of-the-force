@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.rpg.RewardTransactionsTest" tests="7" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:00:26.715Z" hostname="DESKTOP-47D5994" time="0.432">
+  <properties/>
+  <testcase name="failedCalculationAndSaturatedRevisionWriteNoReward()" classname="com.legacyoftheforce.rpg.RewardTransactionsTest" time="0.01"/>
+  <testcase name="bossVictoryDuringCooldownCannotBeReplayedLater()" classname="com.legacyoftheforce.rpg.RewardTransactionsTest" time="0.067"/>
+  <testcase name="everyInterruptedStageReplaysExactlyOnce()" classname="com.legacyoftheforce.rpg.RewardTransactionsTest" time="0.166"/>
+  <testcase name="newerCheckpointDoesNotRollBackDuringOlderOperationRecovery()" classname="com.legacyoftheforce.rpg.RewardTransactionsTest" time="0.075"/>
+  <testcase name="receiptSurvivesHistoryEvictionAndRejectsAnotherRecipient()" classname="com.legacyoftheforce.rpg.RewardTransactionsTest" time="0.043"/>
+  <testcase name="equalRevisionKeepsLaterEnergyAndDeathChanges()" classname="com.legacyoftheforce.rpg.RewardTransactionsTest" time="0.057"/>
+  <testcase name="unsupportedReceiptsAreRetainedAndFailClosed()" classname="com.legacyoftheforce.rpg.RewardTransactionsTest" time="0.012"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

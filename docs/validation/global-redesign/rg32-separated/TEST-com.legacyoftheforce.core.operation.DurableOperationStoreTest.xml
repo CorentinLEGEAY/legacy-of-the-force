@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.core.operation.DurableOperationStoreTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T16:00:26.028Z" hostname="DESKTOP-47D5994" time="0.145">
+  <properties/>
+  <testcase name="interruptedTemporaryWriteDoesNotReplaceTheLastDurablePhase()" classname="com.legacyoftheforce.core.operation.DurableOperationStoreTest" time="0.018"/>
+  <testcase name="reopenAndReplayRetainExactlyOneOperation()" classname="com.legacyoftheforce.core.operation.DurableOperationStoreTest" time="0.029"/>
+  <testcase name="readOnlyEntriesNeverExposeMutablePayload()" classname="com.legacyoftheforce.core.operation.DurableOperationStoreTest" time="0.008"/>
+  <testcase name="sizeBudgetAndIdConflictsFailWithoutChangingExistingRecord()" classname="com.legacyoftheforce.core.operation.DurableOperationStoreTest" time="0.011"/>
+  <testcase name="lockedNativeJournalRetainsItsPhaseAndResumesAfterRelease()" classname="com.legacyoftheforce.core.operation.DurableOperationStoreTest" time="0.068"/>
+  <testcase name="unknownSchemaIsPreservedAndCannotBeOverwrittenOrPruned()" classname="com.legacyoftheforce.core.operation.DurableOperationStoreTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

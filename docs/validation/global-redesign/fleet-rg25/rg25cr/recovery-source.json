@@ -1,0 +1,182 @@
+{
+  "expectedAbnormalCut": false,
+  "files": [
+    {
+      "path": "level.dat",
+      "sha256": "FD22736E5195E7A2EFAAC997C692C2629625A215B76CABA4E42B2EB1CB1C7436"
+    },
+    {
+      "path": "level.dat_old",
+      "sha256": "D5E0BAE001967B56A4D16A5401C5D009A80D9527D6BA8F615FCA53BD6E99EDCE"
+    },
+    {
+      "path": "advancements\\2c701434-7ac1-31c6-bb34-74cafd245dd7.json",
+      "sha256": "C927E73CDD2FC16F8121A380DF16F2482EFBDDAD26F40BBA63240A9DBBECB532"
+    },
+    {
+      "path": "advancements\\416f7098-70cf-322c-bfec-41907ec0fe18.json",
+      "sha256": "9E8DCEF7AF0E7F2E55FED746AC5A67B1B0FCCF9E4AF2AA9FE2A722A88499F8C5"
+    },
+    {
+      "path": "data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "data\\raids.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "DIM-1\\data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "DIM-1\\data\\raids.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "DIM1\\data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "DIM1\\data\\raids_end.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\dagobah\\data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\dagobah\\data\\raids.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\endor\\data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\endor\\data\\raids.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\ilum\\data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\ilum\\data\\raids.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\jedha\\data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\jedha\\data\\raids.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\mustafar\\data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\mustafar\\data\\raids.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\tatooine\\data\\neoforge_data_attachments.dat",
+      "sha256": "95486BD4CBD73D4D98F343E42A5792EF5315214015ACCA508842844D73247562"
+    },
+    {
+      "path": "dimensions\\legacyoftheforce\\tatooine\\data\\raids.dat",
+      "sha256": "AE14C113FFD31A7DB6903E1DFF1AE3BD3D570A0A74DC6A5C12D766D81040BF1B"
+    },
+    {
+      "path": "entities\\r.-1.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "entities\\r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "entities\\r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "entities\\r.0.0.mca",
+      "sha256": "920302810A1E1C224AECA1ABE91963E20D5193A9AE3A8866436C4B79D625782E"
+    },
+    {
+      "path": "playerdata\\2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "sha256": "92124DF8DD05565C81586679ECAD1B935B0B8119AF58211DAD6CFF94A1830138"
+    },
+    {
+      "path": "playerdata\\2c701434-7ac1-31c6-bb34-74cafd245dd7.dat_old",
+      "sha256": "57D463650F8934FE902CE5F3548A89EC731B801F3149D681BDD5C38CB7E90DD5"
+    },
+    {
+      "path": "playerdata\\416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "sha256": "7EF9BBC8B2C43AC063510780DD2378ECB2B2F32F8F2881E875649FF54B609E40"
+    },
+    {
+      "path": "playerdata\\416f7098-70cf-322c-bfec-41907ec0fe18.dat_old",
+      "sha256": "E9298DF5B1B0BD15848832624806887F540269EA1A451BF6EB260EFB775601DD"
+    },
+    {
+      "path": "poi\\r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "poi\\r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "region\\r.-1.-1.mca",
+      "sha256": "0429B5413A52FBE750075CB185A83341487FD7676949ECFBA7D96E848FAC78F7"
+    },
+    {
+      "path": "region\\r.-1.0.mca",
+      "sha256": "A4A2F92550763B5714141BB3709F2F6459963BE6613BDE8A51038EE2155AE8B8"
+    },
+    {
+      "path": "region\\r.0.-1.mca",
+      "sha256": "97C757E59DB2D76CBB5191E2FB80F29142C7193554AF8E30855EE179B6537659"
+    },
+    {
+      "path": "region\\r.0.0.mca",
+      "sha256": "D24BA38200DFDA99466A616CB71E25BC64A007E4D06F9A839798760341D2B59C"
+    },
+    {
+      "path": "serverconfig\\legacyoftheforce-server-1.toml.bak",
+      "sha256": "1D2296A654B583A910465CC9E55A51E3CA37E382B72AC9A515834CD1D5F3BF2E"
+    },
+    {
+      "path": "serverconfig\\legacyoftheforce-server.toml",
+      "sha256": "502AE53BF600182EA916ECE39CA2839F5478D1C57D0EA4F4EBCDC8604C3C33E4"
+    },
+    {
+      "path": "serverconfig\\legacyoftheforce-speeder-1.toml.bak",
+      "sha256": "DDF3D1127E7139804A45E0F42A80C87A722A7C8EE76A9025E717DBF38FF5C63A"
+    },
+    {
+      "path": "serverconfig\\legacyoftheforce-speeder.toml",
+      "sha256": "0D6E74894618FC263786EF5556321212878CF84F8AD5AF68515095C996A02266"
+    },
+    {
+      "path": "serverconfig\\readme.txt",
+      "sha256": "B1022AB932F8F0EA0CF78D9F312E95B85A4F96F59CA430E63F9A435E512D1186"
+    },
+    {
+      "path": "stats\\2c701434-7ac1-31c6-bb34-74cafd245dd7.json",
+      "sha256": "780BE1C1EBF503D1E33466448B8F08F63C6AE8AFFB262B7B2162DD14A044F618"
+    },
+    {
+      "path": "stats\\416f7098-70cf-322c-bfec-41907ec0fe18.json",
+      "sha256": "026A006943F5ECBDCDCE20B10C3227E2AB7020C46BED6FF935346DE040CA879E"
+    },
+    {
+      "path": "validation\\final-vehicle-server.nbt",
+      "sha256": "C24AC0580307FC074F3B787537F833C623C6108E58BFB194A935185B5937B89C"
+    }
+  ],
+  "sourceRun": "rg25c"
+}

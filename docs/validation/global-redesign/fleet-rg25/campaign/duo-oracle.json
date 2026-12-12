@@ -1,0 +1,36 @@
+{
+  "design": "duo",
+  "run": "rg25d",
+  "recovery": "rg25dr",
+  "jarSha256": "A94127DC203E9FF5CE08A3D26B8313970DDB667CBC1116771706F9FAACDB55A9",
+  "packagedFilesCompared": 1766,
+  "harnessClassesExcluded": 250,
+  "nativePids": [
+    27272,
+    29176,
+    19600,
+    31672,
+    2060,
+    4816
+  ],
+  "nativeFrames": 10,
+  "frames": [
+    "run-final-client-one-rg25d/screenshots/final-1-vehicle-warm.png",
+    "run-final-client-one-rg25d/screenshots/final-7-vehicle-two-riders.png",
+    "run-final-client-one-rg25d/screenshots/final-7-vehicle-two-riders-quarter.png",
+    "run-final-client-one-rg25d/screenshots/final-11-vehicle-parked.png",
+    "run-final-client-two-rg25d/screenshots/final-2-vehicle-warm.png",
+    "run-final-client-two-rg25d/screenshots/final-8-vehicle-two-riders.png",
+    "run-final-client-two-rg25d/screenshots/final-8-vehicle-two-riders-quarter.png",
+    "run-final-client-two-rg25d/screenshots/final-12-vehicle-parked.png",
+    "run-final-client-one-rg25dr/screenshots/final-1-vehicle-recovered.png",
+    "run-final-client-two-rg25dr/screenshots/final-2-vehicle-recovered.png"
+  ],
+  "drivingTicks": 147,
+  "nativePilotAndPassenger": true,
+  "uninvitedBoardingRefused": true,
+  "exactRestart": true,
+  "paidCraftingCertified": false,
+  "artisticApprovalCertified": false,
+  "globalV1Certified": false
+}

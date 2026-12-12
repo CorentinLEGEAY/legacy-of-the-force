@@ -1,0 +1,115 @@
+[rpg]
+	# Default: 2.0
+	# Range: 0.0 ~ 1000.0
+	energyRegenPerSecond = 0.0
+	# Default: 100.0
+	# Range: 1.0 ~ 1000000.0
+	maxEnergy = 100.0
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	deathEnergyFraction = 1.0
+	#Presentation only, in tenths: dark, dark leaning, light leaning, light. Strictly ordered around zero.
+	alignmentThresholds = [-500, -200, 200, 500]
+	# Default: 1
+	# Range: 0 ~ 1000000
+	passiveXp = 1
+	# Default: 5
+	# Range: 0 ~ 1000000
+	hostileXp = 5
+	# Default: 40
+	# Range: 0 ~ 1000000
+	eliteXp = 40
+	# Default: 0.5
+	# Range: 0.01 ~ 1000.0
+	minCreditDamage = 0.5
+	# Default: 200
+	# Range: 1 ~ 1200
+	creditWindowTicks = 200
+	# Default: 40
+	# Range: 1 ~ 200
+	forceCreditWindowTicks = 40
+	# Default: 0.5
+	# Range: 0.1 ~ 10.0
+	forceCreditMinDistance = 0.5
+
+	[rpg.xpCurve]
+		# Default: 40.0
+		# Range: 1.0 ~ 1000000.0
+		base = 40.0
+		# Default: 4.0
+		# Range: 0.0 ~ 1000000.0
+		linear = 4.0
+		# Default: 0.25
+		# Range: 0.0 ~ 1000000.0
+		quadratic = 0.25
+
+	[rpg.farm]
+		# Default: 1200
+		# Range: 20 ~ 72000
+		windowTicks = 1200
+		# Default: 20
+		# Range: 1 ~ 128
+		killsPerCell = 20
+		# Default: 0.25
+		# Range: 0.0 ~ 1.0
+		xpMultiplier = 0.25
+		# Default: 32
+		# Range: 8 ~ 128
+		cellSizeBlocks = 32
+
+[diagnostics]
+	# Default: 40
+	# Range: 20 ~ 1200
+	minimumIntervalTicks = 40
+
+[mastery]
+	# Default: 10
+	# Range: 1 ~ 29998
+	rankOneUses = 10
+	# Default: 30
+	# Range: 2 ~ 29999
+	rankTwoUses = 30
+	# Default: 75
+	# Range: 3 ~ 30000
+	rankThreeUses = 75
+	# Default: 12000
+	# Range: 200 ~ 72000
+	windowTicks = 12000
+	# Default: 12
+	# Range: 1 ~ 64
+	maximumUsesPerWindow = 12
+	# Default: 200
+	# Range: 20 ~ 72000
+	minimumIntervalTicks = 200
+	# Default: 200
+	# Range: 20 ~ 1200
+	recentCombatTicks = 200
+	# Default: 100
+	# Range: 20 ~ 1200
+	maximumMovementTrialTicks = 100
+	# Default: 0.05
+	# Range: 0.0 ~ 0.15
+	energyReductionPerRank = 0.05
+	# Default: 4.0
+	# Range: 2.0 ~ 24.0
+	significantTravelBlocks = 4.0
+	# Default: 1.0
+	# Range: 0.1 ~ 20.0
+	minimumHealthChange = 1.0
+	# Default: 0.75
+	# Range: 0.25 ~ 4.0
+	minimumLeapRise = 0.75
+
+[network]
+	#Minimum interval between diagnostic requests.
+	# Default: 20
+	# Range: 1 ~ 1200
+	requestIntervalTicks = 20
+
+[force]
+	# Default: 32
+	# Range: 1 ~ 32
+	maxBlocksPerPlayer = 32
+	# Default: 128
+	# Range: 1 ~ 1024
+	maxBlocksPerDimension = 128

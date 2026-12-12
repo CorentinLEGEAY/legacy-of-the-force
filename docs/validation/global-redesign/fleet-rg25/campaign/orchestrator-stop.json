@@ -1,0 +1,14 @@
+{
+  "children": [
+    {
+      "ProcessId": 29440,
+      "Name": "conhost.exe"
+    }
+  ],
+  "utc": "2026-12-12T14:23:06.4692280Z",
+  "completedNativeRun": "rg25d",
+  "pid": 29932,
+  "port25589Closed": true,
+  "command": "\"C:\\Program Files\\WindowsApps\\OpenAI.CodexPrimaryRuntime.v26-1210-742-0_26.1210.742.0_x64__3k8sg7r9htsxt\\dependencies\\native\\powershell\\pwsh.exe\" -Command \"try { [Console]::OutputEncoding=[System.Text.Encoding]::UTF8 } catch {}\n& ./scripts/test-fleet-driving.ps1 -Run rg25\"",
+  "reason": "Wrapper remained live after its native child finished cleanly; only console host remained; exact wait cause not established"
+}

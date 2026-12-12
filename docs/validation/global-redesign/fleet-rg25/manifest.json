@@ -1,0 +1,385 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "campaign/cargo-oracle-error.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "campaign/cargo-oracle.json",
+      "sha256": "2EB6B12C449573A9EE7C715C4DEF7517FAE9A6D6DC4B87CBF4FB1260C4C8AFBC"
+    },
+    {
+      "path": "campaign/cargo-recovery.log",
+      "sha256": "A537D3681B8875A237884159391793D7E36345FEEA8454BFDA90513CE0808CF7"
+    },
+    {
+      "path": "campaign/cargo-session.log",
+      "sha256": "2A78B7305DEDD07EA786FC477B753D150BE053401E555C2039C2C560CB2AA66F"
+    },
+    {
+      "path": "campaign/duo-oracle-error.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "campaign/duo-oracle.json",
+      "sha256": "DE7D878537BEFDDD03616018011D9707DBA9E2F6FD6788628AB6084014BE1157"
+    },
+    {
+      "path": "campaign/duo-recovery.log",
+      "sha256": "B8D477D06B7DAD6F02BB986A7FBAF66B415309CDE613E2E6BFCC3FF5CD0AC569"
+    },
+    {
+      "path": "campaign/duo-session.log",
+      "sha256": "BF3599228896B47F4660C900EE27DDA6EB1EDE5B6E6EC1317F37BF66305E81E3"
+    },
+    {
+      "path": "campaign/orchestrator-stop.json",
+      "sha256": "109DA744DE9B60890738ABE33C5605C5EEA992A676DFB6F224C11D2F1FA3510F"
+    },
+    {
+      "path": "campaign/result.json",
+      "sha256": "B3CD6BCC35117ADF1881A4C45A0E08CC9AB0F2331575B152AB9D586A9294A917"
+    },
+    {
+      "path": "README.md",
+      "sha256": "E78E3ABC596FF2215E57C593ABFDFD7268F794206D95B2F2BDAC5281723B57A5"
+    },
+    {
+      "path": "rg25c/client-one/client.log",
+      "sha256": "8DB0E98961360D381A3651AA9F3F3418CC9EF142AA43C6B4DEC7072A101601C4"
+    },
+    {
+      "path": "rg25c/client-one/screenshots/final-1-vehicle-warm.png",
+      "sha256": "DC1A2DE5C3C697835C82CF2843B69A39359DB63F4CED91E8559670A0A8B60158"
+    },
+    {
+      "path": "rg25c/client-one/screenshots/final-11-vehicle-parked.png",
+      "sha256": "A36463DEE8083778160A69BF7AEA6EBC04FD66C27CF4881A9EDAFD46150C0B51"
+    },
+    {
+      "path": "rg25c/client-one/screenshots/final-7-vehicle-two-riders-quarter.png",
+      "sha256": "F7CD54680280D49EFDE79B466CD02D9A6D279F825CB201DB72D13E8F7967F5A8"
+    },
+    {
+      "path": "rg25c/client-one/screenshots/final-7-vehicle-two-riders.png",
+      "sha256": "13287041EFB0231EC798DE1A99E39ADD50A4C66F89FC4854237BCDD4F0806BD8"
+    },
+    {
+      "path": "rg25c/client-one/validation/final-runtime-client.nbt",
+      "sha256": "15D6C4CAE35F8B2A01A62AA72EB9896710F2CF531E3100A625C6DC479D21C6C8"
+    },
+    {
+      "path": "rg25c/client-two/client.log",
+      "sha256": "2DEF9480997B062617AC3455CD75F349034949669403C0CEBFA03DA987426E65"
+    },
+    {
+      "path": "rg25c/client-two/screenshots/final-12-vehicle-parked.png",
+      "sha256": "18245FFFA7EA290C292EACDC36AF20FD6C8655D60B2484DE8A5C180FC1A7B292"
+    },
+    {
+      "path": "rg25c/client-two/screenshots/final-2-vehicle-warm.png",
+      "sha256": "315CDE03E9ED5DFFE18273CAB8243FF9774587F2552B65A6C749CF3F788A445B"
+    },
+    {
+      "path": "rg25c/client-two/screenshots/final-8-vehicle-two-riders-quarter.png",
+      "sha256": "947F512EFE2DB0A0B26B594AE618BEA48A9AA6815C1059AD4E52D002EF62CCC6"
+    },
+    {
+      "path": "rg25c/client-two/screenshots/final-8-vehicle-two-riders.png",
+      "sha256": "242856ECD9770E2ED3010CA861DE511D883920AFC112EB785FF33C4BFB3D69BE"
+    },
+    {
+      "path": "rg25c/client-two/validation/final-runtime-client.nbt",
+      "sha256": "1B0603223C117730FD413307FAA3149CDC8E114A697EFBFFAAB9EAD5750805EA"
+    },
+    {
+      "path": "rg25c/entities/r.-1.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25c/entities/r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25c/entities/r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25c/entities/r.0.0.mca",
+      "sha256": "920302810A1E1C224AECA1ABE91963E20D5193A9AE3A8866436C4B79D625782E"
+    },
+    {
+      "path": "rg25c/playerdata/2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "sha256": "92124DF8DD05565C81586679ECAD1B935B0B8119AF58211DAD6CFF94A1830138"
+    },
+    {
+      "path": "rg25c/playerdata/416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "sha256": "7EF9BBC8B2C43AC063510780DD2378ECB2B2F32F8F2881E875649FF54B609E40"
+    },
+    {
+      "path": "rg25c/processes.json",
+      "sha256": "8481DFA4B74E8E265F71F8B5600ADFDFE9DC8F7C8627183D34D6FF37969DB9AD"
+    },
+    {
+      "path": "rg25c/server-validation/final-vehicle-server.nbt",
+      "sha256": "C24AC0580307FC074F3B787537F833C623C6108E58BFB194A935185B5937B89C"
+    },
+    {
+      "path": "rg25c/server.log",
+      "sha256": "A469821B1B3DF2B824783B4C43EF488C0604831BA0719CD07C35C18AB8830566"
+    },
+    {
+      "path": "rg25c/serverconfig/legacyoftheforce-server.toml",
+      "sha256": "502AE53BF600182EA916ECE39CA2839F5478D1C57D0EA4F4EBCDC8604C3C33E4"
+    },
+    {
+      "path": "rg25c/serverconfig/legacyoftheforce-speeder.toml",
+      "sha256": "0D6E74894618FC263786EF5556321212878CF84F8AD5AF68515095C996A02266"
+    },
+    {
+      "path": "rg25cr/client-one/client.log",
+      "sha256": "96CB7C9A9623578A5FCEFB986060631DFD7CCEC213601E2AB3F7B9E10CAB413E"
+    },
+    {
+      "path": "rg25cr/client-one/screenshots/final-1-vehicle-recovered.png",
+      "sha256": "DF39A11A96D6736D5A6CE5FD590BADED1B216B4F7F770C6297ED14F8E1395523"
+    },
+    {
+      "path": "rg25cr/client-one/validation/final-runtime-client.nbt",
+      "sha256": "6E4951AB731CDF1531D00C553B217FC62791C5A538D30A3F3E2CF4F01B3E5925"
+    },
+    {
+      "path": "rg25cr/client-two/client.log",
+      "sha256": "4D133492756E0A6D90A25A1328D18991BFD85F218050564DB4E0CECC65009465"
+    },
+    {
+      "path": "rg25cr/client-two/screenshots/final-2-vehicle-recovered.png",
+      "sha256": "A241C1204753C8753DD1DAE5384C97A1BF793E4D842B7C48705F022265602C4E"
+    },
+    {
+      "path": "rg25cr/client-two/validation/final-runtime-client.nbt",
+      "sha256": "7327005884FB3C08454306ED137FC4E34D0EB22B97132143180793711F028DAB"
+    },
+    {
+      "path": "rg25cr/entities/r.-1.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25cr/entities/r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25cr/entities/r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25cr/entities/r.0.0.mca",
+      "sha256": "1C9701FFC2629581BC02691A3AF80742D274DC7DC0EC968BDEEAD25F749EF978"
+    },
+    {
+      "path": "rg25cr/playerdata/2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "sha256": "A3C6154179A6F6F5105674BB0CE61DDEDD61376961D9F82235C881928E8AD782"
+    },
+    {
+      "path": "rg25cr/playerdata/416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "sha256": "119D01025AB41BD8757543A6F0C844C35D3DE0CF77166C45F205E3DF0AD8E28C"
+    },
+    {
+      "path": "rg25cr/processes.json",
+      "sha256": "988769955E5B89EBD59BA22E6C15EB7CA6A8B50DE0D3A8823E26D91E2369813E"
+    },
+    {
+      "path": "rg25cr/recovery-source.json",
+      "sha256": "17C04CB57A3E986A5745C5D20A0AEC2E7D625EBE199847C52B776528CC041E45"
+    },
+    {
+      "path": "rg25cr/server-validation/final-vehicle-recovery.nbt",
+      "sha256": "BF3BE1A06A9D6010D37BE8DAC87E6CA0C3DB96CBDE5992B73C9B93637EEB81AA"
+    },
+    {
+      "path": "rg25cr/server-validation/final-vehicle-server.nbt",
+      "sha256": "C24AC0580307FC074F3B787537F833C623C6108E58BFB194A935185B5937B89C"
+    },
+    {
+      "path": "rg25cr/server.log",
+      "sha256": "EA55E988922811C348AA05DF65723322EF78065A3B236A6CBB705BE59E688CCD"
+    },
+    {
+      "path": "rg25cr/serverconfig/legacyoftheforce-server.toml",
+      "sha256": "502AE53BF600182EA916ECE39CA2839F5478D1C57D0EA4F4EBCDC8604C3C33E4"
+    },
+    {
+      "path": "rg25cr/serverconfig/legacyoftheforce-speeder.toml",
+      "sha256": "0D6E74894618FC263786EF5556321212878CF84F8AD5AF68515095C996A02266"
+    },
+    {
+      "path": "rg25d/client-one/client.log",
+      "sha256": "09EA4BAD019462D1D99FD3C66DB185C9EED4E6070DDB1F3E532A63AB40F5F574"
+    },
+    {
+      "path": "rg25d/client-one/screenshots/final-1-vehicle-warm.png",
+      "sha256": "E75074A46F4D2BC8841B49B37E35E127352E5C1FF8E2AC406C5AF48CF79B1114"
+    },
+    {
+      "path": "rg25d/client-one/screenshots/final-11-vehicle-parked.png",
+      "sha256": "6463753D50E4E28A75F537FBFE6742276D7E2E7A4B20851F3F5CE9C0B7FB9614"
+    },
+    {
+      "path": "rg25d/client-one/screenshots/final-7-vehicle-two-riders-quarter.png",
+      "sha256": "A64351E751F87D93CFF51B1621EDDD2BF88B1912C187F256C7739B908646E553"
+    },
+    {
+      "path": "rg25d/client-one/screenshots/final-7-vehicle-two-riders.png",
+      "sha256": "DFF2152ADAC5313EC860A595C3175B1C3B1AEE0B19817E6B7A5AA54C43CC62E8"
+    },
+    {
+      "path": "rg25d/client-one/validation/final-runtime-client.nbt",
+      "sha256": "02B46F9086372D9631F22357AD98CC984C39495090885F593D7ACC234C88BA3A"
+    },
+    {
+      "path": "rg25d/client-two/client.log",
+      "sha256": "1F24DC3A9ECD06EA7B205F5A63FBFD577DC7700A35BA32C465E8FFFAEF7E9E59"
+    },
+    {
+      "path": "rg25d/client-two/screenshots/final-12-vehicle-parked.png",
+      "sha256": "F56E641E160FC61428E9F8FA56DC33BA61E0B6C1CFB67692DDC50F066264A95F"
+    },
+    {
+      "path": "rg25d/client-two/screenshots/final-2-vehicle-warm.png",
+      "sha256": "FDE4C38B565921194370753F0E644EC7598AC6A5195FC8D3A99BBCDB4A9D8A88"
+    },
+    {
+      "path": "rg25d/client-two/screenshots/final-8-vehicle-two-riders-quarter.png",
+      "sha256": "84508ED6B57E2745CCA48D5514D0E5FE207ACDF4FBA1223AA28A59E17636BEC8"
+    },
+    {
+      "path": "rg25d/client-two/screenshots/final-8-vehicle-two-riders.png",
+      "sha256": "E377151CAE4C45574AF82DC31B7609AFF5A1BBA1B8D2150FC36377E27F5C2A4E"
+    },
+    {
+      "path": "rg25d/client-two/validation/final-runtime-client.nbt",
+      "sha256": "B9B17992A5884F3D1981782DA985A9BB78F552950D397BF51D36788201AB09F4"
+    },
+    {
+      "path": "rg25d/entities/r.-1.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25d/entities/r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25d/entities/r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25d/entities/r.0.0.mca",
+      "sha256": "408BEDC2D933687DB3AD2A04FB0FB363F609D4FEB7530109D40E02CA31AB590C"
+    },
+    {
+      "path": "rg25d/playerdata/2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "sha256": "C81CEAC4B05C7815555594F31FC3EC0C8ACE6B20BBA281419E8DC14F6496AEAF"
+    },
+    {
+      "path": "rg25d/playerdata/416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "sha256": "BD22B515D72419F7E25EDA005DD4F49FD756F4EB6BDD7ACEB22F2A0E814B25CD"
+    },
+    {
+      "path": "rg25d/processes.json",
+      "sha256": "0336D46F66C77C7CFDC7FB6E5AB6AC2A446E8AC3D68F0AAE5BAC3AF2DA08F4F5"
+    },
+    {
+      "path": "rg25d/server-validation/final-vehicle-server.nbt",
+      "sha256": "DF3FAA546FF1439AE8B00639DF74396C5D129F6A1A0935D1D09E250FB3937B07"
+    },
+    {
+      "path": "rg25d/server.log",
+      "sha256": "0D4CD42C4FD47A076BA9F1E733D59171252248DD4E26F15C566F4D028DB45D4B"
+    },
+    {
+      "path": "rg25d/serverconfig/legacyoftheforce-server.toml",
+      "sha256": "502AE53BF600182EA916ECE39CA2839F5478D1C57D0EA4F4EBCDC8604C3C33E4"
+    },
+    {
+      "path": "rg25d/serverconfig/legacyoftheforce-speeder.toml",
+      "sha256": "0D6E74894618FC263786EF5556321212878CF84F8AD5AF68515095C996A02266"
+    },
+    {
+      "path": "rg25dr/client-one/client.log",
+      "sha256": "7BBCF3B8A75F1702DDCB55D55F08540FBB01320937CB936A095AFA8B978E521D"
+    },
+    {
+      "path": "rg25dr/client-one/screenshots/final-1-vehicle-recovered.png",
+      "sha256": "D925800D1F694402DB70B7661DED129FDBDFD997B40A1A06EA7081D0999A1048"
+    },
+    {
+      "path": "rg25dr/client-one/validation/final-runtime-client.nbt",
+      "sha256": "7F577E9B51A19B4C15CB4FDA5E8E2E22581C58AE903F81B25F74B5CEF89044ED"
+    },
+    {
+      "path": "rg25dr/client-two/client.log",
+      "sha256": "D64E373B7228B0929788B52DB21F88F4F27045F4774403E925739FCBF65DA456"
+    },
+    {
+      "path": "rg25dr/client-two/screenshots/final-2-vehicle-recovered.png",
+      "sha256": "47CF9D46C4ED2D2476637A89058B62FAAF6F1791B94A0B3E276EDC13564BDD21"
+    },
+    {
+      "path": "rg25dr/client-two/validation/final-runtime-client.nbt",
+      "sha256": "8A5CAFB5DD791AE7FAAA7CF379B98AF8058E519F315A9908A5F708600FB9E9A3"
+    },
+    {
+      "path": "rg25dr/entities/r.-1.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25dr/entities/r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25dr/entities/r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg25dr/entities/r.0.0.mca",
+      "sha256": "125001355C435D2466935500B3BC38244625253D77BB39E95CEE7DF5B994CF49"
+    },
+    {
+      "path": "rg25dr/playerdata/2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "sha256": "25CEBD86F630CDFE1B75A65479E9FE4313F8A2953AB4CE3F29371DD20288D9C0"
+    },
+    {
+      "path": "rg25dr/playerdata/416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "sha256": "643FA3F2D0BC9ADEB7DBB6A38E994CA74A36F8CE42EA9BDB386433659BDF5B78"
+    },
+    {
+      "path": "rg25dr/processes.json",
+      "sha256": "66A7E09143BC51A706F6890DF44BC30CBB1B868E5EA5D128EA998B7DB20E090B"
+    },
+    {
+      "path": "rg25dr/recovery-source.json",
+      "sha256": "3078301FBFB81FB7B6FE519E8E7C810E6E554D675C6710F16F9E61B8C0EE6CEB"
+    },
+    {
+      "path": "rg25dr/server-validation/final-vehicle-recovery.nbt",
+      "sha256": "76DEA68F6B6B976BF786DEFD5029DC9438AC3C150348CA3AD3E94B927DBA841D"
+    },
+    {
+      "path": "rg25dr/server-validation/final-vehicle-server.nbt",
+      "sha256": "DF3FAA546FF1439AE8B00639DF74396C5D129F6A1A0935D1D09E250FB3937B07"
+    },
+    {
+      "path": "rg25dr/server.log",
+      "sha256": "0C4FB2D4A1EDDEF277D39157C2EC734467E61C5099D00E5C1AA5AA88A14A9368"
+    },
+    {
+      "path": "rg25dr/serverconfig/legacyoftheforce-server.toml",
+      "sha256": "502AE53BF600182EA916ECE39CA2839F5478D1C57D0EA4F4EBCDC8604C3C33E4"
+    },
+    {
+      "path": "rg25dr/serverconfig/legacyoftheforce-speeder.toml",
+      "sha256": "0D6E74894618FC263786EF5556321212878CF84F8AD5AF68515095C996A02266"
+    }
+  ]
+}

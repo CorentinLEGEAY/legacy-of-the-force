@@ -27,6 +27,16 @@
       "sha256": "8F43E5BE36A4C766C10B85D95B1B8019C0B98430DB3081AE7468BF1EABD138CA"
     },
     {
+      "image": "duo_driving.png",
+      "nativeCapture": "docs/validation/global-redesign/fleet-rg25/rg25d/client-one/screenshots/final-7-vehicle-two-riders-quarter.png",
+      "sha256": "A64351E751F87D93CFF51B1621EDDD2BF88B1912C187F256C7739B908646E553"
+    },
+    {
+      "image": "cargo_driving.png",
+      "nativeCapture": "docs/validation/global-redesign/fleet-rg25/rg25c/client-one/screenshots/final-7-vehicle-two-riders-quarter.png",
+      "sha256": "F7CD54680280D49EFDE79B466CD02D9A6D279F825CB201DB72D13E8F7967F5A8"
+    },
+    {
       "image": "profile.png",
       "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_profile_scale2.png",
       "sha256": "3F18E3A82DF3B43351650D797C75335E256288DCDE03BAF43CD47E12CB071488"
@@ -77,5 +87,5 @@
       "sha256": "1242153FDB5CA71365F2C5F20A674175DF1B4804741DC4AEBE92A458DB014FE9"
     }
   ],
-  "scope": "Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, fleet and garage RG19, natural sites RG15c, unchanged journal RG12. Not final aesthetic approval, combat or driving proof."
+  "scope": "Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
 }

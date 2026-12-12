@@ -1,0 +1,4 @@
+PREPARED: native launch metadata and pinned client assets.
+STARTED: FinalOne PID=2060, display3, fr_fr, 1280x720
+STARTED: FinalTwo PID=4816, display3, en_us, 1280x720
+OBSERVED: native vehicle artifacts. Run check-final-vehicle.py (maintenance) or check-fleet-driving.py (Duo/Cargo) before any validation claim.

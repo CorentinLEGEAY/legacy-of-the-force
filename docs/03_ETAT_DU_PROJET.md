@@ -1,3 +1,11 @@
+## RG25 — flotte et relectures vertes — 12 décembre 2026
+
+Duo rg25d→rg25dr et Cargo rg25c→rg25cr : scénarios/relectures/oracles indépendants tous0, huit clients sur écran3 et quatre serveurs arrêtés normalement0.147ticks de conduite à deux par modèle,20PNG natifs1280×720. Refus avant invitation, permission sauvegardée, pilotage natif avec commandes passager opposées, virage/déplacement/batterie, descente, inventaires/identité/plan/santé/énergie/permission/position exacts dans les nouvelles JVM ; sources de copie inchangées. Aucun véhicule supplémentaire ni RootVehicle joueur. CandidatA94127DC… constant, sources880d021 puis71c4488 (seule orchestration/documentation changée). Archive validation/global-redesign/fleet-rg25/,95fichiers avec hashes, y compris arrêt du seul wrapper inactif précédent ; aucun Minecraft forcé dans RG25.
+
+Inspection des vues de trois-quarts : les deux personnages sont assis sur leurs sièges distincts, panneau pilote/passager et occupation2/2 lisible, commandes repliées sans débordement à1280×720/échelle2. Pas une approbation artistique finale ou du confort sur tout terrain. Véhicules gratuits de fixture : fabrication payée non certifiée par cette campagne. Galerie portée à17captures originales avec les deux essais et nouveaux instruments ; pas de retouche ni nouvelle release.
+
+Étapes suivantes : campagne groupée à deux clients des douze boss sur les six planètes du candidat courant, puis solo/relecture et marche réelle des six parcours. Les12combats contrôlés RG25m sont verts ; ne pas les présenter comme des sockets. Cause exacte du blocage de sauvegarde RG15b et attente antérieure Duo RG24 restent ouvertes ; RG25 ne les explique pas rétrospectivement. Objectif global actif.
+
 ## RG25m verte / flotte RG25 interrompue après un cas — 12 décembre 2026
 
 Matrice dédiée terminée0 : scène SIGHT et12combats ; oracle `check-boss-matrix.py rg25m`0, six dimensions/24contributions/aucune victoire en attente/objets temporaires retirés, toutes dimensions sauvegardées. CandidatA94127DC…, source880d021. Archive `validation/global-redesign/combat-rg25m/`. Acteurs embarqués : ne pas confondre avec deux sockets, solo ou qualité visuelle.

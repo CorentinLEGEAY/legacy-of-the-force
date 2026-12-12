@@ -19,3 +19,5 @@ Le téléchargement1.2.0 est explicitement présenté comme aperçu, avec sa lim
 Actualisation RG15 :13images, portraits RG14b, moto et vrais écrans RG15b, six architectures version2 cadrées vers leurs entrées RG15c, journal inchangé RG12. `scripts/update_redesign_gallery.py` recopie uniquement les PNG originaux archivés et régénère leurs empreintes ; il ne retouche aucun pixel. La vue Dagobah masquée de RG15b reste dans l'archive de diagnostic et n'est pas publiée dans la galerie.
 
 Actualisation RG19 :15images. Ajout des Duo/Cargo et remplacement des captures du dialogue et du garage par les écrans à quatre modèles et le brouillon Cargo17pièces. Sources natives archivées dans `docs/validation/global-redesign/native-rg19/`. Conduite et deux passagers non certifiés par ces images.
+
+Actualisation RG25 :17images. Deux vues natives à45° montrent les occupants du Duo/Cargo et le HUD de conduite. Les deux scénarios à sockets et leurs relectures exactes ont passé les oracles ; véhicules fournis pour ces essais, pas une fabrication en survie. Provenances : docs/validation/global-redesign/fleet-rg25/.

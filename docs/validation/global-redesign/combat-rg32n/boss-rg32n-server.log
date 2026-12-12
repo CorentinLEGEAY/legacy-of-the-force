@@ -1,0 +1,128 @@
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGameTestJava UP-TO-DATE
+> Task :processGameTestResources UP-TO-DATE
+> Task :gameTestClasses UP-TO-DATE
+> Task :downloadAssets UP-TO-DATE
+> Task :writeServerLegacyClasspath UP-TO-DATE
+> Task :prepareServerRun UP-TO-DATE
+
+> Task :runServer
+WARN StatusConsoleListener Advanced terminal features are not available in this environment
+[17:02:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.265, --fml.neoFormVersion, 20240808.144430, --nogui]
+[17:02:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13+9-LTS
+[17:02:01] [main/INFO] [cp.mo.mo.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[17:02:02] [main/INFO] [ne.ne.fm.lo.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[17:02:02] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/coren/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[17:02:02] [main/INFO] [ne.ne.fm.lo.mo.lo.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[17:02:02] [main/INFO] [ne.ne.fm.lo.mo.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Legacy of the Force 1.3.0-dev (legacyoftheforce)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.265 (neoforge)
+[17:02:03] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[17:02:03] [main/INFO] [cp.mo.mo.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[17:02:05] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:02:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:02:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:02:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[17:02:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[17:02:10] [main/WARN] [minecraft/Commands]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[17:02:10] [modloading-worker-0/INFO] [ne.ne.ne.co.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.265, for MC 1.21.1
+[17:02:10] [modloading-worker-0/INFO] [co.le.LegacyOfTheForce/]: Legacy of the Force: infrastructure loaded (Minecraft 1.21.1)
+[17:02:11] [main/INFO] [mojang/YggdrasilAuthenticationService]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[17:02:11] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[17:02:11] [main/WARN] [minecraft/VanillaPackResourcesBuilder]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[17:02:12] [main/INFO] [minecraft/Main]: No existing world data, creating new world
+[17:02:12] [main/INFO] [minecraft/RecipeManager]: Loaded 1362 recipes
+[17:02:12] [main/INFO] [minecraft/AdvancementTree]: Loaded 1402 advancements
+[17:02:12] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded saber finish prices
+[17:02:12] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded seven optional adventure people
+[17:02:12] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded 12 optional quest guides
+[17:02:12] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded 17 speeder module definitions
+[17:02:12] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded 25 saber part definitions
+[17:02:12] [main/INFO] [co.le.LegacyOfTheForce/]: Loaded 18 power definitions
+[17:02:13] [Server thread/INFO] [minecraft/DedicatedServer]: Starting minecraft server version 1.21.1
+[17:02:13] [Server thread/INFO] [minecraft/DedicatedServer]: Loading properties
+[17:02:13] [Server thread/INFO] [minecraft/DedicatedServer]: Default game type: SURVIVAL
+[17:02:13] [Server thread/INFO] [minecraft/MinecraftServer]: Generating keypair
+[17:02:13] [Server thread/INFO] [minecraft/DedicatedServer]: Starting Minecraft server on 127.0.0.1:25588
+[17:02:13] [Server thread/INFO] [minecraft/ServerConnectionListener]: Using default channel type
+[17:02:13] [Server thread/WARN] [minecraft/DedicatedServer]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[17:02:13] [Server thread/WARN] [minecraft/DedicatedServer]: The server will make no attempt to authenticate usernames. Beware.
+[17:02:13] [Server thread/WARN] [minecraft/DedicatedServer]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[17:02:13] [Server thread/WARN] [minecraft/DedicatedServer]: To change this, set "online-mode" to "true" in the server.properties file.
+[17:02:13] [Server thread/INFO] [minecraft/DedicatedServer]: Preparing level "world"
+[17:02:14] [Server thread/INFO] [minecraft/MinecraftServer]: Preparing start region for dimension minecraft:overworld
+[17:02:14] [worldgen/INFO] [minecraft/LoggerChunkProgressListener]: Preparing spawn area: 2%
+[17:02:14] [Server thread/INFO] [minecraft/LoggerChunkProgressListener]: Time elapsed: 258 ms
+[17:02:14] [Server thread/INFO] [minecraft/DedicatedServer]: Done (1.175s)! For help, type "help"
+[17:02:14] [Server thread/INFO] [ne.ne.ne.ga.GameTestHooks/]: Enabled Gametest Namespaces: [legacyoftheforce]
+[17:02:14] [Server thread/INFO] [ne.ne.ne.se.pe.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[17:02:14] [Server thread/INFO] [minecraft/MinecraftServer]: Running 1 tests...
+[17:02:15] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'boss_dedicated:0' (1 tests)...
+[17:02:15] [Server thread/INFO] [minecraft/MinecraftServer]: Starting batch: boss_dedicated:0
+[17:02:20] [Server thread/INFO] [minecraft/PlayerList]: Trial588ac7c0[embedded] logged in with entity id 7 at (138032.5, 240.0, 138034.5)
+[17:02:20] [Server thread/INFO] [minecraft/MinecraftServer]: Trial588ac7c0 joined the game
+[17:02:20] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 4238ms or 84 ticks behind
+[17:02:20] [Server thread/INFO] [minecraft/MinecraftServer]: BOSS_GAME_TEST_PASS kind=SHARDS nativeCorner=true throughCoverRejected=true
+[17:02:21] [Server thread/INFO] [minecraft/MinecraftServer]: Running 1 tests...
+[17:02:21] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'boss_dedicated:0' (1 tests)...
+[17:02:21] [Server thread/INFO] [minecraft/MinecraftServer]: Starting batch: boss_dedicated:0
+[17:02:25] [Server thread/INFO] [minecraft/PlayerList]: Trial7819c480[embedded] logged in with entity id 11 at (552752.5, 240.0, 552754.5)
+[17:02:25] [Server thread/INFO] [minecraft/MinecraftServer]: Trial7819c480 joined the game
+[17:02:25] [Server thread/INFO] [minecraft/PlayerList]: Trialf7e16b2d[embedded] logged in with entity id 12 at (552754.0, 240.0, 552754.5)
+[17:02:25] [Server thread/INFO] [minecraft/MinecraftServer]: Trialf7e16b2d joined the game
+[17:02:25] [Server thread/INFO] [minecraft/MinecraftServer]: BOSS_GAME_TEST_PASS kind=SIGHT visiblePreferred=true nearerOccluded=true
+[17:02:26] [Server thread/INFO] [minecraft/MinecraftServer]: Running 1 tests...
+[17:02:26] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'boss_dedicated:0' (1 tests)...
+[17:02:26] [Server thread/INFO] [minecraft/MinecraftServer]: Starting batch: boss_dedicated:0
+[17:02:30] [Server thread/INFO] [minecraft/PlayerList]: Trial99229ac2[embedded] logged in with entity id 14 at (-232.5, 113.0, -198.5)
+[17:02:30] [Server thread/INFO] [minecraft/MinecraftServer]: Trial99229ac2 joined the game
+[17:02:30] [Server thread/INFO] [minecraft/PlayerList]: Trial2f5df53c[embedded] logged in with entity id 15 at (-231.0, 113.0, -198.5)
+[17:02:30] [Server thread/INFO] [minecraft/MinecraftServer]: Trial2f5df53c joined the game
+[17:02:37] [Server thread/INFO] [co.le.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=GUARDIAN phase=3 health=77.0 phase2=true signatureStarted=false signatureDamage=false
+[17:02:43] [Server thread/INFO] [co.le.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=GUARDIAN
+[17:02:43] [Server thread/INFO] [minecraft/MinecraftServer]: Running 1 tests...
+[17:02:44] [Server thread/INFO] [minecraft/GameTestRunner]: Running test batch 'boss_dedicated:0' (1 tests)...
+[17:02:44] [Server thread/INFO] [minecraft/MinecraftServer]: Starting batch: boss_dedicated:0
+[17:02:47] [Server thread/INFO] [minecraft/PlayerList]: Trial451a595a[embedded] logged in with entity id 36 at (119.5, 122.0, -182.5)
+[17:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Trial451a595a joined the game
+[17:02:47] [Server thread/INFO] [minecraft/PlayerList]: Trial26199281[embedded] logged in with entity id 37 at (121.0, 122.0, -182.5)
+[17:02:47] [Server thread/INFO] [minecraft/MinecraftServer]: Trial26199281 joined the game
+[17:02:47] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2627ms or 52 ticks behind
+[17:02:57] [Server thread/INFO] [co.le.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=FROST_LORD phase=3 health=77.0 phase2=true signatureStarted=false signatureDamage=false
+[17:03:07] [Server thread/INFO] [co.le.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=FROST_LORD
+[17:03:07] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping the server
+[17:03:07] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server
+[17:03:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving players
+[17:03:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving worlds
+[17:03:07] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:mustafar
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:ilum
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:jedha
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:dagobah
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:endor
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:tatooine
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (mustafar): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (ilum): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (jedha): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (dagobah): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (endor): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage (tatooine): All chunks are saved
+[17:03:08] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved
+[17:03:08] [Server thread/INFO] [co.le.LegacyOfTheForce/]: Legacy of the Force: connection request gates cleared
+
+BUILD SUCCESSFUL in 1m 10s
+9 actionable tasks: 1 executed, 8 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html
+

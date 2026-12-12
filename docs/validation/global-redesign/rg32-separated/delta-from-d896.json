@@ -1,0 +1,10 @@
+{
+  "baseline": "D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A",
+  "current": "1011A2400D0C1A1D85143A5951178761B070595CBB6F54D1F36C54325E31D124",
+  "comparedEntries": 1767,
+  "changedEntries": [
+    "com/legacyoftheforce/bosses/BossDuelTactics.class",
+    "com/legacyoftheforce/bosses/IlumBossEntity.class"
+  ],
+  "unchangedWorldgenVehiclesClientAndResources": true
+}

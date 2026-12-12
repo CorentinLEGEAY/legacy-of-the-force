@@ -1,0 +1,1393 @@
+[combat]
+	#Native pathfinding between attacks only; never moves a player or retargets a committed attack.
+	duelFootwork = true
+	# Default: 10
+	# Range: 5 ~ 40
+	footworkIntervalTicks = 10
+	# Default: 0.32
+	# Range: 0.0 ~ 1.5
+	footworkLateralRatio = 0.32
+	# Default: 0.65
+	# Range: 0.0 ~ 1.5
+	mobileFootworkLateralRatio = 0.65
+	# Default: 40
+	# Range: 20 ~ 200
+	footworkDirectionPeriodTicks = 40
+	#Stop repositioning this many ticks before the next attack. Parried bosses remain stationary throughout vulnerability.
+	# Default: 12
+	# Range: 4 ~ 40
+	preAttackStillTicks = 12
+	#Health fractions for phases 2 and 3, in descending order; both strictly between 0 and 1.
+	phaseHealthFractions = [0.7, 0.3]
+	#Initial and maximum arena energy. The schema safety limit remains 100; lowering this does not refill a saved boss.
+	# Default: 100
+	# Range: 1 ~ 100
+	maximumEnergy = 100
+	# Default: 20
+	# Range: 1 ~ 200
+	insufficientEnergyRetryTicks = 20
+	#Squared approach distances preserve the original comparisons exactly. 7 is about 2.65 blocks, 36 is 6 blocks.
+	# Default: 7.0
+	# Range: 1.0 ~ 144.0
+	closeApproachDistanceSquared = 7.0
+	# Default: 36.0
+	# Range: 1.0 ~ 144.0
+	rangedApproachDistanceSquared = 36.0
+	# Default: 0.7
+	# Range: 0.0 ~ 1.0
+	knockbackResistance = 0.7
+	# Default: 16
+	# Range: 10 ~ 100
+	minimumWindupTicks = 16
+	# Default: 0.24
+	# Range: 0.05 ~ 0.5
+	movementSpeed = 0.24
+	# Default: 0.3
+	# Range: 0.05 ~ 2.0
+	energyRegenerationPerTick = 0.3
+	# Default: 0.35
+	# Range: 0.0 ~ 1.0
+	extraHealthPerAdditionalParticipant = 0.35
+	# Default: 0.2
+	# Range: 0.05 ~ 0.4
+	pullSpeed = 0.2
+	# Default: 1.4
+	# Range: 0.5 ~ 3.0
+	lockedAimTolerance = 1.4
+	# Default: 0.35
+	# Range: 0.1 ~ 0.9
+	guardedDamageMultiplier = 0.35
+	# Default: 40
+	# Range: 20 ~ 100
+	parriedVulnerabilityTicks = 40
+	# Default: 80
+	# Range: 40 ~ 400
+	forceControlImmunityTicks = 80
+	# Default: 40
+	# Range: 10 ~ 200
+	introductionTicks = 40
+	# Default: 0.25
+	# Range: 0.05 ~ 0.3
+	maximumHealthFractionLostPerHit = 0.25
+
+[ilum]
+	# Default: 40
+	# Range: 0 ~ 200
+	novaSlownessTicks = 40
+	# Default: 220.0
+	# Range: 40.0 ~ 1024.0
+	health = 220.0
+	# Default: 5.0
+	# Range: 1.0 ~ 40.0
+	baseDamage = 5.0
+	# Default: 25
+	# Range: 0 ~ 100
+	expeditionCrystalChancePercent = 25
+	# Default: 3
+	# Range: 1 ~ 16
+	rewardFrostAlloy = 3
+	# Default: 800
+	# Range: 1 ~ 100000
+	rewardXp = 800
+
+[rewards]
+	# Default: 2.0
+	# Range: 0.1 ~ 100.0
+	minimumContributionDamage = 2.0
+	# Default: 72000
+	# Range: 1200 ~ 1728000
+	perPlayerBossCooldownTicks = 72000
+	# Default: 600
+	# Range: 100 ~ 2400
+	contributionWindowTicks = 600
+
+[arena]
+	# Default: 12000
+	# Range: 200 ~ 1728000
+	respawnCooldownTicks = 12000
+	# Default: 100
+	# Range: 40 ~ 1200
+	noPlayersResetTicks = 100
+	# Default: 4
+	# Range: 1 ~ 16
+	maximumParticipants = 4
+
+[ice]
+	# Default: 0.28
+	# Range: 0.05 ~ 0.6
+	projectileSpeed = 0.28
+	# Default: 10.0
+	# Range: 1.0 ~ 40.0
+	health = 10.0
+	# Default: 160
+	# Range: 40 ~ 400
+	lifetimeTicks = 160
+
+[tatooine]
+	# Default: 250.0
+	# Range: 40.0 ~ 1024.0
+	knightHealth = 250.0
+	# Default: 270.0
+	# Range: 40.0 ~ 1024.0
+	exileHealth = 270.0
+	# Default: 5.0
+	# Range: 1.0 ~ 40.0
+	baseDamage = 5.0
+	# Default: 1100
+	# Range: 1 ~ 100000
+	rewardXp = 1100
+	# Default: 3
+	# Range: 1 ~ 16
+	rewardSilica = 3
+	# Default: 12
+	# Range: 4 ~ 40
+	coverEnergy = 12
+	# Default: 25
+	# Range: 0 ~ 100
+	expeditionCrystalChancePercent = 25
+	# Default: 1.6
+	# Range: 0.4 ~ 2.5
+	stepDistance = 1.6
+	# Default: 0.24
+	# Range: 0.05 ~ 0.4
+	pushSpeed = 0.24
+	# Default: 100
+	# Range: 20 ~ 200
+	counterWindowTicks = 100
+	# Default: 60
+	# Range: 20 ~ 100
+	stormDurationTicks = 60
+	# Default: 20
+	# Range: 15 ~ 40
+	stormPulseTicks = 20
+	# Default: 30
+	# Range: 0 ~ 60
+	stormWeaknessTicks = 30
+
+[endor]
+	# Default: 265.0
+	# Range: 40.0 ~ 1024.0
+	natureHealth = 265.0
+	# Default: 245.0
+	# Range: 40.0 ~ 1024.0
+	assassinHealth = 245.0
+	# Default: 5.0
+	# Range: 1.0 ~ 40.0
+	baseDamage = 5.0
+	# Default: 2.2
+	# Range: 0.5 ~ 3.0
+	maximumDashDistance = 2.2
+	# Default: 0.04
+	# Range: 0.0 ~ 0.08
+	renewalHealthFractionPerPhase = 0.04
+	# Default: 0.5
+	# Range: 0.2 ~ 1.0
+	wardDamageMultiplier = 0.5
+	# Default: 50
+	# Range: 20 ~ 80
+	wardTicks = 50
+	# Default: 1200
+	# Range: 1 ~ 100000
+	rewardXp = 1200
+	# Default: 3
+	# Range: 1 ~ 16
+	rewardResin = 3
+	# Default: 25
+	# Range: 0 ~ 100
+	expeditionCrystalChancePercent = 25
+	# Default: 24
+	# Range: 10 ~ 40
+	rootSlowTicks = 24
+	# Default: 160
+	# Range: 80 ~ 400
+	rootRecoveryTicks = 160
+	# Default: 80
+	# Range: 20 ~ 120
+	illusionTicks = 80
+
+[mustafar]
+	# Default: 300.0
+	# Range: 40.0 ~ 1024.0
+	protectorHealth = 300.0
+	# Default: 320.0
+	# Range: 40.0 ~ 1024.0
+	flameLordHealth = 320.0
+	# Default: 6.0
+	# Range: 1.0 ~ 40.0
+	baseDamage = 6.0
+	# Default: 2.4
+	# Range: 0.5 ~ 3.0
+	maximumStepDistance = 2.4
+	# Default: 0.3
+	# Range: 0.2 ~ 0.8
+	bastionDamageMultiplier = 0.3
+	# Default: 50
+	# Range: 20 ~ 80
+	bastionTicks = 50
+	# Default: 0.32
+	# Range: 0.12 ~ 0.5
+	emberSpeed = 0.32
+	# Default: 1
+	# Range: 0 ~ 2
+	emberBurnSeconds = 1
+	# Default: 1500
+	# Range: 1 ~ 100000
+	rewardXp = 1500
+	# Default: 3
+	# Range: 1 ~ 16
+	rewardSlag = 3
+	# Default: 25
+	# Range: 0 ~ 100
+	expeditionCrystalChancePercent = 25
+	# Default: 140
+	# Range: 30 ~ 200
+	counterWindowTicks = 140
+	# Default: 60
+	# Range: 20 ~ 100
+	heatZoneTicks = 60
+	# Default: 20
+	# Range: 15 ~ 40
+	heatPulseTicks = 20
+
+[dagobah]
+	# Default: 280.0
+	# Range: 40.0 ~ 1024.0
+	hermitHealth = 280.0
+	# Default: 270.0
+	# Range: 40.0 ~ 1024.0
+	illusionMasterHealth = 270.0
+	# Default: 5.0
+	# Range: 1.0 ~ 40.0
+	baseDamage = 5.0
+	# Default: 1.8
+	# Range: 0.5 ~ 2.5
+	stepDistance = 1.8
+	# Default: 0.18
+	# Range: 0.05 ~ 0.3
+	pushSpeed = 0.18
+	# Default: 0.5
+	# Range: 0.3 ~ 1.0
+	stoneWardDamageMultiplier = 0.5
+	# Default: 0.24
+	# Range: 0.1 ~ 0.4
+	boltSpeed = 0.24
+	# Default: 1400
+	# Range: 1 ~ 100000
+	rewardXp = 1400
+	# Default: 3
+	# Range: 1 ~ 16
+	rewardEssence = 3
+	# Default: 25
+	# Range: 0 ~ 100
+	expeditionCrystalChancePercent = 25
+	# Default: 140
+	# Range: 40 ~ 240
+	counterWindowTicks = 140
+	# Default: 100
+	# Range: 30 ~ 120
+	illusionTicks = 100
+	# Default: 24
+	# Range: 10 ~ 40
+	fearWeaknessTicks = 24
+	# Default: 160
+	# Range: 80 ~ 400
+	fearRecoveryTicks = 160
+	# Default: 100
+	# Range: 40 ~ 160
+	stoneOrbitTicks = 100
+	# Default: 1.5
+	# Range: 0.9 ~ 2.0
+	stoneOrbitRadius = 1.5
+	# Default: 0.12
+	# Range: 0.04 ~ 0.2
+	stoneOrbitStep = 0.12
+	# Default: 0.04
+	# Range: 0.01 ~ 0.08
+	stoneOrbitRadiansPerTick = 0.04
+	# Default: 40
+	# Range: 20 ~ 80
+	chorusTicks = 40
+	# Default: 20
+	# Range: 15 ~ 40
+	chorusPulseTicks = 20
+
+[jedha]
+	# Default: 310.0
+	# Range: 40.0 ~ 1024.0
+	templeGuardianHealth = 310.0
+	# Default: 300.0
+	# Range: 40.0 ~ 1024.0
+	relicLordHealth = 300.0
+	# Default: 6.0
+	# Range: 1.0 ~ 40.0
+	baseDamage = 6.0
+	# Default: 0.4
+	# Range: 0.2 ~ 0.9
+	wardDamageMultiplier = 0.4
+	# Default: 1.6
+	# Range: 0.5 ~ 2.5
+	maximumStepDistance = 1.6
+	# Default: 0.2
+	# Range: 0.05 ~ 0.3
+	pushSpeed = 0.2
+	# Default: 3.0
+	# Range: 0.0 ~ 6.0
+	maximumDrainHealPerPhase = 3.0
+	# Default: 1700
+	# Range: 1 ~ 100000
+	rewardXp = 1700
+	# Default: 3
+	# Range: 1 ~ 16
+	rewardRelicDust = 3
+	# Default: 25
+	# Range: 0 ~ 100
+	expeditionCrystalChancePercent = 25
+	# Default: 60
+	# Range: 20 ~ 100
+	wardTicks = 60
+	# Default: 140
+	# Range: 40 ~ 240
+	counterWindowTicks = 140
+	# Default: 36
+	# Range: 24 ~ 60
+	lightningChannelTicks = 36
+	# Default: 12
+	# Range: 10 ~ 20
+	lightningPulseTicks = 12
+
+	[attacks.none]
+		# Default: 16
+		# Range: 10 ~ 200
+		windupTicks = 16
+		# Default: 20
+		# Range: 10 ~ 400
+		cooldownTicks = 20
+		# Default: 3.0
+		# Range: 1.0 ~ 12.0
+		range = 3.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 0
+		# Range: 0 ~ 100
+		energy = 0
+
+	[attacks.slash]
+		# Default: 16
+		# Range: 10 ~ 200
+		windupTicks = 16
+		# Default: 28
+		# Range: 10 ~ 400
+		cooldownTicks = 28
+		# Default: 2.8
+		# Range: 1.0 ~ 12.0
+		range = 2.8
+		# Default: 1.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.0
+		# Default: 8
+		# Range: 0 ~ 100
+		energy = 8
+
+	[attacks.feint]
+		# Default: 14
+		# Range: 10 ~ 200
+		windupTicks = 14
+		# Default: 26
+		# Range: 10 ~ 400
+		cooldownTicks = 26
+		# Default: 3.0
+		# Range: 1.0 ~ 12.0
+		range = 3.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 0
+		# Range: 0 ~ 100
+		energy = 0
+
+	[attacks.guard]
+		# Default: 28
+		# Range: 10 ~ 200
+		windupTicks = 28
+		# Default: 30
+		# Range: 10 ~ 400
+		cooldownTicks = 30
+		# Default: 3.0
+		# Range: 1.0 ~ 12.0
+		range = 3.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 6
+		# Range: 0 ~ 100
+		energy = 6
+
+	[attacks.cover]
+		# Default: 30
+		# Range: 10 ~ 200
+		windupTicks = 30
+		# Default: 65
+		# Range: 10 ~ 400
+		cooldownTicks = 65
+		# Default: 6.0
+		# Range: 1.0 ~ 12.0
+		range = 6.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 18
+		# Range: 0 ~ 100
+		energy = 18
+
+	[attacks.heavy]
+		# Default: 40
+		# Range: 10 ~ 200
+		windupTicks = 40
+		# Default: 72
+		# Range: 10 ~ 400
+		cooldownTicks = 72
+		# Default: 3.3
+		# Range: 1.0 ~ 12.0
+		range = 3.3
+		# Default: 2.2
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 2.2
+		# Default: 20
+		# Range: 0 ~ 100
+		energy = 20
+
+	[attacks.dash]
+		# Default: 26
+		# Range: 10 ~ 200
+		windupTicks = 26
+		# Default: 50
+		# Range: 10 ~ 400
+		cooldownTicks = 50
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 1.3
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.3
+		# Default: 14
+		# Range: 0 ~ 100
+		energy = 14
+
+	[attacks.pull]
+		# Default: 28
+		# Range: 10 ~ 200
+		windupTicks = 28
+		# Default: 60
+		# Range: 10 ~ 400
+		cooldownTicks = 60
+		# Default: 6.0
+		# Range: 1.0 ~ 12.0
+		range = 6.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 16
+		# Range: 0 ~ 100
+		energy = 16
+
+	[attacks.shards]
+		# Default: 36
+		# Range: 10 ~ 200
+		windupTicks = 36
+		# Default: 75
+		# Range: 10 ~ 400
+		cooldownTicks = 75
+		# Default: 9.0
+		# Range: 1.0 ~ 12.0
+		range = 9.0
+		# Default: 1.2
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.2
+		# Default: 25
+		# Range: 0 ~ 100
+		energy = 25
+
+	[attacks.nova]
+		# Default: 44
+		# Range: 10 ~ 200
+		windupTicks = 44
+		# Default: 100
+		# Range: 10 ~ 400
+		cooldownTicks = 100
+		# Default: 3.0
+		# Range: 1.0 ~ 12.0
+		range = 3.0
+		# Default: 1.6
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.6
+		# Default: 30
+		# Range: 0 ~ 100
+		energy = 30
+
+	[attacks.sidestep]
+		# Default: 18
+		# Range: 10 ~ 200
+		windupTicks = 18
+		# Default: 24
+		# Range: 10 ~ 400
+		cooldownTicks = 24
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 8
+		# Range: 0 ~ 100
+		energy = 8
+
+	[attacks.riposte]
+		# Default: 24
+		# Range: 10 ~ 200
+		windupTicks = 24
+		# Default: 54
+		# Range: 10 ~ 400
+		cooldownTicks = 54
+		# Default: 3.5
+		# Range: 1.0 ~ 12.0
+		range = 3.5
+		# Default: 1.4
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.4
+		# Default: 14
+		# Range: 0 ~ 100
+		energy = 14
+
+	[attacks.vault]
+		# Default: 30
+		# Range: 10 ~ 200
+		windupTicks = 30
+		# Default: 50
+		# Range: 10 ~ 400
+		cooldownTicks = 50
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 1.1
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.1
+		# Default: 16
+		# Range: 0 ~ 100
+		energy = 16
+
+	[attacks.crosscut]
+		# Default: 42
+		# Range: 10 ~ 200
+		windupTicks = 42
+		# Default: 84
+		# Range: 10 ~ 400
+		cooldownTicks = 84
+		# Default: 3.8
+		# Range: 1.0 ~ 12.0
+		range = 3.8
+		# Default: 1.2
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.2
+		# Default: 26
+		# Range: 0 ~ 100
+		energy = 26
+
+	[attacks.sand_gust]
+		# Default: 30
+		# Range: 10 ~ 200
+		windupTicks = 30
+		# Default: 56
+		# Range: 10 ~ 400
+		cooldownTicks = 56
+		# Default: 7.0
+		# Range: 1.0 ~ 12.0
+		range = 7.0
+		# Default: 0.7
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.7
+		# Default: 16
+		# Range: 0 ~ 100
+		energy = 16
+
+	[attacks.repulse]
+		# Default: 32
+		# Range: 10 ~ 200
+		windupTicks = 32
+		# Default: 65
+		# Range: 10 ~ 400
+		cooldownTicks = 65
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.8
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.8
+		# Default: 18
+		# Range: 0 ~ 100
+		energy = 18
+
+	[attacks.sandstorm]
+		# Default: 44
+		# Range: 10 ~ 200
+		windupTicks = 44
+		# Default: 96
+		# Range: 10 ~ 400
+		cooldownTicks = 96
+		# Default: 3.5
+		# Range: 1.0 ~ 12.0
+		range = 3.5
+		# Default: 0.4
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.4
+		# Default: 26
+		# Range: 0 ~ 100
+		energy = 26
+
+	[attacks.sand_ring]
+		# Default: 48
+		# Range: 10 ~ 200
+		windupTicks = 48
+		# Default: 100
+		# Range: 10 ~ 400
+		cooldownTicks = 100
+		# Default: 6.0
+		# Range: 1.0 ~ 12.0
+		range = 6.0
+		# Default: 1.5
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.5
+		# Default: 30
+		# Range: 0 ~ 100
+		energy = 30
+
+	[attacks.leap_strike]
+		# Default: 30
+		# Range: 10 ~ 200
+		windupTicks = 30
+		# Default: 52
+		# Range: 10 ~ 400
+		cooldownTicks = 52
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 1.1
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.1
+		# Default: 16
+		# Range: 0 ~ 100
+		energy = 16
+
+	[attacks.verdant_guard]
+		# Default: 32
+		# Range: 10 ~ 200
+		windupTicks = 32
+		# Default: 62
+		# Range: 10 ~ 400
+		cooldownTicks = 62
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 20
+		# Range: 0 ~ 100
+		energy = 20
+
+	[attacks.root_snare]
+		# Default: 38
+		# Range: 10 ~ 200
+		windupTicks = 38
+		# Default: 80
+		# Range: 10 ~ 400
+		cooldownTicks = 80
+		# Default: 6.0
+		# Range: 1.0 ~ 12.0
+		range = 6.0
+		# Default: 0.4
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.4
+		# Default: 22
+		# Range: 0 ~ 100
+		energy = 22
+
+	[attacks.renewal]
+		# Default: 54
+		# Range: 10 ~ 200
+		windupTicks = 54
+		# Default: 100
+		# Range: 10 ~ 400
+		cooldownTicks = 100
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 32
+		# Range: 0 ~ 100
+		energy = 32
+
+	[attacks.canopy_wave]
+		# Default: 46
+		# Range: 10 ~ 200
+		windupTicks = 46
+		# Default: 90
+		# Range: 10 ~ 400
+		cooldownTicks = 90
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 1.3
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.3
+		# Default: 28
+		# Range: 0 ~ 100
+		energy = 28
+
+	[attacks.shadow_dash]
+		# Default: 24
+		# Range: 10 ~ 200
+		windupTicks = 24
+		# Default: 48
+		# Range: 10 ~ 400
+		cooldownTicks = 48
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 0.9
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.9
+		# Default: 15
+		# Range: 0 ~ 100
+		energy = 15
+
+	[attacks.shadow_double]
+		# Default: 38
+		# Range: 10 ~ 200
+		windupTicks = 38
+		# Default: 90
+		# Range: 10 ~ 400
+		cooldownTicks = 90
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 24
+		# Range: 0 ~ 100
+		energy = 24
+
+	[attacks.smoke_fan]
+		# Default: 36
+		# Range: 10 ~ 200
+		windupTicks = 36
+		# Default: 65
+		# Range: 10 ~ 400
+		cooldownTicks = 65
+		# Default: 3.5
+		# Range: 1.0 ~ 12.0
+		range = 3.5
+		# Default: 0.4
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.4
+		# Default: 18
+		# Range: 0 ~ 100
+		energy = 18
+
+	[attacks.ambush]
+		# Default: 42
+		# Range: 10 ~ 200
+		windupTicks = 42
+		# Default: 85
+		# Range: 10 ~ 400
+		cooldownTicks = 85
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 1.5
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.5
+		# Default: 28
+		# Range: 0 ~ 100
+		energy = 28
+
+	[attacks.bastion_guard]
+		# Default: 34
+		# Range: 10 ~ 200
+		windupTicks = 34
+		# Default: 65
+		# Range: 10 ~ 400
+		cooldownTicks = 65
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 24
+		# Range: 0 ~ 100
+		energy = 24
+
+	[attacks.platform_leap]
+		# Default: 34
+		# Range: 10 ~ 200
+		windupTicks = 34
+		# Default: 55
+		# Range: 10 ~ 400
+		cooldownTicks = 55
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.8
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.8
+		# Default: 18
+		# Range: 0 ~ 100
+		energy = 18
+
+	[attacks.stone_riposte]
+		# Default: 30
+		# Range: 10 ~ 200
+		windupTicks = 30
+		# Default: 65
+		# Range: 10 ~ 400
+		cooldownTicks = 65
+		# Default: 3.5
+		# Range: 1.0 ~ 12.0
+		range = 3.5
+		# Default: 1.4
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.4
+		# Default: 20
+		# Range: 0 ~ 100
+		energy = 20
+
+	[attacks.terrain_seal]
+		# Default: 46
+		# Range: 10 ~ 200
+		windupTicks = 46
+		# Default: 90
+		# Range: 10 ~ 400
+		cooldownTicks = 90
+		# Default: 4.5
+		# Range: 1.0 ~ 12.0
+		range = 4.5
+		# Default: 0.45
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.45
+		# Default: 26
+		# Range: 0 ~ 100
+		energy = 26
+
+	[attacks.ruin_breaker]
+		# Default: 50
+		# Range: 10 ~ 200
+		windupTicks = 50
+		# Default: 100
+		# Range: 10 ~ 400
+		cooldownTicks = 100
+		# Default: 3.8
+		# Range: 1.0 ~ 12.0
+		range = 3.8
+		# Default: 1.8
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.8
+		# Default: 32
+		# Range: 0 ~ 100
+		energy = 32
+
+	[attacks.fire_bolt]
+		# Default: 34
+		# Range: 10 ~ 200
+		windupTicks = 34
+		# Default: 65
+		# Range: 10 ~ 400
+		cooldownTicks = 65
+		# Default: 8.0
+		# Range: 1.0 ~ 12.0
+		range = 8.0
+		# Default: 0.9
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.9
+		# Default: 24
+		# Range: 0 ~ 100
+		energy = 24
+
+	[attacks.flame_dash]
+		# Default: 30
+		# Range: 10 ~ 200
+		windupTicks = 30
+		# Default: 58
+		# Range: 10 ~ 400
+		cooldownTicks = 58
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 1.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.0
+		# Default: 18
+		# Range: 0 ~ 100
+		energy = 18
+
+	[attacks.heat_pool]
+		# Default: 48
+		# Range: 10 ~ 200
+		windupTicks = 48
+		# Default: 95
+		# Range: 10 ~ 400
+		cooldownTicks = 95
+		# Default: 1.35
+		# Range: 1.0 ~ 12.0
+		range = 1.35
+		# Default: 0.35
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.35
+		# Default: 28
+		# Range: 0 ~ 100
+		energy = 28
+
+	[attacks.flame_sweep]
+		# Default: 36
+		# Range: 10 ~ 200
+		windupTicks = 36
+		# Default: 65
+		# Range: 10 ~ 400
+		cooldownTicks = 65
+		# Default: 3.5
+		# Range: 1.0 ~ 12.0
+		range = 3.5
+		# Default: 1.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.0
+		# Default: 22
+		# Range: 0 ~ 100
+		energy = 22
+
+	[attacks.eruption]
+		# Default: 54
+		# Range: 10 ~ 200
+		windupTicks = 54
+		# Default: 110
+		# Range: 10 ~ 400
+		cooldownTicks = 110
+		# Default: 1.4
+		# Range: 1.0 ~ 12.0
+		range = 1.4
+		# Default: 0.45
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.45
+		# Default: 36
+		# Range: 0 ~ 100
+		energy = 36
+
+	[attacks.staff_strike]
+		# Default: 24
+		# Range: 10 ~ 200
+		windupTicks = 24
+		# Default: 38
+		# Range: 10 ~ 400
+		cooldownTicks = 38
+		# Default: 3.0
+		# Range: 1.0 ~ 12.0
+		range = 3.0
+		# Default: 1.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.0
+		# Default: 10
+		# Range: 0 ~ 100
+		energy = 10
+
+	[attacks.controlled_push]
+		# Default: 34
+		# Range: 10 ~ 200
+		windupTicks = 34
+		# Default: 65
+		# Range: 10 ~ 400
+		cooldownTicks = 65
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 0.3
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.3
+		# Default: 18
+		# Range: 0 ~ 100
+		energy = 18
+
+	[attacks.orbit_stones]
+		# Default: 36
+		# Range: 10 ~ 200
+		windupTicks = 36
+		# Default: 75
+		# Range: 10 ~ 400
+		cooldownTicks = 75
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 24
+		# Range: 0 ~ 100
+		energy = 24
+
+	[attacks.perception_trial]
+		# Default: 46
+		# Range: 10 ~ 200
+		windupTicks = 46
+		# Default: 95
+		# Range: 10 ~ 400
+		cooldownTicks = 95
+		# Default: 6.0
+		# Range: 1.0 ~ 12.0
+		range = 6.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 28
+		# Range: 0 ~ 100
+		energy = 28
+
+	[attacks.mind_counter]
+		# Default: 38
+		# Range: 10 ~ 200
+		windupTicks = 38
+		# Default: 75
+		# Range: 10 ~ 400
+		cooldownTicks = 75
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 1.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.0
+		# Default: 24
+		# Range: 0 ~ 100
+		energy = 24
+
+	[attacks.mire_wave]
+		# Default: 48
+		# Range: 10 ~ 200
+		windupTicks = 48
+		# Default: 100
+		# Range: 10 ~ 400
+		cooldownTicks = 100
+		# Default: 4.5
+		# Range: 1.0 ~ 12.0
+		range = 4.5
+		# Default: 1.1
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.1
+		# Default: 30
+		# Range: 0 ~ 100
+		energy = 30
+
+	[attacks.mirror_veil]
+		# Default: 38
+		# Range: 10 ~ 200
+		windupTicks = 38
+		# Default: 85
+		# Range: 10 ~ 400
+		cooldownTicks = 85
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 22
+		# Range: 0 ~ 100
+		energy = 22
+
+	[attacks.dread_pulse]
+		# Default: 42
+		# Range: 10 ~ 200
+		windupTicks = 42
+		# Default: 85
+		# Range: 10 ~ 400
+		cooldownTicks = 85
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.3
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.3
+		# Default: 24
+		# Range: 0 ~ 100
+		energy = 24
+
+	[attacks.deceptive_bolt]
+		# Default: 36
+		# Range: 10 ~ 200
+		windupTicks = 36
+		# Default: 68
+		# Range: 10 ~ 400
+		cooldownTicks = 68
+		# Default: 8.0
+		# Range: 1.0 ~ 12.0
+		range = 8.0
+		# Default: 0.8
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.8
+		# Default: 24
+		# Range: 0 ~ 100
+		energy = 24
+
+	[attacks.veil_step]
+		# Default: 24
+		# Range: 10 ~ 200
+		windupTicks = 24
+		# Default: 42
+		# Range: 10 ~ 400
+		cooldownTicks = 42
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 10
+		# Range: 0 ~ 100
+		energy = 10
+
+	[attacks.mental_spike]
+		# Default: 44
+		# Range: 10 ~ 200
+		windupTicks = 44
+		# Default: 82
+		# Range: 10 ~ 400
+		cooldownTicks = 82
+		# Default: 6.0
+		# Range: 1.0 ~ 12.0
+		range = 6.0
+		# Default: 1.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.0
+		# Default: 26
+		# Range: 0 ~ 100
+		energy = 26
+
+	[attacks.shadow_chorus]
+		# Default: 54
+		# Range: 10 ~ 200
+		windupTicks = 54
+		# Default: 115
+		# Range: 10 ~ 400
+		cooldownTicks = 115
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.4
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.4
+		# Default: 34
+		# Range: 0 ~ 100
+		energy = 34
+
+	[attacks.temple_cut]
+		# Default: 26
+		# Range: 10 ~ 200
+		windupTicks = 26
+		# Default: 40
+		# Range: 10 ~ 400
+		cooldownTicks = 40
+		# Default: 3.0
+		# Range: 1.0 ~ 12.0
+		range = 3.0
+		# Default: 1.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.0
+		# Default: 10
+		# Range: 0 ~ 100
+		energy = 10
+
+	[attacks.temple_guard]
+		# Default: 36
+		# Range: 10 ~ 200
+		windupTicks = 36
+		# Default: 75
+		# Range: 10 ~ 400
+		cooldownTicks = 75
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 24
+		# Range: 0 ~ 100
+		energy = 24
+
+	[attacks.temple_push]
+		# Default: 36
+		# Range: 10 ~ 200
+		windupTicks = 36
+		# Default: 70
+		# Range: 10 ~ 400
+		cooldownTicks = 70
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 0.4
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.4
+		# Default: 20
+		# Range: 0 ~ 100
+		energy = 20
+
+	[attacks.temple_step]
+		# Default: 24
+		# Range: 10 ~ 200
+		windupTicks = 24
+		# Default: 40
+		# Range: 10 ~ 400
+		cooldownTicks = 40
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 12
+		# Range: 0 ~ 100
+		energy = 12
+
+	[attacks.temple_riposte]
+		# Default: 32
+		# Range: 10 ~ 200
+		windupTicks = 32
+		# Default: 70
+		# Range: 10 ~ 400
+		cooldownTicks = 70
+		# Default: 3.5
+		# Range: 1.0 ~ 12.0
+		range = 3.5
+		# Default: 1.4
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.4
+		# Default: 22
+		# Range: 0 ~ 100
+		energy = 22
+
+	[attacks.temple_wave]
+		# Default: 50
+		# Range: 10 ~ 200
+		windupTicks = 50
+		# Default: 105
+		# Range: 10 ~ 400
+		cooldownTicks = 105
+		# Default: 4.5
+		# Range: 1.0 ~ 12.0
+		range = 4.5
+		# Default: 1.2
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.2
+		# Default: 32
+		# Range: 0 ~ 100
+		energy = 32
+
+	[attacks.relic_cut]
+		# Default: 28
+		# Range: 10 ~ 200
+		windupTicks = 28
+		# Default: 44
+		# Range: 10 ~ 400
+		cooldownTicks = 44
+		# Default: 3.0
+		# Range: 1.0 ~ 12.0
+		range = 3.0
+		# Default: 1.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 1.0
+		# Default: 12
+		# Range: 0 ~ 100
+		energy = 12
+
+	[attacks.relic_shield]
+		# Default: 42
+		# Range: 10 ~ 200
+		windupTicks = 42
+		# Default: 90
+		# Range: 10 ~ 400
+		cooldownTicks = 90
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 28
+		# Range: 0 ~ 100
+		energy = 28
+
+	[attacks.relic_lightning]
+		# Default: 42
+		# Range: 10 ~ 200
+		windupTicks = 42
+		# Default: 90
+		# Range: 10 ~ 400
+		cooldownTicks = 90
+		# Default: 7.0
+		# Range: 1.0 ~ 12.0
+		range = 7.0
+		# Default: 0.45
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.45
+		# Default: 30
+		# Range: 0 ~ 100
+		energy = 30
+
+	[attacks.relic_drain]
+		# Default: 52
+		# Range: 10 ~ 200
+		windupTicks = 52
+		# Default: 115
+		# Range: 10 ~ 400
+		cooldownTicks = 115
+		# Default: 5.0
+		# Range: 1.0 ~ 12.0
+		range = 5.0
+		# Default: 0.8
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.8
+		# Default: 34
+		# Range: 0 ~ 100
+		energy = 34
+
+	[attacks.relic_step]
+		# Default: 28
+		# Range: 10 ~ 200
+		windupTicks = 28
+		# Default: 48
+		# Range: 10 ~ 400
+		cooldownTicks = 48
+		# Default: 4.0
+		# Range: 1.0 ~ 12.0
+		range = 4.0
+		# Default: 0.0
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.0
+		# Default: 14
+		# Range: 0 ~ 100
+		energy = 14
+
+	[attacks.relic_storm]
+		# Default: 58
+		# Range: 10 ~ 200
+		windupTicks = 58
+		# Default: 130
+		# Range: 10 ~ 400
+		cooldownTicks = 130
+		# Default: 7.0
+		# Range: 1.0 ~ 12.0
+		range = 7.0
+		# Default: 0.6
+		# Range: 0.0 ~ 4.0
+		damageMultiplier = 0.6
+		# Default: 40
+		# Range: 0 ~ 100
+		energy = 40

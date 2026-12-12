@@ -1,0 +1,165 @@
+[plans]
+	# Default: 16
+	# Range: 1 ~ 64
+	maximumSavedPerPlayer = 16
+	# Default: 20
+	# Range: 10 ~ 1200
+	minimumActionIntervalTicks = 20
+	# Default: 100
+	# Range: 40 ~ 1200
+	forgetConfirmationTicks = 100
+
+[cargo]
+	# Default: 27
+	# Range: 1 ~ 27
+	maximumSlotsPerVehicle = 27
+	# Default: 5
+	# Range: 1 ~ 1200
+	minimumTransferIntervalTicks = 5
+	# Default: 0.02
+	# Range: 0.001 ~ 10.0
+	massPerItem = 0.02
+	# Default: 4.0
+	# Range: 1.0 ~ 6.0
+	accessRangeBlocks = 4.0
+
+[damage]
+	# Default: 0.65
+	# Range: 0.0 ~ 0.9
+	maximumArmorReduction = 0.65
+	# Default: 10
+	# Range: 1 ~ 1200
+	minimumIntervalTicks = 10
+	# Default: 50
+	# Range: 1 ~ 100
+	maximumModuleLossPerHit = 50
+	# Default: 10.0
+	# Range: 0.1 ~ 100.0
+	healthLossPerDamagePoint = 10.0
+	# Default: 3.0
+	# Range: 1.0 ~ 6.0
+	ownerHitRangeBlocks = 3.0
+	# Default: 0.2
+	# Range: 0.01 ~ 1.0
+	minimumImpactSpeed = 0.2
+	# Default: 100.0
+	# Range: 0.0 ~ 1000.0
+	healthLossPerImpactSpeed = 100.0
+
+[classes]
+	# Default: 20.0
+	# Range: 1.0 ~ 1000.0
+	lightMassCeiling = 20.0
+	# Default: 80.0
+	# Range: 1.0 ~ 1000.0
+	utilityMassCeiling = 80.0
+
+[prototype]
+	# Default: 160.0
+	# Range: 1.0 ~ 1000.0
+	maximumMass = 160.0
+	# Default: 1.2
+	# Range: 0.1 ~ 10.0
+	minimumLiftToMass = 1.2
+	# Default: 0.25
+	# Range: 0.0 ~ 1.0
+	minimumStability = 0.25
+
+[assembly]
+	# Default: 1.0
+	# Range: 0.0 ~ 1.0
+	initialChargeFraction = 1.0
+	# Default: 40
+	# Range: 1 ~ 1200
+	minimumServerIntervalTicks = 40
+
+[garage]
+	# Default: 6.0
+	# Range: 2.0 ~ 8.0
+	serviceRadiusBlocks = 6.0
+	# Default: 250.0
+	# Range: 1.0 ~ 1000000.0
+	energyPerCell = 250.0
+	# Default: 40
+	# Range: 1 ~ 1200
+	minimumRechargeIntervalTicks = 40
+	# Default: 25
+	# Range: 1 ~ 100
+	healthPerRepairKit = 25
+	# Default: 1
+	# Range: 1 ~ 64
+	dyePerPaint = 1
+
+#Server simulation per tick. Reverse speed and braking drag are capped by forward speed and rolling drag.
+[motion]
+	# Default: 2.0
+	# Range: 0.0 ~ 100.0
+	pilotMass = 2.0
+	# Default: 0.45
+	# Range: 0.01 ~ 1.0
+	forwardBlocksPerTick = 0.45
+	# Default: 0.15
+	# Range: 0.01 ~ 1.0
+	reverseBlocksPerTick = 0.15
+	# Default: 0.01
+	# Range: 1.0E-5 ~ 0.1
+	thrustToMassAcceleration = 0.01
+	# Default: 0.035
+	# Range: 0.001 ~ 0.2
+	maximumAcceleration = 0.035
+	# Default: 4.0
+	# Range: 0.1 ~ 15.0
+	turnDegreesPerTick = 4.0
+	# Default: 0.94
+	# Range: 0.5 ~ 0.999
+	rollingVelocityMultiplier = 0.94
+	# Default: 0.7
+	# Range: 0.1 ~ 0.999
+	brakingVelocityMultiplier = 0.7
+	# Default: 2.0
+	# Range: 1.5 ~ 3.0
+	hoverHeight = 2.0
+	# Default: 0.14
+	# Range: 0.01 ~ 0.5
+	hoverCorrection = 0.14
+	# Default: 0.55
+	# Range: 0.1 ~ 0.99
+	verticalVelocityMultiplier = 0.55
+	# Default: 0.2
+	# Range: 0.01 ~ 0.5
+	maximumVerticalSpeed = 0.2
+	# Default: 0.035
+	# Range: 0.001 ~ 0.1
+	gravityPerTick = 0.035
+	# Default: 0.08
+	# Range: 0.001 ~ 10.0
+	idleEnergyPerTick = 0.08
+	# Default: 0.012
+	# Range: 1.0E-4 ~ 1.0
+	energyPerThrust = 0.012
+	# Default: 0.02
+	# Range: 0.0 ~ 10.0
+	steeringEnergyPerTick = 0.02
+	# Default: 0.002
+	# Range: 0.0 ~ 1.0
+	energyPerMass = 0.002
+
+[handling]
+	# Default: 0.12
+	# Range: 0.0 ~ 1.0
+	inertiaPenalty = 0.12
+	# Default: 0.35
+	# Range: 0.0 ~ 4.0
+	referenceRadiusSquared = 0.35
+	# Default: 0.55
+	# Range: 0.5 ~ 1.0
+	minimumResponse = 0.55
+	# Default: 0.25
+	# Range: 0.0 ~ 0.35
+	maximumThrustTrimFraction = 0.25
+	# Default: 0.75
+	# Range: 0.0 ~ 1.0
+	stabilizerDamping = 0.75
+	# Default: 0.25
+	# Range: 0.0 ~ 0.5
+	maximumSpeedSteeringLoss = 0.25

@@ -1,0 +1,311 @@
+# Default: 15
+# Range: 1 ~ 100
+blockLevel = 15
+# Default: 35
+# Range: 1 ~ 100
+stoneLevel = 35
+# Default: 10
+# Range: 1 ~ 1200
+actionIntervalTicks = 10
+# Default: 2
+# Range: 1 ~ 1200
+globalActionIntervalTicks = 2
+# Default: 128
+# Range: 1 ~ 1024
+journalBudget = 128
+# Default: 6.0
+# Range: 2.0 ~ 24.0
+range = 6.0
+# Default: 3.0
+# Range: 1.0 ~ 6.0
+holdDistance = 3.0
+# Default: 0.5
+# Range: 0.1 ~ 2.0
+holdDistanceStep = 0.5
+# Default: 0.25
+# Range: 0.01 ~ 0.5
+moveStepPerTick = 0.25
+# Default: 1.75
+# Range: 1.0 ~ 2.0
+dropSnapDistance = 1.75
+# Default: 4.0
+# Range: 0.0 ~ 1000.0
+grabBaseCost = 4.0
+# Default: 2.0
+# Range: 0.01 ~ 1000.0
+grabCostPerMass = 2.0
+# Default: 0.8
+# Range: 0.01 ~ 1000.0
+holdCostPerMassPerSecond = 0.8
+# Default: 1.0
+# Range: 0.1 ~ 10.0
+lightMass = 1.0
+# Default: 2.5
+# Range: 0.1 ~ 10.0
+stoneMass = 2.5
+# Default: 0.5
+# Range: 0.1 ~ 10.0
+veryLightMass = 0.5
+# Default: 5.0
+# Range: 0.1 ~ 10.0
+heavyMass = 5.0
+# Default: 9.0
+# Range: 0.1 ~ 10.0
+extremeMass = 9.0
+# Default: 60
+# Range: 15 ~ 100
+heavyLevel = 60
+# Default: 85
+# Range: 15 ~ 100
+extremeLevel = 85
+
+[inspection]
+	# Default: 10
+	# Range: 5 ~ 40
+	snapshotIntervalTicks = 10
+	# Default: 5
+	# Range: 1 ~ 20
+	requestIntervalTicks = 5
+	# Default: 60
+	# Range: 40 ~ 200
+	subscriptionTicks = 60
+	# Default: 16
+	# Range: 1 ~ 128
+	maximumSnapshotsPerTick = 16
+	# Default: 60
+	# Range: 10 ~ 200
+	feedbackTicks = 60
+
+[group]
+	levels = [15, 35, 60, 85, 100]
+	maximumBlocks = [1, 3, 8, 16, 32]
+	ranges = [6, 10, 15, 20, 24]
+	# Default: 8
+	# Range: 1 ~ 24
+	maximumSelectionManhattanRadius = 8
+	# Default: 8192
+	# Range: 256 ~ 32768
+	maximumSweptCells = 8192
+	# Default: 45
+	# Range: 15 ~ 100
+	throwLevel = 45
+	# Default: 40
+	# Range: 1 ~ 100
+	maximumFlightTicks = 40
+	# Default: 7.0
+	# Range: 0.0 ~ 1000.0
+	throwBaseCost = 7.0
+	# Default: 3.0
+	# Range: 0.0 ~ 1000.0
+	throwCostPerMass = 3.0
+	# Default: 1.2
+	# Range: 0.1 ~ 1.5
+	throwSpeed = 1.2
+	# Default: 0.03
+	# Range: 0.0 ~ 0.1
+	gravityPerTick = 0.03
+	# Default: 12.0
+	# Range: 0.0 ~ 100.0
+	maximumImpactDamage = 12.0
+	# Default: 2.0
+	# Range: 0.0 ~ 10.0
+	impactDamagePerMassSpeed = 2.0
+
+[vehicle]
+	# Default: 25
+	# Range: 1 ~ 100
+	stabilizeLevel = 25
+	# Default: 45
+	# Range: 1 ~ 100
+	brakeLevel = 45
+	# Default: 80
+	# Range: 20 ~ 72000
+	cooldownTicks = 80
+	# Default: 20.0
+	# Range: 0.1 ~ 1000.0
+	maximumMass = 20.0
+	# Default: 4.0
+	# Range: 0.1 ~ 1000.0
+	baseCost = 4.0
+	# Default: 0.5
+	# Range: 0.01 ~ 100.0
+	costPerMass = 0.5
+	# Default: 0.25
+	# Range: 0.05 ~ 0.95
+	retainedMotion = 0.25
+	# Default: 70
+	# Range: 1 ~ 100
+	liftLevel = 70
+	# Default: 60
+	# Range: 20 ~ 100
+	liftTicks = 60
+	# Default: 1.2
+	# Range: 0.5 ~ 2.5
+	liftRise = 1.2
+	# Default: 0.08
+	# Range: 0.02 ~ 0.2
+	liftStepPerTick = 0.08
+	# Default: 20.0
+	# Range: 0.1 ~ 64.0
+	maximumLiftMass = 20.0
+	# Default: 20.0
+	# Range: 1.0 ~ 200.0
+	liftBaseCost = 20.0
+	# Default: 0.8
+	# Range: 0.1 ~ 4.0
+	liftPrepaidCostPerMassSecond = 0.8
+
+[mob]
+	# Default: 5
+	# Range: 1 ~ 100
+	pushLevel = 5
+	# Default: 15
+	# Range: 1 ~ 100
+	pullLevel = 15
+	# Default: 40
+	# Range: 20 ~ 72000
+	cooldownTicks = 40
+	# Default: 8
+	# Range: 1 ~ 10
+	impulseTicks = 8
+	# Default: 128
+	# Range: 1 ~ 512
+	maxActiveImpulses = 128
+	# Default: 256
+	# Range: 32 ~ 2048
+	maxPathCells = 256
+	# Default: 0.9
+	# Range: 0.1 ~ 1.5
+	pushSpeed = 0.9
+	# Default: 0.6
+	# Range: 0.1 ~ 1.5
+	pullSpeed = 0.6
+	# Default: 1.25
+	# Range: 0.1 ~ 1.5
+	maxSpeed = 1.25
+	# Default: 0.15
+	# Range: 0.0 ~ 0.3
+	lift = 0.15
+	# Default: 8.0
+	# Range: 0.1 ~ 1000.0
+	pushCost = 8.0
+	# Default: 10.0
+	# Range: 0.1 ~ 1000.0
+	pullCost = 10.0
+	# Default: 2.0
+	# Range: 0.0 ~ 1000.0
+	costPerMass = 2.0
+	# Default: 0.65
+	# Range: 0.1 ~ 10.0
+	massVolumeUnit = 0.65
+	# Default: 0.25
+	# Range: 0.1 ~ 4.0
+	minMass = 0.25
+	# Default: 32.0
+	# Range: 4.0 ~ 64.0
+	maxMass = 32.0
+	# Default: 0.95
+	# Range: 0.5 ~ 1.0
+	immuneResistance = 0.95
+	# Default: 100
+	# Range: 10 ~ 100
+	suspensionMaximumTicks = 100
+	# Default: 2.5
+	# Range: 0.25 ~ 2.5
+	suspensionMaximumRise = 2.5
+	# Default: 0.1
+	# Range: 0.02 ~ 0.2
+	suspensionStepPerTick = 0.1
+	# Default: 8.0
+	# Range: 0.1 ~ 32.0
+	suspensionMaximumMass = 8.0
+	# Default: 0.5
+	# Range: 0.1 ~ 2.5
+	suspensionMinimumPracticeRise = 0.5
+
+[advanced]
+	# Default: 5
+	# Range: 1 ~ 20
+	channelIntervalTicks = 5
+	# Default: 4
+	# Range: 0 ~ 4
+	controlSlownessBaseAmplifier = 4
+	# Default: 0.1
+	# Range: 0.01 ~ 1.0
+	channelEnergyFraction = 0.1
+	# Default: 8
+	# Range: 1 ~ 16
+	maximumAreaTargets = 8
+	# Default: 3
+	# Range: 1 ~ 8
+	maximumLightningTargets = 3
+	# Default: 4.0
+	# Range: 1.0 ~ 8.0
+	lightningChainRadius = 4.0
+
+[debris]
+	# Default: 32
+	# Range: 1 ~ 128
+	maximumActiveShields = 32
+	# Default: 128
+	# Range: 1 ~ 1024
+	maximumArrowSweepsPerTick = 128
+	# Default: 2.0
+	# Range: 0.1 ~ 50.0
+	energyPerBlockedArrow = 2.0
+
+[tiers]
+	# Default: 24.0
+	# Range: 2.0 ~ 24.0
+	maximumRange = 24.0
+	# Default: 4.0
+	# Range: 2.0 ~ 24.0
+	belowFirstBlockRange = 4.0
+
+[distance]
+	# Default: 0.04
+	# Range: 0.0 ~ 0.2
+	extraCostPerBlock = 0.04
+	# Default: 3.0
+	# Range: 1.0 ~ 6.0
+	freeRadius = 3.0
+	# Default: 2.0
+	# Range: 1.0 ~ 4.0
+	maximumCostMultiplier = 2.0
+
+[mass]
+	# Default: 0.5
+	# Range: 0.0 ~ 1.0
+	holdMovementMassExponent = 0.5
+
+[item]
+	# Default: 1
+	# Range: 1 ~ 100
+	minimumLevel = 1
+	# Default: 100
+	# Range: 10 ~ 100
+	maximumControlTicks = 100
+	# Default: 40
+	# Range: 10 ~ 400
+	cooldownTicks = 40
+	# Default: 128
+	# Range: 1 ~ 512
+	maximumSessions = 128
+	# Default: 0.25
+	# Range: 0.05 ~ 4.0
+	baseMass = 0.25
+	# Default: 0.75
+	# Range: 0.0 ~ 4.0
+	fullStackAdditionalMass = 0.75
+	# Default: 0.25
+	# Range: 0.02 ~ 0.4
+	moveStepPerTick = 0.25
+	# Default: 1.5
+	# Range: 0.5 ~ 6.0
+	minimumPracticeTravel = 1.5
+	# Default: 2.0
+	# Range: 0.1 ~ 100.0
+	baseCost = 2.0
+	# Default: 0.8
+	# Range: 0.1 ~ 4.0
+	prepaidHoldCostPerMassSecond = 0.8

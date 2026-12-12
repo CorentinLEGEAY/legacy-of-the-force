@@ -57,6 +57,8 @@ maxFps:30
 pauseOnLostFocus:false
 fullscreen:false
 enableVsync:false
+lang:fr_fr
+tutorialStep:none
 '@ | Set-Content -LiteralPath (Join-Path $profile 'options.txt') -Encoding ascii
 $programFile = Join-Path $repoPath ".tools/boss-solo-$Run-args.txt"
 ($template.Substring(0, $marker) + "# User Supplied Program Arguments`n--username`nForceTesterSolo`n--quickPlaySingleplayer`nBossValidation`n--width`n1280`n--height`n720`n") | Set-Content -LiteralPath $programFile -Encoding utf8NoBOM

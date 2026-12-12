@@ -1,0 +1,88 @@
+# Default: 1
+# Range: 1 ~ 32
+outboundEnergyCells = 1
+# Default: 1
+# Range: 1 ~ 32
+prepaidReturnEnergyCells = 1
+requirePortableTerminal = true
+# Default: 8
+# Range: 2 ~ 16
+arrivalSearchRadius = 8
+# Default: 4
+# Range: 1 ~ 16
+returnVerticalSearch = 4
+# Default: 40
+# Range: 10 ~ 1200
+minimumActionIntervalTicks = 40
+# Default: 200
+# Range: 0 ~ 1200
+combatLockTicks = 200
+
+	[environment.tatooine]
+		heatEnabled = true
+		dustEnabled = true
+		# Default: 600
+		# Range: 100 ~ 2400
+		exposureTicks = 600
+		# Default: 60
+		# Range: 20 ~ 100
+		weaknessTicks = 60
+
+	[environment.mustafar]
+		heatEnabled = true
+		# Default: 200
+		# Range: 100 ~ 1200
+		exposureTicks = 200
+		# Default: 60
+		# Range: 20 ~ 100
+		weaknessTicks = 60
+
+	[environment.dagobah]
+		mudSlowdownEnabled = true
+		# Default: 30
+		# Range: 20 ~ 60
+		mudSlowdownTicks = 30
+
+	[environment.ilum]
+		coldEnabled = true
+		# Default: 600
+		# Range: 100 ~ 2400
+		exposureTicks = 600
+		# Default: 60
+		# Range: 20 ~ 100
+		slownessTicks = 60
+
+	[environment.vehicles]
+		enabled = true
+		# Default: 0.92
+		# Range: 0.8 ~ 1.0
+		snowSpeedFactor = 0.92
+		# Default: 0.94
+		# Range: 0.8 ~ 1.0
+		sandSpeedFactor = 0.94
+		# Default: 0.9
+		# Range: 0.8 ~ 1.0
+		mudSpeedFactor = 0.9
+		# Default: 0.96
+		# Range: 0.8 ~ 1.0
+		heatSpeedFactor = 0.96
+		# Default: 0.92
+		# Range: 0.8 ~ 1.0
+		stormSpeedFactor = 0.92
+		# Default: 1.08
+		# Range: 1.0 ~ 1.25
+		energyFactor = 1.08
+		# Default: 0.25
+		# Range: 0.0 ~ 1.0
+		adaptedPenaltyFraction = 0.25
+
+[jedha]
+	# Default: 10
+	# Range: 10 ~ 60
+	runeInputIntervalTicks = 10
+	# Default: 40
+	# Range: 20 ~ 200
+	runeFailureDelayTicks = 40
+	# Default: 4.0
+	# Range: 1.0 ~ 20.0
+	unlockedMiningHardness = 4.0

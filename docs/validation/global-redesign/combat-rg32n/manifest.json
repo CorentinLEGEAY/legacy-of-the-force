@@ -1,0 +1,94 @@
+{
+  "files": [
+    {
+      "path": "boss-rg32n-launcher.log",
+      "bytes": 226,
+      "sha256": "C0E8F6B7480D0C505A4E2CA989ECB329A53C6E2FB24E13044633F08D6B8AFB54"
+    },
+    {
+      "path": "boss-rg32n-server.log",
+      "bytes": 13449,
+      "sha256": "4FDD7F44FD5A2D0F6BA1794797F70BE4A0FF3A1DE536308C6381CA6BF1565470"
+    },
+    {
+      "path": "config/fml.toml",
+      "bytes": 1550,
+      "sha256": "CC59FB1039726FDA3AB1EB69B06D9B9AEBB7496604EA579CFB735BC5377E7825"
+    },
+    {
+      "path": "config/legacyoftheforce-bosses.toml",
+      "bytes": 27090,
+      "sha256": "6D405257A7F649176D20B9DDBFC8880583C0774AB31BEC562ADC2F26EC1F0A20"
+    },
+    {
+      "path": "config/legacyoftheforce-force.toml",
+      "bytes": 6096,
+      "sha256": "2A8170035FF42614BC0293782C82BE2C43133F19EA36E4096467CD2D44325246"
+    },
+    {
+      "path": "config/legacyoftheforce-people.toml",
+      "bytes": 308,
+      "sha256": "D1B52FC82102B3D438FCCEEFDA6C3D8F5137CF1964D96AE70FDD46D4904283C9"
+    },
+    {
+      "path": "config/legacyoftheforce-saber.toml",
+      "bytes": 6978,
+      "sha256": "10FF267C988D3A69293BAA79E8264CB92D0AC0DE823433E3DEC8E5B0C4760F38"
+    },
+    {
+      "path": "config/legacyoftheforce-server.toml",
+      "bytes": 2391,
+      "sha256": "88F0F1B58AC45DAC455F65A9FEDD8985BEC97616E31287D8BF1BA18AEB8F50BD"
+    },
+    {
+      "path": "config/legacyoftheforce-speeder.toml",
+      "bytes": 3541,
+      "sha256": "C88F812C69AC4E69CB37AFBED7268442BECB719921722BD8362EAFA1FA474AE3"
+    },
+    {
+      "path": "config/legacyoftheforce-travel.toml",
+      "bytes": 1770,
+      "sha256": "904AA7EEAB66A33629AB4E360E581DB97F5AFA14C09205DE3B3137E9B1B3B75A"
+    },
+    {
+      "path": "config/neoforge-common.toml",
+      "bytes": 1050,
+      "sha256": "8575EB5DB529376141370DC9CF80BC762C4C70C22F538D3C89254B592E329F73"
+    },
+    {
+      "path": "config/neoforge-server.toml",
+      "bytes": 1177,
+      "sha256": "B1E3B38D612295F8D9DFA0FBDB538A992B7A1A3B7A766C491B4E9FDF3823396F"
+    },
+    {
+      "path": "result.json",
+      "bytes": 414,
+      "sha256": "65A6C151C622BC431B0F524B2FA0928AB9C1E64C68A8EA26B307CA7216102C9E"
+    },
+    {
+      "path": "server.log",
+      "bytes": 16004,
+      "sha256": "1AD4FF4F44090422585CC422E397DC65066E7E1DC0FE42339B9E24ECE7DD2B26"
+    },
+    {
+      "path": "validation/boss-frost_lord.nbt",
+      "bytes": 3248,
+      "sha256": "7307FF9FC78A14F125BA1BC6EA959328711429E68F393170C53CE3478B0A396E"
+    },
+    {
+      "path": "validation/boss-guardian.nbt",
+      "bytes": 3123,
+      "sha256": "317826B6423AB1B63BD848AC624987E5ED8A9FFC2008C37C28376441AB606DA4"
+    },
+    {
+      "path": "validation/boss-shard-muzzles.nbt",
+      "bytes": 693,
+      "sha256": "899074EFF9AC49FF727CB71B251004F8E39FFDBC82769F7926B0C16A7435C86B"
+    },
+    {
+      "path": "validation/boss-visible-target.nbt",
+      "bytes": 170,
+      "sha256": "E5F57780FE29073A735623C453AECDB1625AD9C39A33F3A02CBBE9A00EA36838"
+    }
+  ]
+}

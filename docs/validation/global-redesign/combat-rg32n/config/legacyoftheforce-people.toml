@@ -1,0 +1,15 @@
+# Default: 10
+# Range: 10 ~ 100
+minimumActionTicks = 10
+# Default: 80
+# Range: 20 ~ 1200
+tradeCooldownTicks = 80
+# Default: 5
+# Range: 1 ~ 20
+reputationPerUniqueHelp = 5
+# Default: 5
+# Range: 1 ~ 100
+trustedDialogueReputation = 5
+# Default: 250
+# Range: 0 ~ 1000
+cautiousAlignmentTenths = 250

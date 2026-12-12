@@ -1,0 +1,22 @@
+{
+  "case": "boss_tatooine_desert_exile_quarter",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 21428,
+  "artifactSha256": "301CCC1F52B5F5DC27CCA7A78B2C821A1C92F82EAB51F66354A598C11207EC9E",
+  "source": "3157a245b9687189ca1a0dd3913e9e334610c678",
+  "display": "3",
+  "dimension": "minecraft:overworld",
+  "screen": "world",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 497,
+  "minimumDisplayedFps": 134,
+  "maximumDisplayedFps": 143,
+  "guiScale": 2,
+  "programsReady": true,
+  "x": 1004.0,
+  "y": 120.8,
+  "z": 995.7,
+  "onGround": false,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

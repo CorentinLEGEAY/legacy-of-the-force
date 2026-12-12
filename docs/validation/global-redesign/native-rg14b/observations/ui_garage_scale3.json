@@ -1,0 +1,34 @@
+{
+  "case": "ui_garage_scale3",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 21428,
+  "artifactSha256": "301CCC1F52B5F5DC27CCA7A78B2C821A1C92F82EAB51F66354A598C11207EC9E",
+  "source": "3157a245b9687189ca1a0dd3913e9e334610c678",
+  "display": "3",
+  "dimension": "minecraft:overworld",
+  "screen": "SpeederGarageScreen",
+  "expectedSubjectOrScreen": false,
+  "nativeFrames": 1282,
+  "minimumDisplayedFps": 116,
+  "maximumDisplayedFps": 130,
+  "guiScale": 3,
+  "programsReady": true,
+  "x": 1000.5,
+  "y": 121.0,
+  "z": 997.5,
+  "onGround": true,
+  "windowWidth": 1280,
+  "windowHeight": 720,
+  "garageLabelOverflows": [
+    {
+      "key": "speeder.legacyoftheforce.part_short_engine_racer",
+      "pixels": 74,
+      "available": 70
+    },
+    {
+      "key": "speeder.legacyoftheforce.status_short_too_far",
+      "pixels": 132,
+      "available": 130
+    }
+  ]
+}

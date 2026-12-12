@@ -1,0 +1,20 @@
+{
+  "beforeSha256": "254B41DC53E40FCF730458439689A2B79ABF5C4D98E19AE3F458C5FF4396032C",
+  "afterSha256": "301CCC1F52B5F5DC27CCA7A78B2C821A1C92F82EAB51F66354A598C11207EC9E",
+  "changedEntries": [
+    "assets/legacyoftheforce/lang/en_us.json",
+    "assets/legacyoftheforce/lang/fr_fr.json",
+    "com/legacyoftheforce/client/BossBladeLayer.class",
+    "com/legacyoftheforce/client/IlumBossRenderer$Model.class",
+    "com/legacyoftheforce/client/IlumBossRenderer.class",
+    "com/legacyoftheforce/client/SpeederGarageScreen.class",
+    "com/legacyoftheforce/client/SpeederHullGeometry$Cell.class",
+    "com/legacyoftheforce/client/SpeederHullGeometry$Face.class",
+    "com/legacyoftheforce/client/SpeederHullGeometry$Module.class",
+    "com/legacyoftheforce/client/SpeederHullGeometry$Point.class",
+    "com/legacyoftheforce/client/SpeederHullGeometry.class",
+    "com/legacyoftheforce/planets/AlienLandscapeFeature$Settings.class",
+    "com/legacyoftheforce/planets/AlienLandscapeFeature.class"
+  ],
+  "bossProductionClassesUnchanged": true
+}

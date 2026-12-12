@@ -1,3 +1,12 @@
+## RG-01 à RG-04 — refonte globale développée, campagne native restante
+
+12 décembre 2026, nouvel objectif actif : boss (skin et gameplay), mobs, planètes/structures/terrains, speeders et interfaces. Mini-plan et fichiers : `docs/16_REFONTE_GLOBALE.md`. Douze silhouettes/atlas128px et animations de boss, sept modèles/accessoires de PNJ, carrosseries modulaires partagées monde/garage, panneaux/boutons holographiques et HUD Force revus. Footwork serveur borné/configurable entre attaques, anticipations/parades conservées. Six architectures traversables et six reliefs enrichis ; génération uniquement dans les nouveaux chunks, appuis/volume et réservations préflightés, pas de butin gratuit.
+
+Développement 1.3.0-dev. Build courant réussi, 169 JUnit/46 suites sans échec, audit JAR réussi. Un défaut d'accès de Mustafar détecté par le premier passage a été corrigé ; l'échec est conservé. Deux boots du JAR installé 5F600FFA… et oracle de sauvegarde/reprise verts, sorties 0. Dernier candidat 72D46493F7AE505E76C2EA5C9BD2E0B346203577B94937F3043DA77E708D341B : un seul renderer client diffère après suppression d'une allocation par face ; classes serveur et ressources identiques. Preuves `docs/validation/global-redesign/`. Aucun nouveau JAR distribué ni image ancienne réutilisée comme preuve du nouveau rendu.
+
+**EN COURS :** valider dans Minecraft les douze boss/sept PNJ, carrosseries et interfaces ; générer/visiter les six nouveaux mondes et architectures ; campagne de combats à deux clients, reprises/sécurité et solo. L'amélioration artistique/jouabilité n'est pas déduite des 169 tests ni du démarrage dédié. Prochaine tranche RG-05 : nouvelle copie avancée et profils natifs écran 3 sur le candidat figé, captures réelles puis corrections regroupées. Aucun blocage humain actuel.
+
+---
 ## WEB-01 — page de présentation et 12 captures natives livrées
 
 12 décembre 2026 : jeu lancé sur l'écran 3, client natif 11720, serveur dédié sur copie isolée. Douze PNG originaux : Force, doubles sabres, speeder, atelier, profil, boss et les six mondes. Aucun photomontage de gameplay ; scènes préparées, boss immobilisé pour le portrait, pas de nouvelle victoire/fabrication revendiquée. Les 49 fichiers du monde source sont inchangés.

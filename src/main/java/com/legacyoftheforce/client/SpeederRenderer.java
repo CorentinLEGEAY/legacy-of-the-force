@@ -20,7 +20,8 @@ public final class SpeederRenderer extends EntityRenderer<SpeederEntity> {
     private final Map<SpeederEntity, RenderLayout> layouts = new WeakHashMap<>();
     private record RenderModule(int index, String kind, double x, double y, double z, int rotation,
             ItemStack powered, ItemStack unpowered) {}
-    private record RenderLayout(SpeederBlueprint.Plan plan, List<RenderModule> modules,List<SpeederFrameRenderer.Box> frame) {
+    private record RenderLayout(SpeederBlueprint.Plan plan, List<RenderModule> modules,List<SpeederFrameRenderer.Box> frame,
+            List<SpeederHullGeometry.Face> hull,double centerX,double floor,double centerZ) {
         private static RenderLayout create(SpeederBlueprint.Plan plan) {
             int minX = Integer.MAX_VALUE, maxX = Integer.MIN_VALUE;
             int minZ = Integer.MAX_VALUE, maxZ = Integer.MIN_VALUE, floor = Integer.MAX_VALUE;
@@ -41,7 +42,8 @@ public final class SpeederRenderer extends EntityRenderer<SpeederEntity> {
                         SpeederColors.module(index, plan.primary(), plan.secondary(), plan.accent(), plan.lighting(), plan.pattern(), false)));
             }
             var points=modules.stream().map(part->new SpeederFrameRenderer.Point((float)part.x(),(float)part.y()-.135f,(float)part.z())).toList();
-            return new RenderLayout(plan,List.copyOf(modules),SpeederFrameRenderer.layout(points));
+            var hull=SpeederHullRenderer.geometry(plan.modules().stream().map(part->new SpeederHullGeometry.Module(part.kind().getPath(),part.at().x(),part.at().y(),part.at().z(),part.rotation())).toList());
+            return new RenderLayout(plan,List.copyOf(modules),SpeederFrameRenderer.layout(points),hull,centerX,floor,centerZ);
         }
     }
     public SpeederRenderer(EntityRendererProvider.Context context) { super(context); items = context.getItemRenderer(); shadowRadius = .8f; }
@@ -57,6 +59,11 @@ public final class SpeederRenderer extends EntityRenderer<SpeederEntity> {
             double detail=VisualQuality.detailDistance();boolean simplified=net.minecraft.client.Minecraft.getInstance().gameRenderer.getMainCamera().getPosition().distanceToSqr(entity.position())>detail*detail;
             poses.pushPose(); poses.mulPose(Axis.YP.rotationDegrees(180 - yaw));
             if(!simplified)SpeederFrameRenderer.render(layout.frame(),poses,buffers,light);
+            if(!simplified){
+                poses.pushPose();poses.translate(-layout.centerX()*.5,-layout.floor()*.5+.25,-layout.centerZ()*.5);poses.scale(.5f,.5f,.5f);
+                SpeederHullRenderer.render(layout.hull(),plan.get().primary(),plan.get().secondary(),plan.get().accent(),plan.get().lighting(),entity.charge()>0,poses,buffers,light);
+                poses.popPose();
+            }
             for (var part : layout.modules()) {
                 int health = entity.moduleHealth(part.index());
                 poses.pushPose(); poses.translate(part.x(), part.y(), part.z());

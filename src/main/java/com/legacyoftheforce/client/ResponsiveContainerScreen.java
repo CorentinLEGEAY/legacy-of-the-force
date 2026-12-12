@@ -22,10 +22,10 @@ public abstract class ResponsiveContainerScreen<T extends AbstractContainerMenu>
     }
     protected void initPreview(){
         for(var child:children())if(child instanceof AbstractWidget widget)normal.add(widget);
-        opener=addRenderableWidget(Button.builder(Component.translatable("preview.legacyoftheforce.open"),b->{if(menu.getCarried().isEmpty()){preview=true;setFocused(null);normal.forEach(w->w.visible=false);opener.visible=false;controls.forEach(w->w.visible=true);}}).bounds(leftPos+imageWidth-120,topPos+imageHeight-22,112,18).build());
+        opener=addRenderableWidget(HolographicButton.builder(Component.translatable("preview.legacyoftheforce.open"),b->{if(menu.getCarried().isEmpty()){preview=true;setFocused(null);normal.forEach(w->w.visible=false);opener.visible=false;controls.forEach(w->w.visible=true);}}).bounds(leftPos+imageWidth-120,topPos+imageHeight-22,112,18).build());
         opener.active=menu.getCarried().isEmpty()&&(!(menu instanceof com.legacyoftheforce.speeder.SpeederGarageMenu garage)||!garage.diagnostic());
         String[] keys={"left","right","up","down","out","in","reset","back"};int bw=Math.max(24,Math.min(76,(width-24)/8));int start=(width-bw*8)/2;
-        for(int i=0;i<keys.length;i++){int action=i;var button=addRenderableWidget(Button.builder(Component.translatable("preview.legacyoftheforce."+keys[i]),b->control(action)).bounds(start+i*bw,height-25,bw-2,20).build());button.visible=preview;controls.add(button);}
+        for(int i=0;i<keys.length;i++){int action=i;var button=addRenderableWidget(HolographicButton.builder(Component.translatable("preview.legacyoftheforce."+keys[i]),b->control(action)).bounds(start+i*bw,height-25,bw-2,20).build());button.visible=preview;controls.add(button);}
     }
     private void control(int action){switch(action){case 0->viewYaw-=15;case 1->viewYaw+=15;case 2->viewPitch=Math.min(80,viewPitch+10);case 3->viewPitch=Math.max(-65,viewPitch-10);case 4->viewZoom=Math.max(.4f,viewZoom/1.2f);case 5->viewZoom=Math.min(3,viewZoom*1.2f);case 6->{viewYaw=35;viewPitch=25;viewZoom=1;}case 7->{preview=false;rebuildWidgets();}}viewYaw%=360;}
     @Override protected void containerTick(){super.containerTick();if(opener!=null)opener.active=menu.getCarried().isEmpty()&&(!(menu instanceof com.legacyoftheforce.speeder.SpeederGarageMenu garage)||!garage.diagnostic());}

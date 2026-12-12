@@ -1,0 +1,7 @@
+{
+  "correction": "Keep a three-block-wide entrance through the Mustafar installation",
+  "scope": "First grouped build including outposts",
+  "failures": 1,
+  "reason": "org.opentest4j.AssertionFailedError: mustafar entrance obstructed ==> expected: <false> but was: <true>",
+  "tests": 167
+}

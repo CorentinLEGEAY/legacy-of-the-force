@@ -23,7 +23,7 @@ public final class SkillScreen extends AbstractContainerScreen<SkillMenu> {
             int footer=topPos+imageHeight-43;
             addRenderableWidget(ReadOnlyTextPane.pageButton(false,()->profileText.pageBy(-1)).bounds(leftPos+6,footer,26,17).build());
             addRenderableWidget(ReadOnlyTextPane.pageButton(true,()->profileText.pageBy(1)).bounds(leftPos+36,footer,26,17).build());
-            addRenderableWidget(Button.builder(Component.translatable("profile.legacyoftheforce.journal"),b->{if(minecraft.getConnection()!=null)minecraft.getConnection().sendCommand("lotf journal");})
+            addRenderableWidget(HolographicButton.builder(Component.translatable("profile.legacyoftheforce.journal"),b->{if(minecraft.getConnection()!=null)minecraft.getConnection().sendCommand("lotf journal");})
                     .bounds(leftPos+68,footer,imageWidth-74,17).build());
         }
         var visible=primitives?List.of(com.legacyoftheforce.core.api.PrimitivePowerRules.PATHS):SkillMenu.BRANCHES;
@@ -36,7 +36,7 @@ public final class SkillScreen extends AbstractContainerScreen<SkillMenu> {
                 var powers=visible.get(branch);int first=skillPage*rows;
                 for(int row=0;row<rows&&first+row<powers.size();row++) {
                     String power=powers.get(first+row);int index=SkillMenu.IDS.indexOf(power);
-                    var button=Button.builder(Component.translatable("power.legacyoftheforce."+power),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,index))
+                    var button=HolographicButton.builder(Component.translatable("power.legacyoftheforce."+power),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,index))
                             .bounds(leftPos+6+branch*columnWidth,topPos+35+row*17,primitives?imageWidth-18:columnWidth-5,16).build();
                     addRenderableWidget(button);nodes.put(index,button);
                 }
@@ -47,9 +47,9 @@ public final class SkillScreen extends AbstractContainerScreen<SkillMenu> {
             }
         }
         int tabWidth=(imageWidth-16)/3;
-        addRenderableWidget(Button.builder(Component.translatable("profile.legacyoftheforce.title"),b->{initialProfileApplied=true;profile=true;rebuildWidgets();}).bounds(leftPos+6,topPos+imageHeight-22,tabWidth-2,18).build());
-        addRenderableWidget(Button.builder(Component.translatable("power.legacyoftheforce.show_tree"),b->{initialProfileApplied=true;profile=false;primitives=false;skillPage=0;rebuildWidgets();}).bounds(leftPos+6+tabWidth,topPos+imageHeight-22,tabWidth-2,18).build());
-        addRenderableWidget(Button.builder(Component.translatable("power.legacyoftheforce.show_practice"),b->{initialProfileApplied=true;profile=false;primitives=true;skillPage=0;rebuildWidgets();}).bounds(leftPos+6+2*tabWidth,topPos+imageHeight-22,tabWidth-2,18).build());
+        addRenderableWidget(HolographicButton.builder(Component.translatable("profile.legacyoftheforce.title"),b->{initialProfileApplied=true;profile=true;rebuildWidgets();}).bounds(leftPos+6,topPos+imageHeight-22,tabWidth-2,18).build());
+        addRenderableWidget(HolographicButton.builder(Component.translatable("power.legacyoftheforce.show_tree"),b->{initialProfileApplied=true;profile=false;primitives=false;skillPage=0;rebuildWidgets();}).bounds(leftPos+6+tabWidth,topPos+imageHeight-22,tabWidth-2,18).build());
+        addRenderableWidget(HolographicButton.builder(Component.translatable("power.legacyoftheforce.show_practice"),b->{initialProfileApplied=true;profile=false;primitives=true;skillPage=0;rebuildWidgets();}).bounds(leftPos+6+2*tabWidth,topPos+imageHeight-22,tabWidth-2,18).build());
         containerTick();
     }
     @Override protected void containerTick() {super.containerTick();
@@ -69,7 +69,7 @@ public final class SkillScreen extends AbstractContainerScreen<SkillMenu> {
             button.setTooltip(Tooltip.create(tip));
         }
     }
-    @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY) {graphics.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xff142332);for(var entry:nodes.entrySet()) {var parent=nodes.get(menu.parent(entry.getKey()));if(parent==null||parent==entry.getValue())continue;var child=entry.getValue();int x1=parent.getX()+parent.getWidth()/2,y1=parent.getY()+parent.getHeight()/2,x2=child.getX()+child.getWidth()/2,y2=child.getY()+child.getHeight()/2;graphics.fill(Math.min(x1,x2),y1,Math.max(x1,x2)+1,y1+1,0xff557f9b);graphics.fill(x2,Math.min(y1,y2),x2+1,Math.max(y1,y2)+1,0xff557f9b);}}
+    @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY) {HolographicTheme.panel(graphics,leftPos,topPos,imageWidth,imageHeight);for(var entry:nodes.entrySet()) {var parent=nodes.get(menu.parent(entry.getKey()));if(parent==null||parent==entry.getValue())continue;var child=entry.getValue();int x1=parent.getX()+parent.getWidth()/2,y1=parent.getY()+parent.getHeight()/2,x2=child.getX()+child.getWidth()/2,y2=child.getY()+child.getHeight()/2;graphics.fill(Math.min(x1,x2),y1,Math.max(x1,x2)+1,y1+1,0xff557f9b);graphics.fill(x2,Math.min(y1,y2),x2+1,Math.max(y1,y2)+1,0xff557f9b);}}
     @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY) {graphics.drawString(font,title,6,5,0xc9f5ff,false);
         if(menu.status()>0)graphics.drawString(font,menu.status()==1?"[+]":"[!]",imageWidth-24,5,menu.status()==1?0xa6efb3:0xffd085,false);graphics.drawString(font,Component.translatable("power.legacyoftheforce.header",menu.level(),menu.points(),menu.alignment()/10.0),6,16,0xd5e9e9,false);if(profile){
             return;

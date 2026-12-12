@@ -34,14 +34,14 @@ public final class QuestJournalScreen extends AbstractContainerScreen<QuestJourn
         int footer=topPos+imageHeight-25;
         addRenderableWidget(ReadOnlyTextPane.pageButton(false,()->text.pageBy(-1)).bounds(leftPos+8,footer,28,18).build());
         addRenderableWidget(ReadOnlyTextPane.pageButton(true,()->text.pageBy(1)).bounds(leftPos+40,footer,28,18).build());
-        addRenderableWidget(Button.builder(Component.translatable("quest.legacyoftheforce.filter_"+filter),button->{
+        addRenderableWidget(HolographicButton.builder(Component.translatable("quest.legacyoftheforce.filter_"+filter),button->{
             filter=(filter+1)%4; text.setOffset(0); rebuildWidgets();
         }).bounds(leftPos+72,footer,Math.max(30,imageWidth-144),18).build());
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"),button->onClose())
+        addRenderableWidget(HolographicButton.builder(Component.translatable("gui.done"),button->onClose())
                 .bounds(leftPos+imageWidth-64,footer,56,18).build());
     }
     @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY) {
-        graphics.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xff142332);
+        HolographicTheme.panel(graphics,leftPos,topPos,imageWidth,imageHeight);
     }
     @Override protected void renderLabels(GuiGraphics graphics,int mouseX,int mouseY) {
         graphics.drawString(font,title,10,7,0xc9f5ff,false);

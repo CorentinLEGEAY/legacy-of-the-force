@@ -4,6 +4,7 @@
     "planet": "jedha",
     "landmark_chance": 6,
     "maximum_height": 26,
-    "detail_attempts": 0
+    "detail_attempts": 0,
+    "structure_chance": 12
   }
 }

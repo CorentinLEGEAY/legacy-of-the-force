@@ -38,12 +38,12 @@ public final class GalacticTerminalScreen extends AbstractContainerScreen<Galact
     }
     @Override protected void init() {
         super.init(); destinations.clear(); confirmation=-1; shown=menu.selectedPlanet();
-        for (var planet:PlanetId.values()) destinations.add(addRenderableWidget(Button.builder(name(planet),b->select(planet))
+        for (var planet:PlanetId.values()) destinations.add(addRenderableWidget(HolographicButton.builder(name(planet),b->select(planet))
                 .bounds(leftPos+8,topPos+24+planet.ordinal()*18,94,16).build()));
-        discover=addRenderableWidget(Button.builder(Component.translatable("travel.legacyoftheforce.decode"),b->click(2))
+        discover=addRenderableWidget(HolographicButton.builder(Component.translatable("travel.legacyoftheforce.decode"),b->click(2))
                 .bounds(leftPos+110,topPos+98,96,16).build());
-        outward=addRenderableWidget(Button.builder(Component.empty(),b->travel(0)).bounds(leftPos+212,topPos+98,100,16).build());
-        home=addRenderableWidget(Button.builder(Component.empty(),b->travel(1)).bounds(leftPos+110,topPos+118,202,16).build());
+        outward=addRenderableWidget(HolographicButton.builder(Component.empty(),b->travel(0)).bounds(leftPos+212,topPos+98,100,16).build());
+        home=addRenderableWidget(HolographicButton.builder(Component.empty(),b->travel(1)).bounds(leftPos+110,topPos+118,202,16).build());
         discover.setTooltip(Tooltip.create(Component.translatable("travel.legacyoftheforce.help")));
         updateButtons();
     }
@@ -70,7 +70,7 @@ public final class GalacticTerminalScreen extends AbstractContainerScreen<Galact
         }
     }
     @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY) {
-        graphics.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xff142332);
+        HolographicTheme.panel(graphics,leftPos,topPos,imageWidth,imageHeight);
         graphics.fill(leftPos+106,topPos+20,leftPos+314,topPos+95,0xff1d3344);
         for (var slot:menu.slots) {
             graphics.fill(leftPos+slot.x-1,topPos+slot.y-1,leftPos+slot.x+17,topPos+slot.y+17,0xff263c4b);

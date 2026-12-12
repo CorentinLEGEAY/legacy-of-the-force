@@ -118,6 +118,18 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         }
         if (kind.sacred() && sacredCombat.channeling()) return;
         if (cooldown > 0) {
+            if(vulnerable>0)getNavigation().stop();
+            if(phase()>0&&windup()==0&&vulnerable==0&&BossConfig.DUEL_FOOTWORK.get()){
+                if(cooldown<=BossConfig.RECOVERY_STILL_TICKS.get())getNavigation().stop();
+                else if(tickCount%BossConfig.FOOTWORK_INTERVAL.get()==0){
+                    var opponent=actors.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElseThrow();
+                    getLookControl().setLookAt(opponent);
+                    BossDuelTactics.destination(kind,position(),opponent.position(),BossArenaService.bounds(altar),getBbWidth()/2d,
+                            Math.sqrt(BossConfig.CLOSE_APPROACH_SQUARED.get()),Math.sqrt(BossConfig.RANGED_APPROACH_SQUARED.get()),
+                            (kind==BossKind.NIGHT_ASSASSIN||kind==BossKind.WANDERING_KNIGHT?BossConfig.MOBILE_FOOTWORK_SIDE:BossConfig.FOOTWORK_SIDE).get(),tickCount/BossConfig.FOOTWORK_ORBIT_PERIOD.get())
+                            .ifPresent(goal->getNavigation().moveTo(goal.x,goal.y,goal.z,1));
+                }
+            }
             cooldown--;
             if (phase() == 0 && cooldown == 0) {
                 scaled = true; getAttribute(Attributes.MAX_HEALTH).setBaseValue(BossConfig.health(kind, actors.size())); setHealth(getMaxHealth()); entityData.set(PHASE, 1);
@@ -164,7 +176,8 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         return new BossAttack[]{BossAttack.SLASH, BossAttack.DASH, BossAttack.PULL}[turn % 3];
     }
     private void release() {
-        var action = attack(); var target = serverLevel().getServer().getPlayerList().getPlayer(aimedPlayer);
+        var action = attack();
+        if(action.bladeStrike())swing(net.minecraft.world.InteractionHand.MAIN_HAND); var target = serverLevel().getServer().getPlayerList().getPlayer(aimedPlayer);
         if (kind.sacred() && sacredCombat.release(this, target, aim, action)) {
             // Temple counters and relic channels resolve on the server.
         } else if (kind.swamp() && swampCombat.release(this, target, aim, action)) {

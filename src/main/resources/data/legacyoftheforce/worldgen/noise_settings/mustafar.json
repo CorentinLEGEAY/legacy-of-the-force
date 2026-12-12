@@ -48,28 +48,57 @@
             "argument1": {
               "type": "minecraft:add",
               "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": 1.4,
+                  "argument2": {
+                    "type": "minecraft:abs",
+                    "argument": {
+                      "type": "minecraft:noise",
+                      "noise": "legacyoftheforce:mustafar_alien_macro",
+                      "xz_scale": 1,
+                      "y_scale": 0
+                    }
+                  }
+                },
+                "argument2": -0.65
+              },
+              "argument2": {
                 "type": "minecraft:mul",
-                "argument1": 1.4,
+                "argument1": 0.3,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "legacyoftheforce:mustafar_alien_detail",
+                  "xz_scale": 1,
+                  "y_scale": 0
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": -0.18,
                 "argument2": {
                   "type": "minecraft:abs",
                   "argument": {
                     "type": "minecraft:noise",
-                    "noise": "legacyoftheforce:mustafar_alien_macro",
+                    "noise": "legacyoftheforce:mustafar_alien_folds",
                     "xz_scale": 1,
                     "y_scale": 0
                   }
                 }
               },
-              "argument2": -0.65
-            },
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 0.3,
               "argument2": {
-                "type": "minecraft:noise",
-                "noise": "legacyoftheforce:mustafar_alien_detail",
-                "xz_scale": 1,
-                "y_scale": 0
+                "type": "minecraft:mul",
+                "argument1": 0.12,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "legacyoftheforce:mustafar_alien_rock_warp",
+                  "xz_scale": 1,
+                  "y_scale": 0.75
+                }
               }
             }
           }
@@ -108,28 +137,57 @@
             "argument1": {
               "type": "minecraft:add",
               "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": 1.4,
+                  "argument2": {
+                    "type": "minecraft:abs",
+                    "argument": {
+                      "type": "minecraft:noise",
+                      "noise": "legacyoftheforce:mustafar_alien_macro",
+                      "xz_scale": 1,
+                      "y_scale": 0
+                    }
+                  }
+                },
+                "argument2": -0.65
+              },
+              "argument2": {
                 "type": "minecraft:mul",
-                "argument1": 1.4,
+                "argument1": 0.3,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "legacyoftheforce:mustafar_alien_detail",
+                  "xz_scale": 1,
+                  "y_scale": 0
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": -0.18,
                 "argument2": {
                   "type": "minecraft:abs",
                   "argument": {
                     "type": "minecraft:noise",
-                    "noise": "legacyoftheforce:mustafar_alien_macro",
+                    "noise": "legacyoftheforce:mustafar_alien_folds",
                     "xz_scale": 1,
                     "y_scale": 0
                   }
                 }
               },
-              "argument2": -0.65
-            },
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 0.3,
               "argument2": {
-                "type": "minecraft:noise",
-                "noise": "legacyoftheforce:mustafar_alien_detail",
-                "xz_scale": 1,
-                "y_scale": 0
+                "type": "minecraft:mul",
+                "argument1": 0.12,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "legacyoftheforce:mustafar_alien_rock_warp",
+                  "xz_scale": 1,
+                  "y_scale": 0.75
+                }
               }
             }
           }

@@ -35,6 +35,12 @@ final class WorkshopPreviewRenderer {
         float scale=extent/(Math.max(maxX-minX+1,Math.max(maxY-minY+1,maxZ-minZ+1))+2)*zoom;
         var pose=graphics.pose();pose.scale(scale,-scale,scale);pose.translate(-cx,-cy,-cz);
         var mc=Minecraft.getInstance();
+        var hullModules=new java.util.ArrayList<SpeederHullGeometry.Module>();
+        for(int y=0;y<menu.gridHeight();y++)for(int z=0;z<menu.gridDepth();z++)for(int x=0;x<menu.gridWidth();x++){
+            int part=menu.gridModuleAt(x,y,z);
+            if(part>=0&&part<SpeederContent.PART_NAMES.size())hullModules.add(new SpeederHullGeometry.Module(SpeederContent.PART_NAMES.get(part),x,y,z,menu.gridRotationAt(x,y,z)));
+        }
+        SpeederHullRenderer.render(SpeederHullRenderer.geometry(hullModules),menu.primaryColor(),menu.secondaryColor(),menu.accentColor(),menu.lightingColor(),true,pose,graphics.bufferSource(),LightTexture.FULL_BRIGHT);
         for(int y=0;y<menu.gridHeight();y++)for(int z=0;z<menu.gridDepth();z++)for(int x=0;x<menu.gridWidth();x++){
             int part=menu.gridModuleAt(x,y,z);if(part<0||part>=SpeederContent.PART_NAMES.size())continue;
             pose.pushPose();pose.translate(x,y,z);pose.mulPose(Axis.YP.rotationDegrees(-90*menu.gridRotationAt(x,y,z)));

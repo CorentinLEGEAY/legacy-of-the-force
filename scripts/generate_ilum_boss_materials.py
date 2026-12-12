@@ -88,6 +88,9 @@ def generate():
     atlas(False).save(ROOT / 'ilum_guardian.png')
     atlas(True).save(ROOT / 'ilum_frost_lord.png')
     Image.new('RGB', (1, 1), (255, 255, 255)).save(ROOT / 'boss_blade.png')
+    # Keep historical generators from restoring the retired 64px costume contract.
+    from generate_character_atlases import generate as finish_characters
+    finish_characters()
 
 
 if __name__ == '__main__':

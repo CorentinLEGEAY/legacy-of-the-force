@@ -14,7 +14,7 @@ public final class ConversationScreen extends AbstractContainerScreen<Conversati
     private ReadOnlyTextPane text;
     public ConversationScreen(ConversationMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=320;imageHeight=240;}
     private void action(int id){if(minecraft!=null&&minecraft.gameMode!=null)minecraft.gameMode.handleInventoryButtonClick(menu.containerId,id);}
-    private void button(String key,int id,int column,int row){addRenderableWidget(Button.builder(Component.translatable("people.legacyoftheforce."+key),b->action(id)).bounds(leftPos+10+column*(imageWidth/2),topPos+imageHeight-72+row*22,imageWidth/2-20,20).build());}
+    private void button(String key,int id,int column,int row){addRenderableWidget(HolographicButton.builder(Component.translatable("people.legacyoftheforce."+key),b->action(id)).bounds(leftPos+10+column*(imageWidth/2),topPos+imageHeight-72+row*22,imageWidth/2-20,20).build());}
     @Override protected void init(){
         int previous=text!=null&&lastPage==menu.page()?text.offset():0;
         imageWidth=Math.min(340,width-8);imageHeight=Math.min(250,height-8);super.init();
@@ -24,7 +24,7 @@ public final class ConversationScreen extends AbstractContainerScreen<Conversati
         if(menu.page()==2){button("confirm_help",3,0,0);button("back",5,1,0);}
         else if(menu.page()==3){button("confirm_trade",4,0,0);button("back",5,1,0);}
         else {button("ask",0,0,0);if(!menu.helped())button("offer_help",1,1,0);if(menu.definition().result()!=null)button("barter",2,0,1);button("back",5,1,1);}
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(leftPos+10,topPos+imageHeight-26,imageWidth-20,20).build());
+        addRenderableWidget(HolographicButton.builder(Component.translatable("gui.done"),b->onClose()).bounds(leftPos+10,topPos+imageHeight-26,imageWidth-20,20).build());
     }
     private java.util.List<Component> paragraphs(){
         var result=new ArrayList<Component>();
@@ -42,6 +42,6 @@ public final class ConversationScreen extends AbstractContainerScreen<Conversati
         if(lastPage!=menu.page()||lastHelp!=(menu.helped()?1:0))rebuildWidgets();
         else if(text!=null)text.setParagraphs(paragraphs());
     }
-    @Override protected void renderBg(GuiGraphics g,float partial,int mouseX,int mouseY){g.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xff16232c);g.fill(leftPos,topPos,leftPos+3,topPos+imageHeight,0xffbc9761);}
+    @Override protected void renderBg(GuiGraphics g,float partial,int mouseX,int mouseY){HolographicTheme.panel(g,leftPos,topPos,imageWidth,imageHeight);}
     @Override protected void renderLabels(GuiGraphics g,int mouseX,int mouseY){g.drawString(font,title,10,8,0xffdfab,false);}
 }

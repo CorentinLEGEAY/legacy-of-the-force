@@ -4,6 +4,7 @@
     "planet": "mustafar",
     "landmark_chance": 3,
     "maximum_height": 24,
-    "detail_attempts": 0
+    "detail_attempts": 0,
+    "structure_chance": 14
   }
 }

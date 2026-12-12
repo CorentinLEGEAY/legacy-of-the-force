@@ -1123,5 +1123,8 @@
   "subtitles.legacyoftheforce.ambience_endor": "Souffle de la canopée",
   "subtitles.legacyoftheforce.ambience_mustafar": "Grondement des rifts volcaniques",
   "subtitles.legacyoftheforce.ambience_dagobah": "Murmures des marais",
-  "subtitles.legacyoftheforce.ambience_jedha": "Vent dans les arches sacrées"
+  "subtitles.legacyoftheforce.ambience_jedha": "Vent dans les arches sacrées",
+  "hud.legacyoftheforce.instrument_title": "FORCE · NIVEAU %s",
+  "hud.legacyoftheforce.instrument_stats": "XP %s   ·   Alignement %s",
+  "hud.legacyoftheforce.instrument_energy": "Énergie   %s / %s"
 }

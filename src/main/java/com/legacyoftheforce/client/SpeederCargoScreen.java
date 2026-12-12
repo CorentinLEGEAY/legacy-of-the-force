@@ -10,7 +10,7 @@ import net.minecraft.world.entity.player.Inventory;
 public final class SpeederCargoScreen extends AbstractContainerScreen<SpeederCargoMenu> {
     public SpeederCargoScreen(SpeederCargoMenu menu,Inventory inventory,Component title){super(menu,inventory,title);imageWidth=176;imageHeight=199;inventoryLabelX=8;inventoryLabelY=100;}
     @Override protected void renderBg(GuiGraphics graphics,float partialTick,int mouseX,int mouseY){
-        graphics.fill(leftPos,topPos,leftPos+imageWidth,topPos+imageHeight,0xff142332);
+        HolographicTheme.panel(graphics,leftPos,topPos,imageWidth,imageHeight);
         for(int i=0;i<menu.slots.size();i++){var slot=menu.slots.get(i);int color=i<27&&i>=menu.capacity()?0xff28323d:0xff52687a;
             graphics.fill(leftPos+slot.x-1,topPos+slot.y-1,leftPos+slot.x+17,topPos+slot.y+17,color);}
     }

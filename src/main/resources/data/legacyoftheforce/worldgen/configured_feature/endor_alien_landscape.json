@@ -4,6 +4,7 @@
     "planet": "endor",
     "landmark_chance": 8,
     "maximum_height": 24,
-    "detail_attempts": 22
+    "detail_attempts": 22,
+    "structure_chance": 10
   }
 }

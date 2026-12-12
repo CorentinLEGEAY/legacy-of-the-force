@@ -44,58 +44,58 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         paintWidth = Math.clamp(minecraft.getWindow().getGuiScaledWidth() - 268, 52, PAINT_WIDTH);
         imageWidth = 268 + paintWidth;
         super.init();
-        layerButton = addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.layer", layer + 1, menu.gridHeight()), b -> {
+        layerButton = addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.layer", layer + 1, menu.gridHeight()), b -> {
             layer = (layer + 1) % menu.gridHeight(); b.setMessage(Component.translatable("speeder.legacyoftheforce.layer", layer + 1, menu.gridHeight()));
         }).bounds(leftPos + 8, topPos + 20, 65, 14).build());
-        addRenderableWidget(Button.builder(Component.literal("↗"),b->click(menu.gridWidth()<=5?2001:menu.gridWidth()<=9?2002:2000))
+        addRenderableWidget(HolographicButton.builder(Component.literal("↗"),b->click(menu.gridWidth()<=5?2001:menu.gridWidth()<=9?2002:2000))
                 .bounds(leftPos+76,topPos+20,32,14).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.grid_help"))).build());
-        addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.rotate"), b -> click(55)).bounds(leftPos + 111, topPos + 20, 38, 14)
+        addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.rotate"), b -> click(55)).bounds(leftPos + 111, topPos + 20, 38, 14)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.rotation_help"))).build());
-        addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.example"), b -> {
+        addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.example"), b -> {
             layer = 1; layerButton.setMessage(Component.translatable("speeder.legacyoftheforce.layer", layer + 1, menu.gridHeight())); click(57);
         }).bounds(leftPos + 121, topPos + 38, 28, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.example_help"))).build());
         gridButtons.clear();
         for (int z = 0; z < 5; z++) for (int x = 0; x < 12; x++) {
             int column = x, row = z;
-            var widget=addRenderableWidget(Button.builder(Component.empty(),b->click(1000+column+12*(row+5*layer))).bounds(leftPos+8,topPos+38,10,10).build());
+            var widget=addRenderableWidget(HolographicButton.builder(Component.empty(),b->click(1000+column+12*(row+5*layer))).bounds(leftPos+8,topPos+38,10,10).build());
             gridButtons.add(new GridButton(widget,x,z));
         }
         partButtons.clear();
         for (int i = 0; i < 5; i++) {
             int row = i;
-            partButtons.add(addRenderableWidget(Button.builder(Component.empty(), b -> {
+            partButtons.add(addRenderableWidget(HolographicButton.builder(Component.empty(), b -> {
                 int part = row == 4 ? SpeederContent.PART_NAMES.size() : partPage * 4 + row;
                 if (part <= SpeederContent.PART_NAMES.size()) click(2100 + part);
             }).bounds(leftPos + 154, topPos + 20 + i * 18, 78, 16).build()));
         }
-        addRenderableWidget(Button.builder(Component.literal(">"), b -> partPage = (partPage + 1) % ((SpeederContent.PART_NAMES.size() + 3) / 4))
+        addRenderableWidget(HolographicButton.builder(Component.literal(">"), b -> partPage = (partPage + 1) % ((SpeederContent.PART_NAMES.size() + 3) / 4))
                 .bounds(leftPos + 234, topPos + 20, 14, 88).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.next_parts"))).build());
-        addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.save_short"), b -> click(56)).bounds(leftPos + 154, topPos + 112, 44, 16)
+        addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.save_short"), b -> click(56)).bounds(leftPos + 154, topPos + 112, 44, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.save"))).build());
-        addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.build"), b -> click(58)).bounds(leftPos + 200, topPos + 112, 48, 16)
+        addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.build"), b -> click(58)).bounds(leftPos + 200, topPos + 112, 48, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.build_help"))).build());
         editorWidgets.clear();
         for (var child : children()) if (child instanceof net.minecraft.client.gui.components.AbstractWidget widget) editorWidgets.add(widget);
-        modeButton = addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.diagnostic"), b -> click(59))
+        modeButton = addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.diagnostic"), b -> click(59))
                 .bounds(leftPos + 170, topPos + 4, 78, 14)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.diagnostic_help"))).build());
-        rechargeButton = addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.recharge"), b -> click(60))
+        rechargeButton = addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.recharge"), b -> click(60))
                 .bounds(leftPos + 8, topPos + 91, 104, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.recharge_help"))).build());
-        repairButton = addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.repair"), b -> click(61))
+        repairButton = addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.repair"), b -> click(61))
                 .bounds(leftPos + 128, topPos + 91, 120, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.repair_help"))).build());
-        dyeButton = addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.paint_dye_short"), b -> click(62))
+        dyeButton = addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.paint_dye_short"), b -> click(62))
                 .bounds(leftPos + 260, topPos + 20, paintWidth, 16).build());
-        zoneButton = addRenderableWidget(Button.builder(Component.empty(), b -> click(63)).bounds(leftPos + 260, topPos + 60, paintWidth, 16).build());
-        paintButton = addRenderableWidget(Button.builder(Component.empty(), b -> click(menu.diagnostic() ? 65 : 64)).bounds(leftPos + 260, topPos + 82, paintWidth, 16).build());
-        recycleButton = addRenderableWidget(Button.builder(Component.empty(), b -> click(66)).bounds(leftPos + 260, topPos + 202, paintWidth, 16)
+        zoneButton = addRenderableWidget(HolographicButton.builder(Component.empty(), b -> click(63)).bounds(leftPos + 260, topPos + 60, paintWidth, 16).build());
+        paintButton = addRenderableWidget(HolographicButton.builder(Component.empty(), b -> click(menu.diagnostic() ? 65 : 64)).bounds(leftPos + 260, topPos + 82, paintWidth, 16).build());
+        recycleButton = addRenderableWidget(HolographicButton.builder(Component.empty(), b -> click(66)).bounds(leftPos + 260, topPos + 202, paintWidth, 16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.recycle_help"))).build());
         nameBox=addRenderableWidget(new net.minecraft.client.gui.components.EditBox(font,leftPos+8,topPos+imageHeight-22,96,18,Component.translatable("speeder.legacyoftheforce.draft_name")));
         nameBox.setMaxLength(40);nameBox.setValue(editedName);nameBox.setHint(Component.translatable("speeder.legacyoftheforce.draft_name"));nameBox.setResponder(value->editedName=value);
-        nameApply=addRenderableWidget(Button.builder(Component.translatable("speeder.legacyoftheforce.name_apply"),b->submitName()).bounds(leftPos+108,topPos+imageHeight-22,84,18).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.name_help"))).build());
-        var library=addRenderableWidget(Button.builder(Component.translatable("library.legacyoftheforce.open"),b->click(67))
+        nameApply=addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.name_apply"),b->submitName()).bounds(leftPos+108,topPos+imageHeight-22,84,18).tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.name_help"))).build());
+        var library=addRenderableWidget(HolographicButton.builder(Component.translatable("library.legacyoftheforce.open"),b->click(67))
                 // This row is shared with recycling, which is visible only in diagnostic mode.
                 .bounds(leftPos+260,topPos+202,paintWidth,16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("library.legacyoftheforce.open_help"))).build());
@@ -138,7 +138,7 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
         }
     }
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xff142332);
+        HolographicTheme.panel(graphics,leftPos,topPos,imageWidth,imageHeight);
         graphics.fill(leftPos + 253, topPos + 4, leftPos + 254, topPos + imageHeight - 4, 0xff52687a);
         int dye = menu.paintDye().getTextureDiffuseColor(); graphics.fill(leftPos + 260, topPos + 40, leftPos + 260 + paintWidth, topPos + 54, dye | 0xff000000);
         int[] palette={menu.primaryColor(),menu.secondaryColor(),menu.accentColor(),menu.lightingColor()};

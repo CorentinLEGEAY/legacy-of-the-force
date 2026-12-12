@@ -142,6 +142,9 @@ def worlds():
   source=DATA/f'worldgen/noise_settings/{planet}.json'
   settings=json.loads(source.read_text()) if source.exists() else copy.deepcopy(json.loads((DATA/'worldgen/noise_settings/endor.json').read_text()))
   macro=noise(planet+'_alien_macro',-8,[1,.65,.25]);detail=noise(planet+'_alien_detail',-5,[1,.45,.2])
+  folds=noise(planet+'_alien_folds',-6,[1,.4,.15])
+  rock_warp=noise(planet+'_alien_rock_warp',-4,[1,.35],y=.75)
+  folded={'type':'minecraft:abs','argument':folds}
   ridge={'type':'minecraft:abs','argument':macro}
   shape=add(mul(macro_amp,macro),mul(detail_amp,detail))
   if planet=='ilum':shape=add(add(mul(1.25,ridge),-.45),mul(.23,detail))
@@ -152,6 +155,14 @@ def worlds():
   if planet=='jedha':
    terraces={'type':'minecraft:range_choice','input':detail,'min_inclusive':-.12,'max_exclusive':.18,'when_in_range':.15,'when_out_of_range':mul(.4,detail)}
    shape=add(mul(macro_amp,macro),terraces)
+  # A separate middle scale breaks the old smooth hills; the small 3D term
+  # forms local shelves/overhangs without replacing the broad planetary silhouette.
+  if planet=='ilum':shape=add(shape,add(mul(.22,folded),mul(.14,rock_warp)))
+  if planet=='tatooine':shape=add(shape,add(mul(.18,folded),mul(.08,rock_warp)))
+  if planet=='endor':shape=add(shape,add(mul(-.20,folded),mul(.08,rock_warp)))
+  if planet=='mustafar':shape=add(shape,add(mul(-.18,folded),mul(.12,rock_warp)))
+  if planet=='dagobah':shape=add(shape,add(mul(.18,folded),-.08))
+  if planet=='jedha':shape=add(shape,add(mul(.12,folded),mul(.16,rock_warp)))
   density=add(grad(lo,hi),shape)
   density=binary('min',binary('max',density,grad(-64,-48,4,-4)),grad(240,272,4,-4))
   settings['noise_router']['initial_density_without_jaggedness']=density
@@ -170,7 +181,8 @@ def worlds():
   if planet=='mustafar':
    dimension_type=DATA/'dimension_type/mustafar.json';value=json.loads(dimension_type.read_text())
    value['fixed_time']=11000;value['ambient_light']=.16;write(dimension_type,value)
-  write(DATA/f'worldgen/configured_feature/{planet}_alien_landscape.json',{'type':NS+'alien_landscape','config':{'planet':planet,'landmark_chance':chance,'maximum_height':height,'detail_attempts':details}})
+  structure_chance={'ilum':18,'tatooine':12,'endor':10,'mustafar':14,'dagobah':10,'jedha':12}[planet]
+  write(DATA/f'worldgen/configured_feature/{planet}_alien_landscape.json',{'type':NS+'alien_landscape','config':{'planet':planet,'landmark_chance':chance,'maximum_height':height,'detail_attempts':details,'structure_chance':structure_chance}})
   write(DATA/f'worldgen/placed_feature/{planet}_alien_landscape.json',{'feature':NS+planet+'_alien_landscape','placement':[]})
   for path in (DATA/'worldgen/biome').glob(planet+'_*.json'):
    value=json.loads(path.read_text());value['effects']['fog_color']=fog;value['effects']['sky_color']=sky

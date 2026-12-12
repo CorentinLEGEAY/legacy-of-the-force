@@ -1,0 +1,27 @@
+package com.legacyoftheforce.bosses;
+
+import java.util.Optional;
+import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
+
+/** Bounded footwork goals; vanilla pathfinding and ArenaMovement still decide actual motion. */
+final class BossDuelTactics {
+    static Optional<Vec3> destination(BossKind kind,Vec3 boss,Vec3 target,AABB arena,double halfWidth,
+            double closeRange,double rangedRange,double side,int beat){
+        if(!Double.isFinite(boss.lengthSqr())||!Double.isFinite(target.lengthSqr())||!Double.isFinite(halfWidth)
+                ||!Double.isFinite(closeRange)||!Double.isFinite(rangedRange)||!Double.isFinite(side)||side<0||halfWidth<0||closeRange<1||rangedRange<1)return Optional.empty();
+        double margin=halfWidth+.1;
+        if(arena.getXsize()<=margin*2||arena.getZsize()<=margin*2)return Optional.empty();
+        var radial=boss.subtract(target).multiply(1,0,1);
+        if(radial.lengthSqr()<.001)radial=new Vec3(0,0,1);
+        radial=radial.normalize();var tangent=new Vec3(-radial.z,0,radial.x);
+        boolean ranged=kind==BossKind.FROST_LORD||kind==BossKind.DESERT_EXILE||kind==BossKind.FLAME_LORD||kind.swamp()||kind==BossKind.RELIC_LORD;
+        double preferred=ranged?rangedRange:closeRange;
+        double sign=(beat&1)==0?1:-1;
+        var direction=radial.add(tangent.scale(side*sign)).normalize();
+        var desired=target.add(direction.scale(preferred));
+        return Optional.of(new Vec3(Math.clamp(desired.x,arena.minX+margin,arena.maxX-margin),boss.y,
+                Math.clamp(desired.z,arena.minZ+margin,arena.maxZ-margin)));
+    }
+    private BossDuelTactics(){}
+}

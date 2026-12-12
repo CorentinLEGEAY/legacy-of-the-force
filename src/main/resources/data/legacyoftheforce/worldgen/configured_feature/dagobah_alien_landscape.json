@@ -4,6 +4,7 @@
     "planet": "dagobah",
     "landmark_chance": 5,
     "maximum_height": 20,
-    "detail_attempts": 24
+    "detail_attempts": 24,
+    "structure_chance": 10
   }
 }

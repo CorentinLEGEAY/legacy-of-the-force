@@ -1,0 +1,34 @@
+{
+  "installation": {
+    "path": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265\\mods\\legacyoftheforce-1.3.0-dev.jar",
+    "sha256": "5F600FFA657EB0FDB2ABBCB92B63F5EBAE3A021C5335621C375B4728BDA72352",
+    "disabledPriorArtifacts": [
+      {
+        "source": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265\\mods\\legacyoftheforce-1.2.0.jar",
+        "disabled": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265\\mods\\legacyoftheforce-1.2.0.jar.disabled-E31D22D4A872",
+        "sha256": "E31D22D4A8728FCBA79BF900D3EDD432708B778A6FC308482EC25C01DE5B2ADC",
+        "archive": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\candidates\\E31D22D4A8728FCBA79BF900D3EDD432708B778A6FC308482EC25C01DE5B2ADC.jar"
+      }
+    ]
+  },
+  "sourceJar": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\build\\libs\\legacyoftheforce-1.3.0-dev.jar",
+  "serverRoot": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265",
+  "jarSha256": "5F600FFA657EB0FDB2ABBCB92B63F5EBAE3A021C5335621C375B4728BDA72352",
+  "run": "rg01",
+  "world": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\.tools\\neoforge-prod-21.1.265\\jar-smoke-rg01",
+  "mixinVerbose": true,
+  "phases": [
+    {
+      "pid": 6016,
+      "phase": 1,
+      "exitCode": 0,
+      "forced": false
+    },
+    {
+      "pid": 7540,
+      "phase": 2,
+      "exitCode": 0,
+      "forced": false
+    }
+  ]
+}

@@ -45,28 +45,57 @@
             "argument1": {
               "type": "minecraft:add",
               "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": 1.25,
+                  "argument2": {
+                    "type": "minecraft:abs",
+                    "argument": {
+                      "type": "minecraft:noise",
+                      "noise": "legacyoftheforce:ilum_alien_macro",
+                      "xz_scale": 1,
+                      "y_scale": 0
+                    }
+                  }
+                },
+                "argument2": -0.45
+              },
+              "argument2": {
                 "type": "minecraft:mul",
-                "argument1": 1.25,
+                "argument1": 0.23,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "legacyoftheforce:ilum_alien_detail",
+                  "xz_scale": 1,
+                  "y_scale": 0
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": 0.22,
                 "argument2": {
                   "type": "minecraft:abs",
                   "argument": {
                     "type": "minecraft:noise",
-                    "noise": "legacyoftheforce:ilum_alien_macro",
+                    "noise": "legacyoftheforce:ilum_alien_folds",
                     "xz_scale": 1,
                     "y_scale": 0
                   }
                 }
               },
-              "argument2": -0.45
-            },
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 0.23,
               "argument2": {
-                "type": "minecraft:noise",
-                "noise": "legacyoftheforce:ilum_alien_detail",
-                "xz_scale": 1,
-                "y_scale": 0
+                "type": "minecraft:mul",
+                "argument1": 0.14,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "legacyoftheforce:ilum_alien_rock_warp",
+                  "xz_scale": 1,
+                  "y_scale": 0.75
+                }
               }
             }
           }
@@ -105,28 +134,57 @@
             "argument1": {
               "type": "minecraft:add",
               "argument1": {
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": 1.25,
+                  "argument2": {
+                    "type": "minecraft:abs",
+                    "argument": {
+                      "type": "minecraft:noise",
+                      "noise": "legacyoftheforce:ilum_alien_macro",
+                      "xz_scale": 1,
+                      "y_scale": 0
+                    }
+                  }
+                },
+                "argument2": -0.45
+              },
+              "argument2": {
                 "type": "minecraft:mul",
-                "argument1": 1.25,
+                "argument1": 0.23,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "legacyoftheforce:ilum_alien_detail",
+                  "xz_scale": 1,
+                  "y_scale": 0
+                }
+              }
+            },
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": 0.22,
                 "argument2": {
                   "type": "minecraft:abs",
                   "argument": {
                     "type": "minecraft:noise",
-                    "noise": "legacyoftheforce:ilum_alien_macro",
+                    "noise": "legacyoftheforce:ilum_alien_folds",
                     "xz_scale": 1,
                     "y_scale": 0
                   }
                 }
               },
-              "argument2": -0.45
-            },
-            "argument2": {
-              "type": "minecraft:mul",
-              "argument1": 0.23,
               "argument2": {
-                "type": "minecraft:noise",
-                "noise": "legacyoftheforce:ilum_alien_detail",
-                "xz_scale": 1,
-                "y_scale": 0
+                "type": "minecraft:mul",
+                "argument1": 0.14,
+                "argument2": {
+                  "type": "minecraft:noise",
+                  "noise": "legacyoftheforce:ilum_alien_rock_warp",
+                  "xz_scale": 1,
+                  "y_scale": 0.75
+                }
               }
             }
           }

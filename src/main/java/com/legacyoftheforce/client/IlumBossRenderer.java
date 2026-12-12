@@ -45,63 +45,23 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
         private final BossKind kind;
         Model(BossKind kind) {
             this.kind = kind;
-            if (kind == BossKind.GUARDIAN || kind == BossKind.FROST_LORD) {
-                root = IlumBossModel.bake(kind); head = root.getChild("head"); visor = head.getChild("visor");
-                arm = root.getChild("right_arm"); otherArm = root.getChild("left_arm"); blade = arm.getChild("blade");
-                leftLeg = root.getChild("left_leg"); rightLeg = root.getChild("right_leg");
-                return;
-            }
-            var mesh = new MeshDefinition(); var rootPart = mesh.getRoot();
-            var headPart = rootPart.addOrReplaceChild("head", CubeListBuilder.create().texOffs(0,0).addBox(-4,-8,-4,8,8,8), PartPose.ZERO);
-            headPart.addOrReplaceChild("visor", CubeListBuilder.create().texOffs(0,0).addBox(-3,-5,-4.1f,6,2,.2f), PartPose.ZERO);
-            var body = CubeListBuilder.create().texOffs(0,0).addBox(-4,0,-2,8,12,4);
-            if (kind == BossKind.WANDERING_KNIGHT) {
-                body.addBox(-5,0,-3,10,5,6).addBox(-4.5f,10,-2.5f,9,5,5).addBox(-4,7,-2.8f,8,2,1).addBox(1,7,-3.5f,2,3,1.5f);
-                headPart.addOrReplaceChild("hood", CubeListBuilder.create().texOffs(0,0).addBox(-4.5f,-8.5f,-3,9,1,8).addBox(-4.5f,-7.5f,3.5f,9,7,1), PartPose.ZERO);
-            } else if (kind == BossKind.DESERT_EXILE) {
-                body.addBox(-6,-1,1.5f,12,16,2).addBox(-6,10,-3.5f,12,7,7).addBox(-6,-1,-3,3,4,6);
-                headPart.addOrReplaceChild("wrap", CubeListBuilder.create().texOffs(0,0).addBox(-4.5f,-9,-4.5f,9,2,9).addBox(-4.5f,-3,-4.5f,9,3,1).addBox(3,-7,3.5f,2,13,1), PartPose.ZERO);
-            } else if (kind == BossKind.NATURE_KEEPER) {
-                body.addBox(-5,-1,-3,10,4,6).addBox(-5,9,-3,10,7,6).addBox(-4,2,2,8,10,2);
-                headPart.addOrReplaceChild("crown", CubeListBuilder.create().texOffs(0,0).addBox(-5,-9,-4,10,2,8).addBox(-6,-12,-2,2,5,3).addBox(4,-12,-2,2,5,3).addBox(-2,-11,1,4,3,3), PartPose.ZERO);
-            } else if (kind == BossKind.NIGHT_ASSASSIN) {
-                body.addBox(-4.5f,0,-3,9,10,1).addBox(-4,8,-2.7f,8,2,5.4f).addBox(-4,9,2,8,8,1.5f).addBox(-6,-1,-2.5f,3,4,5);
-                headPart.addOrReplaceChild("cowl", CubeListBuilder.create().texOffs(0,0).addBox(-4.5f,-8.5f,-4.5f,9,1,9).addBox(-4.5f,-7.5f,3,9,8,2).addBox(-3,-2,-4.5f,6,2,1), PartPose.ZERO);
-            } else if (kind == BossKind.RUINS_PROTECTOR) {
-                body.addBox(-6,-1,-3.5f,12,5,7).addBox(-5,9,-3,10,5,6).addBox(-4,3,-3,8,6,1.5f);
-                headPart.addOrReplaceChild("helm", CubeListBuilder.create().texOffs(0,0).addBox(-4.5f,-9,-4.5f,9,2,9).addBox(-5,-7,-3,1,6,7).addBox(4,-7,-3,1,6,7), PartPose.ZERO);
-            } else if (kind == BossKind.FLAME_LORD) {
-                body.addBox(-5,-1,1,10,17,2).addBox(-5,10,-3,10,7,6).addBox(-5,0,-3,10,3,1);
-                headPart.addOrReplaceChild("cinder_mask", CubeListBuilder.create().texOffs(0,0).addBox(-3,-7,-5,6,6,1).addBox(-4,-11,-2,2,4,3).addBox(2,-11,-2,2,4,3), PartPose.ZERO);
-            } else if (kind == BossKind.FORCE_HERMIT) {
-                body.addBox(-5,-1,-3,10,3,6).addBox(-4.5f,8,-2.5f,9,9,5).addBox(-4,5,-3,8,2,1).addBox(3,6,-3.5f,2,4,2);
-                headPart.addOrReplaceChild("mantle", CubeListBuilder.create().texOffs(0,0).addBox(-4.5f,-9,-3.5f,9,1,8).addBox(-4.5f,-8,3,9,8,1.5f), PartPose.ZERO);
-            } else if (kind == BossKind.ILLUSION_MASTER) {
-                body.addBox(-5,-1,1.5f,10,18,2).addBox(-5,10,-3,10,7,6).addBox(-5,0,-3,10,2,1).addBox(3,2,-3,2,8,1);
-                headPart.addOrReplaceChild("mirror_mask", CubeListBuilder.create().texOffs(0,0).addBox(-4.5f,-9,-4.5f,9,1,9).addBox(-3,-7,-5,6,6,1).addBox(-1,-11,0,2,3,5), PartPose.ZERO);
-            } else if (kind == BossKind.TEMPLE_GUARDIAN) {
-                body.addBox(-6,-1,-3,12,4,6).addBox(-5,9,-3,10,7,6).addBox(-2,0,-3,4,10,1).addBox(-5,2,2,10,12,1);
-                headPart.addOrReplaceChild("temple_helm", CubeListBuilder.create().texOffs(0,0).addBox(-4.5f,-9,-4.5f,9,1,9).addBox(-4,-7,-5,8,5,1).addBox(-1,-12,-1,2,4,4), PartPose.ZERO);
-            } else if (kind == BossKind.RELIC_LORD) {
-                body.addBox(-6,-1,1,12,18,2).addBox(-5,10,-3.5f,10,7,7).addBox(-5,-1,-3,10,3,1).addBox(-1,2,-3.5f,2,6,1.5f);
-                headPart.addOrReplaceChild("reliquary_mask", CubeListBuilder.create().texOffs(0,0).addBox(-3,-7,-5,6,6,1).addBox(-4.5f,-9,-4.5f,9,1,9).addBox(-5,-11,-1,2,4,4).addBox(3,-11,-1,2,4,4), PartPose.ZERO);
-            }
-            rootPart.addOrReplaceChild("body", body, PartPose.ZERO);
-            var swordArm = rootPart.addOrReplaceChild("right_arm", CubeListBuilder.create().texOffs(0,0).addBox(-3,-2,-2,4,12,4), PartPose.offset(-5,2,0));
-            swordArm.addOrReplaceChild("blade", CubeListBuilder.create().texOffs(0,0).addBox(-1.4f,8,-17,.8f,.8f,17), PartPose.ZERO);
-            rootPart.addOrReplaceChild("left_arm", CubeListBuilder.create().texOffs(0,0).addBox(-1,-2,-2,4,12,4), PartPose.offset(5,2,0));
-            rootPart.addOrReplaceChild("left_leg", CubeListBuilder.create().texOffs(0,0).addBox(-2,0,-2,4,12,4), PartPose.offset(1.9f,12,0));
-            rootPart.addOrReplaceChild("right_leg", CubeListBuilder.create().texOffs(0,0).addBox(-2,0,-2,4,12,4), PartPose.offset(-1.9f,12,0));
-            root = LayerDefinition.create(mesh,16,16).bakeRoot(); head = root.getChild("head"); visor = head.getChild("visor");
-            arm = root.getChild("right_arm"); otherArm = root.getChild("left_arm"); blade = arm.getChild("blade"); leftLeg = root.getChild("left_leg"); rightLeg = root.getChild("right_leg");
+            root = IlumBossModel.bake(kind); head = root.getChild("head"); visor = head.getChild("visor");
+            arm = root.getChild("right_arm"); otherArm = root.getChild("left_arm"); blade = arm.getChild("blade");
+            leftLeg = root.getChild("left_leg"); rightLeg = root.getChild("right_leg");
         }
         @Override public ModelPart root() { return root; }
         @Override public void setupAnim(IlumBossEntity entity, float swing, float amount, float age, float yaw, float pitch) {
+            root.getAllParts().forEach(ModelPart::resetPose);
             head.yRot = yaw * Mth.DEG_TO_RAD; head.xRot = pitch * Mth.DEG_TO_RAD;
             leftLeg.xRot = Mth.cos(swing * .6662f) * amount; rightLeg.xRot = -leftLeg.xRot;
             arm.xRot = entity.windup() > 0 ? -1.4f : -.15f + Mth.cos(swing * .6662f) * amount * .4f;
             arm.zRot = entity.attack() == BossAttack.GUARD ? -.7f : -.1f;
             otherArm.xRot = entity.attack() == BossAttack.PULL || entity.attack() == BossAttack.SHARDS ? -1.3f : -arm.xRot * .2f;
+            float motion = ClientConfig.REDUCED_MOTION.get() ? 0 : 1;
+            root.getChild("cape").xRot = .12f + Math.min(.38f, amount * .4f) + Mth.sin(age * .07f) * .025f * motion;
+            root.getChild("tabard_left").xRot = Math.max(0, -leftLeg.xRot) * .55f;
+            root.getChild("tabard_right").xRot = Math.max(0, -rightLeg.xRot) * .55f;
+            arm.yRot = entity.windup() > 0 ? -.35f : .05f;
             if (entity.attack() == BossAttack.SAND_GUST || entity.attack() == BossAttack.REPULSE || entity.attack() == BossAttack.SANDSTORM) otherArm.xRot = -1.5f;
             if (entity.attack() == BossAttack.CROSSCUT) { arm.zRot = -.8f; arm.xRot = -1.7f; }
             if (entity.attack() == BossAttack.RENEWAL || entity.attack() == BossAttack.ROOT_SNARE || entity.attack() == BossAttack.VERDANT_GUARD) otherArm.xRot = -1.4f;
@@ -111,6 +71,10 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             if (entity.attack() == BossAttack.BASTION_GUARD) { arm.zRot = -.8f; otherArm.zRot = .8f; }
             if (kind.sacred() && (entity.windup() > 0 || !entity.beamProjection().isEmpty())) { otherArm.xRot = -1.5f; otherArm.zRot = .2f; }
             if (kind.swamp() && entity.windup() > 0 && entity.attack() != BossAttack.STAFF_STRIKE) { otherArm.xRot = -1.5f; otherArm.zRot = .3f; }
+            // Vanilla synchronized swings keep impact animation visible after ATTACK returns to NONE.
+            float strike=Mth.sin(Mth.sqrt(Math.max(0,attackTime))*Mth.PI);
+            arm.xRot-=strike*1.6f;arm.yRot-=strike*.65f;
+            root.getChild("body").yRot=-strike*.18f;
         }
         @Override public void renderToBuffer(PoseStack poses, VertexConsumer vertices, int light, int overlay, int color) {
             blade.visible = false; visor.visible = false;

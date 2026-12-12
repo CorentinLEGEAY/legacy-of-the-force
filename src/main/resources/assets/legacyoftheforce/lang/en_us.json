@@ -1123,5 +1123,8 @@
   "subtitles.legacyoftheforce.ambience_endor": "Canopy rustle",
   "subtitles.legacyoftheforce.ambience_mustafar": "Volcanic rift rumble",
   "subtitles.legacyoftheforce.ambience_dagobah": "Bog chorus",
-  "subtitles.legacyoftheforce.ambience_jedha": "Wind through sacred arches"
+  "subtitles.legacyoftheforce.ambience_jedha": "Wind through sacred arches",
+  "hud.legacyoftheforce.instrument_title": "FORCE · LEVEL %s",
+  "hud.legacyoftheforce.instrument_stats": "XP %s   ·   Alignment %s",
+  "hud.legacyoftheforce.instrument_energy": "Energy   %s / %s"
 }

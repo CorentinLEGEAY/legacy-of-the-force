@@ -4,6 +4,7 @@
     "planet": "tatooine",
     "landmark_chance": 5,
     "maximum_height": 24,
-    "detail_attempts": 5
+    "detail_attempts": 5,
+    "structure_chance": 12
   }
 }

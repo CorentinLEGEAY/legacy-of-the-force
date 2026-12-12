@@ -46,3 +46,5 @@ ART-02 : programmes GLSL precision_item/precision_metal/precision_crystal origin
 PLAN-ART-01 :24textures/matériaux32px, végétaux et reliefs originaux produits par scripts/generate_alien_worlds.py ; six ambiances16s synthétisées sans échantillons externes par scripts/generate_planet_ambience.py. Aucun asset extrait d'un film ou jeu. Collecte et appréciation native documentées séparément dans14.
 
 PLAN-ART-01 : six textures célestes originales128px (sphères éclairées et bandes atmosphériques) générées mathématiquement par generate_alien_worlds.py ; aucune extraction de textures officielles.
+
+RG-01 à RG-04, développement 1.3 : douze costumes UV 128px et sept costumes de PNJ 64px originaux (`generate_character_atlases.py`), silhouettes articulées, carrosserie modulaire à facettes et panneaux holographiques dessinés dans le code. Six architectures planétaires et couches de relief supplémentaires conçues dans le dépôt. Aucun skin, modèle, son ou illustration extrait d'un autre jeu ou d'un film. Le rendu et les combats restent à contrôler dans la campagne native ; les images web de 1.2 ne prouvent pas cette refonte.

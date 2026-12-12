@@ -71,5 +71,7 @@ def main():
             v[prefix+'clue']=(clues_fr if fr else clues_en)[i]
         write(path,v)
     costumes()
+    from generate_character_atlases import people as finish_costumes
+    finish_costumes()
 
 if __name__=='__main__':main()

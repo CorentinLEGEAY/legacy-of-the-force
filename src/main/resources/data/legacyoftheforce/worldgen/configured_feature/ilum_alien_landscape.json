@@ -4,6 +4,7 @@
     "planet": "ilum",
     "landmark_chance": 3,
     "maximum_height": 30,
-    "detail_attempts": 9
+    "detail_attempts": 9,
+    "structure_chance": 18
   }
 }

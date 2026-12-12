@@ -1,0 +1,8 @@
+{
+  "scope": "Strict byte delta after removing per-face temporary arrays; server code/resources unchanged from installed boots",
+  "installedJarSha256": "5f600ffa657eb0fdb2abbcb92b63f5ebae3a021c5335621c375b4728bda72352",
+  "currentJarSha256": "72d46493f7ae505e76c2ea5c9bd2e0b346203577b94937f3043da77e708d341b",
+  "changedEntries": [
+    "com/legacyoftheforce/client/SpeederHullRenderer.class"
+  ]
+}

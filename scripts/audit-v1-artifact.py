@@ -33,7 +33,9 @@ def audit(path):
             texture=f'assets/legacyoftheforce/textures/entity/{boss}.png'
             data=archive.read(texture)
             assert data.startswith(b'\x89PNG\r\n\x1a\n'),f'Invalid boss atlas: {texture}'
-            if boss in {'ilum_guardian','ilum_frost_lord'}:
+            if tuple(int(x) for x in mod_version.split('-')[0].split('.')[:2]) >= (1,3):
+                assert int.from_bytes(data[16:20],'big')==128 and int.from_bytes(data[20:24],'big')==128,f'Wrong character atlas size: {texture}'
+            elif boss in {'ilum_guardian','ilum_frost_lord'}:
                 assert int.from_bytes(data[16:20],'big')==64 and int.from_bytes(data[20:24],'big')==64,f'Wrong Ilum atlas size: {texture}'
         assert 'assets/legacyoftheforce/textures/entity/boss_blade.png' in names,'Missing neutral boss blade material'
         sounds=parsed['assets/legacyoftheforce/sounds.json'];expected_sounds={'saber_ignite','saber_extinguish','saber_parry','saber_impact','speeder_engine'}|{'boss_'+boss+'_'+phase for boss in bosses for phase in ['warning','phase']}

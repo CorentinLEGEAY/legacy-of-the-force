@@ -4,6 +4,10 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 
 public final class BossConfig {
     public static final ModConfigSpec SPEC;
+    public static final ModConfigSpec.BooleanValue DUEL_FOOTWORK;
+    public static final ModConfigSpec.IntValue FOOTWORK_INTERVAL, RECOVERY_STILL_TICKS;
+    public static final ModConfigSpec.DoubleValue FOOTWORK_SIDE, MOBILE_FOOTWORK_SIDE;
+    public static final ModConfigSpec.IntValue FOOTWORK_ORBIT_PERIOD;
     public static final ModConfigSpec.DoubleValue HEALTH, DAMAGE, MIN_DAMAGE;
     public static final ModConfigSpec.ConfigValue<java.util.List<? extends Number>> PHASE_THRESHOLDS;
     public static final ModConfigSpec.IntValue MAX_ENERGY;
@@ -34,6 +38,14 @@ public final class BossConfig {
     private static final java.util.Map<BossAttack, AttackValues> ATTACKS = new java.util.EnumMap<>(BossAttack.class);
     static {
         var b = new ModConfigSpec.Builder();
+        DUEL_FOOTWORK = b.comment("Native pathfinding between attacks only; never moves a player or retargets a committed attack.")
+                .define("combat.duelFootwork",true);
+        FOOTWORK_INTERVAL = b.defineInRange("combat.footworkIntervalTicks",10,5,40);
+        FOOTWORK_SIDE = b.defineInRange("combat.footworkLateralRatio",.32d,0,1.5);
+        MOBILE_FOOTWORK_SIDE = b.defineInRange("combat.mobileFootworkLateralRatio",.65d,0,1.5);
+        FOOTWORK_ORBIT_PERIOD = b.defineInRange("combat.footworkDirectionPeriodTicks",40,20,200);
+        RECOVERY_STILL_TICKS = b.comment("Stop repositioning this many ticks before the next attack. Parried bosses remain stationary throughout vulnerability.")
+                .defineInRange("combat.preAttackStillTicks",12,4,40);
         PHASE_THRESHOLDS = b.comment("Health fractions for phases 2 and 3, in descending order; both strictly between 0 and 1.")
                 .define("combat.phaseHealthFractions", java.util.List.<Number>of(.7d, .3d), BossPhaseRules::validThresholds);
         MAX_ENERGY = b.comment("Initial and maximum arena energy. The schema safety limit remains 100; lowering this does not refill a saved boss.")

@@ -16,4 +16,10 @@ public enum BossAttack {
     RELIC_CUT(28,44,3,1,12), RELIC_SHIELD(42,90,4,0,28), RELIC_LIGHTNING(42,90,7,.45,30), RELIC_DRAIN(52,115,5,.8,34), RELIC_STEP(28,48,4,0,14), RELIC_STORM(58,130,7,.6,40);
     final int windup, cooldown, energy; final double range, damage;
     BossAttack(int windup, int cooldown, double range, double damage, int energy) { this.windup = windup; this.cooldown = cooldown; this.range = range; this.damage = damage; this.energy = energy; }
+    public boolean bladeStrike(){return switch(this){
+        case SLASH,HEAVY,DASH,RIPOSTE,VAULT,CROSSCUT,LEAP_STRIKE,SHADOW_DASH,AMBUSH,
+                PLATFORM_LEAP,STONE_RIPOSTE,RUIN_BREAKER,FLAME_DASH,FLAME_SWEEP,STAFF_STRIKE,
+                TEMPLE_CUT,TEMPLE_RIPOSTE,RELIC_CUT->true;
+        default->false;
+    };}
 }

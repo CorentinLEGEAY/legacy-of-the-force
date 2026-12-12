@@ -45,41 +45,70 @@
             "argument1": {
               "type": "minecraft:add",
               "argument1": {
-                "type": "minecraft:mul",
-                "argument1": 0.9,
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": 0.9,
+                  "argument2": {
+                    "type": "minecraft:noise",
+                    "noise": "legacyoftheforce:tatooine_alien_macro",
+                    "xz_scale": 1,
+                    "y_scale": 0
+                  }
+                },
                 "argument2": {
-                  "type": "minecraft:noise",
-                  "noise": "legacyoftheforce:tatooine_alien_macro",
-                  "xz_scale": 1,
-                  "y_scale": 0
+                  "type": "minecraft:mul",
+                  "argument1": 0.22,
+                  "argument2": {
+                    "type": "minecraft:noise",
+                    "noise": "legacyoftheforce:tatooine_alien_detail",
+                    "xz_scale": 1,
+                    "y_scale": 0
+                  }
+                }
+              },
+              "argument2": {
+                "type": "minecraft:range_choice",
+                "input": {
+                  "type": "minecraft:abs",
+                  "argument": {
+                    "type": "minecraft:noise",
+                    "noise": "legacyoftheforce:tatooine_alien_macro",
+                    "xz_scale": 1,
+                    "y_scale": 0
+                  }
+                },
+                "min_inclusive": 0,
+                "max_exclusive": 0.11,
+                "when_in_range": -0.85,
+                "when_out_of_range": 0.2
+              }
+            },
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": 0.18,
+                "argument2": {
+                  "type": "minecraft:abs",
+                  "argument": {
+                    "type": "minecraft:noise",
+                    "noise": "legacyoftheforce:tatooine_alien_folds",
+                    "xz_scale": 1,
+                    "y_scale": 0
+                  }
                 }
               },
               "argument2": {
                 "type": "minecraft:mul",
-                "argument1": 0.22,
+                "argument1": 0.08,
                 "argument2": {
                   "type": "minecraft:noise",
-                  "noise": "legacyoftheforce:tatooine_alien_detail",
+                  "noise": "legacyoftheforce:tatooine_alien_rock_warp",
                   "xz_scale": 1,
-                  "y_scale": 0
+                  "y_scale": 0.75
                 }
               }
-            },
-            "argument2": {
-              "type": "minecraft:range_choice",
-              "input": {
-                "type": "minecraft:abs",
-                "argument": {
-                  "type": "minecraft:noise",
-                  "noise": "legacyoftheforce:tatooine_alien_macro",
-                  "xz_scale": 1,
-                  "y_scale": 0
-                }
-              },
-              "min_inclusive": 0,
-              "max_exclusive": 0.11,
-              "when_in_range": -0.85,
-              "when_out_of_range": 0.2
             }
           }
         },
@@ -117,41 +146,70 @@
             "argument1": {
               "type": "minecraft:add",
               "argument1": {
-                "type": "minecraft:mul",
-                "argument1": 0.9,
+                "type": "minecraft:add",
+                "argument1": {
+                  "type": "minecraft:mul",
+                  "argument1": 0.9,
+                  "argument2": {
+                    "type": "minecraft:noise",
+                    "noise": "legacyoftheforce:tatooine_alien_macro",
+                    "xz_scale": 1,
+                    "y_scale": 0
+                  }
+                },
                 "argument2": {
-                  "type": "minecraft:noise",
-                  "noise": "legacyoftheforce:tatooine_alien_macro",
-                  "xz_scale": 1,
-                  "y_scale": 0
+                  "type": "minecraft:mul",
+                  "argument1": 0.22,
+                  "argument2": {
+                    "type": "minecraft:noise",
+                    "noise": "legacyoftheforce:tatooine_alien_detail",
+                    "xz_scale": 1,
+                    "y_scale": 0
+                  }
+                }
+              },
+              "argument2": {
+                "type": "minecraft:range_choice",
+                "input": {
+                  "type": "minecraft:abs",
+                  "argument": {
+                    "type": "minecraft:noise",
+                    "noise": "legacyoftheforce:tatooine_alien_macro",
+                    "xz_scale": 1,
+                    "y_scale": 0
+                  }
+                },
+                "min_inclusive": 0,
+                "max_exclusive": 0.11,
+                "when_in_range": -0.85,
+                "when_out_of_range": 0.2
+              }
+            },
+            "argument2": {
+              "type": "minecraft:add",
+              "argument1": {
+                "type": "minecraft:mul",
+                "argument1": 0.18,
+                "argument2": {
+                  "type": "minecraft:abs",
+                  "argument": {
+                    "type": "minecraft:noise",
+                    "noise": "legacyoftheforce:tatooine_alien_folds",
+                    "xz_scale": 1,
+                    "y_scale": 0
+                  }
                 }
               },
               "argument2": {
                 "type": "minecraft:mul",
-                "argument1": 0.22,
+                "argument1": 0.08,
                 "argument2": {
                   "type": "minecraft:noise",
-                  "noise": "legacyoftheforce:tatooine_alien_detail",
+                  "noise": "legacyoftheforce:tatooine_alien_rock_warp",
                   "xz_scale": 1,
-                  "y_scale": 0
+                  "y_scale": 0.75
                 }
               }
-            },
-            "argument2": {
-              "type": "minecraft:range_choice",
-              "input": {
-                "type": "minecraft:abs",
-                "argument": {
-                  "type": "minecraft:noise",
-                  "noise": "legacyoftheforce:tatooine_alien_macro",
-                  "xz_scale": 1,
-                  "y_scale": 0
-                }
-              },
-              "min_inclusive": 0,
-              "max_exclusive": 0.11,
-              "when_in_range": -0.85,
-              "when_out_of_range": 0.2
             }
           }
         },

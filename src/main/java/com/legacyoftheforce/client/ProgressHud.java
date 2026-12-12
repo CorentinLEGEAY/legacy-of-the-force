@@ -6,38 +6,34 @@ import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.client.event.ClientPlayerNetworkEvent;
 import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
+/** Compact read-only instrument card; server snapshots remain the only source of values. */
 public final class ProgressHud {
     private static PlayerProgressSnapshot snapshot;
-    public static java.util.Optional<PlayerProgressSnapshot> current() { return java.util.Optional.ofNullable(snapshot); }
-    public void receive(PlayerProgressSnapshot value) { snapshot = value; }
-    public void onLogout(ClientPlayerNetworkEvent.LoggingOut event) { snapshot = null; }
-
-    public void render(RenderGuiEvent.Post event) {
-        var minecraft = Minecraft.getInstance();
-        var value = snapshot;
-        if (value == null || minecraft.player == null || minecraft.options.hideGui || !ClientConfig.SHOW_HUD.get()) return;
-        var graphics = event.getGuiGraphics();
-        var label = value.unavailable() ? Component.translatable("hud.legacyoftheforce.unavailable")
-                : Component.translatable("hud.legacyoftheforce.progress", value.level(), value.xpInLevel(),
-                        Math.round(value.forceEnergy()), Math.round(value.maxForceEnergy()),
-                        String.format(java.util.Locale.ROOT, "%+.1f", value.alignmentTenths() / 10.0));
-        int top = HudLayout.top();
-        int availableWidth = Math.max(1, graphics.guiWidth() - 12);
-        var lines = minecraft.font.split(label, availableWidth);
-        int textHeight = lines.size() * minecraft.font.lineHeight;
-        int extra=value.unavailable()?0:12+minecraft.font.split(ForceKeys.selectedPowerHint(),availableWidth).size()*minecraft.font.lineHeight;
-        if(ClientConfig.HIGH_CONTRAST.get())graphics.fill(3,top-3,graphics.guiWidth()-3,top+textHeight+9+extra,0xee10141c);
-        graphics.drawWordWrap(minecraft.font, label, 6, top, availableWidth, 0xFFFFFFFF);
-        int barY = top + textHeight + 3;
-        HudLayout.progressBottom(value.unavailable() ? top + textHeight : barY + 4);
-        if (!value.unavailable()) {
-            int barWidth = Math.min(100, availableWidth);
-            graphics.fill(6, barY, 6 + barWidth, barY + 4, 0xA0000000);
-            int width = (int) Math.round(barWidth * value.forceEnergy() / value.maxForceEnergy());
-            graphics.fill(6, barY, 6 + width, barY + 4, 0xFF5599FF);
-            var shortcut=ForceKeys.selectedPowerHint();
-            graphics.drawWordWrap(minecraft.font,shortcut,6,barY+8,availableWidth,0xffd5e9e9);
-            HudLayout.progressBottom(barY+8+minecraft.font.split(shortcut,availableWidth).size()*minecraft.font.lineHeight);
+    public static java.util.Optional<PlayerProgressSnapshot> current(){return java.util.Optional.ofNullable(snapshot);}
+    public void receive(PlayerProgressSnapshot value){snapshot=value;}
+    public void onLogout(ClientPlayerNetworkEvent.LoggingOut event){snapshot=null;}
+    public void render(RenderGuiEvent.Post event){
+        var mc=Minecraft.getInstance();var value=snapshot;
+        if(value==null||mc.player==null||mc.screen!=null||mc.options.hideGui||!ClientConfig.SHOW_HUD.get())return;
+        var g=event.getGuiGraphics();int width=Math.min(286,Math.max(1,g.guiWidth()-20)),textWidth=Math.max(1,width-16),top=HudLayout.top();
+        Component title=value.unavailable()?Component.translatable("hud.legacyoftheforce.unavailable"):Component.translatable("hud.legacyoftheforce.instrument_title",value.level());
+        Component stats=Component.translatable("hud.legacyoftheforce.instrument_stats",value.xpInLevel(),String.format(java.util.Locale.ROOT,"%+.1f",value.alignmentTenths()/10d));
+        Component energy=Component.translatable("hud.legacyoftheforce.instrument_energy",Math.round(value.forceEnergy()),Math.round(value.maxForceEnergy()));
+        Component shortcut=ForceKeys.selectedPowerHint();
+        int titleHeight=mc.font.split(title,textWidth).size()*mc.font.lineHeight;
+        int statsHeight=value.unavailable()?0:mc.font.split(stats,textWidth).size()*mc.font.lineHeight;
+        int energyHeight=value.unavailable()?0:mc.font.split(energy,textWidth).size()*mc.font.lineHeight;
+        int hintHeight=value.unavailable()?0:mc.font.split(shortcut,textWidth).size()*mc.font.lineHeight;
+        int height=titleHeight+statsHeight+energyHeight+hintHeight+(value.unavailable()?14:31);
+        if(top+height>g.guiHeight()-62)return;
+        HolographicTheme.instrument(g,6,top,width,height);
+        int x=14,y=top+7;g.drawWordWrap(mc.font,title,x,y,textWidth,HolographicTheme.GOLD);y+=titleHeight+4;
+        if(!value.unavailable()){
+            g.drawWordWrap(mc.font,stats,x,y,textWidth,HolographicTheme.MUTED);y+=statsHeight+4;
+            g.drawWordWrap(mc.font,energy,x,y,textWidth,HolographicTheme.TEXT);y+=energyHeight+3;
+            HolographicTheme.meter(g,x,y,textWidth,5,value.maxForceEnergy()>0?value.forceEnergy()/value.maxForceEnergy():0,HolographicTheme.CYAN);y+=10;
+            g.drawWordWrap(mc.font,shortcut,x,y,textWidth,HolographicTheme.MUTED);
         }
+        HudLayout.progressBottom(top+height);
     }
 }

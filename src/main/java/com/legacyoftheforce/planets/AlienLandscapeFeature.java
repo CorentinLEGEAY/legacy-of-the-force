@@ -13,13 +13,15 @@ import net.minecraft.world.level.levelgen.feature.configurations.FeatureConfigur
 
 /** Fresh-generation decoration only. Every read/write stays inside the generation chunk. */
 public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.Settings> {
-    public record Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts) implements FeatureConfiguration {
+    public record Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts,int structureChance) implements FeatureConfiguration {
+        public Settings(String planet,int landmarkChance,int maximumHeight,int detailAttempts){this(planet,landmarkChance,maximumHeight,detailAttempts,18);}
         public static final Codec<Settings> CODEC=RecordCodecBuilder.<Settings>create(instance->instance.group(
                 Codec.STRING.validate(value->java.util.Arrays.stream(PlanetId.values()).anyMatch(p->p.key().equals(value))?
                         DataResult.success(value):DataResult.error(()->"Unknown planet: "+value)).fieldOf("planet").forGetter(Settings::planet),
                 Codec.intRange(1,64).fieldOf("landmark_chance").forGetter(Settings::landmarkChance),
                 Codec.intRange(8,36).fieldOf("maximum_height").forGetter(Settings::maximumHeight),
-                Codec.intRange(0,32).fieldOf("detail_attempts").forGetter(Settings::detailAttempts)).apply(instance,Settings::new));
+                Codec.intRange(0,32).fieldOf("detail_attempts").forGetter(Settings::detailAttempts),
+                Codec.intRange(0,128).optionalFieldOf("structure_chance",18).forGetter(Settings::structureChance)).apply(instance,Settings::new));
     }
     public AlienLandscapeFeature(){super(Settings.CODEC);}
     @Override public boolean place(FeaturePlaceContext<Settings> context){
@@ -65,6 +67,8 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
                 case "dagobah"->"dagobah_shelf_fungus";case "tatooine"->"tatooine_desert_spine";default->null;};
             if(detail!=null)world.setBlock(pos,PlanetTerrainBlocks.state(detail),2);
         }
+        if(cfg.structureChance()>0&&random.nextInt(cfg.structureChance())==0
+                &&placeOutpost(context,chunk,ground))return true;
         if(random.nextInt(cfg.landmarkChance())!=0)return true;
         int cx=7+random.nextInt(2),cz=7+random.nextInt(2),base=ground[cx*16+cz]+1;
         if(base<world.getMinBuildHeight()+8||base+cfg.maximumHeight()+2>=world.getMaxBuildHeight())return true;
@@ -95,6 +99,45 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
             pos.set(ox+cx+dx,base+dy,oz+cz+dz);
             // Never replace a solid block, container, rare cluster or fluid with a landmark.
             if(world.isEmptyBlock(pos))world.setBlock(pos,PlanetTerrainBlocks.state(material),2);
+        }
+        return true;
+    }
+    private static boolean placeOutpost(FeaturePlaceContext<Settings> context,ChunkPos chunk,int[] ground){
+        var world=context.level();var random=context.random();int low=Integer.MAX_VALUE,high=Integer.MIN_VALUE;
+        for(int x=1;x<=13;x++)for(int z=1;z<=13;z++){int y=ground[x*16+z];low=Math.min(low,y);high=Math.max(high,y);}
+        int base=high+1;
+        if(high-low>3||base<world.getMinBuildHeight()+7||base+13>=world.getMaxBuildHeight())return false;
+        var layout=PlanetOutpostGeometry.build(context.config().planet(),random.nextInt(3),random.nextInt(4));
+        var pos=new BlockPos.MutableBlockPos();int ox=chunk.getMinBlockX(),oz=chunk.getMinBlockZ();
+        // Preflight the complete clearance before any mutation; preserve generated trunks,
+        // minerals, fluids and containers. These landmarks have no block entities or rewards.
+        for(int x=1;x<=13;x++)for(int z=1;z<=13;z++)for(int y=0;y<=12;y++){
+            pos.set(ox+x,base+y,oz+z);var state=world.getBlockState(pos);
+            if(!state.getFluidState().isEmpty()||state.hasBlockEntity()
+                    ||!(state.isAir()||state.canBeReplaced()||state.is(BlockTags.LEAVES)))return false;
+        }
+        for(var cell:layout)if(cell.y()==0){
+            boolean supported=false;
+            for(int depth=1;depth<=6;depth++){
+                pos.set(ox+cell.x(),base-depth,oz+cell.z());var state=world.getBlockState(pos);
+                if(state.hasBlockEntity())return false;
+                if(state.isSolid()){supported=true;break;}
+                if(!state.getFluidState().isEmpty()&&!(context.config().planet().equals("dagobah")&&state.getFluidState().is(net.minecraft.tags.FluidTags.WATER)))return false;
+            }
+            if(!supported)return false;
+        }
+        for(int x=1;x<=13;x++)for(int z=1;z<=13;z++)for(int y=0;y<=12;y++){
+            pos.set(ox+x,base+y,oz+z);
+            if(!world.isEmptyBlock(pos))world.setBlock(pos,Blocks.AIR.defaultBlockState(),2);
+        }
+        for(var cell:layout){
+            var state=PlanetTerrainBlocks.state(cell.material());
+            world.setBlock(pos.set(ox+cell.x(),base+cell.y(),oz+cell.z()),state,2);
+            if(cell.y()==0)for(int depth=1;depth<=6;depth++){
+                pos.set(ox+cell.x(),base-depth,oz+cell.z());
+                if(world.getBlockState(pos).isSolid())break;
+                world.setBlock(pos,state,2);
+            }
         }
         return true;
     }

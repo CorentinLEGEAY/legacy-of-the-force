@@ -17,12 +17,12 @@ public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWo
     }
     @Override protected void init() {
         super.init();partWidgets.clear();styleWidgets.clear();
-        addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.style_toggle"),b->{styling=!styling;updateStyle();}).bounds(leftPos+251,topPos+7,100,18).build());
+        addRenderableWidget(HolographicButton.builder(Component.translatable("workshop.legacyoftheforce.style_toggle"),b->{styling=!styling;updateStyle();}).bounds(leftPos+251,topPos+7,100,18).build());
         zoneButton=styleButton(150,22);finishButton=styleButton(151,40);colorButton=styleButton(152,58);engravingButton=styleButton(153,76);
         refinishButton=styleButton(9,96);
         for (var slot : SaberSlot.values()) {
             int action = 110 + slot.ordinal();
-            partWidgets.add(addRenderableWidget(Button.builder(Component.empty(), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action))
+            partWidgets.add(addRenderableWidget(HolographicButton.builder(Component.empty(), b -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action))
                     .bounds(leftPos + 6, topPos + 22 + slot.ordinal() * 14, 138, 13)
                     .createNarration(ignored -> net.minecraft.client.gui.components.AbstractWidget.wrapDefaultNarrationMessage(
                             Component.translatable("slot.legacyoftheforce." + slot.key()).append(": ")
@@ -30,23 +30,23 @@ public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWo
                                     .append(" " + menu.owned(slot) + "/" + menu.required(slot))))
                     .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("workshop.legacyoftheforce.choose_part"))).build()));
         }
-        addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.choose_type"), b ->
+        addRenderableWidget(HolographicButton.builder(Component.translatable("workshop.legacyoftheforce.choose_type"), b ->
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId,100)).bounds(leftPos + 173, topPos + 54, 76, 20).build());
-        secondaryButton=addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.secondary"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,120)).bounds(leftPos+8,topPos+102,156,12).build());
-        assembleButton=addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.assemble"), b ->
+        secondaryButton=addRenderableWidget(HolographicButton.builder(Component.translatable("workshop.legacyoftheforce.secondary"),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,120)).bounds(leftPos+8,topPos+102,156,12).build());
+        assembleButton=addRenderableWidget(HolographicButton.builder(Component.translatable("workshop.legacyoftheforce.assemble"), b ->
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0)).bounds(leftPos + 173, topPos + 76, 76, 20).build());
-        addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.crystal"), b ->
+        addRenderableWidget(HolographicButton.builder(Component.translatable("workshop.legacyoftheforce.crystal"), b ->
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 2)).bounds(leftPos + 173, topPos + 98, 76, 20)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("workshop.legacyoftheforce.crystal_help"))).build());
-        addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce.bond"), b ->
+        addRenderableWidget(HolographicButton.builder(Component.translatable("workshop.legacyoftheforce.bond"), b ->
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 3)).bounds(leftPos + 173, topPos + 120, 76, 20).build());
         String[] actions={"modify","dismantle","maintain","save_plan","load_plan"};
-        for(int i=0;i<actions.length;i++) {int action=4+i;addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce."+actions[i]),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+251,topPos+54+i*22,100,20).build());}
+        for(int i=0;i<actions.length;i++) {int action=4+i;addRenderableWidget(HolographicButton.builder(Component.translatable("workshop.legacyoftheforce."+actions[i]),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+251,topPos+54+i*22,100,20).build());}
         updateStyle();
-        String[] ceremonies={"corrupt","purify","focus"};for(int i=0;i<ceremonies.length;i++){int action=10+i;addRenderableWidget(Button.builder(Component.translatable("workshop.legacyoftheforce."+ceremonies[i]),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+8+i*112,topPos+226,108,18).build());}
+        String[] ceremonies={"corrupt","purify","focus"};for(int i=0;i<ceremonies.length;i++){int action=10+i;addRenderableWidget(HolographicButton.builder(Component.translatable("workshop.legacyoftheforce."+ceremonies[i]),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+8+i*112,topPos+226,108,18).build());}
         initPreview();
     }
-    private Button styleButton(int action,int y){var result=addRenderableWidget(Button.builder(Component.empty(),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+8,topPos+y,156,16).build());styleWidgets.add(result);return result;}
+    private Button styleButton(int action,int y){var result=addRenderableWidget(HolographicButton.builder(Component.empty(),b->minecraft.gameMode.handleInventoryButtonClick(menu.containerId,action)).bounds(leftPos+8,topPos+y,156,16).build());styleWidgets.add(result);return result;}
     private Component quote(boolean craft){
         var result=Component.translatable(craft?"workshop.legacyoftheforce.finish_craft_cost":"workshop.legacyoftheforce.finish_cost");
         if(craft?!menu.craftFinishPricesAvailable():!menu.finishPricesAvailable())return result.append("\n").append(Component.translatable("workshop.legacyoftheforce.finish_unavailable"));
@@ -83,7 +83,7 @@ public final class SaberWorkshopScreen extends ResponsiveContainerScreen<SaberWo
     }
     @Override protected void containerTick(){super.containerTick();updateStyle();}
     @Override protected void renderBg(GuiGraphics graphics, float partialTick, int mouseX, int mouseY) {
-        graphics.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xff142332);
+        HolographicTheme.panel(graphics,leftPos,topPos,imageWidth,imageHeight);
         for (var slot : menu.slots) graphics.fill(leftPos + slot.x - 1, topPos + slot.y - 1, leftPos + slot.x + 17, topPos + slot.y + 17, 0xff52687a);
         graphics.pose().pushPose(); graphics.pose().translate(leftPos + 244, topPos + 166, 100); graphics.pose().scale(3.25f, 3.25f, 3.25f);
         graphics.pose().translate(8,8,0);if(!ClientConfig.REDUCED_MOTION.get())graphics.pose().mulPose(com.mojang.math.Axis.YP.rotationDegrees((minecraft.level.getGameTime()+partialTick)%180*2));graphics.pose().translate(-8,-8,0);

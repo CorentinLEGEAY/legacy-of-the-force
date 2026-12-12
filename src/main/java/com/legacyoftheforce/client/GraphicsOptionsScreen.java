@@ -24,11 +24,11 @@ public final class GraphicsOptionsScreen extends Screen {
         choices.add(new Choice(()->Component.translatable("visual.legacyoftheforce.vanilla_accessibility"),()->minecraft.setScreen(new net.minecraft.client.gui.screens.options.AccessibilityOptionsScreen(this,minecraft.options))));
         int rows=Math.max(1,Math.min(6,(height-90)/23)),pages=(choices.size()+rows-1)/rows;page=Math.min(page,pages-1);int w=Math.max(120,Math.min(310,width-24)),x=(width-w)/2;
         for(int i=page*rows;i<Math.min(choices.size(),(page+1)*rows);i++){
-            var choice=choices.get(i);var key=choice.label().get();addRenderableWidget(Button.builder(key,b->{choice.change().run();if(minecraft.screen==this)b.setMessage(choice.label().get());}).bounds(x,43+(i-page*rows)*23,w,20).tooltip(Tooltip.create(Component.translatable("visual.legacyoftheforce.help"))).build());
+            var choice=choices.get(i);var key=choice.label().get();addRenderableWidget(HolographicButton.builder(key,b->{choice.change().run();if(minecraft.screen==this)b.setMessage(choice.label().get());}).bounds(x,43+(i-page*rows)*23,w,20).tooltip(Tooltip.create(Component.translatable("visual.legacyoftheforce.help"))).build());
         }
-        addRenderableWidget(Button.builder(Component.translatable("visual.legacyoftheforce.previous"),b->{page=(page+pages-1)%pages;rebuildWidgets();}).bounds(x,height-27,35,20).build()).active=pages>1;
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"),b->onClose()).bounds(x+40,height-27,w-80,20).build());
-        addRenderableWidget(Button.builder(Component.translatable("visual.legacyoftheforce.next"),b->{page=(page+1)%pages;rebuildWidgets();}).bounds(x+w-35,height-27,35,20).build()).active=pages>1;
+        addRenderableWidget(HolographicButton.builder(Component.translatable("visual.legacyoftheforce.previous"),b->{page=(page+pages-1)%pages;rebuildWidgets();}).bounds(x,height-27,35,20).build()).active=pages>1;
+        addRenderableWidget(HolographicButton.builder(Component.translatable("gui.done"),b->onClose()).bounds(x+40,height-27,w-80,20).build());
+        addRenderableWidget(HolographicButton.builder(Component.translatable("visual.legacyoftheforce.next"),b->{page=(page+1)%pages;rebuildWidgets();}).bounds(x+w-35,height-27,35,20).build()).active=pages>1;
     }
     @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partial){renderBackground(graphics,mouseX,mouseY,partial);super.render(graphics,mouseX,mouseY,partial);graphics.drawCenteredString(font,title,width/2,12,0xffffffff);graphics.drawCenteredString(font,Component.translatable("visual.legacyoftheforce.page",page+1),width/2,28,0xffb7d8ed);}
     @Override public void onClose(){ClientConfig.SPEC.save();minecraft.setScreen(parent);}

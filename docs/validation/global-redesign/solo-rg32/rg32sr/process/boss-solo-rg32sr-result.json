@@ -1,0 +1,13 @@
+{
+  "exitCode": 0,
+  "finishedUtc": "2026-12-12T16:09:53.4760457Z",
+  "run": "rg32sr",
+  "recover": true,
+  "jarSha256": "1011A2400D0C1A1D85143A5951178761B070595CBB6F54D1F36C54325E31D124",
+  "pid": 31592,
+  "forced": false,
+  "display": 3,
+  "source": "7dc9bbf3c486e1deb24ea6fdabbc9e5173135ac8",
+  "templateRun": "rg32s",
+  "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-client-solo-rg32sr"
+}

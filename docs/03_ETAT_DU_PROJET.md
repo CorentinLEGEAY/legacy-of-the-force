@@ -1,3 +1,11 @@
+## RG32 — solo et nouvelle ouverture validés — 12 décembre 2026
+
+Solo rg32s, client/serveur intégré976, français/écran3/1280×720 : deux victoires réelles, oracle natif vert. Gardien4parades/2ripostes payées, Givre4/2 ; interactions glace réelles et signatures, XP1600/alignementnet0, deux reliques/huit cellules, aucune victoire en attente. Équipement/niveau/placement initiaux préparés, mobs ambiants désactivés ; pas une aventure continue.
+
+Relecture complète rg32sr dans nouvelle JVM31592, même propriétaire74c215e8… : `check-boss-solo.py rg32sr` vert, inventaire exact, propriétaire level.dat intégré, progression/reçus et journaux conservés. Deux processus arrêtés0 sans fermeture forcée, dimensions sauvées, même JAR1011… dans les deux résultats natifs. Archive `solo-rg32/` avec NBT/logs/sauvegardes/régions et empreintes. RG31 rouge reste conservé ; le correctif a permis de dépasser le blocage de glace.
+
+Dernière collecte ciblée de ce lot : Ilum deux sockets sur ce candidat, `test-boss-six-planets.ps1 -Run rg33 -Planets @('ilum')`. Garder les sorties compilées figées jusqu'à la fin ; résultats non anticipés. Le bilan artistique global et les anciennes limites restent distincts de cette validation technique.
+
 ## RG32 — JAR corrigé installé et sauvegardé — 12 décembre 2026
 
 `test-packaged-server.ps1 -Run rg32p` puis oracle indépendant verts, deux JVM NeoForge autonomes arrêtées0 sans fermeture forcée ; écoulement natif sauvegardé/relu, Ilum chargé, aucun harnais distribué et mixins dédiés/client séparés. JAR1011A240… réellement installé, archive15fichiers `packaged-rg32/`. Ancien D896… conservé par empreinte avant désactivation normale. Solo rg32s en cours, client976 sur écran3 en français ; première victoire et passage au Givre observés, aucun succès final anticipé.

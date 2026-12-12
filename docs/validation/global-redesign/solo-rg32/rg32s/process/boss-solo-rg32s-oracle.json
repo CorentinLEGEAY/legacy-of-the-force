@@ -1,0 +1,31 @@
+{
+  "nativeClients": 1,
+  "serverPid": 976,
+  "clientPids": [
+    976
+  ],
+  "battles": [
+    {
+      "kind": "GUARDIAN",
+      "contributors": 1,
+      "parries": 4,
+      "paidCounters": 2,
+      "iceHits": 2,
+      "iceCounters": 0
+    },
+    {
+      "kind": "FROST_LORD",
+      "contributors": 1,
+      "parries": 4,
+      "paidCounters": 2,
+      "iceHits": 3,
+      "iceCounters": 1
+    }
+  ],
+  "personalXpDelta": 1600,
+  "netAlignment": 0,
+  "sharedRelics": 2,
+  "sharedCells": 8,
+  "pendingVictories": 0,
+  "nativeBucketRollbacks": 0
+}

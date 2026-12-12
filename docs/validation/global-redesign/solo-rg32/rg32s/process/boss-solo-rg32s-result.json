@@ -1,0 +1,13 @@
+{
+  "exitCode": 0,
+  "forced": false,
+  "templateRun": "rg2601",
+  "finishedUtc": "2026-12-12T16:08:59.8792305Z",
+  "run": "rg32s",
+  "display": 3,
+  "recover": false,
+  "pid": 976,
+  "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-boss-client-solo-rg32s",
+  "source": "4d70d7f65e70f02297867c7064cf395d605785d8",
+  "jarSha256": "1011A2400D0C1A1D85143A5951178761B070595CBB6F54D1F36C54325E31D124"
+}

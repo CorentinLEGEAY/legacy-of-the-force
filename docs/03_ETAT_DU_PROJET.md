@@ -1,3 +1,9 @@
+## RG29 — JAR installé, double démarrage vérifié — 12 décembre 2026
+
+`test-packaged-server.ps1 -Run rg29p2` vert : JAR D8960589… installé dans NeoForge21.1.265 autonome, JVM23720 puis24212, arrêts normaux0 et toutes dimensions sauvées. `check-packaged-server.py rg29p2` vert :0classe de harnais distribuée,25mixins communs requis/3mixins client déclarés séparément,12guides, dimensionIlum chargée et écoulement d'eau natif sauvegardé après redémarrage. Archive16fichiers avec logs, résultats/oracle, configuration et région native sous `packaged-rg29/`. Cela certifie le démarrage dédié installé et cette persistance, pas un parcours client complet.
+
+Préflight rg29p refusé avant mutation car l'ancien JAR installé5F600FFA… n'était pas archivé. Conservation exacte dans `.tools/candidates/<SHA256>.jar`, puis installation par la procédure normale qui désactive l'ancien fichier ; aucune garde supprimée. Le candidat D896… est également conservé par empreinte pour les reprises. Campagne RG30 toujours active, classe/JAR principal inchangés ; prochain contrôle solo/relecture après libération des deux clients.
+
 ## RG30 — reprise ciblée et galerie19captures — 12 décembre 2026
 
 Campagne `test-boss-six-planets.ps1 -Run rg30 -Planets @('dagobah','jedha')` lancée sur D8960589… et254classes de harnais figées. Dans le premier combat, les deux sockets ont déjà des dégâts natifs autorisés après passage au socle ; la mécanique de phase2 de l'Ermite est observée. Ce sont des observations intermédiaires, pas encore deux victoires/une validation. Inspection du PNG natif phase2 : cartes Force/sabre à gauche, télégraphe à droite, centre dégagé et textes lisibles à échelle3/1280×720. Le bandeau de confirmation de coup demeure visible ; ne pas déclarer la finition artistique finale.

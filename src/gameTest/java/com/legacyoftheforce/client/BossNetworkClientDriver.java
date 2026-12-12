@@ -44,6 +44,7 @@ public final class BossNetworkClientDriver {
     private static final boolean SOLO=Boolean.getBoolean("lotf.validation.bossSolo"), RECOVER=Boolean.getBoolean("lotf.validation.bossSoloRecover");
     private static int foodCount,fluidStage;private static long fluidAfter;private static CompoundTag fluidPrediction;
     private static BlockPos altar;
+    private static UUID joiningEncounter, joinedEncounter;
     private static IlumBossEntity previous;
     private static Seen pendingIcePush;private static long pendingIceAt;
     private static CompoundTag cached;
@@ -51,6 +52,9 @@ public final class BossNetworkClientDriver {
     @SubscribeEvent public static void feedback(ClientChatReceivedEvent.System event) {
         if(!Boolean.getBoolean("lotf.validation.bossNetwork")) return;
         String message=event.getMessage().getString();
+        if(event.getMessage().getContents() instanceof TranslatableContents joined
+                && joined.getKey().equals("boss.legacyoftheforce.joined") && joiningEncounter!=null)
+            joinedEncounter=joiningEncounter;
         if(CAMPAIGN&&message.startsWith("LOTF_BOSS_PHASE2 "))PHASE_TWO.add(UUID.fromString(message.substring(17)));
         if(CAMPAIGN&&message.startsWith("LOTF_BOSS_SIGNATURE "))SIGNATURES.add(UUID.fromString(message.substring(20)));
         if(event.getMessage().getContents() instanceof TranslatableContents feedback && feedback.getKey().equals("force.legacyoftheforce.mob_pushed") && pendingIcePush!=null && ticks-pendingIceAt<10) { pendingIcePush.iceInteracted=true;pendingIcePush=null; }
@@ -107,6 +111,14 @@ public final class BossNetworkClientDriver {
                 useAltar(mc);return;
             }
             previous=boss;var seen=SEEN.computeIfAbsent(boss.getUUID(),ignored->new Seen(previous));seen.phases.add(boss.phase());seen.ice|=ice!=null;if(ice!=null && ice.hurtTime>0) seen.iceInteracted=true;
+            // Seeing an encounter does not enroll this socket. Use the production altar
+            // and wait for its server acknowledgement before attempting combat.
+            if(!boss.getUUID().equals(joinedEncounter)) {
+                joiningEncounter=boss.getUUID();
+                double distance=mc.player.position().subtract(Vec3.atBottomCenterOf(altar)).multiply(1,0,1).length();
+                controls(mc,distance>1.8,false,false);mc.player.getInventory().selected=0;
+                useAltar(mc);return;
+            }
             if(CAMPAIGN){
                 if(seen.observedPhase!=boss.phase()){seen.observedPhase=boss.phase();seen.phaseAt=ticks;}
                 if(boss.phase()==2&&!PHASE_TWO.contains(boss.getUUID())||boss.phase()==3&&!SIGNATURES.contains(boss.getUUID()))

@@ -1,0 +1,31 @@
+{
+  "scope": "real socket combat; fixture initial loadout and between-fight placement; no terminal voyage claim",
+  "planet": "ilum",
+  "nativePids": [
+    23488,
+    24876,
+    30488
+  ],
+  "bosses": [
+    {
+      "kind": "guardian",
+      "phaseTwoEffect": "arena_objects",
+      "damagingSignature": "HEAVY",
+      "contributors": 2
+    },
+    {
+      "kind": "frost_lord",
+      "phaseTwoEffect": "arena_objects",
+      "damagingSignature": "NOVA",
+      "contributors": 2
+    }
+  ],
+  "personalXpDelta": 1600,
+  "netAlignment": 0,
+  "exactSharedLoot": true,
+  "nativeFramebuffers": 12,
+  "pendingVictories": 0,
+  "normallyWornOutSabers": 0,
+  "rareIdentitiesPreserved": 4,
+  "temporaryEncounterEntitiesCleared": true
+}

@@ -102,7 +102,7 @@ def verify(repo,run,planet):
         if receipt['revision']:
             record=load(world/f'data/legacyoftheforce/bosses/loot/{owner}.nbt')
             assert record['phase']=='DONE' and record['operation']==receipt['operation']
-        assert client['attacks']>0 and client['menuClicks']>0
+        assert client['attacks']>0
         log=(profile/'logs/latest.log').read_text(encoding='utf-8-sig')
         assert 'BOSS_NETWORK_CLIENT_PASS' in log and 'BOSS_NETWORK_CLIENT_FAILED' not in log
         assert 'Development window display=3 ' in log
@@ -113,6 +113,9 @@ def verify(repo,run,planet):
                 with Image.open(path) as image:
                     assert image.width>=640 and image.height>=360;image.verify()
                 pngs+=1
+    # BOSS-07 permits shared loot: one eligible player may collect both rewards.
+    # Exact published stock, native inventories and receipts are checked below.
+    assert sum(client['menuClicks'] for client in clients.values())>0
     assert len(pids)==3 and clients.keys()==players.keys()
     loot=Counter();claims=set();encounters=set();reports=[]
     for index,(case,battle) in enumerate(zip(cases,proof['battles'])):

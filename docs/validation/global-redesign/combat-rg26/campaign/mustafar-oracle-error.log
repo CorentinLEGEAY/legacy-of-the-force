@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\check-boss-planet-network.py", line 183, in <module>
+    print(json.dumps(verify(Path(__file__).resolve().parents[1],args.run,args.planet),indent=2))
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\check-boss-planet-network.py", line 105, in verify
+    assert client['attacks']>0 and client['menuClicks']>0
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

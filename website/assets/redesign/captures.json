@@ -87,6 +87,16 @@
       "sha256": "AFF8C05ED4620B28D4E614A46BABF6BE2D4E5F986567C0D329FD7ABDA4CA072C"
     },
     {
+      "image": "combat_ilum.png",
+      "nativeCapture": "docs/validation/global-redesign/combat-rg37/ilum/client-one/screenshots/boss-guardian-phase3.png",
+      "sha256": "C25ACF132961C11F08BBE09690C3B032C2BAF55803EB2AC2768DECCA1B23624E"
+    },
+    {
+      "image": "combat_frost.png",
+      "nativeCapture": "docs/validation/global-redesign/combat-rg37/ilum/client-one/screenshots/boss-frost_lord-phase2.png",
+      "sha256": "0536B44863FDF370755E2EA62962A53C0DB0272E76A93B3BCAAF5D2F6DC3F872"
+    },
+    {
       "image": "profile.png",
       "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_profile_scale2.png",
       "sha256": "3F18E3A82DF3B43351650D797C75335E256288DCDE03BAF43CD47E12CB071488"
@@ -137,5 +147,5 @@
       "sha256": "1242153FDB5CA71365F2C5F20A674175DF1B4804741DC4AEBE92A458DB014FE9"
     }
   ],
-  "scope": "Unedited native Minecraft framebuffers, development 1.3. Character portraits RG35 and corrected Endor/Jedha RG35b; staged frozen subjects, not combat. Courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Real socket combat RG30 precedes the second costume pass and uses initial equipment and between-fight placement fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
+  "scope": "Unedited native Minecraft framebuffers, development 1.3. Character portraits RG35 and corrected Endor/Jedha RG35b; staged frozen subjects, not combat. Ilum combat RG37 shows the second costume pass and narrower HUD. Dagobah/Jedha combat RG30 precedes this costume pass. Both real socket combat campaigns use initial equipment and between-fight placement fixtures. Courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
 }

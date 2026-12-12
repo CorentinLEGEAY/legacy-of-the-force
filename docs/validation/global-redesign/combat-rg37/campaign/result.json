@@ -1,0 +1,18 @@
+{
+  "run": "rg37",
+  "jarSha256": "37FEEF6065D4C63767030578470CBAF68BB8E602CCBEA9735CA02C6965B0584F",
+  "frozenInputs": true,
+  "stopped": false,
+  "cases": [
+    {
+      "scenarioExit": 0,
+      "run": "rg3701",
+      "oracleExit": 0,
+      "passed": true,
+      "planet": "ilum"
+    }
+  ],
+  "source": "2d245b1302dbfd7a5c4ca61d5600124dc60e8f67",
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat",
+  "complete": false
+}

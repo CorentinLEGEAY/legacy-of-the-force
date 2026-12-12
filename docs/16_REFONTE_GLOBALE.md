@@ -1,5 +1,11 @@
 # Refonte globale — boss, habitants, mondes, speeders et interfaces
 
+## État courant RG37 / campagne RG38 — 12 décembre 2026
+
+Candidat **37FEEF6065D4C63767030578470CBAF68BB8E602CCBEA9735CA02C6965B0584F**,181JUnit verts et1770sorties préparées identiques. Les cartes Force/sabre/boss gardent un tiers central libre et une largeur160GUImaximum ; le HUD compact montre posture/forme. Le bandeau d'endurance est condensé seulement si ces informations viennent réellement d'être rendues. Les replis narration/HUD masqué/faible hauteur sont documentés et restent à contrôler manuellement.
+
+Ilum RG37 : deux combats/deux clients, phases et signatures, récompenses exactes, trois arrêts normaux0 et entrées figées. Captures inspectées, costumes animés et centre du HUD dégagé ; archive `combat-rg37/`, galerie29images sans retouche. Le delta vers1011… comporte14classes client uniquement. Campagne RG38 des cinq autres planètes en cours sur le même candidat ; résultats non anticipés. Cela ne déclare ni appréciation artistique humaine, ni aventure continue, ni livraison finale1.3.
+
 ## Lot artistique RG35/RG35b — 12 décembre 2026
 
 Le candidat corrigé **90C75C76A7D46003E55FE24D04F6F91903047E3BAF34713F94D1196BFD8AA962** contient une seconde construction des douze costumes de boss et des sept métiers : silhouettes, volumes assemblés, équipements, tissus articulés et poignées mécaniques. Les atlas originaux restent inchangés. Le bandeau répétitif de confirmation de coup est condensé seulement lorsque la carte de sabre est effectivement affichée ; narration et messages d'erreur sont conservés.

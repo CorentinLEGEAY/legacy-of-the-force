@@ -27,6 +27,8 @@ def main():
         'walk_endor': 'walk-rg29/client/screenshots/outpost-walk-endor.png',
         'combat_hermit': 'combat-rg30/dagobah/client-one/screenshots/boss-force_hermit-phase2.png',
         'combat_guardian': 'combat-rg30/jedha/client-one/screenshots/boss-temple_guardian-phase3.png',
+        'combat_ilum': 'combat-rg37/ilum/client-one/screenshots/boss-guardian-phase3.png',
+        'combat_frost': 'combat-rg37/ilum/client-one/screenshots/boss-frost_lord-phase2.png',
         'profile': 'native-rg15b/global_ui_profile_scale2.png',
         'journal': 'native-rg12/ui-rg12/screenshots/global_ui_journal_scale2.png',
         'models': 'native-rg19/screenshots/global_ui_models_scale3.png',
@@ -47,7 +49,7 @@ def main():
     for name, relative in sources.items():
         shutil.copyfile(ARCHIVE / relative, output / (name+'.png'))
     (output / 'captures.json').write_text(json.dumps(dict(date='2026-12-12', images=images,
-        scope='Unedited native Minecraft framebuffers, development 1.3. Character portraits RG35 and corrected Endor/Jedha RG35b; staged frozen subjects, not combat. Courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Real socket combat RG30 precedes the second costume pass and uses initial equipment and between-fight placement fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval.'), indent=2)+'\n', encoding='utf-8')
+        scope='Unedited native Minecraft framebuffers, development 1.3. Character portraits RG35 and corrected Endor/Jedha RG35b; staged frozen subjects, not combat. Ilum combat RG37 shows the second costume pass and narrower HUD. Dagobah/Jedha combat RG30 precedes this costume pass. Both real socket combat campaigns use initial equipment and between-fight placement fixtures. Courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval.'), indent=2)+'\n', encoding='utf-8')
     print(f'Copied {len(images)} original captures with SHA-256 provenance')
 
 

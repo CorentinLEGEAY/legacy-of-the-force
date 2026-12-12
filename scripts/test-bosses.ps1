@@ -22,6 +22,11 @@ function Wait-Marker([string]$Pattern,[int]$Seconds) {
 }
 try {
     Wait-Marker 'Done \([0-9.,]+s\)!' 120
+    if($AllKinds){
+        $runner.StandardInput.WriteLine('execute in minecraft:overworld positioned 100 100 100 run test run bosses.sight');$runner.StandardInput.Flush()
+        Wait-Marker 'BOSS_GAME_TEST_PASS kind=SIGHT' 60
+        Write-Output 'PASS: actual dedicated visible ranged target with a nearer occluded participant'
+    }
     $battles=if($OnlyLoot -or $OnlyBoundary -or $OnlyLifecycle -or $OnlyFluids -or $OnlyHealth){@()}elseif($AllKinds){@('ilum_guardian','ilum_frost_lord','tatooine_wandering_knight','tatooine_desert_exile','endor_nature_keeper','endor_night_assassin','mustafar_ruins_protector','mustafar_flame_lord','dagobah_force_hermit','dagobah_illusion_master','jedha_temple_guardian','jedha_relic_lord')}else{@('ilum_guardian','ilum_frost_lord')}
     foreach ($battle in $battles) {
         $kind=$battle.Substring($battle.IndexOf('_')+1)

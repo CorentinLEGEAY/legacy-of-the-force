@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.lightsaber.SaberEnduranceTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:49.373Z" hostname="DESKTOP-47D5994" time="0.001">
+  <properties/>
+  <testcase name="reloadPreservesFatigueAndCadenceButNeverAParryWindow()" classname="com.legacyoftheforce.lightsaber.SaberEnduranceTest" time="0.001"/>
+  <testcase name="fatigueCadenceAndRecoveryAreBounded()" classname="com.legacyoftheforce.lightsaber.SaberEnduranceTest" time="0.0"/>
+  <testcase name="unknownAndMalformedStatesFailClosedWithoutOverwriting()" classname="com.legacyoftheforce.lightsaber.SaberEnduranceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

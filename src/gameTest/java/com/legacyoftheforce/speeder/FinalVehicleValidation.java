@@ -38,7 +38,7 @@ public final class FinalVehicleValidation {
         final MinecraftServer server;final Path root;final boolean recovery;final long started;
         final List<ServerPlayer> actors=new ArrayList<>();final List<Step> steps=new ArrayList<>();
         final Map<Long,UUID> pending=new LinkedHashMap<>();final CompoundTag proof=new CompoundTag();
-        final ListTag observations=new ListTag(),states=new ListTag(),lift=new ListTag();
+        final ListTag observations=new ListTag(),states=new ListTag(),lift=new ListTag(),fleetMotion=new ListTag();
         SpeederEntity vehicle;CompoundTag old,operation;String expectedCommand,maintenance;
         int commandRole,index;long sequence,entered;boolean begun,finished,denied,seeded,expectAccepted;
         Session(MinecraftServer server,Path root,boolean recovery){this.server=server;this.root=root;this.recovery=recovery;started=now();}
@@ -109,6 +109,11 @@ public final class FinalVehicleValidation {
             }
             if(s.index==s.steps.size()){finish(s);return;}
             var step=s.steps.get(s.index);
+            if(s.begun&&step.name().equals("native-two-rider-drive")){
+                require(s.vehicle.getPassengers().size()==2&&s.vehicle.isPilotPassenger(s.owner()),"Both native riders must remain aboard each driving tick");
+                var row=new CompoundTag();row.putLong("tick",s.now());row.putDouble("x",s.vehicle.getX());row.putDouble("y",s.vehicle.getY());row.putDouble("z",s.vehicle.getZ());row.putFloat("yaw",s.vehicle.getYRot());
+                var riders=new ListTag();for(var actor:s.actors){var rider=new CompoundTag();rider.putUUID("owner",actor.getUUID());rider.putDouble("x",actor.getX());rider.putDouble("y",actor.getY());rider.putDouble("z",actor.getZ());riders.add(rider);}row.put("riders",riders);s.fleetMotion.add(row);
+            }
             if(!s.begun){s.begun=true;s.entered=s.now();LegacyOfTheForce.LOGGER.info("FINAL_VEHICLE_STEP {}",step.name());step.enter().run();return;}
             require(s.now()-s.entered<1600,"Vehicle step timeout: "+step.name());
             if(!s.pending.isEmpty()||!step.ready().getAsBoolean())return;step.verify().run();s.index++;s.begun=false;
@@ -126,7 +131,9 @@ public final class FinalVehicleValidation {
     }
     private static void initialize(Session s)throws Exception{
         var world=s.server.overworld();world.getGameRules().getRule(GameRules.RULE_DOMOBSPAWNING).set(false,s.server);
-        for(int x=192;x<=211;x++)for(int z=194;z<=214;z++){
+        String variant=System.getProperty("lotf.validation.vehicleDesign","base");require(Set.of("base","duo","cargo").contains(variant),"Bounded native vehicle design required");
+        boolean fleet=!variant.equals("base");s.proof.putString("vehicleDesign",variant);
+        for(int x=fleet?176:192;x<=(fleet?240:211);x++)for(int z=fleet?176:194;z<=(fleet?240:214);z++){
             var at=new BlockPos(x,64,z);world.getChunkAt(at);world.setBlockAndUpdate(at,Blocks.BEDROCK.defaultBlockState());
             for(int y=1;y<=8;y++)world.setBlockAndUpdate(at.above(y),Blocks.AIR.defaultBlockState());
         }
@@ -141,10 +148,12 @@ public final class FinalVehicleValidation {
         s.owner().getInventory().setItem(5,new ItemStack(SpeederContent.REPAIR_KIT.get(),2));s.owner().getInventory().setItem(6,new ItemStack(SpeederContent.ENERGY_CELL.get(),2));
         s.actors.get(1).getInventory().setItem(0,new ItemStack(Items.QUARTZ,32));
         var design=SpeederBlueprint.blank(UUID.randomUUID(),s.owner().getUUID()).withModules(SpeederContent.starterModules());
+        if(fleet)design=variant.equals("duo")?SpeederDesigns.duo(design):SpeederDesigns.cargo(design);
         var state=VehicleState.create(UUID.randomUUID(),s.owner().getUUID(),design,new VehicleState.Pose(world.dimension().location(),200.5,65,204.5),375);
         s.vehicle=new SpeederEntity(SpeederContent.VEHICLE.get(),world);s.vehicle.initialize(state);require(world.addFreshEntity(s.vehicle),"Native fixture vehicle publication required");
         s.proof.putUUID("vehicle",s.vehicle.getUUID());s.proof.put("initialVehicle",state.tag());var initial=new ListTag();
         for(var actor:s.actors){actor.getInventory().setChanged();initial.add(new VerifiedPlayerSaveBarrier().persist(actor));actor.inventoryMenu.broadcastChanges();}s.proof.put("initialPlayers",initial);
+        if(fleet){fleetDriving(s);return;}
         snapshot(s,"warm");force(s,"foreign",1,"brake",false);force(s,"claim",0,"stabilize",false);force(s,"stabilize",0,"stabilize",true);
         force(s,"cooldown",0,"stabilize",false);waitStep(s,"cooldown-before-brake",100);force(s,"brake",0,"brake",true);
         waitStep(s,"cooldown-before-lift",100);force(s,"lift",0,"lift_vehicle",true);
@@ -166,9 +175,33 @@ public final class FinalVehicleValidation {
         snapshot(s,"reloaded");
         for(var profile:List.of("vanilla","cinematic"))s.steps.add(new Step("profile-"+profile,()->s.both("vehicle_profile",profile+" "+s.vehicle.getUUID()),()->true,()->{}));
     }
+    private static void fleetDriving(Session s){
+        s.proof.putString("scope","native_two_socket_fleet_drive_free_vehicle_fixture");s.proof.putBoolean("paidCraftingCertified",false);
+        require(s.vehicle.seatCapacity()==2,"Production fleet design must contain two working seats");
+        snapshot(s,"warm");
+        s.steps.add(new Step("unauthorized-native-boarding",()->{frameActors(s);s.action(1,"vehicle_board",s.vehicle.getUUID()+" deny");},()->true,()->{require(s.vehicle.getPassengers().isEmpty(),"Uninvited native passenger must be refused");s.proof.putBoolean("uninvitedBoardingRefused",true);}));
+        s.steps.add(new Step("native-owner-invitation",()->{frameActors(s);s.action(0,"vehicle_guest",s.vehicle.getUUID()+" "+s.actors.get(1).getUUID());},()->s.vehicle.savedState().guests().contains(s.actors.get(1).getUUID()),()->s.proof.putBoolean("nativeInvitationSaved",true)));
+        for(int role=0;role<2;role++){
+            int rider=role;
+            s.steps.add(new Step("native-board-"+role,()->{frameActors(s);s.action(rider,"vehicle_board",s.vehicle.getUUID()+" allow");},()->s.actors.get(rider).getVehicle()==s.vehicle,()->{}));
+        }
+        s.steps.add(new Step("native-two-rider-drive",()->{
+            require(s.vehicle.getPassengers().size()==2&&s.vehicle.isPilotPassenger(s.owner()),"Two native riders and original pilot required");
+            s.proof.put("beforeDrive",s.vehicle.savedState().tag());s.both("vehicle_drive",s.vehicle.getUUID().toString());
+        },()->true,()->{
+            var before=new VehicleState(s.proof.getCompound("beforeDrive")).snapshot().orElseThrow();var after=s.vehicle.savedState().snapshot().orElseThrow();
+            require(s.vehicle.getPassengers().size()==2,"Both riders must remain aboard throughout the drive");
+            require(Math.hypot(after.pose().x()-before.pose().x(),after.pose().z()-before.pose().z())>1,"Actual native input must move the vehicle over one block");
+            require(Math.abs(net.minecraft.util.Mth.wrapDegrees(after.motion().yaw()-before.motion().yaw()))>5,"Actual pilot steering must change native yaw");
+            require(after.motion().energy()<before.motion().energy(),"Real driving must consume native battery energy");s.proof.put("afterDrive",s.vehicle.savedState().tag());
+        }));
+        s.steps.add(new Step("native-dismount",()->s.both("vehicle_dismount",s.vehicle.getUUID().toString()),()->s.vehicle.getPassengers().isEmpty(),()->{}));
+        waitStep(s,"coast-to-park",100);snapshot(s,"parked");
+    }
     private static void waitStep(Session s,String name,int ticks){s.steps.add(new Step(name,()->{},()->s.now()-s.entered>=ticks,()->{}));}
     private static void frameActors(Session s){
-        var point=s.vehicle.position();for(int role=0;role<2;role++)s.actors.get(role).teleportTo(s.server.overworld(),point.x+role*2.5,65,point.z-2.7,Set.of(),0,0);
+        var point=s.vehicle.position();boolean fleet=Set.of("duo","cargo").contains(s.proof.getString("vehicleDesign"));
+        for(int role=0;role<2;role++)if(!s.actors.get(role).isPassenger())s.actors.get(role).teleportTo(s.server.overworld(),point.x+role*(fleet?1.2:2.5),65,point.z-(fleet?1.6:2.7),Set.of(),0,0);
     }
     private static void snapshot(Session s,String label){s.steps.add(new Step("snapshot-"+label,()->{
         frameActors(s);var row=new CompoundTag();row.putString("label",label);row.put("vehicleState",s.vehicle.savedState().tag());s.states.add(row);s.both("vehicle_snapshot",label+" "+s.vehicle.getUUID());
@@ -223,12 +256,12 @@ public final class FinalVehicleValidation {
         for(int role=0;role<2;role++)require(s.actors.get(role).getUUID().equals(oldSockets.getCompound(role).getUUID("owner"))&&stable(players.getCompound(role)).equals(stable(new VerifiedPlayerSaveBarrier().persist(s.actors.get(role)))),"Original native player aggregate required");
         var id=s.old.getUUID("vehicle");var target=s.server.overworld().getEntity(id);if(!(target instanceof SpeederEntity))throw new IllegalStateException("Original loaded native vehicle required");s.vehicle=(SpeederEntity)target;
         require(s.vehicle.savedState().tag().equals(s.old.getCompound("finalVehicle")),"Recovered vehicle must retain native state exactly");s.proof.putUUID("vehicle",id);s.proof.putLong("originalPid",s.old.getLong("pid"));s.proof.putString("sourceRun",System.getProperty("lotf.validation.vehicleRecoveryFrom",""));
-        snapshot(s,"recovered");
+        s.proof.putString("vehicleDesign",s.old.getString("vehicleDesign"));snapshot(s,"recovered");
     }
     private static void finish(Session s)throws Exception{
         var players=new ListTag();for(var actor:s.actors)players.add(new VerifiedPlayerSaveBarrier().persist(actor));
         new VerifiedEntitySaveBarrier().persist(s.vehicle);s.server.saveEverything(true,true,true);
-        s.proof.put("players",players);s.proof.put("finalVehicle",s.vehicle.savedState().tag());s.proof.put("observations",s.observations);s.proof.put("states",s.states);s.proof.put("liftSamples",s.lift);s.proof.putBoolean("passed",true);
+        s.proof.put("players",players);s.proof.put("finalVehicle",s.vehicle.savedState().tag());s.proof.put("observations",s.observations);s.proof.put("states",s.states);s.proof.put("liftSamples",s.lift);s.proof.put("fleetMotion",s.fleetMotion);s.proof.putBoolean("passed",true);
         AtomicNbtFile.write(s.root.resolve("validation/"+(s.recovery?"final-vehicle-recovery.nbt":"final-vehicle-server.nbt")),s.proof,4*1024*1024);
         s.finished=true;s.denied=false;LegacyOfTheForce.LOGGER.info("FINAL_VEHICLE_SERVER_PASS");for(var actor:s.actors)actor.sendSystemMessage(Component.literal("LOTF_FINAL_PASS"));s.both("finish","");
     }

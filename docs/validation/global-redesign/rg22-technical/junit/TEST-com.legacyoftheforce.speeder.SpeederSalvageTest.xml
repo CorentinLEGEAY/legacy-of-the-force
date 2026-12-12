@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.speeder.SpeederSalvageTest" tests="1" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:50.905Z" hostname="DESKTOP-47D5994" time="0.003">
+  <properties/>
+  <testcase name="damagedPartsReturnOnlyTheirRemainingRawMaterialsAndMissingRulesFailClosed()" classname="com.legacyoftheforce.speeder.SpeederSalvageTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

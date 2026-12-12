@@ -1,0 +1,265 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "junit/TEST-com.legacyoftheforce.bosses.ArenaMovementTest.xml",
+      "sha256": "1E1DF4F522E43227A43AC1F8E37649BA218D32B27081B719239EB5F23D6F74E5"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.bosses.BossDuelTacticsTest.xml",
+      "sha256": "85F44627737AAA32DD7E51E5366D6E181E75A4FC509529926B9921C4E993D37C"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.bosses.BossHealthRulesTest.xml",
+      "sha256": "4F03AB3F83EA2F5035E1BE426964E8C31DA2686C466277F7DAA66C69421F2B53"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.bosses.BossLootTransactionTest.xml",
+      "sha256": "86F297537D23A05C64165FED0CE888B01F2B523E780DAC50B409F6690ED43CF0"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.bosses.BossPhaseRulesTest.xml",
+      "sha256": "1F06D1906DDA8F63FDAE495CBB546AE0A7D8AB66B62A39480B90F55A45DE450C"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.client.SpeederHullGeometryTest.xml",
+      "sha256": "C9CE78776A8C27F6A9FD100179781E65510E7CCE4DA64387E84BB20AE9DBA80F"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.core.network.HudProtocolTest.xml",
+      "sha256": "E2035DF0E6A15CDBBEC182138266932F3DB91E9B495A50B3989B83C72805ED10"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.core.network.ProtocolTest.xml",
+      "sha256": "8786A363130DC5EA058698A309D942EB2A21B3E05A61BD7F3803EB68A24BBBE8"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.core.operation.AtomicNbtFileTest.xml",
+      "sha256": "1CBEF901723AA7FE5CB7C9D8BD5E9D4CE1B58D0073E4BB3A6D65615212A47E89"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.core.operation.DurableOperationStoreTest.xml",
+      "sha256": "2192BCF38D44A02738B16998F50BF6C2680F1801D4B7F04FACFD5415D98EF183"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.core.operation.NativeOwnedItemsTest.xml",
+      "sha256": "CCEA4C5C6C888E7A9610DE6B8F66CCB1F90FC856A816E5C6141EBF41AB762123"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest.xml",
+      "sha256": "E5E421D431E4859D155E0E8A79C288A3790E22C381354588E092F2B83E5F8594"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.core.security.RequestGateTest.xml",
+      "sha256": "344A027533A9071C2C22BD917A5940A86EF758D88D5F4FE7EB3557D125F28FEE"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.force.ForceImpulseMathTest.xml",
+      "sha256": "635F68BF24B1E8BD072113BF243D76F4762ECCD4F3FFA1122F18A7EBA1E06209"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.force.HoldDistanceTest.xml",
+      "sha256": "8022D2499F012E10AF8542F6C7771D0F20ECE559CEDD1E1BC53E9ECD664A8AAD"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.force.MobForceStateTest.xml",
+      "sha256": "66BEE7710F99B16A32B54D13168DA0038DDED1C67023074A55C45651C5A0D95C"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.lightsaber.KyberBondTest.xml",
+      "sha256": "303A9B0030C8ECA2DA15C5D46F0DF5254C43F751D910ED4C28BDF3A33BFDB6E9"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.lightsaber.KyberDataTest.xml",
+      "sha256": "B7832546849EC90C062BECB1C35043E9FCF0601B76CDCA51940A77D333FBE50C"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.lightsaber.SaberDataTest.xml",
+      "sha256": "8921716E87D3C30040FDA3AFE90D3A0363C56E838A19817E68C4F8E79B09548C"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.lightsaber.SaberEnduranceTest.xml",
+      "sha256": "7B882094883EA062E6B516C4CA388215046FB9378E646FF2AFEA93051919A663"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.lightsaber.SaberProjectionWindowsTest.xml",
+      "sha256": "49025937DE01823ECEECCC5B071DD0021C1C5D30743F1AD14A46026FDB174E5C"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.lightsaber.SaberTransferReceiptTest.xml",
+      "sha256": "537D4E43CC900A7B73121473BBCEE556FFB6781D47C4CF7E4F9B73D31972BFC1"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.planets.AlienLandscapeSettingsTest.xml",
+      "sha256": "35A918849947844D4CA2F5681FE08475199EB0EBAAFAE6CF995FC5D3BCD91ADA"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.planets.IlumFrostSettingsTest.xml",
+      "sha256": "4273FDCC2FA3105B746671443743B026BD02BD3096ECFDC739A31073A0A112C8"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.planets.PlanetArchGeometryTest.xml",
+      "sha256": "7CB88333277949EEC7999E9DEF411E9D498A1F297E0DA0D9DF762A15B9B00E1C"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.planets.PlanetOutpostGeometryTest.xml",
+      "sha256": "66BAA9E3B72376F645DF9006EFDBBC10563DD2DE375D0067F3922DA871ACC44D"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.planets.PlanetOutpostSitesTest.xml",
+      "sha256": "375561A1332324E043F396F4E2FB975AA892582ABD8A6958FD43764188EB2AD7"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.planets.TravelTransactionTest.xml",
+      "sha256": "2AECA06AED377764D735683D03EA9D7A16C6F49BCA7572B68C93FACC6D0053F0"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.quests.QuestDefinitionTest.xml",
+      "sha256": "88DCD03FDA589A0973969FF3561C92420A39466EDF218BEB0AC645506542FCBC"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.quests.QuestStateTest.xml",
+      "sha256": "A0F56B8CECE1FBE0995BB67E5443E6A91347FED164DEFCF5E1845C2F1CE42A83"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.rpg.AlignmentEligibilityTest.xml",
+      "sha256": "2CF660946A8EA338047A5057820DF73FEBBF6921F09623B652CC2F7F80329B26"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.rpg.AlignmentThresholdsTest.xml",
+      "sha256": "70D829787BE9003B55200AD4D29C6F351880023AE1DA4CC0C43E4904901F6C70"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.rpg.BossRewardReceiptTest.xml",
+      "sha256": "C8C9E7002F22AFB59A5FAED750761B18E43A2F3689B2F78F0FBB2044F4A0A706"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.rpg.CombatProgressTest.xml",
+      "sha256": "133B9EF2544D7B7FC68F2F2D2D30DD08639531F7B84118D3C560F0C79729BDCB"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.rpg.PlayerProgressTest.xml",
+      "sha256": "AEAC8D3CD4A0BCD0535902548FC4723D2EBEAFF00E1046C4BB2A013F5703855F"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.rpg.PowerAndForceCreditTest.xml",
+      "sha256": "6DD1AEFAA1EC24004E4610FE3E28AB138F539066BC79D680DBA5CC0B5B770705"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.rpg.RewardTransactionsTest.xml",
+      "sha256": "36EAD76551894A3AA474663716506E537F31CC367D7942FF2D672E65642BC53F"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.AssemblyCoordinatorTest.xml",
+      "sha256": "9936713F7FD82A2AF39DE83195AD716F55EC1C7851E1ECA652199683A6757C98"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.BlueprintDiagnosticsTest.xml",
+      "sha256": "FDFC08BF4B5019BBD54A01D98546BE0CF789AC2E5F9455388A41646BF49AAA47"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.BlueprintLibraryDataTest.xml",
+      "sha256": "8CFABDA0FCFF5C141305C1AE9DFAC050124A94375ECE2EA7EB84D045E3A4BB05"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.BlueprintNamingTest.xml",
+      "sha256": "245E62C58390635AC1A0A0B747185B6CB35ADB5CC2BCA6EEDD02FCE557E5F013"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.BlueprintTest.xml",
+      "sha256": "952CC8EC2F819A9D5A09839F4339A2ACE4129E08BACED0404DDBFF7CF9FEF1FF"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.RechargeTransactionTest.xml",
+      "sha256": "479B930EE6EDAE37CF568E46141F1FA73A5DAF78584154F7BE3434F928E448AB"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.SpeederDesignsTest.xml",
+      "sha256": "9FFC9434EC50904ECAE7CB80E3EB3DC48888AF3A2A7193ABE44DA5DCC0A77808"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.SpeederMotionTest.xml",
+      "sha256": "6A58C032EE22383BF80BF17EBE30CA42219DB285D9DA95152A8A8683E45BF510"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.SpeederPerformanceTest.xml",
+      "sha256": "CABF8ABEC73BE1E6D8C04A8687B9DD831D8894BA1259D34D38ABD2DCBAD35B4A"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.SpeederSalvageTest.xml",
+      "sha256": "A0336A4925628731F316ACF89DDAC37AC047CC1FA3C0E92EA97284E1F8D2CA8A"
+    },
+    {
+      "path": "junit/TEST-com.legacyoftheforce.speeder.VehicleStateTest.xml",
+      "sha256": "EAAD9BC217002F8247055014261E999E04EA86AE58D6EDA5A6BE8393BBE43AD6"
+    },
+    {
+      "path": "rg22/boss-rg22-server.log",
+      "sha256": "39E66EF3B114E7051A7AF8EC307A3C581114D13A7358DFB252E30A6F018A1DE9"
+    },
+    {
+      "path": "rg22/rg22-boss-matrix.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg22/server.log",
+      "sha256": "299F1DD563DEF218D7FE7EC1139FBC308654CFDD755AAB80F4A3E6B3D6EEAB31"
+    },
+    {
+      "path": "rg22-artifact-audit.json",
+      "sha256": "DACBB059F4FC173D9C83FA9A54681D0F52C6E57305423B06EAF56CB4165A3D00"
+    },
+    {
+      "path": "rg22-build-native.log",
+      "sha256": "6B97A12F6ABD0C41995FBA56602F2F3522B0CD877C031AE476E58F95E5D6BE44"
+    },
+    {
+      "path": "rg22-fleet-compile.log",
+      "sha256": "E320A9E5DCB9AFB1B7FD2FBE963E44C4FEBCD1A6668CEC9B20DA066259AE813F"
+    },
+    {
+      "path": "rg22-fleet-final-compile.log",
+      "sha256": "503126AE4413952FE34616FB2CE51EFCB04C787424C75B49A0E92D78387E5CBB"
+    },
+    {
+      "path": "rg22b/boss-rg22b-server.log",
+      "sha256": "96CF9C411B931A31E480625AF2659B4DFDAC2C04D5771766921BF86392BBF3BC"
+    },
+    {
+      "path": "rg22b/rg22b-boss-matrix.log",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg22b/server.log",
+      "sha256": "B72F6F873689B3EA3F81FA1D82ED3EC029C3A3DD106D0654DCA3E28B94E7EB4C"
+    },
+    {
+      "path": "rg22c/boss-guardian.nbt",
+      "sha256": "551DE84AD4387EEEF6C348C63B2B160E1DF316E3342B8E8569CE9C021319EE28"
+    },
+    {
+      "path": "rg22c/boss-rg22c-server.log",
+      "sha256": "9C0D1DDFDE5A442EFDB29AC3BD10EBA4A10A2D337569FA1EAE669DDC00A2E92B"
+    },
+    {
+      "path": "rg22c/boss-visible-target.nbt",
+      "sha256": "8A97504F3A86A06405BBA1DBDCD2AC7EB381536B19C6269CE88A20966CA0F1E6"
+    },
+    {
+      "path": "rg22c/rg22c-boss-matrix.log",
+      "sha256": "74086B58A1E2ED96904DA26E8B5F63D6A75A689318C878BE91156CA1905586E6"
+    },
+    {
+      "path": "rg22c/server.log",
+      "sha256": "FF37E62AB7D6A114114AEA995C8C0DEC3A4D64705C1400F28C5C07B019A9A8C7"
+    },
+    {
+      "path": "rg22d-build-native.log",
+      "sha256": "9867FEFB5EB4DB7FAA4F00616F54AF7B79AD330CC06B0D171BE0B76D074E245E"
+    },
+    {
+      "path": "unit-result.json",
+      "sha256": "1D4659EBB90E57841E131E8D35C236D5B8C9EE7CAEE319C85737CCD98F81023E"
+    }
+  ]
+}

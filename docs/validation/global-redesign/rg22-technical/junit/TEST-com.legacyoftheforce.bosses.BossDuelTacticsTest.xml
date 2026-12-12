@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.bosses.BossDuelTacticsTest" tests="4" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:43.832Z" hostname="DESKTOP-47D5994" time="0.005">
+  <properties/>
+  <testcase name="allTwelveGoalsKeepTheWholeBodyInsideAtEdges()" classname="com.legacyoftheforce.bosses.BossDuelTacticsTest" time="0.004"/>
+  <testcase name="frostClosesForDuelAndNovaButKeepsItsShardPhaseRanged()" classname="com.legacyoftheforce.bosses.BossDuelTacticsTest" time="0.001"/>
+  <testcase name="coincidentPlayersStayFiniteAndInvalidInputsAreRejected()" classname="com.legacyoftheforce.bosses.BossDuelTacticsTest" time="0.0"/>
+  <testcase name="rangedCombatantsKeepDistanceWhileDuelistsCloseAndOrbitBothWays()" classname="com.legacyoftheforce.bosses.BossDuelTacticsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

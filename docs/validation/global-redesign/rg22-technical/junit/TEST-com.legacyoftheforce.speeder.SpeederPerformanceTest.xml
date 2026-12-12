@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.speeder.SpeederPerformanceTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:50.898Z" hostname="DESKTOP-47D5994" time="0.006">
+  <properties/>
+  <testcase name="healthMutationsAreBoundedPreserveOpaqueFieldsAndCannotCreateEnergy()" classname="com.legacyoftheforce.speeder.SpeederPerformanceTest" time="0.001"/>
+  <testcase name="damagedComponentsReduceOutputsWithoutChangingMassOrBlueprint()" classname="com.legacyoftheforce.speeder.SpeederPerformanceTest" time="0.003"/>
+  <testcase name="damagedEngineLowersSustainedSpeedAndLossBrakesWithoutTeleporting()" classname="com.legacyoftheforce.speeder.SpeederPerformanceTest" time="0.001"/>
+  <testcase name="loadedCargoUsesExplicitMassWithoutReadingWorldConfig()" classname="com.legacyoftheforce.speeder.SpeederPerformanceTest" time="0.001"/>
+  <testcase name="destroyedChassisAndPilotRemainPersistedWhileDrivingIsDisabled()" classname="com.legacyoftheforce.speeder.SpeederPerformanceTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

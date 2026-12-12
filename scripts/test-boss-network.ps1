@@ -37,7 +37,7 @@ pauseOnLostFocus:false
 fullscreen:false
 enableVsync:false
 '@ | Set-Content -LiteralPath (Join-Path $profile 'options.txt') -Encoding ascii
-        $program="$prefix-client$index-args.txt";$template.Replace('ForceTesterTwo',$name) | Set-Content -LiteralPath $program -Encoding utf8NoBOM
+        $program="$prefix-client$index-args.txt";($template.Replace('ForceTesterTwo',$name)+"`n--width`n1280`n--height`n720`n") | Set-Content -LiteralPath $program -Encoding utf8NoBOM
         $argsList=[Collections.Generic.List[string]]::new();foreach($arg in $launch.arguments) { $argsList.Add([string]$arg) }
         $main=$argsList.IndexOf('net.neoforged.devlaunch.Main');if($main -lt 0) { throw 'Unexpected native launcher.' }
         if($Fluids) { $argsList.Insert($main,'-Dlotf.validation.bossFluids=true') }

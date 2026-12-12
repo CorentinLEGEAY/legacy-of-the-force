@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.planets.AlienLandscapeSettingsTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:49.380Z" hostname="DESKTOP-47D5994" time="0.017">
+  <properties/>
+  <testcase name="datapackCannotRequestUnknownWorldOrUnboundedGeneration()" classname="com.legacyoftheforce.planets.AlienLandscapeSettingsTest" time="0.015"/>
+  <testcase name="unboundedOutpostFrequencyIsRejected()" classname="com.legacyoftheforce.planets.AlienLandscapeSettingsTest" time="0.001"/>
+  <testcase name="oldDatapacksRetainADefaultAndOutpostsCanBeDisabled()" classname="com.legacyoftheforce.planets.AlienLandscapeSettingsTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

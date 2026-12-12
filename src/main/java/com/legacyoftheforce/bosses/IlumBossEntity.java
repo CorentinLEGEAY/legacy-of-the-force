@@ -122,9 +122,9 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
             if(phase()>0&&windup()==0&&vulnerable==0&&BossConfig.DUEL_FOOTWORK.get()){
                 if(cooldown<=BossConfig.RECOVERY_STILL_TICKS.get())getNavigation().stop();
                 else if(tickCount%BossConfig.FOOTWORK_INTERVAL.get()==0){
-                    var opponent=actors.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElseThrow();
+                    var opponent=approachTarget(actors);
                     getLookControl().setLookAt(opponent);
-                    BossDuelTactics.destination(kind,position(),opponent.position(),BossArenaService.bounds(altar),getBbWidth()/2d,
+                    BossDuelTactics.destination(kind,phase(),position(),opponent.position(),BossArenaService.bounds(altar),getBbWidth()/2d,
                             Math.sqrt(BossConfig.CLOSE_APPROACH_SQUARED.get()),Math.sqrt(BossConfig.RANGED_APPROACH_SQUARED.get()),
                             (kind==BossKind.NIGHT_ASSASSIN||kind==BossKind.WANDERING_KNIGHT?BossConfig.MOBILE_FOOTWORK_SIDE:BossConfig.FOOTWORK_SIDE).get(),tickCount/BossConfig.FOOTWORK_ORBIT_PERIOD.get())
                             .ifPresent(goal->getNavigation().moveTo(goal.x,goal.y,goal.z,1));
@@ -146,8 +146,12 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
             if (tickCount % 4 == 0 && !kind.desert() && !kind.forest() && !kind.volcanic() && !kind.swamp() && !kind.sacred()) serverLevel().sendParticles(kind == BossKind.GUARDIAN ? ParticleTypes.SNOWFLAKE : ParticleTypes.ENCHANT, aim.x, aim.y + .15, aim.z, 4, .6, .05, .6, .01);
             entityData.set(WINDUP, windup() - 1); if (windup() == 0) release(); return;
         }
-        var target = actors.stream().min(Comparator.comparingDouble(this::distanceToSqr)).orElseThrow(); setTarget(target);
-        if (distanceToSqr(target) > (kind == BossKind.DESERT_EXILE || kind == BossKind.NIGHT_ASSASSIN || kind == BossKind.FLAME_LORD || kind.swamp() || kind == BossKind.RELIC_LORD ? BossConfig.RANGED_APPROACH_SQUARED.get() : BossConfig.CLOSE_APPROACH_SQUARED.get()) || !hasLineOfSight(target)) { getNavigation().moveTo(target, 1); return; }
+        var target = approachTarget(actors); setTarget(target);
+        // The assassin keeps its existing long dash approach; other approach distances
+        // match the stance used between attacks, including the Frost Lord's ranged stance.
+        double approach=BossDuelTactics.prefersRange(kind,phase())||kind==BossKind.NIGHT_ASSASSIN
+                ?BossConfig.RANGED_APPROACH_SQUARED.get():BossConfig.CLOSE_APPROACH_SQUARED.get();
+        if (distanceToSqr(target) > approach || !hasLineOfSight(target)) { getNavigation().moveTo(target, 1); return; }
         var chosen = choose(); if (energy < BossConfig.energy(chosen)) { cooldown = BossConfig.ENERGY_RETRY.get(); return; }
         energy -= BossConfig.energy(chosen); aim = target.position(); aimedPlayer = target.getUUID();
         if (kind.desert()) desertCombat.begin(this, chosen, aim);
@@ -158,6 +162,12 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         entityData.set(ATTACK, chosen.ordinal()); entityData.set(WINDUP, BossConfig.windup(chosen)); getNavigation().stop();
         bar.setName(Component.translatable("entity.legacyoftheforce." + kind.path).append(" — ").append(Component.translatable("boss.legacyoftheforce.attack." + chosen.name().toLowerCase(Locale.ROOT))));
         playSound(BossContent.warning(kind), .8f, chosen == BossAttack.HEAVY || chosen == BossAttack.NOVA ? .85f : 1.1f);
+    }
+    private ServerPlayer approachTarget(List<ServerPlayer> actors) {
+        // Retarget only before committing an attack. A hidden nearest participant must
+        // not prevent the boss from engaging another participant already in clear view.
+        return actors.stream().min(Comparator.<ServerPlayer,Boolean>comparing(actor->!hasLineOfSight(actor))
+                .thenComparingDouble(this::distanceToSqr)).orElseThrow();
     }
     private BossAttack choose() {
         int turn = sequence; sequence = (sequence + 1) & Integer.MAX_VALUE;

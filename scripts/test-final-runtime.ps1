@@ -3,6 +3,7 @@ param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,[string]$PythonPath,
       [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun,
       [ValidateSet('assemble','exchange','awaken')][string]$WorkshopCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$WorkshopRecoverFromRun,
       [switch]$VehicleProfile,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$VehicleRecoverFromRun,
+      [ValidateSet('base','duo','cargo')][string]$VehicleDesign='base',
       [switch]$SystemsProfile,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$SystemsRecoverFromRun)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
@@ -10,6 +11,7 @@ if(-not $Run){throw 'Choose a fresh run identifier.'}
 $groupScope=$GroupCut -or [bool]$GroupRecoverFromRun
 $workshopScope=[bool]$WorkshopCut -or [bool]$WorkshopRecoverFromRun
 $vehicleScope=$VehicleProfile -or [bool]$VehicleRecoverFromRun
+if($VehicleDesign -ne 'base' -and -not $VehicleProfile){throw 'A fleet design requires a fresh VehicleProfile; recovery reads its original design.'}
 $systemsScope=$SystemsProfile -or [bool]$SystemsRecoverFromRun
 if($systemsScope -and ($GroupCut -or $GroupRecoverFromRun -or $RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or $workshopScope -or $vehicleScope -or ($SystemsProfile -and $SystemsRecoverFromRun))){throw 'Advanced systems validation requires its own exclusive scope.'}
 if($vehicleScope -and ($GroupCut -or $GroupRecoverFromRun -or $RecoverFromRun -or $PlanetVoyages -or $AssetGallery -or $LoadProfile -or $workshopScope -or ($VehicleProfile -and $VehicleRecoverFromRun))){throw 'Vehicle validation requires its own exclusive scope.'}
@@ -50,6 +52,7 @@ if($GroupRecoverFromRun){$serverInfo.ArgumentList.Add('-GroupRecoverFromRun');$s
 if($WorkshopCut){$serverInfo.ArgumentList.Add('-WorkshopCut');$serverInfo.ArgumentList.Add($WorkshopCut)}
 if($WorkshopRecoverFromRun){$serverInfo.ArgumentList.Add('-WorkshopRecoverFromRun');$serverInfo.ArgumentList.Add($WorkshopRecoverFromRun)}
 if($VehicleProfile){$serverInfo.ArgumentList.Add('-VehicleProfile')}
+if($VehicleDesign -ne 'base'){$serverInfo.ArgumentList.Add('-VehicleDesign');$serverInfo.ArgumentList.Add($VehicleDesign)}
 if($VehicleRecoverFromRun){$serverInfo.ArgumentList.Add('-VehicleRecoverFromRun');$serverInfo.ArgumentList.Add($VehicleRecoverFromRun)}
 if($SystemsProfile){$serverInfo.ArgumentList.Add('-SystemsProfile')}
 if($SystemsRecoverFromRun){$serverInfo.ArgumentList.Add('-SystemsRecoverFromRun');$serverInfo.ArgumentList.Add($SystemsRecoverFromRun)}
@@ -182,6 +185,6 @@ if($cutRequired){
 }
 if(-not $observed -or $serverStillLive -or $serverExit -ne 0 -or (Server-Text) -notmatch 'All dimensions are saved' -or @($results|Where-Object {$_.exitCode -ne 0 -or $_.forced}).Count -ne 0){throw 'Final native shutdown is not verified clean.'}
 if($LoadProfile){Write-Output 'OBSERVED: native server/two-client load artifacts. Run check-final-load.py before any validation claim.'}
-elseif($vehicleScope){Write-Output 'OBSERVED: native vehicle artifacts. Run check-final-vehicle.py before any validation claim.'}
+elseif($vehicleScope){Write-Output 'OBSERVED: native vehicle artifacts. Run check-final-vehicle.py (maintenance) or check-fleet-driving.py (Duo/Cargo) before any validation claim.'}
 elseif($systemsScope){Write-Output 'OBSERVED: native advanced-system artifacts. Run check-final-systems.py before any validation claim.'}
 else{Write-Output 'OBSERVED: native server/two-client artifacts. Run check-final-runtime.py before any validation claim.'}

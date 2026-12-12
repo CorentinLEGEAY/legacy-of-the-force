@@ -6,7 +6,11 @@ import net.minecraft.world.phys.Vec3;
 
 /** Bounded footwork goals; vanilla pathfinding and ArenaMovement still decide actual motion. */
 final class BossDuelTactics {
-    static Optional<Vec3> destination(BossKind kind,Vec3 boss,Vec3 target,AABB arena,double halfWidth,
+    static boolean prefersRange(BossKind kind,int phase){
+        // Frost duels first, casts shards in phase two, then closes for its nova.
+        return kind==BossKind.FROST_LORD?phase==2:kind==BossKind.DESERT_EXILE||kind==BossKind.FLAME_LORD||kind.swamp()||kind==BossKind.RELIC_LORD;
+    }
+    static Optional<Vec3> destination(BossKind kind,int phase,Vec3 boss,Vec3 target,AABB arena,double halfWidth,
             double closeRange,double rangedRange,double side,int beat){
         if(!Double.isFinite(boss.lengthSqr())||!Double.isFinite(target.lengthSqr())||!Double.isFinite(halfWidth)
                 ||!Double.isFinite(closeRange)||!Double.isFinite(rangedRange)||!Double.isFinite(side)||side<0||halfWidth<0||closeRange<1||rangedRange<1)return Optional.empty();
@@ -15,8 +19,7 @@ final class BossDuelTactics {
         var radial=boss.subtract(target).multiply(1,0,1);
         if(radial.lengthSqr()<.001)radial=new Vec3(0,0,1);
         radial=radial.normalize();var tangent=new Vec3(-radial.z,0,radial.x);
-        boolean ranged=kind==BossKind.FROST_LORD||kind==BossKind.DESERT_EXILE||kind==BossKind.FLAME_LORD||kind.swamp()||kind==BossKind.RELIC_LORD;
-        double preferred=ranged?rangedRange:closeRange;
+        double preferred=prefersRange(kind,phase)?rangedRange:closeRange;
         double sign=(beat&1)==0?1:-1;
         var direction=radial.add(tangent.scale(side*sign)).normalize();
         var desired=target.add(direction.scale(preferred));

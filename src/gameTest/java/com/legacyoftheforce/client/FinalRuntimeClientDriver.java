@@ -45,6 +45,7 @@ public final class FinalRuntimeClientDriver {
     private static final Map<UUID,CompoundTag> vehicleDesigns=new HashMap<>();
     private static java.util.concurrent.CompletableFuture<Void> vehicleReload;
     private static ClientConfig.Profile vehicleProfile;
+    private static net.minecraft.client.CameraType vehicleDriveCamera;
     private static final ListTag systemsFiles=new ListTag(),systemsSamples=new ListTag();
     private static long systemsStarted;
     private static final ListTag groupFlights = new ListTag();
@@ -363,7 +364,36 @@ public final class FinalRuntimeClientDriver {
         String identity=kind.equals("vehicle_snapshot")||kind.equals("vehicle_profile")?fields[1]:fields[0];
         var vehicle=nativeVehicle(mc,identity);
         if(vehicle==null||mc.getOverlay()!=null||mc.screen!=null){waitUntil=ticks+10;return;}
-        NativeWalkingDriver.face(mc,vehicle.getBoundingBox().getCenter());
+        if(!mc.player.isPassenger())NativeWalkingDriver.face(mc,vehicle.getBoundingBox().getCenter());
+        if(kind.equals("vehicle_board")){
+            require(fields.length==2&&Set.of("allow","deny").contains(fields[1]),"Bounded native boarding expectation required");
+            if(step==0){step=1;waitUntil=ticks+20;return;}
+            if(step==1){require(!mc.player.isPassenger()&&mc.player.distanceTo(vehicle)<4,"Native unmounted boarding reach required");mc.gameMode.interact(mc.player,vehicle,net.minecraft.world.InteractionHand.MAIN_HAND);step=2;waitUntil=ticks+20;return;}
+            require((mc.player.getVehicle()==vehicle)==fields[1].equals("allow"),"Native boarding permission differs from expected result");completed(mc);return;
+        }
+        if(kind.equals("vehicle_guest")){
+            require(fields.length==2,"Native guest identity required");var guest=UUID.fromString(fields[1]);
+            if(step==0){mc.getConnection().sendCommand("lotf speeder guests allow "+guest);step=1;waitUntil=ticks+20;return;}
+            completed(mc);return;
+        }
+        if(kind.equals("vehicle_drive")){
+            require(mc.player.getVehicle()==vehicle&&vehicle.getPassengers().size()==2,"Two projected native riders required");
+            require(mc.getMainRenderTarget().width>=640&&mc.getMainRenderTarget().height>=360,"Keep both fleet test windows restored on display 3");
+            if(step==0){vehicleDriveCamera=mc.options.getCameraType();mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);loadStarted=mc.level.getGameTime();step=1;}
+            boolean pilot=vehicle.isPilotPassenger(mc.player);long elapsed=mc.level.getGameTime()-loadStarted;
+            mc.player.setYRot(vehicle.getYRot());mc.player.setXRot(12);
+            mc.options.keyUp.setDown(step==1&&pilot);mc.options.keyDown.setDown(step==1&&!pilot);
+            mc.options.keyLeft.setDown(step==1&&pilot);mc.options.keyRight.setDown(step==1&&!pilot);
+            var sample=new CompoundTag();sample.putUUID("UUID",vehicle.getUUID());sample.putLong("gameTime",mc.level.getGameTime());sample.putDouble("x",vehicle.getX());sample.putDouble("y",vehicle.getY());sample.putDouble("z",vehicle.getZ());sample.putFloat("yaw",vehicle.getYRot());sample.putBoolean("pilot",pilot);sample.putInt("riders",vehicle.getPassengers().size());vehicleMotion.add(sample);
+            if(step==1&&elapsed>=45){mc.options.keyUp.setDown(false);mc.options.keyDown.setDown(false);mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);capture(mc,"vehicle-two-riders");step=2;}
+            if(elapsed<145)return;
+            mc.options.setCameraType(vehicleDriveCamera);vehicleDriveCamera=null;completed(mc);return;
+        }
+        if(kind.equals("vehicle_dismount")){
+            if(step==0){mc.options.keyShift.setDown(true);step=1;waitUntil=ticks+10;return;}
+            mc.options.keyShift.setDown(false);if(step==1){step=2;waitUntil=ticks+20;return;}
+            require(!mc.player.isPassenger(),"Native sneak input must dismount the rider");completed(mc);return;
+        }
         if(kind.equals("vehicle_force")){
             require(fields.length==2&&Set.of("brake","stabilize","lift_vehicle").contains(fields[1]),"Bounded real Force command required");
             if(step==0){step=1;waitUntil=ticks+20;return;}
@@ -629,6 +659,8 @@ public final class FinalRuntimeClientDriver {
     }
     private static void fail(Minecraft mc,Exception failure) {
         mc.options.keyUp.setDown(false);
+        mc.options.keyDown.setDown(false);mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);mc.options.keyShift.setDown(false);
+        if(vehicleDriveCamera!=null)mc.options.setCameraType(vehicleDriveCamera);
         if(vehicleProfile!=null)ClientConfig.PROFILE.set(vehicleProfile);
         if(galleryProfile!=null)ClientConfig.PROFILE.set(galleryProfile);
         failed=true;LegacyOfTheForce.LOGGER.error("FINAL_NATIVE_CLIENT_FAILED",failure);

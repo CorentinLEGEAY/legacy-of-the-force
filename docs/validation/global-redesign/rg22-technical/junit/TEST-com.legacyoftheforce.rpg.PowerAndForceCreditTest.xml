@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.rpg.PowerAndForceCreditTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:49.905Z" hostname="DESKTOP-47D5994" time="0.002">
+  <properties/>
+  <testcase name="causalForceCreditRequiresMovementShortWindowAndNoInterruption()" classname="com.legacyoftheforce.rpg.PowerAndForceCreditTest" time="0.001"/>
+  <testcase name="corruptCooldownMapsFreezeWithoutDataLoss()" classname="com.legacyoftheforce.rpg.PowerAndForceCreditTest" time="0.0"/>
+  <testcase name="energyAndCooldownAreAtomicAndPersisted()" classname="com.legacyoftheforce.rpg.PowerAndForceCreditTest" time="0.0"/>
+  <system-out><![CDATA[[14:47:49] [Test worker/WARN] [co.le.rp.PlayerProgress/]: RPG profile schema 1 unsupported or invalid; original NBT preserved, mutations disabled
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

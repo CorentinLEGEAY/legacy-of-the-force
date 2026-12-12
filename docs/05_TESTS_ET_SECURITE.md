@@ -1,5 +1,11 @@
 # 05 — Tests, robustesse et protection des mondes
 
+## Campagne de refonte RG22 (développement)
+
+`scripts/test-bosses.ps1 -Run <neuf> -AllKinds -BattlesOnly` commence par `bosses.sight` : deux participants embarqués, mur réel cachant le plus proche, autre joueur à quatre blocs ; le Givre doit engager la cible visible en phase2. Les douze combats qui suivent exigent leurs vrais effets de phase et signature dommageable. `check-boss-matrix.py <run>` vérifie les fichiers natifs ; ce contrôle n'est pas une campagne à deux sockets.
+
+Conduite : `scripts/test-final-runtime.ps1 -Run <neuf> -VehicleProfile -VehicleDesign duo` (ou `cargo`), puis une nouvelle exécution avec `-VehicleRecoverFromRun <premier>` et `scripts/check-fleet-driving.py <premier> <reprise>`. Fenêtres restaurées sur écran3. Fixture initiale : plateforme et véhicule gratuits issu du modèle de production, inventaires déclarés ; pas de fabrication payée certifiée. Entrées natives : refus avant invitation, commande propriétaire, embarquement des deux, commandes opposées pilote/passager, virage/déplacement/coût batterie, descente. Oracle indépendant : états, deux cavaliers par tick, vues1280×720, inventaires, région du véhicule unique sans passagers persistés, même état après deuxième JVM et copie source inchangée. À ce stade le harnais compile, la collecte flotte reste à exécuter.
+
 ## Règle absolue
 Tester le gameplay **sur un serveur dédié**, même si le développement se déroule d'abord en solo. Client et serveur possèdent des responsabilités distinctes ; un écran 3D réussi n'est pas une fonction serveur validée.
 

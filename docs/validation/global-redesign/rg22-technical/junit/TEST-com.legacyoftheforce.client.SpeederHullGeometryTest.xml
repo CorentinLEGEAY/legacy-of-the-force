@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.client.SpeederHullGeometryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:43.878Z" hostname="DESKTOP-47D5994" time="0.019">
+  <properties/>
+  <testcase name="allFacesAreFiniteAndNonDegenerateAcrossRotations()" classname="com.legacyoftheforce.client.SpeederHullGeometryTest" time="0.011"/>
+  <testcase name="fairingsDoNotFillEmptyBaysOrInventTowersUnderSidewaysAttachments()" classname="com.legacyoftheforce.client.SpeederHullGeometryTest" time="0.002"/>
+  <testcase name="joinedDecksHaveFewerCapsAndOnlyExposedBowsEmitLight()" classname="com.legacyoftheforce.client.SpeederHullGeometryTest" time="0.001"/>
+  <testcase name="deckTopFacesPointUpAndUnderbodyPointsDown()" classname="com.legacyoftheforce.client.SpeederHullGeometryTest" time="0.0"/>
+  <testcase name="meshBudgetIsBoundedAndInputIsNotMutated()" classname="com.legacyoftheforce.client.SpeederHullGeometryTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -4,6 +4,7 @@ param([ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$Run,
       [switch]$GroupCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$GroupRecoverFromRun,
       [ValidateSet('assemble','exchange','awaken')][string]$WorkshopCut,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$WorkshopRecoverFromRun,
       [switch]$VehicleProfile,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$VehicleRecoverFromRun,
+      [ValidateSet('base','duo','cargo')][string]$VehicleDesign='base',
       [switch]$SystemsProfile,[ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$SystemsRecoverFromRun)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
@@ -115,6 +116,7 @@ gradle.projectsEvaluated {
         systemProperty 'lotf.validation.finalGroups', '$groups'
         systemProperty 'lotf.validation.finalWorkshop', '$workshop'
         systemProperty 'lotf.validation.finalVehicle', '$vehicle'
+        systemProperty 'lotf.validation.vehicleDesign', '$VehicleDesign'
         systemProperty 'lotf.validation.finalSystems', '$systems'
         systemProperty 'lotf.validation.systemsRecoveryFrom', '$SystemsRecoverFromRun'
         systemProperty 'lotf.validation.vehicleRecoveryFrom', '$VehicleRecoverFromRun'

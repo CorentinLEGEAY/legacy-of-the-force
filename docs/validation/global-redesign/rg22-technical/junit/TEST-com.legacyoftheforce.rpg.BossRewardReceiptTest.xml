@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.rpg.BossRewardReceiptTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:49.603Z" hostname="DESKTOP-47D5994" time="0.292">
+  <properties/>
+  <testcase name="sharedVictoryUsesPersonalReceiptsAndCooldownDecisionsRemainDurable()" classname="com.legacyoftheforce.rpg.BossRewardReceiptTest" time="0.148"/>
+  <testcase name="everyCrashStageKeepsAnAcceptedReceiptAfterRecovery()" classname="com.legacyoftheforce.rpg.BossRewardReceiptTest" time="0.143"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -83,12 +83,52 @@ public final class IlumBossGameTests {
         for (var channel : fixture.channels) channel.finishAndReleaseAll();
         fixture.level.getChunkSource().removeRegionTicket(TicketType.FORCED, new ChunkPos(fixture.altar.north(3)), 3, new ChunkPos(fixture.altar.north(3)));
     }
+    private static void frostLordEngagesVisibleParticipantBeyondMeleeRange(GameTestHelper helper) throws Exception {
+        var f=fixture(helper,BossKind.FROST_LORD,2);
+        ready(helper,f,()->{
+            var center=f.altar.north(3);
+            // This declared synthetic arena must not inherit high Ilum terrain in its sight rays.
+            for(int x=-4;x<=4;x++)for(int z=-4;z<=4;z++)for(int y=0;y<5;y++){
+                var at=center.offset(x,y,z);if(!at.equals(f.altar))f.level.setBlockAndUpdate(at,Blocks.AIR.defaultBlockState());
+            }
+            var service=BossArenaService.forServer(f.level.getServer());
+            helper.assertTrue(service.challenge(f.players.getFirst(),f.altar,BossKind.FROST_LORD),"Real Frost Lord encounter required");
+            var boss=f.level.getEntitiesOfClass(IlumBossEntity.class,BossArenaService.bounds(f.altar)).getFirst();
+            helper.assertTrue(boss.join(f.players.get(1)),"Both native participants must join");
+            var origin=net.minecraft.world.phys.Vec3.atBottomCenterOf(center);
+            for(int y=0;y<3;y++)for(int z=-1;z<=1;z++)f.level.setBlockAndUpdate(center.offset(1,y,z),Blocks.STONE_BRICKS.defaultBlockState());
+            var hidden=f.players.getFirst();var visible=f.players.get(1);var done=new boolean[1];long started=helper.getTick();
+            helper.onEachTick(checked(()->{
+                if(done[0])return;
+                try{
+                    // Fixed actors isolate native target selection from locomotion and damage.
+                    boss.setPos(origin);boss.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                    hidden.setPos(origin.add(2,0,0));hidden.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                    visible.setPos(origin.add(0,0,4));visible.setDeltaMovement(net.minecraft.world.phys.Vec3.ZERO);
+                    helper.assertTrue(!boss.hasLineOfSight(hidden)&&boss.hasLineOfSight(visible),"Native wall must hide only the nearer participant: hidden="+boss.hasLineOfSight(hidden)+", visible="+boss.hasLineOfSight(visible)+", boss="+boss.position()+", hiddenEye="+hidden.getEyePosition()+", visibleEye="+visible.getEyePosition());
+                    helper.assertTrue(boss.distanceToSqr(visible)>BossConfig.CLOSE_APPROACH_SQUARED.get()
+                            &&boss.distanceToSqr(visible)<BossConfig.RANGED_APPROACH_SQUARED.get(),"Visible participant must be between native melee and ranged approach distances");
+                    if(boss.phase()==1)boss.setHealth(boss.getMaxHealth()*.6f);
+                    if(boss.phase()==2&&boss.windup()>0&&boss.getTarget()==visible){
+                        var proof=new net.minecraft.nbt.CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());
+                        proof.putString("kind",boss.kind().name());proof.putString("attack",boss.attack().name());proof.putInt("phase",boss.phase());
+                        proof.putDouble("visibleDistanceSquared",boss.distanceToSqr(visible));proof.putDouble("hiddenDistanceSquared",boss.distanceToSqr(hidden));
+                        proof.putBoolean("hiddenOccluded",!boss.hasLineOfSight(hidden));proof.putBoolean("visibleTarget",boss.getTarget()==visible);
+                        AtomicNbtFile.write(f.level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("validation/boss-visible-target.nbt"),proof,16384);
+                        done[0]=true;service.reset(boss);cleanup(f);helper.succeed();
+                        f.level.getServer().sendSystemMessage(net.minecraft.network.chat.Component.literal("BOSS_GAME_TEST_PASS kind=SIGHT visibleBeyondMelee=true nearerOccluded=true"));
+                    }else helper.assertTrue(helper.getTick()-started<180,"Frost Lord must commit to a visible ranged participant rather than stall behind the nearer wall");
+                }catch(Exception failure){done[0]=true;service.reset(boss);cleanup(f);throw failure;}
+            }));
+        });
+    }
     @GameTestGenerator
     public static Collection<TestFunction> dedicatedTests() {
         if (!Boolean.getBoolean("lotf.validation.bossDedicated")) return List.of();
         var tests = new ArrayList<>(Arrays.stream(BossKind.values()).map(kind -> new TestFunction("boss_dedicated", "bosses." + kind.path, "legacyoftheforce:empty", 1400, 0L, true, helper -> {
             try { battle(helper, kind); } catch (Exception failure) { throw new RuntimeException(failure); }
         })).toList());
+        tests.add(new TestFunction("boss_dedicated","bosses.sight","legacyoftheforce:empty",300,0L,true,helper -> { try { frostLordEngagesVisibleParticipantBeyondMeleeRange(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));
         tests.add(new TestFunction("boss_dedicated","bosses.health","legacyoftheforce:empty",500,0L,true,helper -> { try { health(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));
         tests.add(new TestFunction("boss_dedicated","bosses.fluids","legacyoftheforce:empty",900,0L,true,helper -> { try { fluids(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));
         tests.add(new TestFunction("boss_dedicated","bosses.lifecycle","legacyoftheforce:empty",1200,0L,true,helper -> { try { lifecycle(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));

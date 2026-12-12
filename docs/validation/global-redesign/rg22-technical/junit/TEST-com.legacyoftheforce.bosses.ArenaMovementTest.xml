@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.bosses.ArenaMovementTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-12-12T13:47:43.810Z" hostname="DESKTOP-47D5994" time="0.02">
+  <properties/>
+  <testcase name="everyDirectionKeepsTheWholeBodyInsideWithoutAddingMotion()" classname="com.legacyoftheforce.bosses.ArenaMovementTest" time="0.017"/>
+  <testcase name="outsidePoseIsNotTeleportedAndInvalidVelocityIsRejected()" classname="com.legacyoftheforce.bosses.ArenaMovementTest" time="0.002"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

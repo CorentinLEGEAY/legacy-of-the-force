@@ -1,5 +1,9 @@
 # Refonte globale — boss, habitants, mondes, speeders et interfaces
 
+## Correction de combat RG22 — développement
+
+Avant de verrouiller une attaque, un participant visible passe avant un joueur plus proche caché. Le Givre adopte une distance cohérente avec chaque phase : duel proche, salves à distance, nova proche. Navigation et approche utilisent les mêmes réglages existants ; aucune visée engagée n'est modifiée.178JUnit et178GameTests standards passent ; scène dédiée de visibilité valide et les deux combats contrôlés d'Ilum passent dans la campagne RG22e en cours. Les dix autres combats, les sockets réels et les nouvelles conduites restent à collecter. La flotte dispose d'un scénario natif ciblé et d'un oracle de relecture, sans résultat anticipé.
+
 Objectif actif du concepteur : renforcer réellement le graphisme général, les skins **et le gameplay** des boss, les mobs du mod, les structures/décors et reliefs planétaires, les véhicules et l'interface. La page web précédente ne valide pas cette demande. Les preuves des versions 1.0/1.1 restent historiques ; aucune clôture de cette refonte n'est présumée.
 
 ## Lots de développement avant campagne regroupée

@@ -1,0 +1,181 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "boss-rg25m-server.log",
+      "sha256": "AC601EB55C8CA916FE5A7186507202F44D3915FF52658AF735AC12500C12389D"
+    },
+    {
+      "path": "README.md",
+      "sha256": "6F3BDC3083D6C9711C682ECE78A5C59DBACC672658370AD21DD70BFC682E0EB2"
+    },
+    {
+      "path": "rg25m-boss-matrix.log",
+      "sha256": "5FCF62696EDBD30A227C42F6001933F441C1B36BBAD1222E51F3E975F5A31833"
+    },
+    {
+      "path": "rg25m-oracle.json",
+      "sha256": "1228D7A95C7099BD4FF6245FFD804E35DF4909B056D1A98220992F6B536CD9FE"
+    },
+    {
+      "path": "server-players/08e8a96a-b039-488a-b5f2-e5f34ac4c5a9.dat",
+      "sha256": "A19C5523B32BBBBC243386AEB0603DFE2C72677414E6500E87C057C941646B0D"
+    },
+    {
+      "path": "server-players/1acf4802-4b6e-4321-9fcb-4572ebdab3a6.dat",
+      "sha256": "904BEDFD43A2A3A0277EC1B93C010BC3A496582DC15AA4BBE45F9D9B4A71B870"
+    },
+    {
+      "path": "server-players/2ab0473d-b711-4682-883a-0c659eeecceb.dat",
+      "sha256": "605E5B8B04B5021FAC8BB4DE1AE43AA9F7CA57E36B1E4D67F48C1560636C4A00"
+    },
+    {
+      "path": "server-players/30f63cc9-b8c8-4e2e-a648-fa8e3618b517.dat",
+      "sha256": "AF349535FAAFB7A72A248C17F955BA28A4FD5A9576EA8A9DCB9A42BBB1742B1F"
+    },
+    {
+      "path": "server-players/49cd5855-1c55-4021-a170-9c134e383229.dat",
+      "sha256": "1E2A6E17D7710F33DE6FF9BFBE77A7230E5C136FC1AD73AD00923170041E8836"
+    },
+    {
+      "path": "server-players/504e288b-6754-4134-a512-dd177952080b.dat",
+      "sha256": "F1C5394F17964CA8E9F6E590892C6A99E49F4A5F33FA49037A56481215B8DBCA"
+    },
+    {
+      "path": "server-players/6c7dab83-5bef-4cae-92b4-2858dee7ca0d.dat",
+      "sha256": "6E798982A699F5846C8D053156BF710F6BB77BC7599FF99536F1F3DC02404AF5"
+    },
+    {
+      "path": "server-players/6fa7442b-7b0f-48de-9b6d-e2c3d61e6832.dat",
+      "sha256": "46702C20D1A6A4FF32FC1E036D5901A1B06A0D5E584D21B77C225442174138EE"
+    },
+    {
+      "path": "server-players/708f36dc-5f6d-40e3-b55f-39f012891257.dat",
+      "sha256": "7B6B14671CE9AA53AC6B22D4BA8AF5A14E2064F929FFE8DBA8A466335654E0BA"
+    },
+    {
+      "path": "server-players/77e7810e-7c66-4277-8246-22a47abc169a.dat",
+      "sha256": "95B47216EB7CE7327B9844C58339D886CFDF46FEDAE93EFDF275F4B001B2BD6A"
+    },
+    {
+      "path": "server-players/7a133ebb-2b57-49ba-a832-5f79bdcf838f.dat",
+      "sha256": "E71DE6F17DDF2A63F5E7BFE05A5F3190DEFB9B1FBF9440640E6D117F5965216E"
+    },
+    {
+      "path": "server-players/7a28d3c1-6bdc-414a-a714-6de94401cd1e.dat",
+      "sha256": "A9AF3AE91083F0F150AC7A09278E8D3762AAA4E9C6FEA13F890374A0EA11844D"
+    },
+    {
+      "path": "server-players/8a469c01-e20a-4164-a2d0-cf43b2c038da.dat",
+      "sha256": "B12E4B8A62263B4AD5931A75225792653A332B1416668449143CA176D13AE483"
+    },
+    {
+      "path": "server-players/97c8a13e-7975-4ff2-b6d1-5ac4dcdb5fe1.dat",
+      "sha256": "A0B9C693B0D4FD8C0DE8790EA379CEE404407C35EF1952C4179FDF1128677266"
+    },
+    {
+      "path": "server-players/9eafffba-dbe6-47dd-b033-4ddbbb32d814.dat",
+      "sha256": "EC3DF0DBD7889B933C7D0098801EAEE19C7FEA5F95B74CD663F1AAA581EC83AE"
+    },
+    {
+      "path": "server-players/afc5cdf2-74ad-4708-a915-484e606173c3.dat",
+      "sha256": "0F17A8BF3E2EC3B15CED7203F179F36DD4204D8B380C6DC6C49DC9C729C99FC1"
+    },
+    {
+      "path": "server-players/b205bc56-343f-47b0-9185-e3ad100c323e.dat",
+      "sha256": "E54D097617808D12EE3F2A4C40202184BB5BF56A3E30E02BDE0CAE55CCC16A08"
+    },
+    {
+      "path": "server-players/b92e25e5-5007-4bd7-a294-13235471cdc7.dat",
+      "sha256": "01E1073C0872B6339C2E148110F40F4923606E10F9A048661D4FE058AD4BE546"
+    },
+    {
+      "path": "server-players/be0c4e26-5c74-4125-b661-e2fafbc91fdc.dat",
+      "sha256": "4DFBE9D66B81815B93C3FDC263E7FFCF4F041D20AF1805F10B64DA2DD66A6E87"
+    },
+    {
+      "path": "server-players/c0323ab7-912b-40c4-abd2-71cf40705620.dat",
+      "sha256": "449E11D5C314D69A8D2351A01C1D1E2ABD62665BBF436228CB1AD053F30C07B4"
+    },
+    {
+      "path": "server-players/c0af28ed-4e83-444a-a983-dbc49aad49e5.dat",
+      "sha256": "C824064B96E16BC1DB05B3222DD137642BBE083B1C57A6FB915D30549EDBA4DD"
+    },
+    {
+      "path": "server-players/c9ea1089-cca6-4455-9350-a375b66e86f3.dat",
+      "sha256": "DB3392BD811E1C27CAF25567FB5C1F9CE9E0A8FCFA6A3910C195426BA3870FA7"
+    },
+    {
+      "path": "server-players/da176d6c-66b0-4944-b3ed-2846a14ab7d8.dat",
+      "sha256": "92F356F61E5485CAF1C702EFA931C037616F4DF14825CB96E58BC47FC10BA3AF"
+    },
+    {
+      "path": "server-players/de00fd32-e1ed-4ef0-9329-618ee66a4ae8.dat",
+      "sha256": "336B5F8AE97306F0B3CC02AA417C7A4E16038A545C400361D44B4FEC84102FBF"
+    },
+    {
+      "path": "server-players/e2ab0200-a109-4b4b-b1c8-ce8167de2c9f.dat",
+      "sha256": "76C7B421F2AB43005C4A728FE881132EC68CBCD69C9DEF44423DAA421A705C8D"
+    },
+    {
+      "path": "server-players/fd12388c-491f-4574-bd03-fd2e3524bacf.dat",
+      "sha256": "8894760810D4903BEF3085D5F97715F9C780475E7E032ED9E524C88A20F3CBE0"
+    },
+    {
+      "path": "server-validation/boss-desert_exile.nbt",
+      "sha256": "9F0165D75EEB3AA1FAAB69405E87E71B01979733377F532423D1B64189A97185"
+    },
+    {
+      "path": "server-validation/boss-flame_lord.nbt",
+      "sha256": "C93109A9CF0DDEAEF7455B1A99568C722243A87955FA2732DCD7CCE451EBA4EB"
+    },
+    {
+      "path": "server-validation/boss-force_hermit.nbt",
+      "sha256": "CF7A888FC9AA3CFF7010B18BAC6FD98F2FE72C1BE21815101D42510317F414F0"
+    },
+    {
+      "path": "server-validation/boss-frost_lord.nbt",
+      "sha256": "2C32CF2D8D5D63F333DD414A94DB0AE74DDDF96FC61E9B273A9BE55EA006B1C3"
+    },
+    {
+      "path": "server-validation/boss-guardian.nbt",
+      "sha256": "5AE269C2C75EC7497C6181AC126EFE2A50417D9D9B3FFC1A6DDEEA98013CEA3A"
+    },
+    {
+      "path": "server-validation/boss-illusion_master.nbt",
+      "sha256": "163E7EB8E3631911DFD2FFAF91139BBB255B555CF3D9769DEC6EB0DEA7E31BBC"
+    },
+    {
+      "path": "server-validation/boss-nature_keeper.nbt",
+      "sha256": "DE286BFCA13A8B5E66E02A0AA2FC2D0DA9DF6B750C49EDF9C4B3A49515877C5D"
+    },
+    {
+      "path": "server-validation/boss-night_assassin.nbt",
+      "sha256": "5E35C8909A96B65CB5677432B12D1281BCE8099EB39510B6245BF08F02B77A8D"
+    },
+    {
+      "path": "server-validation/boss-relic_lord.nbt",
+      "sha256": "9B8F356C49719C6461CA7224CEE37B86170370DE1470D3EFE9B8CF18AAB6119F"
+    },
+    {
+      "path": "server-validation/boss-ruins_protector.nbt",
+      "sha256": "283B687D98956D58474C9B70832DE40CD7028DD8D33153F6DF1B5548ACF619F1"
+    },
+    {
+      "path": "server-validation/boss-temple_guardian.nbt",
+      "sha256": "E845ECE328F3B990C864A09890D35D7C6B66190AC1747CDD0E8F5FDEBAB89D58"
+    },
+    {
+      "path": "server-validation/boss-visible-target.nbt",
+      "sha256": "BAA3962CA5E2F42773905BAB6B155130555350CBC9BAEAF1A0B60C4730E29D57"
+    },
+    {
+      "path": "server-validation/boss-wandering_knight.nbt",
+      "sha256": "D5F7E1AF9B5056BF1D3123B083538A3E4DE282D7726A8AEC6BB62DE1D12A7E74"
+    },
+    {
+      "path": "server.log",
+      "sha256": "2E6832FB45B245780C81AA8155EE3B0D72BEC3BAB33CA479B3341E484A0C3840"
+    }
+  ]
+}

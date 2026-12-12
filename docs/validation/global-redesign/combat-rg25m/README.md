@@ -1,0 +1,5 @@
+# RG25m — douze combats contrôlés validés
+
+12 décembre2026, source880d021, candidatA94127DC203E9FF5CE08A3D26B8313970DDB667CBC1116771706F9FAACDB55A9. Scène de visibilité et douze combats dédiés réussis. Oracle indépendant0 : six dimensions,12boss distincts,24contributions, vrais effets de phase2 et signatures dommageables, récompenses/données natives cohérentes, aucune victoire en attente ni objet temporaire restant. Le serveur termine normalement0 et sauvegarde toutes les dimensions. Les fichiers natifs complets du monde restent conservés dans run-boss-rg25m ; cette archive garde les preuves NBT, joueurs, logs et sortie d’oracle.
+
+La posture et la portée d’engagement corrigées sont réellement exercées, dont drain des Reliques et vague de l’Ermite. Deux acteurs natifs embarqués contrôlés par le GameTest ; pas deux sockets ou joueurs humains, pas une aventure continue, pas une certification solo ni une approbation visuelle. La campagne réseau et les conduites/relectures restent distinctes.

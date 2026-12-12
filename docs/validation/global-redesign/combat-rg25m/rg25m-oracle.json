@@ -1,0 +1,94 @@
+{
+  "scope": "controlled_native_targets_not_natural_players",
+  "serverPid": 20612,
+  "dimensions": 6,
+  "nativeBattles": [
+    {
+      "kind": "guardian",
+      "dimension": "ilum",
+      "personalXp": 800,
+      "phaseTwoEffect": "arena_objects",
+      "damagingSignature": "HEAVY"
+    },
+    {
+      "kind": "frost_lord",
+      "dimension": "ilum",
+      "personalXp": 800,
+      "phaseTwoEffect": "arena_objects",
+      "damagingSignature": "NOVA"
+    },
+    {
+      "kind": "wandering_knight",
+      "dimension": "tatooine",
+      "personalXp": 1100,
+      "phaseTwoEffect": "vault_displacement",
+      "damagingSignature": "CROSSCUT"
+    },
+    {
+      "kind": "desert_exile",
+      "dimension": "tatooine",
+      "personalXp": 1100,
+      "phaseTwoEffect": "sandstorm",
+      "damagingSignature": "SAND_RING"
+    },
+    {
+      "kind": "nature_keeper",
+      "dimension": "endor",
+      "personalXp": 1200,
+      "phaseTwoEffect": "root_snare",
+      "damagingSignature": "CANOPY_WAVE"
+    },
+    {
+      "kind": "night_assassin",
+      "dimension": "endor",
+      "personalXp": 1200,
+      "phaseTwoEffect": "shadow_double",
+      "damagingSignature": "AMBUSH"
+    },
+    {
+      "kind": "ruins_protector",
+      "dimension": "mustafar",
+      "personalXp": 1500,
+      "phaseTwoEffect": "TERRAIN_SEAL",
+      "damagingSignature": "RUIN_BREAKER"
+    },
+    {
+      "kind": "flame_lord",
+      "dimension": "mustafar",
+      "personalXp": 1500,
+      "phaseTwoEffect": "HEAT_POOL",
+      "damagingSignature": "ERUPTION"
+    },
+    {
+      "kind": "force_hermit",
+      "dimension": "dagobah",
+      "personalXp": 1400,
+      "phaseTwoEffect": "perception_trial",
+      "damagingSignature": "MIRE_WAVE"
+    },
+    {
+      "kind": "illusion_master",
+      "dimension": "dagobah",
+      "personalXp": 1400,
+      "phaseTwoEffect": "mental_spike_damage",
+      "damagingSignature": "SHADOW_CHORUS"
+    },
+    {
+      "kind": "temple_guardian",
+      "dimension": "jedha",
+      "personalXp": 1700,
+      "phaseTwoEffect": "temple_ward",
+      "damagingSignature": "TEMPLE_WAVE"
+    },
+    {
+      "kind": "relic_lord",
+      "dimension": "jedha",
+      "personalXp": 1700,
+      "phaseTwoEffect": "relic_drain_damage",
+      "damagingSignature": "RELIC_STORM"
+    }
+  ],
+  "contributors": 24,
+  "pendingVictories": 0,
+  "soloOrTwoSocketCertification": false
+}

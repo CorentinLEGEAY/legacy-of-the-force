@@ -25,6 +25,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
     }
     @Override public boolean shouldRender(IlumBossEntity boss, net.minecraft.client.renderer.culling.Frustum frustum, double x, double y, double z) {
         if (super.shouldRender(boss, frustum, x, y, z)) return true;
+        if(boss.distanceToSqr(x,y,z)<=4096&&frustum.isVisible(boss.getBoundingBox().inflate(.4,.3,.4)))return true;
         if (kind.sacred() && boss.distanceToSqr(x, y, z) <= 16384) {
             var beam = boss.beamProjection(); var end = new net.minecraft.world.phys.Vec3(beam.getDouble("x"), beam.getDouble("y"), beam.getDouble("z"));
             if (beam.getInt("schemaVersion") == 1 && Double.isFinite(end.lengthSqr()) && boss.position().distanceToSqr(end) <= 144
@@ -42,7 +43,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
     }
     @Override public ResourceLocation getTextureLocation(IlumBossEntity boss) { return material; }
     public static final class Model extends HierarchicalModel<IlumBossEntity> {
-        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, visor, eyes;
+        private final ModelPart root, head, arm, otherArm, leftLeg, rightLeg, blade, visor, eyes, cape, capeHem, tabardLeft, tabardRight;
         private final BossKind kind;
         Model(BossKind kind) {
             this.kind = kind;
@@ -50,6 +51,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             eyes=head.getChild("eyes");
             arm = root.getChild("right_arm"); otherArm = root.getChild("left_arm"); blade = arm.getChild("blade");
             leftLeg = root.getChild("left_leg"); rightLeg = root.getChild("right_leg");
+            cape=root.getChild("cape");capeHem=cape.getChild("hem");tabardLeft=root.getChild("tabard_left");tabardRight=root.getChild("tabard_right");
         }
         @Override public ModelPart root() { return root; }
         @Override public void setupAnim(IlumBossEntity entity, float swing, float amount, float age, float yaw, float pitch) {
@@ -60,9 +62,11 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             arm.zRot = entity.attack() == BossAttack.GUARD ? -.7f : -.1f;
             otherArm.xRot = entity.attack() == BossAttack.PULL || entity.attack() == BossAttack.SHARDS ? -1.3f : -arm.xRot * .2f;
             float motion = ClientConfig.REDUCED_MOTION.get() ? 0 : 1;
-            root.getChild("cape").xRot = .12f + Math.min(.38f, amount * .4f) + Mth.sin(age * .07f) * .025f * motion;
-            root.getChild("tabard_left").xRot = Math.max(0, -leftLeg.xRot) * .55f;
-            root.getChild("tabard_right").xRot = Math.max(0, -rightLeg.xRot) * .55f;
+            float clothWeight=kind==BossKind.FROST_LORD||kind==BossKind.RUINS_PROTECTOR?.55f:kind==BossKind.ILLUSION_MASTER?1.05f:.8f;
+            cape.xRot+=Math.min(.32f,amount*.34f)*clothWeight+Mth.sin(age*.07f)*.018f*motion;
+            capeHem.xRot+=Math.min(.2f,amount*.22f)*clothWeight+Mth.sin(age*.07f-1)*.025f*motion;
+            tabardLeft.xRot+=Math.max(0,-leftLeg.xRot)*.55f;
+            tabardRight.xRot+=Math.max(0,-rightLeg.xRot)*.55f;
             arm.yRot = entity.windup() > 0 ? -.35f : .05f;
             if (entity.attack() == BossAttack.SAND_GUST || entity.attack() == BossAttack.REPULSE || entity.attack() == BossAttack.SANDSTORM) otherArm.xRot = -1.5f;
             if (entity.attack() == BossAttack.CROSSCUT) { arm.zRot = -.8f; arm.xRot = -1.7f; }
@@ -77,6 +81,7 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             float strike=Mth.sin(Mth.sqrt(Math.max(0,attackTime))*Mth.PI);
             arm.xRot-=strike*1.6f;arm.yRot-=strike*.65f;
             root.getChild("body").yRot=-strike*.18f;
+            cape.yRot-=strike*.10f;tabardLeft.yRot-=strike*.07f;tabardRight.yRot-=strike*.07f;
         }
         @Override public void renderToBuffer(PoseStack poses, VertexConsumer vertices, int light, int overlay, int color) {
             blade.visible = false; visor.visible = false;eyes.visible=false;
@@ -106,7 +111,13 @@ public final class IlumBossRenderer extends MobRenderer<IlumBossEntity, IlumBoss
             eyes.visible=true;poses.pushPose();
             try{
                 root.translateAndRotate(poses);head.translateAndRotate(poses);
-                eyes.render(poses,vertices,15728880,overlay,kind.dark()?0xffff927f:0xff9aebf4);
+                int eyeColor=switch(kind){
+                    case FROST_LORD -> 0xffc7e9ff;
+                    case FLAME_LORD -> 0xffffb16d;
+                    case ILLUSION_MASTER,RELIC_LORD -> 0xffd5b6ff;
+                    default -> kind.dark()?0xffff927f:0xff9aebf4;
+                };
+                eyes.render(poses,vertices,15728880,overlay,eyeColor);
             }finally{poses.popPose();eyes.visible=false;}
         }
     }

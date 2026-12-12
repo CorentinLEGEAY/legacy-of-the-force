@@ -13,6 +13,8 @@ import net.neoforged.neoforge.client.event.RenderGuiEvent;
 
 /** Cosmetic countdowns never announce availability before the server projects a zero cooldown. */
 public final class SaberHud {
+    private static long lastVitalsRender;
+    static boolean isShowingVitals(){long age=System.nanoTime()-lastVitalsRender;return lastVitalsRender!=0&&age>=0&&age<500_000_000L;}
     private SaberViewSnapshot snapshot;
     private net.minecraft.client.multiplayer.ClientLevel world;
     private net.minecraft.client.player.LocalPlayer owner;
@@ -24,9 +26,9 @@ public final class SaberHud {
     }
     public void tick(ClientTickEvent.Post event){
         var minecraft=Minecraft.getInstance();
-        if(owner!=minecraft.player||world!=minecraft.level){snapshot=null;owner=minecraft.player;world=minecraft.level;}
+        if(owner!=minecraft.player||world!=minecraft.level){snapshot=null;lastVitalsRender=0;owner=minecraft.player;world=minecraft.level;}
     }
-    public void logout(ClientPlayerNetworkEvent.LoggingOut event){snapshot=null;world=null;owner=null;}
+    public void logout(ClientPlayerNetworkEvent.LoggingOut event){snapshot=null;world=null;owner=null;lastVitalsRender=0;}
     private Component timer(int ticks){
         if(ticks==0)return Component.translatable("saberhud.legacyoftheforce.ready");
         long elapsed=Math.max(0,System.nanoTime()-receivedAt)/50_000_000L;
@@ -69,6 +71,7 @@ public final class SaberHud {
         HolographicTheme.instrument(graphics,6,top,cardWidth,height+14);top+=7;
         for(var line:lines){graphics.drawWordWrap(minecraft.font,line,14,top,width,HolographicTheme.TEXT);top+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;}
         HudLayout.combatBottom(top+7);
+        if(value.available()&&System.nanoTime()-receivedAt<4_000_000_000L)lastVitalsRender=System.nanoTime();
     }
     private static int height(List<Component> lines,int width,Minecraft minecraft){
         int height=0;for(var line:lines)height+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;return height;

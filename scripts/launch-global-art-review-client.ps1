@@ -1,6 +1,7 @@
-param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$IncludeSites,[switch]$FleetOnly,[switch]$WalkOnly,[switch]$StopServerWhenDone)
+param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$IncludeSites,[switch]$FleetOnly,[switch]$WalkOnly,[switch]$CharactersOnly,[switch]$StopServerWhenDone)
 $ErrorActionPreference='Stop'
 if($WalkOnly -and ($SitesOnly -or $RemainingOnly -or $ChangedOnly -or $UiOnly -or $PolishOnly -or $DevelopmentOnly -or $IncludeSites -or $FleetOnly)){throw 'Native walking needs its own exclusive review scope.'}
+if($CharactersOnly -and ($WalkOnly -or $SitesOnly -or $RemainingOnly -or $ChangedOnly -or $UiOnly -or $PolishOnly -or $DevelopmentOnly -or $IncludeSites -or $FleetOnly)){throw 'Character review needs its own exclusive capture scope.'}
 . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 $repoPath=[IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $profile=Join-Path $repoPath "run-global-client-$Run"
@@ -34,6 +35,7 @@ $artFlag=(-not $WalkOnly).ToString().ToLowerInvariant()
 foreach($arg in @('-Xms256M','-Xmx2048M','-Dlotf.dev.display=3',"-Dlotf.validation.globalArt=$artFlag","-Dlotf.validation.designSource=$source","-Dlotf.validation.designJar=$hash")){$arguments.Insert($main,$arg)}
 if($WalkOnly){$arguments.Insert($main,'-Dlotf.validation.globalWalk=true')}
 if($SitesOnly){$arguments.Insert($main,'-Dlotf.validation.globalSitesOnly=true')}
+if($CharactersOnly){$arguments.Insert($main,'-Dlotf.validation.globalCharactersOnly=true')}
 if($RemainingOnly){$arguments.Insert($main,'-Dlotf.validation.globalRemainingOnly=true')}
 if($ChangedOnly){$arguments.Insert($main,'-Dlotf.validation.globalChangedOnly=true')}
 if($UiOnly){$arguments.Insert($main,'-Dlotf.validation.globalUiOnly=true')}

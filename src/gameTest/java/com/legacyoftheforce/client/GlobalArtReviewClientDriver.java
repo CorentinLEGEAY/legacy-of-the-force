@@ -30,6 +30,7 @@ public final class GlobalArtReviewClientDriver {
         for(var size:List.of("starter","small","medium","large"))for(var view:List.of("front","side","quarter"))CASES.add(new Case("speeder",size,view));
         for(var ui:List.of("profile","journal","workshop","garage","models","garage_courier","garage_duo","garage_cargo"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
         if(Boolean.getBoolean("lotf.validation.globalRemainingOnly"))CASES.removeIf(c->!c.category.equals("speeder")&&!c.category.equals("ui"));
+        if(Boolean.getBoolean("lotf.validation.globalCharactersOnly"))CASES.removeIf(c->!c.category.equals("boss")&&!c.category.equals("person"));
         if(Boolean.getBoolean("lotf.validation.globalChangedOnly"))CASES.removeIf(c->c.category.equals("person"));
         if(Boolean.getBoolean("lotf.validation.globalUiOnly"))CASES.removeIf(c->!c.category.equals("ui"));
         if(Boolean.getBoolean("lotf.validation.globalPolishOnly"))CASES.removeIf(c->!(c.category.equals("boss")&&c.view.equals("quarter")

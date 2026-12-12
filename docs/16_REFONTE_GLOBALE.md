@@ -1,8 +1,14 @@
 # Refonte globale — boss, habitants, mondes, speeders et interfaces
 
-## État de la refonte après RG29/RG30 — 12 décembre 2026
+## Lot artistique RG35 en revue — 12 décembre 2026
 
-Le candidat courant est **1.3.0-dev / D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A**. La refonte reste en cours ; les rubriques suivantes conservent l'historique des lots, leurs échecs et leurs reprises.
+Le nouveau candidat **7F7BFCA16852D39A20121221430133F7067221F26B9714E0B16B9745B4B36E8A** contient une seconde construction des douze costumes de boss et des sept métiers : silhouettes, volumes assemblés, équipements, tissus articulés et poignées mécaniques. Les atlas originaux restent inchangés. Le bandeau répétitif de confirmation de coup est condensé seulement lorsque la carte de sabre est effectivement affichée ; narration et messages d'erreur sont conservés.
+
+Build et compilation GameTest réussis ; audit du JAR :1770sorties préparées identiques,255classes de harnais exclues. Revue native groupée RG35 en cours sur écran3 ; aucun résultat visuel final anticipé. Les preuves de combat précédentes portent sur le checkpoint1011A240… : solo/relecture RG32, coin de projectiles natif RG32n, serveur installé RG32p et deux clients Ilum RG34. Elles ne constituent pas encore une revue des animations RG35. Les six marches RG29 et combats Dagobah/Jedha RG30 restent identifiés par leurs candidats d'origine.
+
+## État historique après RG29/RG30 — 12 décembre 2026
+
+Le candidat de ce checkpoint était **1.3.0-dev / D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A**. Les rubriques suivantes conservent l'historique des lots, leurs échecs et leurs reprises.
 
 | Domaine | Preuve acquise | Limite |
 |---|---|---|

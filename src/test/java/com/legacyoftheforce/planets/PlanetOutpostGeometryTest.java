@@ -13,18 +13,25 @@ class PlanetOutpostGeometryTest {
             assertTrue(cells.stream().anyMatch(c->c.x()==entrance.x()&&c.y()==entrance.y()&&c.z()==entrance.z()),planet+" missing entry step");
             var positions=new HashSet<String>();
             for(var cell:cells){
-                assertTrue(cell.x()>=1&&cell.x()<=13&&cell.z()>=1&&cell.z()<=13&&cell.y()>=0&&cell.y()<=12);
+                assertTrue(cell.x()>=0&&cell.x()<16&&cell.z()>=0&&cell.z()<16&&cell.y()>=0&&cell.y()<=12);
+                if(cell.x()<1||cell.x()>13||cell.z()<1||cell.z()>13)assertTrue(PlanetOutpostGeometry.approach(planet,rotation).contains(cell));
                 assertTrue(positions.add(cell.x()+":"+cell.y()+":"+cell.z()));
                 assertTrue(cell.material().startsWith(planet+"_"));
                 assertFalse(cell.material().contains("crystal"));
             }
         }
     }
-    @Test void everyGroundLevelColumnHasWalkingHeadroomOnTheEntrancePath(){
-        for(var planet:List.of("ilum","tatooine","mustafar","jedha")){
+    @Test void everyAuthoredRouteHasAContinuousFloorAndPlayerHeadroom(){
+        for(var planet:PLANETS)for(int variant=0;variant<3;variant++)for(int rotation=0;rotation<4;rotation++){
             var occupied=new HashSet<String>();
-            for(var c:PlanetOutpostGeometry.build(planet,0,0))occupied.add(c.x()+":"+c.y()+":"+c.z());
-            for(int z=1;z<=6;z++)for(int y=1;y<=2;y++)assertFalse(occupied.contains("7:"+y+":"+z),planet+" entrance obstructed");
+            for(var c:PlanetOutpostGeometry.build(planet,variant,rotation))occupied.add(c.x()+":"+c.y()+":"+c.z());
+            var route=PlanetOutpostGeometry.route(planet,rotation);assertEquals(PlanetOutpostGeometry.entrance(planet,rotation),route.getFirst());
+            for(int i=0;i<route.size();i++){
+                var p=route.get(i);assertTrue(occupied.contains(p.x()+":"+p.y()+":"+p.z()),planet+" missing walking floor");
+                for(int up=1;up<=2;up++)assertFalse(occupied.contains(p.x()+":"+(p.y()+up)+":"+p.z()),planet+" blocked headroom");
+                if(i>0){var prior=route.get(i-1);assertEquals(1,Math.abs(p.x()-prior.x())+Math.abs(p.z()-prior.z()));assertTrue(Math.abs(p.y()-prior.y())<=1);}
+            }
+            for(var landing:PlanetOutpostGeometry.approach(planet,rotation))assertTrue(occupied.contains(landing.x()+":"+landing.y()+":"+landing.z()));
         }
     }
     @Test void platformsHaveStairsAndDifferentWorldsHaveDifferentSilhouettes(){

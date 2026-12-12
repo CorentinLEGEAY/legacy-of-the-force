@@ -29,6 +29,7 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
     private Button repairButton;
     private Button dyeButton, zoneButton, paintButton;
     private Button recycleButton;
+    private Button modelsButton;
     private GarageStats referenceStats,candidateStats;
     private int stableStatsTicks;
     private record GarageStats(float mass,float thrust,float lift,float capacity,float stability){
@@ -100,6 +101,10 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
                 .bounds(leftPos+260,topPos+202,paintWidth,16)
                 .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("library.legacyoftheforce.open_help"))).build());
         editorWidgets.add(library);
+        modelsButton=addRenderableWidget(HolographicButton.builder(Component.translatable("speeder.legacyoftheforce.models_open"),b->minecraft.setScreen(new SpeederDesignScreen(this,menu)))
+                .bounds(leftPos+260,topPos+182,paintWidth,16)
+                .tooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.models_warning"))).build());
+        editorWidgets.add(modelsButton);
         updateMode();initPreview();
     }
     private void submitName(){if(nameBox!=null&&nameSequence<Long.MAX_VALUE&&SpeederBlueprint.validName(nameBox.getValue()))net.neoforged.neoforge.network.PacketDistributor.sendToServer(new BlueprintNameRequest(menu.containerId,menu.nameSession(),nameSequence++,nameBox.getValue()));}
@@ -107,6 +112,7 @@ public final class SpeederGarageScreen extends ResponsiveContainerScreen<Speeder
     private void updateMode() {
         if(nameBox!=null){nameApply.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Component.translatable("speeder.legacyoftheforce.name_help").append("\n").append(Component.translatable("speeder.legacyoftheforce.name_current",menu.draftName()))));nameBox.visible=!menu.diagnostic();nameApply.visible=nameBox.visible;nameApply.active=nameBox.visible&&SpeederBlueprint.validName(nameBox.getValue())&&!menu.nameSession().equals(new UUID(0,0))&&menu.status()!=SpeederGarageMenu.Status.READ_ONLY&&menu.status()!=SpeederGarageMenu.Status.HOLD_BLUEPRINT;if(nameBox.getValue().isEmpty()&&!nameBox.isFocused()&&!menu.draftName().isEmpty())nameBox.setValue(menu.draftName());}
         for (var widget : editorWidgets) { widget.visible = !menu.diagnostic(); widget.active = !menu.diagnostic(); }
+        if(modelsButton!=null)modelsButton.active=modelsButton.visible&&menu.getCarried().isEmpty();
         layer=Math.min(layer,menu.gridHeight()-1);layerButton.setMessage(Component.translatable("speeder.legacyoftheforce.layer",layer+1,menu.gridHeight()));
         int step=cellStep();
         for(var cell:gridButtons){var widget=cell.widget();widget.visible=!menu.diagnostic()&&cell.x()<menu.gridWidth()&&cell.z()<menu.gridDepth();widget.active=widget.visible;

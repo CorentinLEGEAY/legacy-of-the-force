@@ -1,4 +1,4 @@
-param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$StopServerWhenDone)
+param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$StopServerWhenDone)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 $repoPath=[IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
@@ -35,6 +35,7 @@ if($RemainingOnly){$arguments.Insert($main,'-Dlotf.validation.globalRemainingOnl
 if($ChangedOnly){$arguments.Insert($main,'-Dlotf.validation.globalChangedOnly=true')}
 if($UiOnly){$arguments.Insert($main,'-Dlotf.validation.globalUiOnly=true')}
 if($PolishOnly){$arguments.Insert($main,'-Dlotf.validation.globalPolishOnly=true')}
+if($DevelopmentOnly){$arguments.Insert($main,'-Dlotf.validation.globalDevelopmentOnly=true')}
 if($StopServerWhenDone){$arguments.Insert($main,'-Dlotf.validation.globalStopServer=true')}
 $arguments[$arguments.Count-1]='@'+$program.Replace('\','\\')
 $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=Join-Path $repoPath '.tools/java-client-one/bin/java.exe';$info.WorkingDirectory=$profile

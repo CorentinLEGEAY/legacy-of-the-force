@@ -27,6 +27,25 @@ public final class SpeederAssemblyGameTests {
         for (int i = 0; i < 4; i++) actor.getInventory().setItem(i + 1, new ItemStack(SpeederContent.part(i)));
         return new Setup(actor, garage, blueprint);
     }
+    @GameTest(template="empty_large",timeoutTicks=200)
+    public static void lowCourierAssemblyPaysItsEightRealModules(GameTestHelper helper) throws Exception {
+        var setup=setup(helper);var actor=setup.actor();var level=helper.getLevel();
+        var courier=SpeederDesigns.courier(setup.blueprint());actor.getMainHandItem().set(SpeederContent.BLUEPRINT.get(),courier);
+        for(int i=1;i<actor.getInventory().getContainerSize();i++)actor.getInventory().setItem(i,ItemStack.EMPTY);
+        var validation=BlueprintValidator.inspect(courier,SpeederCatalog.definitions(),SpeederConfig.limits());
+        helper.assertTrue(validation.valid(),"Native catalog must accept the production courier");
+        int slot=1;for(var entry:validation.bill().entrySet())actor.getInventory().setItem(slot++,new ItemStack(SpeederContent.part(SpeederContent.index(entry.getKey())),entry.getValue()));
+        var path=level.getServer().getWorldPath(LevelResource.ROOT).resolve("validation/courier-assembly-"+actor.getUUID());
+        var service=new SpeederAssemblyService(level.getServer(),path,(player,world,pos,kind)->true,ignored->{});
+        helper.assertTrue(service.build(actor,setup.garage(),courier)==SpeederAssemblyService.Result.BUILT,"Native paid assembly must publish the courier");
+        for(int i=1;i<slot;i++)helper.assertTrue(actor.getInventory().getItem(i).isEmpty(),"All eight modules must be paid once");
+        helper.assertTrue(courier.equals(actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get())),"Reusable courier blueprint stays intact");
+        var record=new AssemblyJournal(path).read(actor.getUUID()).orElseThrow().view();
+        var vehicle=(SpeederEntity)level.getEntity(record.vehicle().snapshot().orElseThrow().id());
+        helper.assertTrue(record.phase()==AssemblyTransaction.Phase.DONE&&vehicle!=null,"One durable activated vehicle must exist");
+        helper.assertTrue(vehicle.savedState().snapshot().orElseThrow().blueprint().equals(courier),"The world entity must use the exact paid design");
+        helper.succeed();
+    }
     @GameTest(template = "empty_large", timeoutTicks = 200)
     public static void rejectedAssembliesNeverConsumeTheInventory(GameTestHelper helper) throws Exception {
         var setup = setup(helper); var actor = setup.actor(); var level = helper.getLevel();

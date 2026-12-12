@@ -13,15 +13,9 @@ public final class GlobalSpeederArtFixture {
         if(size.equals("starter")){
             width=5;depth=3;modules.addAll(SpeederContent.starterModules());
         }else if(size.equals("small")){
-            width=3;depth=5;
-            // A longitudinal bike, facing north like its pilot and propulsion. The previous
-            // fixture stretched across X and therefore presented a sideways train as a bike.
-            for(int z=0;z<5;z++)add(modules,"chassis_light",1,0,z,0);
-            for(int x:new int[]{0,2}){
-                add(modules,"chassis_light",x,0,3,0);add(modules,"engine_standard",x,1,3,0);
-                add(modules,"thruster_vector",x,0,4,0);add(modules,"lamp_module",x,0,0,0);
-            }
-            add(modules,"seat_pilot",1,1,2,0);add(modules,"battery_small",1,1,4,0);add(modules,"body_cowling",1,1,0,0);
+            // Exactly the production design available through the garage, not a bespoke
+            // photo-only layout with hidden supports or altered module performance.
+            width=3;depth=3;modules.addAll(SpeederDesigns.courier(SpeederBlueprint.blank(UUID.randomUUID(),owner)).plan().orElseThrow().modules());
         }else if(size.equals("medium")||size.equals("large")){
             width=size.equals("medium")?8:12;depth=5;int center=width/2;
             // Broad transport craft still obey the configured 12 x 7 x 5 grid. Swept

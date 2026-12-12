@@ -79,6 +79,7 @@ public final class GlobalOutpostGenerationProbe {
     private static boolean matches(ServerLevel level,BlockPos pos,String material){return level.getBlockState(pos).is(PlanetTerrainBlocks.state(material).getBlock());}
     private static JsonObject baseProof(Job current,boolean found){
         var proof=new JsonObject();proof.addProperty("scope","Native generation and exact prefab recognition; no artificial structure placement");proof.addProperty("found",found);
+        proof.addProperty("layoutVersion",PlanetOutpostGeometry.VERSION);
         proof.addProperty("startChunkIndex",Integer.getInteger("lotf.validation.generationOffset",0));
         proof.addProperty("planet",current.planet);proof.addProperty("serverPid",ProcessHandle.current().pid());proof.addProperty("seed",current.level.getSeed());proof.addProperty("scannedChunks",scanned);
         proof.addProperty("generationWallMs",generationMs);proof.addProperty("totalWallMs",(System.nanoTime()-started)/1e6);return proof;

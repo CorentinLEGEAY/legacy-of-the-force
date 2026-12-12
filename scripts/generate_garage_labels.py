@@ -65,6 +65,16 @@ STATUS = {
     'error_stability': ('Stabilité insuffisante', 'Not enough stability'),
     'error_too_many_seats': ('Trop de sièges', 'Too many seats'),
 }
+MODELS = {
+    'models_open': ('Modèles', 'Designs'),
+    'models_title': ('Charger un modèle', 'Load a design'),
+    'model_basic': ('Base : 4 pièces', 'Basic: 4 parts'),
+    'model_courier': ('Moto basse', 'Low courier'),
+    'models_warning': ('Remplace le brouillon non enregistré. Aucun matériau fourni.', 'Replaces the unsaved draft. No materials included.'),
+    'models_help': (
+        'Choisissez un point de départ. Le modèle remplace les pièces du brouillon ; le plan tenu reste intact jusqu’à son enregistrement.\n\nBase : quatre pièces pour apprendre.\nMoto : silhouette basse, moteurs latéraux et poste central.\n\nAucun matériau offert. Enregistrez puis assemblez avec les vraies pièces demandées au garage.',
+        'Choose a starting point. The design replaces draft modules; the held blueprint stays unchanged until saved.\n\nBasic: four parts for learning.\nCourier: low body, side engines and a central pilot.\n\nNo free materials. Save, then assemble with the real parts required by the garage.'),
+}
 
 
 def main():
@@ -75,6 +85,10 @@ def main():
             values['speeder.legacyoftheforce.part_short_' + key] = labels[index]
         for key, labels in STATUS.items():
             values['speeder.legacyoftheforce.status_short_' + key] = labels[index]
+        for key,labels in MODELS.items():
+            values['speeder.legacyoftheforce.'+key]=labels[index]
+        values['profile.legacyoftheforce.energy_title']=('Énergie de Force','Force energy')[index]
+        values['profile.legacyoftheforce.alignment_title']=('Alignement','Alignment')[index]
         values['speeder.legacyoftheforce.rotate_short'] = 'Rot.'
         path.write_text(json.dumps(values, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 

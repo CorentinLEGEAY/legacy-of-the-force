@@ -28,16 +28,18 @@ public final class GlobalArtReviewClientDriver {
         for(var kind:BossKind.values())for(var view:List.of("front","rear","quarter"))CASES.add(new Case("boss",kind.path,view));
         for(var role:AdventureRole.values())for(var view:List.of("front","quarter"))CASES.add(new Case("person",role.key(),view));
         for(var size:List.of("starter","small","medium","large"))for(var view:List.of("front","side","quarter"))CASES.add(new Case("speeder",size,view));
-        for(var ui:List.of("profile","journal","workshop","garage"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
+        for(var ui:List.of("profile","journal","workshop","garage","models","garage_courier"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
         if(Boolean.getBoolean("lotf.validation.globalRemainingOnly"))CASES.removeIf(c->!c.category.equals("speeder")&&!c.category.equals("ui"));
         if(Boolean.getBoolean("lotf.validation.globalChangedOnly"))CASES.removeIf(c->c.category.equals("person"));
         if(Boolean.getBoolean("lotf.validation.globalUiOnly"))CASES.removeIf(c->!c.category.equals("ui"));
         if(Boolean.getBoolean("lotf.validation.globalPolishOnly"))CASES.removeIf(c->!(c.category.equals("boss")&&c.view.equals("quarter")
                 ||c.category.equals("speeder")||c.category.equals("ui")&&List.of("profile","garage").contains(c.key)));
+        if(Boolean.getBoolean("lotf.validation.globalDevelopmentOnly"))CASES.removeIf(c->!(c.category.equals("speeder")&&c.key.equals("small")
+                ||c.category.equals("ui")&&List.of("profile","garage","models","garage_courier").contains(c.key)));
         }
     }
     private static int index,joined,ticks,minFps,maxFps,failures;private static long frames;
-    private static boolean sent,marked,finished,expected,prototypeCheckSent;private static BlockPos at;
+    private static boolean sent,marked,finished,expected,prototypeCheckSent,templateChosen;private static BlockPos at;
     private static CompletableFuture<Void> capture;
     private static final JsonArray results=new JsonArray();
     private static boolean enabled(){return Boolean.getBoolean("lotf.validation.globalArt");}
@@ -103,9 +105,15 @@ public final class GlobalArtReviewClientDriver {
             proof.addProperty("windowWidth",mc.getWindow().getWidth());proof.addProperty("windowHeight",mc.getWindow().getHeight());
             if(next.category.equals("ui")&&next.key.equals("garage"))proof.add("garageLabelOverflows",garageLabelOverflows(mc));
             if(!expected)failures++;results.add(proof);write(mc,next.name()+".json",proof);
-            index++;marked=false;sent=false;joined=160;return;
+            index++;marked=false;sent=false;templateChosen=false;joined=160;return;
         }
         ticks++;
+        if(next.category.equals("ui")&&List.of("models","garage_courier").contains(next.key)){
+            if(mc.screen instanceof SpeederGarageScreen&&!templateChosen)pressButton(mc,"speeder.legacyoftheforce.models_open");
+            if(next.key.equals("garage_courier")&&mc.screen instanceof SpeederDesignScreen){
+                if(pressButton(mc,"speeder.legacyoftheforce.model_courier"))templateChosen=true;
+            }
+        }
         if(next.category.equals("ui")&&(ticks==30||ticks==70)&&mc.screen==null){
             if(next.key.equals("profile"))mc.getConnection().sendCommand("lotf profile menu");
             else if(next.key.equals("journal"))mc.getConnection().sendCommand("lotf journal");
@@ -113,17 +121,31 @@ public final class GlobalArtReviewClientDriver {
         }
         if(ticks>30){minFps=Math.min(minFps,mc.getFps());maxFps=Math.max(maxFps,mc.getFps());}
         expected=false;
-        if(next.category.equals("ui"))expected=mc.screen!=null&&mc.screen.getClass().getSimpleName().equals(switch(next.key){case "profile"->"SkillScreen";case "journal"->"QuestJournalScreen";case "workshop"->"SaberWorkshopScreen";default->"SpeederGarageScreen";});
+        if(next.category.equals("ui"))expected=mc.screen!=null&&mc.screen.getClass().getSimpleName().equals(switch(next.key){case "profile"->"SkillScreen";case "journal"->"QuestJournalScreen";case "workshop"->"SaberWorkshopScreen";case "models"->"SpeederDesignScreen";default->"SpeederGarageScreen";});
         else if(next.category.equals("site"))expected=mc.level.dimension().location().toString().equals("legacyoftheforce:"+next.key);
         else{
             String type="legacyoftheforce:"+(next.category.equals("person")?"person_"+next.key:next.category.equals("speeder")?"speeder":next.key);
             for(var entity:mc.level.entitiesForRendering())if(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals(type)&&entity.distanceToSqr(mc.player)<144)expected=true;
         }
         if(next.category.equals("ui"))expected&=Math.abs(mc.player.getY()-at.getY())<.1&&mc.level.getBlockState(mc.player.blockPosition().below()).isSolid();
-        if(next.category.equals("ui")&&next.key.equals("garage"))expected&=garageLabelOverflows(mc).isEmpty();
+        if(next.category.equals("ui")&&List.of("garage","garage_courier").contains(next.key))expected&=garageLabelOverflows(mc).isEmpty();
+        if(next.category.equals("ui")&&next.key.equals("garage_courier")){
+            if(mc.player.containerMenu instanceof com.legacyoftheforce.speeder.SpeederGarageMenu menu){
+                int count=0;for(int y=0;y<menu.gridHeight();y++)for(int x=0;x<menu.gridWidth();x++)for(int z=0;z<menu.gridDepth();z++)if(menu.gridModuleAt(x,y,z)>=0)count++;
+                expected&=templateChosen&&count==8&&menu.error()==com.legacyoftheforce.speeder.BlueprintValidator.Error.NONE;
+            }else expected=false;
+        }
         if(ticks<100||frames<120||!expected&&ticks<240)return;
         var file="global_"+next.name()+".png";var path=mc.gameDirectory.toPath().resolve("screenshots").resolve(file);
         if(Files.exists(path))throw new IllegalStateException("Preserve previous native photograph");
         capture=new CompletableFuture<>();Screenshot.grab(mc.gameDirectory,file,mc.getMainRenderTarget(),result->{if(Files.isRegularFile(path))capture.complete(null);else capture.completeExceptionally(new IllegalStateException("Native PNG missing"));});
+    }
+    private static boolean pressButton(Minecraft mc,String key){
+        if(mc.screen==null)return false;
+        String label=net.minecraft.network.chat.Component.translatable(key).getString();
+        for(var child:mc.screen.children())if(child instanceof net.minecraft.client.gui.components.Button button&&button.active&&button.visible&&button.getMessage().getString().equals(label)){
+            button.onPress();return true;
+        }
+        return false;
     }
 }

@@ -29,6 +29,9 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
     public AlienLandscapeFeature(){super(Settings.CODEC);}
     @Override public boolean place(FeaturePlaceContext<Settings> context){
         var world=context.level();var chunk=new ChunkPos(context.origin());var cfg=context.config();var random=context.random();
+        // /place feature also supplies a WorldGenLevel, backed by an existing ServerLevel.
+        // Only a genuine generation region may rewrite the fresh terrain palette or terrace it.
+        if(!(world instanceof net.minecraft.server.level.WorldGenRegion))return false;
         // Existing structure starts/references reserve their entire chunks. No neighbor loads.
         if(chunk.x==0&&chunk.z==0||!world.getChunk(chunk.x,chunk.z,ChunkStatus.STRUCTURE_REFERENCES).getAllReferences().isEmpty())return false;
         String planet=cfg.planet();int ox=chunk.getMinBlockX(),oz=chunk.getMinBlockZ();int[] ground=new int[256];
@@ -114,6 +117,7 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
         if(high-base+1>depth||base-low>depth||base<world.getMinBuildHeight()+depth+1||base+13>=world.getMaxBuildHeight())
             return rejected(context,chunk,"terrain bounds",java.util.List.of(low,base,high,depth));
         var layout=PlanetOutpostGeometry.build(context.config().planet(),random.nextInt(3),rotation);
+        var approach=PlanetOutpostGeometry.approach(context.config().planet(),rotation);
         var pos=new BlockPos.MutableBlockPos();int ox=chunk.getMinBlockX(),oz=chunk.getMinBlockZ();
         // Preflight all clearance before mutation. Ordinary fresh terrain can be terraced,
         // while trunks, ores, rare clusters and containers remain obstructions.
@@ -124,10 +128,22 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
                     ||!(underStilts||state.isAir()||state.canBeReplaced()||state.is(BlockTags.LEAVES)||isOutpostFlora(state)
                     ||y<depth&&isOutpostGround(state)))return rejected(context,chunk,"clearance",java.util.List.of(pos.immutable(),state));
         }
-        for(var cell:layout)if(cell.y()==0){
+        // Extend the landing to this chunk's edge. Its floor and headroom undergo
+        // the same preflight as the building, before any clearing or foundation write.
+        for(var cell:approach){
+            if(Math.abs(ground[cell.x()*16+cell.z()]-(base+cell.y()-1))>depth)
+                return rejected(context,chunk,"approach slope",cell);
+            for(int up=0;up<=3;up++){
+                pos.set(ox+cell.x(),base+cell.y()+up,oz+cell.z());var state=world.getBlockState(pos);
+                if(!state.getFluidState().isEmpty()||state.hasBlockEntity()
+                        ||!(state.isAir()||state.canBeReplaced()||state.is(BlockTags.LEAVES)||isOutpostFlora(state)||up<depth&&isOutpostGround(state)))
+                    return rejected(context,chunk,"approach clearance",java.util.List.of(pos.immutable(),state));
+            }
+        }
+        for(var cell:layout)if(cell.y()==0||approach.contains(cell)){
             boolean supported=false;
             for(int down=1;down<=depth;down++){
-                pos.set(ox+cell.x(),base-down,oz+cell.z());var state=world.getBlockState(pos);
+                pos.set(ox+cell.x(),base+cell.y()-down,oz+cell.z());var state=world.getBlockState(pos);
                 if(state.hasBlockEntity())return rejected(context,chunk,"foundation container",pos.immutable());
                 if(state.isSolid()){supported=true;break;}
                 if(!state.getFluidState().isEmpty()&&!(context.config().planet().equals("dagobah")&&state.getFluidState().is(net.minecraft.tags.FluidTags.WATER)))
@@ -139,11 +155,12 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
             pos.set(ox+x,base+y,oz+z);
             if(!world.isEmptyBlock(pos)&&world.getFluidState(pos).isEmpty())world.setBlock(pos,Blocks.AIR.defaultBlockState(),2);
         }
+        for(var cell:approach)for(int up=1;up<=3;up++)world.setBlock(pos.set(ox+cell.x(),base+cell.y()+up,oz+cell.z()),Blocks.AIR.defaultBlockState(),2);
         for(var cell:layout){
             var state=PlanetTerrainBlocks.state(cell.material());
             world.setBlock(pos.set(ox+cell.x(),base+cell.y(),oz+cell.z()),state,2);
-            if(cell.y()==0)for(int down=1;down<=depth;down++){
-                pos.set(ox+cell.x(),base-down,oz+cell.z());
+            if(cell.y()==0||approach.contains(cell))for(int down=1;down<=depth;down++){
+                pos.set(ox+cell.x(),base+cell.y()-down,oz+cell.z());
                 if(world.getBlockState(pos).isSolid())break;
                 world.setBlock(pos,state,2);
             }
@@ -153,7 +170,7 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
     private static boolean isOutpostFlora(net.minecraft.world.level.block.state.BlockState state){
         // These ordinary decorative plants were placed earlier in this same fresh-generation
         // pass. Treating them as solid obstructions prevented almost every outpost from spawning.
-        return PlanetTerrainBlocks.is(state,"ilum_glow_geode")||PlanetTerrainBlocks.is(state,"endor_lantern_fern")
+        return state.is(Blocks.LILY_PAD)||PlanetTerrainBlocks.is(state,"ilum_glow_geode")||PlanetTerrainBlocks.is(state,"endor_lantern_fern")
                 ||PlanetTerrainBlocks.is(state,"dagobah_shelf_fungus")||PlanetTerrainBlocks.is(state,"tatooine_desert_spine");
     }
     private static boolean rejected(FeaturePlaceContext<Settings> context,ChunkPos chunk,String reason,Object detail){

@@ -1185,5 +1185,13 @@
   "speeder.legacyoftheforce.status_short_error_energy": "Batterie requise",
   "speeder.legacyoftheforce.status_short_error_stability": "Stabilité insuffisante",
   "speeder.legacyoftheforce.status_short_error_too_many_seats": "Trop de sièges",
-  "speeder.legacyoftheforce.rotate_short": "Rot."
+  "speeder.legacyoftheforce.rotate_short": "Rot.",
+  "speeder.legacyoftheforce.models_open": "Modèles",
+  "speeder.legacyoftheforce.models_title": "Charger un modèle",
+  "speeder.legacyoftheforce.model_basic": "Base : 4 pièces",
+  "speeder.legacyoftheforce.model_courier": "Moto basse",
+  "speeder.legacyoftheforce.models_warning": "Remplace le brouillon non enregistré. Aucun matériau fourni.",
+  "speeder.legacyoftheforce.models_help": "Choisissez un point de départ. Le modèle remplace les pièces du brouillon ; le plan tenu reste intact jusqu’à son enregistrement.\n\nBase : quatre pièces pour apprendre.\nMoto : silhouette basse, moteurs latéraux et poste central.\n\nAucun matériau offert. Enregistrez puis assemblez avec les vraies pièces demandées au garage.",
+  "profile.legacyoftheforce.energy_title": "Énergie de Force",
+  "profile.legacyoftheforce.alignment_title": "Alignement"
 }

@@ -204,7 +204,7 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     @Override public boolean clickMenuButton(Player player, int button) {
         if (!(player instanceof ServerPlayer actor) || actor.isFakePlayer() || !actor.server.isSameThread() || actor.containerMenu != this || inventory.player != actor) return false;
         if (!stillValid(actor)) { status.set(Status.TOO_FAR.ordinal()); return false; }
-        if (!(button >= 0 && button < 45) && !(button >= 50 && button <= 67)
+        if (!(button >= 0 && button < 45) && !(button >= 50 && button <= 68)
                 && !(button>=1000&&button<1420) && !(button>=2000&&button<=2002)
                 && !(button >= 2100 && button <= 2100 + SpeederContent.PART_NAMES.size())) return false;
         long tick = actor.server.overworld().getGameTime();
@@ -249,6 +249,15 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
         }
         if (diagnostic()) return false;
         if (readOnly) { status.set(Status.READ_ONLY.ordinal()); return false; }
+        if(button==SpeederDesigns.COURIER_ACTION){
+            if(!getCarried().isEmpty()){status.set(Status.BUILD_CLEAR_CURSOR.ordinal());return false;}
+            var candidate=SpeederDesigns.courier(draft);
+            if(!BlueprintValidator.inspect(candidate,SpeederCatalog.definitions(),SpeederConfig.limits()).valid()){
+                status.set(Status.BUILD_INVALID.ordinal());nextAction=tick+5;broadcastChanges();return false;
+            }
+            draft=candidate;selected.set(0);rotation.set(0);nextAction=tick+5;
+            status.set(Status.EDITING.ordinal());broadcastChanges();return true;
+        }
         if(button>=2000&&button<=2002) {
             int[][] grids={{5,3,3},{9,5,4},{12,7,5}};var size=grids[button-2000];
             try {draft=draft.withGrid(size[0],size[1],size[2]);}catch(IllegalArgumentException refused){status.set(Status.BUILD_INVALID.ordinal());return false;}
@@ -270,7 +279,7 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
             return result == SpeederAssemblyService.Result.BUILT;
         }
         if (button == 56) {nextAction=tick+10;return saveDraft(actor);}
-        if (button == 57) { draft = draft.withModules(SpeederContent.starterModules()); selected.set(0); rotation.set(0); }
+        if (button == 57) { draft = SpeederDesigns.basic(draft); selected.set(0); rotation.set(0); }
         else if (button >= 50 && button <= 54) selected.set(button == 54 ? SpeederContent.PART_NAMES.size() : button - 50);
         else if (button >= 2100) selected.set(button - 2100);
         else if (button == 55) rotation.set((rotation.get() + 1) % 4);

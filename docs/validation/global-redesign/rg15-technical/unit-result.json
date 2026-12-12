@@ -1,0 +1,347 @@
+{
+  "command": "scripts/gradle.ps1 -GradleArguments build --console=plain",
+  "failures": 0,
+  "exitCode": 0,
+  "jarSha256": "2F07D4DFCA39BB2ABA2848CCA2C53631DA48939DBA6C6F78ED35B0FAFED03E03",
+  "errors": 0,
+  "skipped": 0,
+  "tests": 176,
+  "suites": [
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.bosses.ArenaMovementTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.bosses.BossDuelTacticsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.bosses.BossHealthRulesTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.bosses.BossLootTransactionTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.bosses.BossPhaseRulesTest"
+    },
+    {
+      "failures": 0,
+      "tests": 5,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.client.SpeederHullGeometryTest"
+    },
+    {
+      "failures": 0,
+      "tests": 4,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.core.network.HudProtocolTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.core.network.ProtocolTest"
+    },
+    {
+      "failures": 0,
+      "tests": 6,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.core.operation.AtomicNbtFileTest"
+    },
+    {
+      "failures": 0,
+      "tests": 6,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.core.operation.DurableOperationStoreTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.core.operation.NativeOwnedItemsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 5,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.core.security.RequestGateTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.force.ForceImpulseMathTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.force.HoldDistanceTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.force.MobForceStateTest"
+    },
+    {
+      "failures": 0,
+      "tests": 6,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.lightsaber.KyberBondTest"
+    },
+    {
+      "failures": 0,
+      "tests": 4,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.lightsaber.KyberDataTest"
+    },
+    {
+      "failures": 0,
+      "tests": 4,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.lightsaber.SaberDataTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.lightsaber.SaberEnduranceTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.lightsaber.SaberProjectionWindowsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.lightsaber.SaberTransferReceiptTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.planets.AlienLandscapeSettingsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.planets.IlumFrostSettingsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 1,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.planets.PlanetArchGeometryTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.planets.PlanetOutpostGeometryTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.planets.PlanetOutpostSitesTest"
+    },
+    {
+      "failures": 0,
+      "tests": 6,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.planets.TravelTransactionTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.quests.QuestDefinitionTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.quests.QuestStateTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.rpg.AlignmentEligibilityTest"
+    },
+    {
+      "failures": 0,
+      "tests": 4,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.rpg.AlignmentThresholdsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.rpg.BossRewardReceiptTest"
+    },
+    {
+      "failures": 0,
+      "tests": 6,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.rpg.CombatProgressTest"
+    },
+    {
+      "failures": 0,
+      "tests": 6,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.rpg.PlayerProgressTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.rpg.PowerAndForceCreditTest"
+    },
+    {
+      "failures": 0,
+      "tests": 7,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.rpg.RewardTransactionsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 5,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.AssemblyCoordinatorTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.BlueprintDiagnosticsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.BlueprintLibraryDataTest"
+    },
+    {
+      "failures": 0,
+      "tests": 2,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.BlueprintNamingTest"
+    },
+    {
+      "failures": 0,
+      "tests": 8,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.BlueprintTest"
+    },
+    {
+      "failures": 0,
+      "tests": 6,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.RechargeTransactionTest"
+    },
+    {
+      "failures": 0,
+      "tests": 3,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.SpeederDesignsTest"
+    },
+    {
+      "failures": 0,
+      "tests": 7,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.SpeederMotionTest"
+    },
+    {
+      "failures": 0,
+      "tests": 5,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.SpeederPerformanceTest"
+    },
+    {
+      "failures": 0,
+      "tests": 1,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.SpeederSalvageTest"
+    },
+    {
+      "failures": 0,
+      "tests": 4,
+      "skipped": 0,
+      "errors": 0,
+      "suite": "com.legacyoftheforce.speeder.VehicleStateTest"
+    }
+  ]
+}

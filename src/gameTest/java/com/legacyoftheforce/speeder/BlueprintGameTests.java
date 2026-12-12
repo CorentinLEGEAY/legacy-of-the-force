@@ -25,6 +25,32 @@ public final class BlueprintGameTests {
         var pos = helper.absolutePos(new BlockPos(1, 1, 1)); helper.setBlock(1, 1, 1, SpeederContent.GARAGE.get());
         var menu = new SpeederGarageMenu(1, actor.getInventory(), ContainerLevelAccess.create(helper.getLevel(), pos)); actor.containerMenu = menu; menu.broadcastChanges(); return menu;
     }
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void courierTemplateUsesTheRealMenuAndSavesWithoutFreeParts(GameTestHelper helper){
+        var actor=actor(helper,null);var menu=menu(helper,actor);
+        var original=actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get());
+        var inventory=actor.getInventory().save(new net.minecraft.nbt.ListTag());
+        helper.assertTrue(menu.clickMenuButton(actor,SpeederDesigns.COURIER_ACTION),"Valid native template loads into the draft");
+        helper.assertTrue(inventory.equals(actor.getInventory().save(new net.minecraft.nbt.ListTag())),"Loading a template neither saves nor creates materials");
+        helper.assertTrue(menu.gridWidth()==3&&menu.gridDepth()==3&&menu.vehicleClass()==SpeederClass.LIGHT,"Courier must remain a genuine light vehicle");
+        helper.assertTrue(menu.required(SpeederContent.PART_NAMES.indexOf("engine_standard"))==2&&menu.owned(1)==0,"Native bill requires two real engines, with none offered");
+        helper.assertFalse(menu.clickMenuButton(actor,56),"Template load keeps the normal action rate limit");
+        helper.runAfterDelay(6,()->{
+            helper.assertTrue(menu.clickMenuButton(actor,56),"A template is saved through the existing verified barrier");
+            var saved=actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get());
+            helper.assertTrue(saved.plan().orElseThrow().modules().size()==8&&saved.plan().orElseThrow().id().equals(original.plan().orElseThrow().id()),"The same physical blueprint stores eight references");
+            helper.assertTrue(actor.getInventory().getItem(1).isEmpty(),"Saving never supplies the required modules");helper.succeed();
+        });
+    }
+    @GameTest(template="empty",timeoutTicks=100)
+    public static void courierTemplateRejectsCarriedItemsAndUnknownActions(GameTestHelper helper){
+        var actor=actor(helper,null);var menu=menu(helper,actor);
+        var before=actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get());
+        menu.setCarried(new ItemStack(net.minecraft.world.item.Items.IRON_INGOT));
+        helper.assertFalse(menu.clickMenuButton(actor,SpeederDesigns.COURIER_ACTION),"Carried items cannot be hidden behind a template change");
+        helper.assertTrue(menu.getCarried().getCount()==1&&before.equals(actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get())),"Refused actions keep the real cursor and blueprint");
+        helper.assertFalse(menu.clickMenuButton(actor,69),"Unknown menu actions remain rejected");helper.succeed();
+    }
     @GameTest(template = "empty", timeoutTicks = 100)
     public static void realGarageSavesAReusableDesignWithoutCreatingOrConsumingParts(GameTestHelper helper) {
         var actor = actor(helper, null); var menu = menu(helper, actor); var before = actor.getMainHandItem().get(SpeederContent.BLUEPRINT.get());

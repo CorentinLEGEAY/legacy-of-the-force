@@ -1185,5 +1185,13 @@
   "speeder.legacyoftheforce.status_short_error_energy": "Battery required",
   "speeder.legacyoftheforce.status_short_error_stability": "Not enough stability",
   "speeder.legacyoftheforce.status_short_error_too_many_seats": "Too many seats",
-  "speeder.legacyoftheforce.rotate_short": "Rot."
+  "speeder.legacyoftheforce.rotate_short": "Rot.",
+  "speeder.legacyoftheforce.models_open": "Designs",
+  "speeder.legacyoftheforce.models_title": "Load a design",
+  "speeder.legacyoftheforce.model_basic": "Basic: 4 parts",
+  "speeder.legacyoftheforce.model_courier": "Low courier",
+  "speeder.legacyoftheforce.models_warning": "Replaces the unsaved draft. No materials included.",
+  "speeder.legacyoftheforce.models_help": "Choose a starting point. The design replaces draft modules; the held blueprint stays unchanged until saved.\n\nBasic: four parts for learning.\nCourier: low body, side engines and a central pilot.\n\nNo free materials. Save, then assemble with the real parts required by the garage.",
+  "profile.legacyoftheforce.energy_title": "Force energy",
+  "profile.legacyoftheforce.alignment_title": "Alignment"
 }

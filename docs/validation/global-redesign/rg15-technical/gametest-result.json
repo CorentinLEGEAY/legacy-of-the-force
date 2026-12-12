@@ -1,0 +1,9 @@
+{
+  "command": "scripts/gradle.ps1 -GradleArguments @('-PlotfGameTestDirectory=run-gametest-rg15','runGameTestServer','--console=plain')",
+  "requiredPassed": 173,
+  "nativeGameTests": 173,
+  "finalSaveObserved": true,
+  "exitCode": 0,
+  "scope": "Embedded native GameTest actors; no two-client network or solo gameplay certification",
+  "logSha256": "C7CD419B68DAB9E382A4C070CB39B92B7D35D3E005297EB4E57345FF9E8C9D68"
+}

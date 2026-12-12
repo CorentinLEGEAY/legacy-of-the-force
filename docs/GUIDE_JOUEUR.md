@@ -71,6 +71,8 @@ Videz la vitrine avant de la retirer. Son contenu bloque le démontage, les expl
 
 ## Speeders
 
+Dans la **branche de développement1.3 uniquement**, le garage propose **Modèles → Moto basse** : huit pièces disposées autour du châssis, avec siège surélevé. Charger un modèle remplace le brouillon non enregistré ; **Enregistrer** conserve le résultat sur votre papier et **Créer** exige toutes les pièces réelles. **Base** rétablit le modèle à quatre pièces. Cette nouveauté n'est pas incluse dans le JAR1.1 lié en tête de ce guide.
+
 Dernier lot, non encore vérifié en jeu : **Enregistrer** conserve aussi le modèle dans une archive personnelle (16modèles par défaut, réglable par le serveur). **Plans** ouvre sa liste dans le chat ; un brouillon non enregistré demande un second clic pour être abandonné. Ouvrez le chat pour cliquer sur Charger/Oublier, puis validez la commande proposée avec Entrée. Commandes : `/lotf speeder plans list`, `save`, `load <id>`, `forget <id>` puis sa confirmation. Sauvegarde/chargement exigent un garage accessible ; charger demande un plan physique en main et conserve son identité. L'archive stocke vos modèles sans matériaux ; construire le véhicule reste payant. Oublier libère une place personnelle après confirmation et laisse les plans physiques disponibles.
 
 Fabriquez un garage et un plan papier. Tenez le plan, ouvrez le garage, chargez **Base** ou composez les couches de la grille. Un châssis, un moteur, une batterie et un pilote reliés sont nécessaires. Ajoutez stabilisateurs, sièges et autres modules compatibles avec les tailles, masses et capacités autorisées. Les diagnostics signalent notamment les modules détachés, sièges bloqués et obstacles à la propulsion.

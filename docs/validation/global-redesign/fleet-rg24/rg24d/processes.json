@@ -1,0 +1,40 @@
+{
+  "groupCut": false,
+  "clients": [
+    {
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-one-rg24d",
+      "pid": 14744,
+      "exitCode": 0,
+      "forced": false,
+      "name": "FinalOne"
+    },
+    {
+      "profile": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-final-client-two-rg24d",
+      "pid": 29208,
+      "exitCode": 0,
+      "forced": false,
+      "name": "FinalTwo"
+    }
+  ],
+  "nativeKill": null,
+  "vehicleProfile": true,
+  "systemsRecoveryFromRun": "",
+  "systemsProfile": false,
+  "workshopRecoveryFromRun": "",
+  "serverExitCode": 0,
+  "startedUtc": "2026-12-12T13:59:33.5565997Z",
+  "loadProfile": false,
+  "source": "d0ad132347b28290b9f107291eac77ec3cf1018a",
+  "run": "rg24d",
+  "failure": "Final server recorded a failed or incomplete case; preserve its proof.",
+  "groupRecoveryFromRun": "",
+  "planetVoyages": false,
+  "observed": false,
+  "serverStillLive": false,
+  "finishedUtc": "2026-12-12T14:02:03.2605952Z",
+  "assetGallery": false,
+  "workshopCut": "",
+  "jarSha256": "9FC04E46817D0070EEDCD6480C1C2C68D60CA91BE81FF89192FE8417B2927E28",
+  "recoveryFromRun": "",
+  "vehicleRecoveryFromRun": ""
+}

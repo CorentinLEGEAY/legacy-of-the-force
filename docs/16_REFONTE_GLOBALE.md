@@ -1,5 +1,9 @@
 # Refonte globale — boss, habitants, mondes, speeders et interfaces
 
+## Lot RG25 — développé, campagne à exécuter
+
+La distance d’engagement tient compte de la portée de l’attaque directe ; les zones ciblées au sol gardent leur portée de lancement. Les attaques attendues ne sont plus sautées pendant l’approche ou la recharge d’énergie. Givre/Ermite alternent posture proche et phase de Force distante. Le HUD speeder partage les panneaux holographiques et affiche le rôle et la vraie occupation, sans «1place» figée. L’arrêt après descente devient un zéro numérique stable pour la sauvegarde ; aucune tolérance de récupération ajoutée.179JUnit verts ; la nouvelle matrice, les conduites à deux/relectures, puis sockets/solo doivent encore valider cet état. Les captures de Cargo RG24 prouvent une conduite native, mais sa relecture restait rouge ; pas d’approbation artistique finale sur une simple vue arrière.
+
 ## Correction de combat RG22 — développement
 
 Avant de verrouiller une attaque, un participant visible passe avant un joueur plus proche caché. Le Givre adopte une distance cohérente avec chaque phase : duel proche, salves à distance, nova proche. Navigation et approche utilisent les mêmes réglages existants ; aucune visée engagée n'est modifiée.178JUnit et178GameTests standards passent ; scène dédiée de visibilité valide et les deux combats contrôlés d'Ilum passent dans la campagne RG22e en cours. Les dix autres combats, les sockets réels et les nouvelles conduites restent à collecter. La flotte dispose d'un scénario natif ciblé et d'un oracle de relecture, sans résultat anticipé.

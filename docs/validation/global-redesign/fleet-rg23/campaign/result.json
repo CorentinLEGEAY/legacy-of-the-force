@@ -1,0 +1,25 @@
+{
+  "cases": [
+    {
+      "recoveryExit": null,
+      "scenarioExit": 1,
+      "design": "duo",
+      "passed": false,
+      "run": "rg23d",
+      "oracleExit": null,
+      "recovery": "rg23dr"
+    },
+    {
+      "recoveryExit": null,
+      "scenarioExit": 1,
+      "design": "cargo",
+      "passed": false,
+      "run": "rg23c",
+      "oracleExit": null,
+      "recovery": "rg23cr"
+    }
+  ],
+  "run": "rg23",
+  "scope": "real two-socket fleet driving and restart; free initial vehicle fixture, no paid crafting claim",
+  "complete": false
+}

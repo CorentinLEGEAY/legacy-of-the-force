@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.speeder.RechargeTransactionTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:12:51.916Z" hostname="DESKTOP-47D5994" time="0.015">
+  <properties/>
+  <testcase name="closedRecordCannotBeReopenedAndOpaqueDataSurvivesTransitions()" classname="com.legacyoftheforce.speeder.RechargeTransactionTest" time="0.003"/>
+  <testcase name="recycleSchemaRetiresOnlyAWreckAndAllowsZeroSalvageWithoutEnergyChange()" classname="com.legacyoftheforce.speeder.RechargeTransactionTest" time="0.002"/>
+  <testcase name="paintSchemaCanChangeOneColorOnlyAndKeepsPriorFormatsReadable()" classname="com.legacyoftheforce.speeder.RechargeTransactionTest" time="0.002"/>
+  <testcase name="untrustedRecordMustKeepIdentityReceiptAndARealDebit()" classname="com.legacyoftheforce.speeder.RechargeTransactionTest" time="0.003"/>
+  <testcase name="repairSchemaChangesOneModuleWithoutGrantingChargeAndLegacyRechargeStaysIntact()" classname="com.legacyoftheforce.speeder.RechargeTransactionTest" time="0.002"/>
+  <testcase name="chargeAndSchemasAreStrictlyBoundedAndUnknownDataIsRetained()" classname="com.legacyoftheforce.speeder.RechargeTransactionTest" time="0.003"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,93 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "campaign/cargo-session.log",
+      "sha256": "94A1F639D561BE4E2C3D7E54998940CB6BA80088286169985CB0065A62B96A51"
+    },
+    {
+      "path": "campaign/duo-session.log",
+      "sha256": "F9C9000B7B8F33F0D319D7D08EEDCA56997CEC3AC552477079B6D4D94ADFA824"
+    },
+    {
+      "path": "campaign/result.json",
+      "sha256": "A690CBC4E1931330AB403252F940FB1233E9238565E5288B9F28EE751ED327C3"
+    },
+    {
+      "path": "cargo/client-one/client.log",
+      "sha256": "433BB9D7CE35A3A1007E0FE8049D57ADEA48AA9421031ED542D1D7E787EB9AD7"
+    },
+    {
+      "path": "cargo/client-one/screenshots/final-1-vehicle-warm.png",
+      "sha256": "739B6A3E996E4A8A314F66F0D5BF23DAE34541C28A4DB9A1C991FD0BA9F68BC8"
+    },
+    {
+      "path": "cargo/client-one/validation/final-runtime-client-failed.nbt",
+      "sha256": "F454393D0F67B2D88EC4C71FE6E7C4E7A08C83061834CCDC881544BA6B9CF52C"
+    },
+    {
+      "path": "cargo/client-two/client.log",
+      "sha256": "06ED41AE965EC027DA42BE1D179148A5B5FC54449F86331B3CC7BE3F9154426C"
+    },
+    {
+      "path": "cargo/client-two/screenshots/final-2-vehicle-warm.png",
+      "sha256": "F3E9C53B42730034F491A6D6F5F03BAD16D7BA1421ADC912F657F584E21E90BC"
+    },
+    {
+      "path": "cargo/client-two/validation/final-runtime-client-failed.nbt",
+      "sha256": "EE316AE5853C9958A170D517DFD739E057EF76B88553C85EB9F98E20138204DE"
+    },
+    {
+      "path": "cargo/processes.json",
+      "sha256": "60329F6341907094422997A0FB0F3BE88064A55671E91A5A9DDDCAFA6E112351"
+    },
+    {
+      "path": "cargo/server-validation/final-vehicle-failed.nbt",
+      "sha256": "F0D912A8D1ED1EC423EAF9DA596ABF06D1E78428E7C4550FA4CE503273B866A2"
+    },
+    {
+      "path": "cargo/server.log",
+      "sha256": "6D84AD3D564C8B01A7251AC280C41E51330FEBFF7B05345EF15DA59FEE82E4FB"
+    },
+    {
+      "path": "duo/client-one/client.log",
+      "sha256": "07ADC44A1C28C91A296DE4FED9B180F1DD9B1BA41871890986644346E088E516"
+    },
+    {
+      "path": "duo/client-one/screenshots/final-1-vehicle-warm.png",
+      "sha256": "40A7F33FA1B1C70CE56BB47667C06815BC86D3E39B0E1AF6B3C9D61F43E67008"
+    },
+    {
+      "path": "duo/client-one/validation/final-runtime-client-failed.nbt",
+      "sha256": "12F96EE00764CDACA7494AE8167D1ACC3228539E8704BBBF23650402CE25898D"
+    },
+    {
+      "path": "duo/client-two/client.log",
+      "sha256": "B67B97B27642C85019513A75D8EF2BEC58247BFF4B92CD1FF85B286327221345"
+    },
+    {
+      "path": "duo/client-two/screenshots/final-2-vehicle-warm.png",
+      "sha256": "E1ABAFB5CEB541E7FF19E75114F75135ADA9DA7DE7618E9FB55897FD8170EEBD"
+    },
+    {
+      "path": "duo/client-two/validation/final-runtime-client-failed.nbt",
+      "sha256": "9F9A961FD5CC3E4CF0EBFF6EC1E13706399A08E3BCE0B9B47533AAE1A4509C4E"
+    },
+    {
+      "path": "duo/processes.json",
+      "sha256": "9DFCDC48AC6B848C0C86A3CCFEAC68AAFCDFB40A45E0ABABEACB1BBB8BEC54AB"
+    },
+    {
+      "path": "duo/server-validation/final-vehicle-failed.nbt",
+      "sha256": "5D1DFF95DCC4295AB139C3519C329A3D32E6FA7C317F26EFA8B6A43A74A9CB3B"
+    },
+    {
+      "path": "duo/server.log",
+      "sha256": "81F5F06D7D83E765C25AE31F499D0CBED0D6D7D03E74D3B92BFB6EAFF93AA100"
+    },
+    {
+      "path": "README.md",
+      "sha256": "D1CD8C316481B50B3777E41B97DEA21BAFEB34D2827CFE08CA3E1197BD843E8E"
+    }
+  ]
+}

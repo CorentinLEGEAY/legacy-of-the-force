@@ -1,0 +1,223 @@
+[12déc.2026 15:01:31.390] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.265, --fml.neoFormVersion, 20240808.144430, --nogui]
+[12déc.2026 15:01:31.395] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13+9-LTS
+[12déc.2026 15:01:31.396] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[12déc.2026 15:01:31.510] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[12déc.2026 15:01:31.561] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/coren/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[12déc.2026 15:01:32.293] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[12déc.2026 15:01:32.296] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Legacy of the Force 1.3.0-dev (legacyoftheforce)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.265 (neoforge)
+[12déc.2026 15:01:33.543] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[12déc.2026 15:01:33.561] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[12déc.2026 15:01:35.304] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12déc.2026 15:01:40.722] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 15:01:40.724] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 15:01:40.728] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12déc.2026 15:01:40.730] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12déc.2026 15:01:40.731] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 15:01:40.801] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.265, for MC 1.21.1
+[12déc.2026 15:01:41.101] [modloading-worker-0/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: infrastructure loaded (Minecraft 1.21.1)
+[12déc.2026 15:01:41.601] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12déc.2026 15:01:41.684] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/.codex/worktrees/rg19/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[12déc.2026 15:01:41.684] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/.codex/worktrees/rg19/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[12déc.2026 15:01:42.350] [main/INFO] [net.minecraft.server.Main/]: No existing world data, creating new world
+[12déc.2026 15:01:42.941] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1362 recipes
+[12déc.2026 15:01:43.157] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1402 advancements
+[12déc.2026 15:01:43.163] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded saber finish prices
+[12déc.2026 15:01:43.164] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded seven optional adventure people
+[12déc.2026 15:01:43.171] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 12 optional quest guides
+[12déc.2026 15:01:43.175] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 17 speeder module definitions
+[12déc.2026 15:01:43.178] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 25 saber part definitions
+[12déc.2026 15:01:43.182] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 18 power definitions
+[12déc.2026 15:01:43.630] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[12déc.2026 15:01:43.631] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[12déc.2026 15:01:43.631] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[12déc.2026 15:01:43.631] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[12déc.2026 15:01:43.745] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on 127.0.0.1:25588
+[12déc.2026 15:01:43.835] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using default channel type
+[12déc.2026 15:01:43.896] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12déc.2026 15:01:43.897] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[12déc.2026 15:01:43.897] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12déc.2026 15:01:43.897] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[12déc.2026 15:01:44.038] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[12déc.2026 15:01:44.920] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[12déc.2026 15:01:44.947] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[12déc.2026 15:01:45.191] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 270 ms
+[12déc.2026 15:01:45.191] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (1.269s)! For help, type "help"
+[12déc.2026 15:01:45.228] [Server thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [legacyoftheforce]
+[12déc.2026 15:01:45.350] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[12déc.2026 15:01:45.433] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:01:45.964] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:01:45.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:01:52.094] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Triale128d770[embedded] logged in with entity id 7 at (175056.5, 240.0, 175058.5)
+[12déc.2026 15:01:52.218] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Triale128d770 joined the game
+[12déc.2026 15:01:53.289] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial271584bf[embedded] logged in with entity id 8 at (175058.0, 240.0, 175058.5)
+[12déc.2026 15:01:53.292] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial271584bf joined the game
+[12déc.2026 15:01:53.362] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 6084ms or 121 ticks behind
+[12déc.2026 15:01:55.485] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: BOSS_GAME_TEST_PASS kind=SIGHT visibleBeyondMelee=true nearerOccluded=true
+[12déc.2026 15:01:55.830] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:01:55.837] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:01:55.838] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:02:01.179] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialf2ff949c[embedded] logged in with entity id 10 at (-232.5, 113.0, -198.5)
+[12déc.2026 15:02:01.181] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialf2ff949c joined the game
+[12déc.2026 15:02:01.205] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial60b2bd6f[embedded] logged in with entity id 11 at (-231.0, 113.0, -198.5)
+[12déc.2026 15:02:01.208] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial60b2bd6f joined the game
+[12déc.2026 15:02:06.830] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=GUARDIAN phase=3 health=77.0 phase2=true signatureStarted=false signatureDamage=false
+[12déc.2026 15:02:13.709] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=GUARDIAN
+[12déc.2026 15:02:13.831] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:02:13.844] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:02:13.844] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:02:19.356] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialbeb5e98a[embedded] logged in with entity id 24 at (119.5, 122.0, -182.5)
+[12déc.2026 15:02:19.359] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialbeb5e98a joined the game
+[12déc.2026 15:02:19.390] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial9883f296[embedded] logged in with entity id 25 at (121.0, 122.0, -182.5)
+[12déc.2026 15:02:19.392] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial9883f296 joined the game
+[12déc.2026 15:02:19.425] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 4546ms or 90 ticks behind
+[12déc.2026 15:02:29.330] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=FROST_LORD phase=3 health=77.0 phase2=true signatureStarted=false signatureDamage=false
+[12déc.2026 15:02:39.220] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=FROST_LORD
+[12déc.2026 15:02:39.492] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:02:39.497] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:02:39.497] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:02:57.306] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialf653dcf8[embedded] logged in with entity id 35 at (247.5, 41.0, 9.5)
+[12déc.2026 15:02:57.309] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialf653dcf8 joined the game
+[12déc.2026 15:03:00.068] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial74e74185[embedded] logged in with entity id 36 at (249.0, 41.0, 9.5)
+[12déc.2026 15:03:00.071] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial74e74185 joined the game
+[12déc.2026 15:03:00.166] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 19637ms or 392 ticks behind
+[12déc.2026 15:03:10.082] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=WANDERING_KNIGHT phase=2 health=227.5 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:03:20.081] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=WANDERING_KNIGHT phase=3 health=62.5 phase2=true signatureStarted=false signatureDamage=false
+[12déc.2026 15:03:30.080] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=WANDERING_KNIGHT phase=3 health=62.5 phase2=true signatureStarted=true signatureDamage=false
+[12déc.2026 15:03:33.735] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=WANDERING_KNIGHT
+[12déc.2026 15:03:33.878] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:03:33.882] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:03:33.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:03:39.700] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialc6c01905[embedded] logged in with entity id 63 at (-216.5, 101.0, -166.5)
+[12déc.2026 15:03:39.702] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialc6c01905 joined the game
+[12déc.2026 15:03:39.721] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialfe1fe729[embedded] logged in with entity id 64 at (-215.0, 101.0, -166.5)
+[12déc.2026 15:03:39.722] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialfe1fe729 joined the game
+[12déc.2026 15:03:39.752] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 4823ms or 96 ticks behind
+[12déc.2026 15:03:49.680] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=DESERT_EXILE phase=2 health=254.5 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:03:59.679] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=DESERT_EXILE phase=3 health=89.5 phase2=true signatureStarted=true signatureDamage=false
+[12déc.2026 15:04:01.946] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=DESERT_EXILE
+[12déc.2026 15:04:02.078] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:04:02.083] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:04:02.083] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:04:08.915] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial73144c32[embedded] logged in with entity id 84 at (-344.5, 82.0, -182.5)
+[12déc.2026 15:04:08.917] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial73144c32 joined the game
+[12déc.2026 15:04:08.936] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialaacf3559[embedded] logged in with entity id 91 at (-343.0, 82.0, -182.5)
+[12déc.2026 15:04:08.939] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialaacf3559 joined the game
+[12déc.2026 15:04:08.966] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 5838ms or 116 ticks behind
+[12déc.2026 15:04:18.881] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=NATURE_KEEPER phase=2 health=247.75 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:04:28.901] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=NATURE_KEEPER phase=3 health=82.75 phase2=true signatureStarted=false signatureDamage=false
+[12déc.2026 15:04:38.881] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=NATURE_KEEPER phase=3 health=97.06 phase2=true signatureStarted=false signatureDamage=false
+[12déc.2026 15:04:48.880] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=NATURE_KEEPER phase=3 health=97.06 phase2=true signatureStarted=false signatureDamage=false
+[12déc.2026 15:04:55.736] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=NATURE_KEEPER
+[12déc.2026 15:04:55.747] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:04:55.750] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:04:55.750] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:04:59.626] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial62c880e8[embedded] logged in with entity id 149 at (-152.5, 76.0, -182.5)
+[12déc.2026 15:04:59.627] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial62c880e8 joined the game
+[12déc.2026 15:04:59.648] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial5b35630d[embedded] logged in with entity id 154 at (-151.0, 76.0, -182.5)
+[12déc.2026 15:04:59.649] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial5b35630d joined the game
+[12déc.2026 15:04:59.678] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2850ms or 57 ticks behind
+[12déc.2026 15:05:09.631] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=NIGHT_ASSASSIN phase=2 health=220.75 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:05:19.630] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=NIGHT_ASSASSIN phase=3 health=55.75 phase2=true signatureStarted=true signatureDamage=false
+[12déc.2026 15:05:23.677] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=NIGHT_ASSASSIN
+[12déc.2026 15:05:23.932] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:05:23.934] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:05:23.936] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:05:34.106] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial8b743c9b[embedded] logged in with entity id 181 at (-1272.5, 75.0, 1161.5)
+[12déc.2026 15:05:34.107] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial8b743c9b joined the game
+[12déc.2026 15:05:34.119] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialfce17776[embedded] logged in with entity id 182 at (-1271.0, 75.0, 1161.5)
+[12déc.2026 15:05:34.120] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialfce17776 joined the game
+[12déc.2026 15:05:34.142] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 9163ms or 183 ticks behind
+[12déc.2026 15:05:44.080] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=RUINS_PROTECTOR phase=2 health=240.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:05:54.080] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=RUINS_PROTECTOR phase=3 health=75.0 phase2=true signatureStarted=true signatureDamage=false
+[12déc.2026 15:05:57.523] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=RUINS_PROTECTOR
+[12déc.2026 15:05:57.634] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:05:57.637] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:05:57.638] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:06:06.304] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial108170c9[embedded] logged in with entity id 209 at (1399.5, 81.0, 905.5)
+[12déc.2026 15:06:06.305] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial108170c9 joined the game
+[12déc.2026 15:06:06.319] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial6bf1b8ba[embedded] logged in with entity id 210 at (1401.0, 81.0, 905.5)
+[12déc.2026 15:06:06.320] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial6bf1b8ba joined the game
+[12déc.2026 15:06:06.343] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 7665ms or 153 ticks behind
+[12déc.2026 15:06:16.280] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=FLAME_LORD phase=2 health=267.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:06:26.280] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=FLAME_LORD phase=3 health=102.0 phase2=true signatureStarted=false signatureDamage=false
+[12déc.2026 15:06:32.751] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=FLAME_LORD
+[12déc.2026 15:06:32.879] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:06:32.882] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:06:32.883] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:06:38.427] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial9513bb4b[embedded] logged in with entity id 267 at (295.5, 70.0, 329.5)
+[12déc.2026 15:06:38.429] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial9513bb4b joined the game
+[12déc.2026 15:06:38.444] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial0888e161[embedded] logged in with entity id 268 at (297.0, 70.0, 329.5)
+[12déc.2026 15:06:38.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial0888e161 joined the game
+[12déc.2026 15:06:38.469] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 4541ms or 90 ticks behind
+[12déc.2026 15:06:48.381] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=FORCE_HERMIT phase=2 health=213.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:06:58.380] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=FORCE_HERMIT phase=3 health=103.0 phase2=true signatureStarted=true signatureDamage=false
+[12déc.2026 15:07:03.061] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=FORCE_HERMIT
+[12déc.2026 15:07:03.229] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:07:03.233] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:07:03.233] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:07:07.357] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialed70a60d[embedded] logged in with entity id 295 at (-168.5, 66.0, -214.5)
+[12déc.2026 15:07:07.360] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialed70a60d joined the game
+[12déc.2026 15:07:07.541] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial545d2533[embedded] logged in with entity id 296 at (-167.0, 66.0, -214.5)
+[12déc.2026 15:07:07.543] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial545d2533 joined the game
+[12déc.2026 15:07:07.691] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 3412ms or 68 ticks behind
+[12déc.2026 15:07:17.630] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=ILLUSION_MASTER phase=2 health=254.5 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:07:27.629] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=ILLUSION_MASTER phase=3 health=89.5 phase2=true signatureStarted=false signatureDamage=false
+[12déc.2026 15:07:38.296] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=ILLUSION_MASTER
+[12déc.2026 15:07:38.430] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:07:38.434] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:07:38.434] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:07:47.925] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialad882640[embedded] logged in with entity id 312 at (-648.5, 106.0, -390.5)
+[12déc.2026 15:07:47.927] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialad882640 joined the game
+[12déc.2026 15:07:49.985] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trialb0b4fc18[embedded] logged in with entity id 313 at (-647.0, 106.0, -390.5)
+[12déc.2026 15:07:49.987] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trialb0b4fc18 joined the game
+[12déc.2026 15:07:50.019] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 10541ms or 210 ticks behind
+[12déc.2026 15:07:59.930] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=TEMPLE_GUARDIAN phase=2 health=253.5 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:08:09.929] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=TEMPLE_GUARDIAN phase=3 health=88.5 phase2=true signatureStarted=true signatureDamage=true
+[12déc.2026 15:08:12.181] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_GAME_TEST_PASS kind=TEMPLE_GUARDIAN
+[12déc.2026 15:08:12.279] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Running 1 tests...
+[12déc.2026 15:08:12.281] [Server thread/INFO] [net.minecraft.gametest.framework.GameTestRunner/]: Running test batch 'boss_dedicated:0' (1 tests)...
+[12déc.2026 15:08:12.281] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Starting batch: boss_dedicated:0
+[12déc.2026 15:08:17.511] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Triala3167596[embedded] logged in with entity id 322 at (503.5, 109.0, -198.5)
+[12déc.2026 15:08:17.513] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Triala3167596 joined the game
+[12déc.2026 15:08:18.736] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: Trial700de70e[embedded] logged in with entity id 323 at (505.0, 109.0, -198.5)
+[12déc.2026 15:08:18.738] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Trial700de70e joined the game
+[12déc.2026 15:08:18.756] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 5428ms or 108 ticks behind
+[12déc.2026 15:08:28.679] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=RELIC_LORD phase=2 health=240.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:08:38.679] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=RELIC_LORD phase=2 health=240.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:08:48.679] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=RELIC_LORD phase=2 health=240.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:08:58.680] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=RELIC_LORD phase=2 health=240.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:09:08.679] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=RELIC_LORD phase=2 health=240.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:09:18.679] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_MATRIX_PROGRESS kind=RELIC_LORD phase=2 health=240.0 phase2=false signatureStarted=false signatureDamage=false
+[12déc.2026 15:09:28.736] [Server thread/ERROR] [net.minecraft.gametest.framework.LogTestReporter/]: bosses.jedha_relic_lord failed at 100, -64, 103! No sequences finished
+[12déc.2026 15:09:28.930] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping the server
+[12déc.2026 15:09:28.981] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[12déc.2026 15:09:28.982] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[12déc.2026 15:09:29.003] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: Triala3167596 lost connection: Server closed
+[12déc.2026 15:09:29.004] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Triala3167596 left the game
+[12déc.2026 15:09:29.012] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[12déc.2026 15:09:29.445] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12déc.2026 15:09:29.558] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:mustafar
+[12déc.2026 15:09:29.578] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:ilum
+[12déc.2026 15:09:29.588] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:jedha
+[12déc.2026 15:09:29.887] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:dagobah
+[12déc.2026 15:09:29.893] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12déc.2026 15:09:29.900] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:endor
+[12déc.2026 15:09:29.907] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12déc.2026 15:09:29.911] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:tatooine
+[12déc.2026 15:09:29.924] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (mustafar): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (ilum): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (jedha): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (dagobah): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (endor): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (tatooine): All chunks are saved
+[12déc.2026 15:09:29.925] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12déc.2026 15:09:30.062] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: connection request gates cleared

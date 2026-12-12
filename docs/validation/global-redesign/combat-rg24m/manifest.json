@@ -1,0 +1,69 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "campaign.log",
+      "sha256": "207BE7E3818099FC54CCE789968C25F3E37DBB1B70E7E2199FA7E8C9A57F7CBF"
+    },
+    {
+      "path": "README.md",
+      "sha256": "49A75FEEBF38FA1E81DE1EC27DB37660C629EF7425E120281DE8AF821684A687"
+    },
+    {
+      "path": "runner.log",
+      "sha256": "788440E227C3787436F628C4D4513E9DAD7612CAE7C5DDD72B9C2BD916DD9D9A"
+    },
+    {
+      "path": "server-validation/boss-desert_exile.nbt",
+      "sha256": "3C788FC83B03B33F4990CD660D2AE052AAC834F2013CA4229773CCA532324CDD"
+    },
+    {
+      "path": "server-validation/boss-flame_lord.nbt",
+      "sha256": "BEEB27C07DE879B6408CCDC435C170F55E0712ACBAC1606DADCA0F4DE4639FE9"
+    },
+    {
+      "path": "server-validation/boss-force_hermit.nbt",
+      "sha256": "8D3BE38B05BFCD623A9A62CAD2D8744CF936DEF7E3F531FD2F56D4271D111A87"
+    },
+    {
+      "path": "server-validation/boss-frost_lord.nbt",
+      "sha256": "125CDB10521DC9FD98B79D6EC2C977F6ACD733D72182DDE335B6CF56CA70BA8E"
+    },
+    {
+      "path": "server-validation/boss-guardian.nbt",
+      "sha256": "7B5F374D39CF0B5D89E5FDBE6A57DFA287997DAC18F5BE02486C3B00FB71A48F"
+    },
+    {
+      "path": "server-validation/boss-illusion_master.nbt",
+      "sha256": "EA51271E5D8AF2B0BF23794262EC9247A27A307D030AFDD251985F6073BFBCE5"
+    },
+    {
+      "path": "server-validation/boss-nature_keeper.nbt",
+      "sha256": "3D311B4CFF0093994D162FA004BDE05424AB60AB9CB9DA5C68E3CA1B093D195E"
+    },
+    {
+      "path": "server-validation/boss-night_assassin.nbt",
+      "sha256": "418EFD6022018167F6C0EFB3DDA286046974B5E48E4612B1F0AD2921F7C1745B"
+    },
+    {
+      "path": "server-validation/boss-ruins_protector.nbt",
+      "sha256": "F1FB7486CC6F70A4C704D1AE01A54C9F1083F31D2D05E77473D5912EE54D928C"
+    },
+    {
+      "path": "server-validation/boss-temple_guardian.nbt",
+      "sha256": "08859B1FAC32425857C78A679ABA4EAAB4EEDF00B373FC0BB42759B85E7C94B0"
+    },
+    {
+      "path": "server-validation/boss-visible-target.nbt",
+      "sha256": "AD0C69C3ACD7437ADC53868934A10EEC0A1AB1E1243B8074CE18D89CD29759DC"
+    },
+    {
+      "path": "server-validation/boss-wandering_knight.nbt",
+      "sha256": "F109DE6141AAF6B3720FC6792B039CC0C09989EA18B72A032216451E2C7C7B26"
+    },
+    {
+      "path": "server.log",
+      "sha256": "5F58B53F51D3D273A555E65389876FA4B910B8E0739388260437A475E99A9C64"
+    }
+  ]
+}

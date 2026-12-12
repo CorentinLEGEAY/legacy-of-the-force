@@ -58,8 +58,10 @@ class SpeederMotionTest {
         assertTrue(brake.state().speed() < coast.state().speed()); assertTrue(brake.state().speed() > 0);
         var parked = moving;
         for (int i = 0; i < 60; i++) parked = tick(parked, Input.parked(), STATS, GROUND, SETTINGS).state();
-        assertTrue(parked.speed() < 1e-9); assertEquals(moving.energy(), parked.energy());
+        assertEquals(0,parked.speed()); assertEquals(moving.energy(), parked.energy());
         assertEquals(moving.yaw(), parked.yaw()); assertTrue(parked.verticalSpeed() < 0);
+        var resting=tick(parked,Input.parked(),STATS,GROUND,SETTINGS);
+        assertEquals(0,resting.state().speed());assertEquals(0d,resting.dx(),0d);assertEquals(0d,resting.dz(),0d);
     }
 
     @Test void batteryAccountingIsExactAndLastFractionCannotBuyAFreeTick() {

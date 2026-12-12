@@ -6,6 +6,12 @@ import net.minecraft.world.phys.Vec3;
 
 /** Bounded footwork goals; vanilla pathfinding and ArenaMovement still decide actual motion. */
 final class BossDuelTactics {
+    static double attackApproachSquared(BossAttack attack,double stanceSquared,double range){
+        // Guard/reposition actions and ground-targeted heat zones use stance distance.
+        // Direct strikes and caster-centred waves must enter their real effect reach.
+        return attack.damage==0||attack==BossAttack.HEAT_POOL||attack==BossAttack.ERUPTION
+                ?stanceSquared:Math.min(stanceSquared,range*range);
+    }
     static boolean prefersRange(BossKind kind,int phase){
         // These duelists keep their middle-phase Force setup at range, then close
         // for the nova / mire wave rather than repeatedly casting beyond its reach.

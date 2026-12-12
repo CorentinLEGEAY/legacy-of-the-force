@@ -151,8 +151,10 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         // match the stance used between attacks, including the Frost Lord's ranged stance.
         double approach=BossDuelTactics.prefersRange(kind,phase())||kind==BossKind.NIGHT_ASSASSIN
                 ?BossConfig.RANGED_APPROACH_SQUARED.get():BossConfig.CLOSE_APPROACH_SQUARED.get();
+        var chosen=choose();approach=BossDuelTactics.attackApproachSquared(chosen,approach,BossConfig.range(chosen));
         if (distanceToSqr(target) > approach || !hasLineOfSight(target)) { getNavigation().moveTo(target, 1); return; }
-        var chosen = choose(); if (energy < BossConfig.energy(chosen)) { cooldown = BossConfig.ENERGY_RETRY.get(); return; }
+        if (energy < BossConfig.energy(chosen)) { cooldown = BossConfig.ENERGY_RETRY.get(); return; }
+        sequence = (sequence + 1) & Integer.MAX_VALUE;
         energy -= BossConfig.energy(chosen); aim = target.position(); aimedPlayer = target.getUUID();
         if (kind.desert()) desertCombat.begin(this, chosen, aim);
         if (kind.forest()) forestCombat.begin(this, chosen);
@@ -170,7 +172,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
                 .thenComparingDouble(this::distanceToSqr)).orElseThrow();
     }
     private BossAttack choose() {
-        int turn = sequence; sequence = (sequence + 1) & Integer.MAX_VALUE;
+        int turn = sequence;
         if (kind.desert()) return desertCombat.choose(this, turn);
         if (kind.forest()) return forestCombat.choose(this, turn);
         if (kind.volcanic()) return volcanicCombat.choose(this, turn);

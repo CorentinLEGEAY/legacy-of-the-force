@@ -1,0 +1,8 @@
+PREPARED: native launch metadata and pinned client assets.
+STARTED: FinalOne PID=2344, display3, fr_fr, 1280x720
+STARTED: FinalTwo PID=27432, display3, en_us, 1280x720
+Exception: C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\test-final-runtime.ps1:180
+Line |
+ 180 |  if($failureText){throw $failureText}
+     |                   ~~~~~~~~~~~~~~~~~~
+     | Final server recorded a failed or incomplete case; preserve its proof.

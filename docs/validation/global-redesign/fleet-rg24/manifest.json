@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "campaign/cargo-recovery.log",
+      "sha256": "69CCED7725002A4E60DEF10EA53CCE283A02AEA482B7953E88828F6FFA91ABC7"
+    },
+    {
+      "path": "campaign/cargo-session.log",
+      "sha256": "F6ACDBC2B2C1EB3C7A5A02834018A5496463AA15C83FAF2E09B44CF27445B1DC"
+    },
+    {
+      "path": "campaign/duo-session.log",
+      "sha256": "AD5457F43E76320B21E65F750E420445D1A8D8F7E3D1381D47FF12A7ADAB0CF5"
+    },
+    {
+      "path": "campaign/result.json",
+      "sha256": "E3414EEBBDCD93DD5D9E2FBA9292C2D443B9E5CBF983EC3ECC185F7C3B952ECF"
+    },
+    {
+      "path": "cargo-state-delta.json",
+      "sha256": "B989FEAE1908D9475DC572E9BC1FF2F5F65A2D4094DC0C48A5E1CC06EF5797FF"
+    },
+    {
+      "path": "README.md",
+      "sha256": "4799E15C6BCB252F23E1B4A91121B67817C5830EB7B6536B1B9BC08E1240907F"
+    },
+    {
+      "path": "recovery-source.json",
+      "sha256": "22F6FA7E0357EDBB0FDC7DBE9716FB5C1181C83B749D17A5C4A127BC7506B82B"
+    },
+    {
+      "path": "rg24c/client-one/client.log",
+      "sha256": "11A6A2E71081309309E88E24818DEEF45B4E5D942DAD28A579D0FDDEE683A876"
+    },
+    {
+      "path": "rg24c/client-one/screenshots/final-1-vehicle-warm.png",
+      "sha256": "E46DD41823377B81BDCB1C16F7D5D5ECC8C06C2CA02C06831146B82196F4F59B"
+    },
+    {
+      "path": "rg24c/client-one/screenshots/final-11-vehicle-parked.png",
+      "sha256": "5ACDDA2779D37B8F489DA5241FACD07F2A00409AC0134D88E6F536A17D69AFA8"
+    },
+    {
+      "path": "rg24c/client-one/screenshots/final-7-vehicle-two-riders.png",
+      "sha256": "1803AB608A1A713CD931B46917306859C5FB0F185D74F4A30F01473C1E991DF4"
+    },
+    {
+      "path": "rg24c/client-one/validation/final-runtime-client.nbt",
+      "sha256": "BE414A48DB5E65AAD54DBA85761493BD6E63506D61308F5D6D48E53317FBC6C4"
+    },
+    {
+      "path": "rg24c/client-two/client.log",
+      "sha256": "7739FDA8B9C92EC12A315B2C96D1A3FBC86919B45306B71D57EA6EB623B05A75"
+    },
+    {
+      "path": "rg24c/client-two/screenshots/final-12-vehicle-parked.png",
+      "sha256": "A2319D582DCB5B06289524ED9593A6FC9B43B8F17BFFDF4279A06F1FEEC82DD1"
+    },
+    {
+      "path": "rg24c/client-two/screenshots/final-2-vehicle-warm.png",
+      "sha256": "83A08B70905FBA400712AF47823300F13BCD92AD37B2234DE5591029330C388F"
+    },
+    {
+      "path": "rg24c/client-two/screenshots/final-8-vehicle-two-riders.png",
+      "sha256": "F2D81717E1CC53F7901090EF0669D0A19E1F5634BE1C404739B79846CC633E7D"
+    },
+    {
+      "path": "rg24c/client-two/validation/final-runtime-client.nbt",
+      "sha256": "9D6ADFB9842FD3C38A4CA5F5145C58338376DF92E3F436C7D29B89B5CC2AE1D7"
+    },
+    {
+      "path": "rg24c/entities/r.-1.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24c/entities/r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24c/entities/r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24c/entities/r.0.0.mca",
+      "sha256": "F507E7BAA950BB7B63B440F5A8B5C6DC21431BCB55B2AEE8B9D515E778DABB78"
+    },
+    {
+      "path": "rg24c/playerdata/2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "sha256": "F89B19A371FF1E4CB08FCCBDB157DA502CEA62C415530386A6973D7C004D76E4"
+    },
+    {
+      "path": "rg24c/playerdata/416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "sha256": "B0A04F52E54A320B609534D9987478AD6ED1B10BE1F687604F31CC720CC1D590"
+    },
+    {
+      "path": "rg24c/processes.json",
+      "sha256": "7EB269EDE8D6F455CA38BC6BC1F5A414951DE1A05050816F6E10955B777ECE82"
+    },
+    {
+      "path": "rg24c/server-validation/final-vehicle-server.nbt",
+      "sha256": "50A94ED15EDDC87CC3DA59076DFC61522AFE6B9560A200B377696E09EA502FC5"
+    },
+    {
+      "path": "rg24c/server.log",
+      "sha256": "B323A176DEAC7D056877622C18623E6135D087C3B4D4A54624EA8DEEAEF16FF3"
+    },
+    {
+      "path": "rg24cr/client-one/client.log",
+      "sha256": "4EF7F60CD1E257D4D599D021A68583757B92A451023C084B3A015B4B106BAC66"
+    },
+    {
+      "path": "rg24cr/client-one/validation/final-runtime-client-failed.nbt",
+      "sha256": "89FAB7FFEA08AE750BC022700A609C052178A900DA8207E585C1A3005CD1DFFA"
+    },
+    {
+      "path": "rg24cr/client-two/client.log",
+      "sha256": "FCF1E5A49EA565A430CCF9DC118226CDB8A448D710899F4D588CE771632A8496"
+    },
+    {
+      "path": "rg24cr/client-two/validation/final-runtime-client-failed.nbt",
+      "sha256": "0C8F7FB6F391ED3B45A63C5CE15DB1E67BCC6BDB31D0695B023ECE1117355F26"
+    },
+    {
+      "path": "rg24cr/entities/r.-1.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24cr/entities/r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24cr/entities/r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24cr/entities/r.0.0.mca",
+      "sha256": "EE122BB74B3553AE695F172EA40F955D7E032A72EF0745FC3C4AD2C26DE42E17"
+    },
+    {
+      "path": "rg24cr/playerdata/2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "sha256": "40B55B5A0BB161D7DCF166788795E704092D38BE21211C1DB888AE68B2E75E9F"
+    },
+    {
+      "path": "rg24cr/playerdata/416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "sha256": "B507384C06C3E613DEEAFC94C08C52409612729D702B06F1F50C8881DAEB2B62"
+    },
+    {
+      "path": "rg24cr/processes.json",
+      "sha256": "9158F018F1941E52D7EE94BB4EB3E06BE6A03F0F1F80034EEB19B3C40BD7ACD2"
+    },
+    {
+      "path": "rg24cr/server-validation/final-vehicle-failed.nbt",
+      "sha256": "E10EDA615EC6C4288F1FECDE16D48DEA5DE95DE8EF4B94612720F2FABD52058E"
+    },
+    {
+      "path": "rg24cr/server-validation/final-vehicle-server.nbt",
+      "sha256": "50A94ED15EDDC87CC3DA59076DFC61522AFE6B9560A200B377696E09EA502FC5"
+    },
+    {
+      "path": "rg24cr/server.log",
+      "sha256": "CF91173B00F861CA84332BFC3E644805F0C529196766E1559FA5B95199C90FAF"
+    },
+    {
+      "path": "rg24d/client-one/client.log",
+      "sha256": "43B33101D186A5A1092148A27A472356441A0D07DFEB7FC8B09BA32BF9B04769"
+    },
+    {
+      "path": "rg24d/client-one/screenshots/final-1-vehicle-warm.png",
+      "sha256": "8B485A6BA002AA2F679FFB7EE31690B9455032FEDA09F71E8B4266E08511D1FA"
+    },
+    {
+      "path": "rg24d/client-one/validation/final-runtime-client-failed.nbt",
+      "sha256": "D91E3F9C0BD48956E7AC910412F2237F31C6FC7844979EC701848721B2D2E821"
+    },
+    {
+      "path": "rg24d/client-two/client.log",
+      "sha256": "CEC7A7C635678927779AECF35D114860D9B6482C74B29222E818DE57110D6A5E"
+    },
+    {
+      "path": "rg24d/client-two/screenshots/final-2-vehicle-warm.png",
+      "sha256": "4D073D84C6ADFDC7B2E511853BD1F1DAFAE0FA47FBA1EBE36B3C47B5ACFD1AC2"
+    },
+    {
+      "path": "rg24d/client-two/validation/final-runtime-client-failed.nbt",
+      "sha256": "49DACB6E7C1C9517D9B7DCB28575F2ACBA19A265B44CD5FC1882C806057F3711"
+    },
+    {
+      "path": "rg24d/entities/r.-1.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24d/entities/r.-1.0.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24d/entities/r.0.-1.mca",
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg24d/entities/r.0.0.mca",
+      "sha256": "09827A8A28D98AFFBF650677A0E9047E77A422936F98C4AF80787E25AFF8E97E"
+    },
+    {
+      "path": "rg24d/playerdata/2c701434-7ac1-31c6-bb34-74cafd245dd7.dat",
+      "sha256": "2AAF548D1144A5149361606DA7820CBBCF7331ABAD1DCB4020F6F6C50904204E"
+    },
+    {
+      "path": "rg24d/playerdata/416f7098-70cf-322c-bfec-41907ec0fe18.dat",
+      "sha256": "5AFD9E58E44BEA14A478FEA00CDF9277F5E66B1CEF88FBCB50727606DB7BDAE2"
+    },
+    {
+      "path": "rg24d/processes.json",
+      "sha256": "26794A50C01A7C3093CF7157C73779D9DB666C40BF7E8661DFB760650B70CA5B"
+    },
+    {
+      "path": "rg24d/server-validation/final-vehicle-failed.nbt",
+      "sha256": "3FF61D840E8B290A225C5A9F129305831175582AB3072D75958A747801EA8FFF"
+    },
+    {
+      "path": "rg24d/server.log",
+      "sha256": "83595B2BE5538560AC669B9ED8F1EF9FC8E1B173B95B35D4C0827D23AE4C05FE"
+    }
+  ]
+}

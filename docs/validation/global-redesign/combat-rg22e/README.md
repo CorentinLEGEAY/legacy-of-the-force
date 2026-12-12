@@ -1,0 +1,3 @@
+# RG22e — huit combats contrôlés, Ermite rouge
+
+12 décembre2026, classes de combat ensuite enregistrées en d457d39. Scène de visibilité et les huit combats Ilum/Tatooine/Endor/Mustafar réussis avec leurs effets et signatures dommageables. Ermite Dagobah : signature commencée mais aucun dégât avant le délai natif, campagne arrêtée ; Maître des Illusions et Jedha non exécutés. Aucun succès de matrice complète ni de deux sockets revendiqué. La posture à six blocs de l’Ermite dépasse la portée4,5 de sa vague ; correction de posture par phase préparée séparément après cette collecte. Serveur arrêté normalement, toutes dimensions sauvegardées. Fixture avec acteurs natifs embarqués, pas une aventure de survie.

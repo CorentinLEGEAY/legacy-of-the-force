@@ -4,6 +4,9 @@ import java.util.OptionalDouble;
 
 /** One deterministic server tick. The entity must resolve the proposed displacement through world collision. */
 public final class SpeederMotion {
+    // Numerical rest threshold, below native position/packet precision. Prevents an
+    // unoccupied parked instance from rewriting its save forever with subpixel drift.
+    private static final double REST_SPEED_EPSILON=1e-7;
     public record Input(double throttle, double steering, boolean occupied) {
         public Input {
             range(throttle, -1, 1); range(steering, -1, 1);
@@ -83,6 +86,7 @@ public final class SpeederMotion {
         double residual = Math.abs(previous.speed()) * settings.brakingDrag();
         speed = Math.clamp(speed, -Math.min(settings.reverseSpeed(), Math.max(settings.reverseSpeed() * engineFactor * environmentSpeed, residual)),
                 Math.min(settings.forwardSpeed(), Math.max(settings.forwardSpeed() * engineFactor * environmentSpeed, residual)));
+        if(!input.occupied()&&Math.abs(speed)<REST_SPEED_EPSILON)speed=0;
         double speedRatio=Math.clamp(Math.abs(speed)/(speed<0?settings.reverseSpeed():settings.forwardSpeed()),0,1);
         double authority=settings.turnDegrees()*stats.stability()*turnResponse*(1-speedSteeringLoss*speedRatio)*power;
         double yaw = wrap(previous.yaw() - input.steering()*authority + thrustTrim*input.throttle()*authority);

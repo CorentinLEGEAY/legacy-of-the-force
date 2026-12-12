@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.speeder.SpeederMotionTest" tests="7" skipped="0" failures="1" errors="0" timestamp="2026-12-12T14:07:27.884Z" hostname="DESKTOP-47D5994" time="0.021">
+  <properties/>
+  <testcase name="accelerationUsesMassAndThrustAndProducesRealDisplacement()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.002"/>
+  <testcase name="batteryAccountingIsExactAndLastFractionCannotBuyAFreeTick()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.0"/>
+  <testcase name="sustainedDriveReverseAndSteeringRespectCaps()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.004"/>
+  <testcase name="rejectsNonFiniteOutOfRangeAndUnoccupiedCommands()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.001"/>
+  <testcase name="brakingThenReversingAndLogoutParkRatherThanAccelerating()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.007">
+    <failure message="org.opentest4j.AssertionFailedError: expected: &lt;0.0&gt; but was: &lt;-0.0&gt;" type="org.opentest4j.AssertionFailedError">org.opentest4j.AssertionFailedError: expected: &lt;0.0&gt; but was: &lt;-0.0&gt;
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.build(AssertionFailureBuilder.java:151)
+	at app//org.junit.jupiter.api.AssertionFailureBuilder.buildAndThrow(AssertionFailureBuilder.java:132)
+	at app//org.junit.jupiter.api.AssertEquals.failNotEqual(AssertEquals.java:197)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:70)
+	at app//org.junit.jupiter.api.AssertEquals.assertEquals(AssertEquals.java:65)
+	at app//org.junit.jupiter.api.Assertions.assertEquals(Assertions.java:889)
+	at TRANSFORMER/legacyoftheforce@1.3.0-dev/com.legacyoftheforce.speeder.SpeederMotionTest.brakingThenReversingAndLogoutParkRatherThanAccelerating(SpeederMotionTest.java:64)
+	at java.base@21.0.13/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base@21.0.13/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base@21.0.13/java.util.ArrayList.forEach(ArrayList.java:1596)
+</failure>
+  </testcase>
+  <testcase name="identicalInputStreamHasIdenticalResultsAndConservesCharge()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.004"/>
+  <testcase name="hoverConvergesWithoutFreeFlightOrBatteryRegeneration()" classname="com.legacyoftheforce.speeder.SpeederMotionTest" time="0.001"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

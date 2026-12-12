@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.lightsaber.KyberBondTest" tests="6" skipped="0" failures="0" errors="0" timestamp="2026-12-12T14:12:50.570Z" hostname="DESKTOP-47D5994" time="0.013">
+  <properties/>
+  <testcase name="practiceUpdatesTheSameCrystalWithoutExtinguishingTheBladeAndBonusIsCapped()" classname="com.legacyoftheforce.lightsaber.KyberBondTest" time="0.01"/>
+  <testcase name="unsupportedPracticeRemainsIntactAndCannotEarnAnything()" classname="com.legacyoftheforce.lightsaber.KyberBondTest" time="0.0"/>
+  <testcase name="ritualDiversitySpecializationAndMilestonesGateAllFourLevels()" classname="com.legacyoftheforce.lightsaber.KyberBondTest" time="0.002"/>
+  <testcase name="oneActivityCannotReplaceDiversePlayAndForceIsNotRequired()" classname="com.legacyoftheforce.lightsaber.KyberBondTest" time="0.0"/>
+  <testcase name="invalidRulesAndRepeatedRitualCannotResetAnExistingHistory()" classname="com.legacyoftheforce.lightsaber.KyberBondTest" time="0.001"/>
+  <testcase name="capsAndCadenceSurviveSerializationAndBackwardTimeIsRejected()" classname="com.legacyoftheforce.lightsaber.KyberBondTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

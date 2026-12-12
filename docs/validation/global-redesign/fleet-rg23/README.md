@@ -1,0 +1,3 @@
+# RG23 — invitations natives refusées, collecte rouge
+
+12 décembre2026, source d457d39, candidat9FC04E46817D0070EEDCD6480C1C2C68D60CA91BE81FF89192FE8417B2927E28. Les deux modèles sont chargés et photographiés, le passager non invité est refusé. Le harnais envoie ensuite un UUID à `lotf speeder guests allow` ; le parseur natif exige un nom de joueur, les deux cas expirent à cette étape. Aucune conduite ni relecture n’est validée, aucune reprise lancée sur un cas rouge. Les quatre clients et deux serveurs se ferment normalement0, sans processus forcé. Correction du seul client de test en d0ad132 : résoudre le nom par la vraie liste native des joueurs, puis réutiliser la commande de production inchangée. RG24 est une nouvelle collecte, résultat non anticipé.

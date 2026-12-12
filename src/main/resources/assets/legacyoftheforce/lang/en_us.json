@@ -172,7 +172,7 @@
   "speeder.legacyoftheforce.recharge_undamaged": "All modules intact",
   "speeder.legacyoftheforce.recharge_kit_missing": "Repair kit required",
   "speeder.legacyoftheforce.recharge_needs_repair": "Battery destroyed: repair first",
-  "hud.legacyoftheforce.speeder_integrity": "Integrity %s%% | Damaged modules %s | 1 seat",
+  "hud.legacyoftheforce.speeder_integrity": "Integrity %s%% · Damaged parts %s",
   "message.legacyoftheforce.speeder_disabled": "Driving unavailable: inspect and repair the chassis or pilot seat at a garage.",
   "speeder.legacyoftheforce.recharge": "Recharge",
   "speeder.legacyoftheforce.recharge_help": "Consumes one craftable cell to recharge the parked vehicle. Excess charge is lost at capacity; an already full battery consumes nothing.",
@@ -1195,5 +1195,8 @@
   "profile.legacyoftheforce.energy_title": "Force energy",
   "profile.legacyoftheforce.alignment_title": "Alignment",
   "speeder.legacyoftheforce.model_duo": "Two-seater",
-  "speeder.legacyoftheforce.model_cargo": "Cargo hauler"
+  "speeder.legacyoftheforce.model_cargo": "Cargo hauler",
+  "hud.legacyoftheforce.speeder_pilot": "SPEEDER · PILOT · %s/%s",
+  "hud.legacyoftheforce.speeder_passenger": "SPEEDER · PASSENGER · %s/%s",
+  "hud.legacyoftheforce.speeder_motion": "%s blocks/s · Energy %s"
 }

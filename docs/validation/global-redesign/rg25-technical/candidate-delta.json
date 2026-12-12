@@ -1,0 +1,16 @@
+{
+  "old": "9FC04E46817D0070EEDCD6480C1C2C68D60CA91BE81FF89192FE8417B2927E28",
+  "new": "A94127DC203E9FF5CE08A3D26B8313970DDB667CBC1116771706F9FAACDB55A9",
+  "changedEntries": [
+    "assets/legacyoftheforce/lang/en_us.json",
+    "assets/legacyoftheforce/lang/fr_fr.json",
+    "com/legacyoftheforce/bosses/BossDuelTactics.class",
+    "com/legacyoftheforce/bosses/IlumBossEntity.class",
+    "com/legacyoftheforce/client/SpeederHud.class",
+    "com/legacyoftheforce/speeder/SpeederMotion$Input.class",
+    "com/legacyoftheforce/speeder/SpeederMotion$Settings.class",
+    "com/legacyoftheforce/speeder/SpeederMotion$State.class",
+    "com/legacyoftheforce/speeder/SpeederMotion$Step.class",
+    "com/legacyoftheforce/speeder/SpeederMotion.class"
+  ]
+}

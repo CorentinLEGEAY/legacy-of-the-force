@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "boss-rg22e-server.log",
+      "sha256": "284D18B80526C0BBEC075A89C529224A4FA2CFB0B44F82B7D00A09BD0C6A541E"
+    },
+    {
+      "path": "README.md",
+      "sha256": "A2B01DFAF278A2998BCCD6ADF3228C82E0BAB8CDA9639AF6E280EBCDEBF9986C"
+    },
+    {
+      "path": "rg22e-boss-matrix.log",
+      "sha256": "48AD3BF5252258CB7C95CD91E76CE13D3DE503D33B52AB54AFC015D8565346A1"
+    },
+    {
+      "path": "server-validation/boss-desert_exile.nbt",
+      "sha256": "13D7AD0B23959747560C4AEB2D79E4E1A9EDF6271398093D9624108299579684"
+    },
+    {
+      "path": "server-validation/boss-flame_lord.nbt",
+      "sha256": "CEF1C9C13DEB036721B811845392ACA5942DE17BE5B42C62854DC489A2C97189"
+    },
+    {
+      "path": "server-validation/boss-frost_lord.nbt",
+      "sha256": "41241C1A087FE435B1B1F671C3A7388C921ABEBF602DDB0F079A2862BDC8248C"
+    },
+    {
+      "path": "server-validation/boss-guardian.nbt",
+      "sha256": "671AD8BC3AB2DB67EC0D6342036CE34F23CC982803D83432A6CB777EE3D4B8F8"
+    },
+    {
+      "path": "server-validation/boss-nature_keeper.nbt",
+      "sha256": "E28E32D806FE0D0A00755460A911E056B184310431B89C70DD7EB50871B6C556"
+    },
+    {
+      "path": "server-validation/boss-night_assassin.nbt",
+      "sha256": "074A65CC6D70795B0C385E4ACD7683B4DB9250408FB9B8111A3791DB58F61A43"
+    },
+    {
+      "path": "server-validation/boss-ruins_protector.nbt",
+      "sha256": "46E1A7E181E50F7FBF3F50F05038DC33C846787B63330815F054A6840BEA375E"
+    },
+    {
+      "path": "server-validation/boss-visible-target.nbt",
+      "sha256": "947D00175FA610926D4CB742637477E7312D34762143028DD181389E83511479"
+    },
+    {
+      "path": "server-validation/boss-wandering_knight.nbt",
+      "sha256": "3A29877040C033B768015D6F4DB6E58BD355A8025E5894970134127CC603B2A4"
+    },
+    {
+      "path": "server.log",
+      "sha256": "9FD5E52A4396F6BDB2CC9FAED2A9D7236C829195383081F080E7B7EA7EDF6744"
+    }
+  ]
+}

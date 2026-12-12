@@ -5,6 +5,15 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BossDuelTacticsTest {
+    @Test void approachRespectsDirectEffectReachWithoutConfusingImpactRadiusAndCastDistance(){
+        assertEquals(25,BossDuelTactics.attackApproachSquared(BossAttack.RELIC_DRAIN,36,5));
+        assertEquals(20.25,BossDuelTactics.attackApproachSquared(BossAttack.MIRE_WAVE,36,4.5));
+        assertEquals(7.84,BossDuelTactics.attackApproachSquared(BossAttack.SLASH,36,2.8),1e-12);
+        assertEquals(36,BossDuelTactics.attackApproachSquared(BossAttack.SHARDS,36,9));
+        assertEquals(36,BossDuelTactics.attackApproachSquared(BossAttack.HEAT_POOL,36,1.35));
+        assertEquals(36,BossDuelTactics.attackApproachSquared(BossAttack.ERUPTION,36,1.4));
+        assertEquals(36,BossDuelTactics.attackApproachSquared(BossAttack.RELIC_SHIELD,36,4));
+    }
     @Test void allTwelveGoalsKeepTheWholeBodyInsideAtEdges(){
         var arena=new AABB(-8,0,-8,8,12,8);
         for(var kind:BossKind.values())for(int beat=0;beat<8;beat++)for(double x:new double[]{-7.5,0,7.5}){

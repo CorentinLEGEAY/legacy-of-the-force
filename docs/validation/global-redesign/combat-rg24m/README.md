@@ -1,0 +1,3 @@
+# RG24m — onze combats contrôlés, drain des Reliques rouge
+
+12 décembre2026, copie Git isolée, état des classes ensuite commité b87fabc. Scène de visibilité et onze combats réussis, avec leurs effets et signatures dommageables. Seigneur des Reliques : phase2 sans drain dommageable avant le délai natif, campagne rouge, arrêt serveur normal0 et toutes dimensions sauvegardées. La posture à six blocs dépasse la portée de son drain (cinq). Correction suivante : entrer dans la portée de l’action avant engagement, sans confondre rayon des zones de lave et distance de lancement. Aucun dégât/récompense/garde assoupli. Acteurs natifs embarqués, pas une preuve de deux sockets. Les états et logs originaux sont conservés ; pas de matrice complète validée.

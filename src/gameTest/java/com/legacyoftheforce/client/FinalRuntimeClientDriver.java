@@ -46,6 +46,8 @@ public final class FinalRuntimeClientDriver {
     private static java.util.concurrent.CompletableFuture<Void> vehicleReload;
     private static ClientConfig.Profile vehicleProfile;
     private static net.minecraft.client.CameraType vehicleDriveCamera;
+    private static final ListTag vehicleWaits=new ListTag();
+    private static String lastVehicleWait;
     private static final ListTag systemsFiles=new ListTag(),systemsSamples=new ListTag();
     private static long systemsStarted;
     private static final ListTag groupFlights = new ListTag();
@@ -363,7 +365,15 @@ public final class FinalRuntimeClientDriver {
         var fields=current.value().split(" ");String kind=current.kind();
         String identity=kind.equals("vehicle_snapshot")||kind.equals("vehicle_profile")?fields[1]:fields[0];
         var vehicle=nativeVehicle(mc,identity);
-        if(vehicle==null||mc.getOverlay()!=null||mc.screen!=null){waitUntil=ticks+10;return;}
+        if(vehicle==null||mc.getOverlay()!=null||mc.screen!=null){
+            String reason=(vehicle==null?"missing_vehicle":"tracked_vehicle")+":"+(mc.screen==null?"world":mc.screen.getClass().getSimpleName())+":"+(mc.getOverlay()==null?"no_overlay":mc.getOverlay().getClass().getSimpleName());
+            if(!reason.equals(lastVehicleWait)&&vehicleWaits.size()<32){
+                lastVehicleWait=reason;var row=new CompoundTag();row.putString("kind",kind);row.putString("reason",reason);row.putInt("step",step);row.putLong("tick",ticks);row.putDouble("x",mc.player.getX());row.putDouble("y",mc.player.getY());row.putDouble("z",mc.player.getZ());vehicleWaits.add(row);
+                LegacyOfTheForce.LOGGER.info("FINAL_VEHICLE_CLIENT_WAIT kind={} step={} reason={}",kind,step,reason);
+            }
+            waitUntil=ticks+10;return;
+        }
+        lastVehicleWait=null;
         if(!mc.player.isPassenger())NativeWalkingDriver.face(mc,vehicle.getBoundingBox().getCenter());
         if(kind.equals("vehicle_board")){
             require(fields.length==2&&Set.of("allow","deny").contains(fields[1]),"Bounded native boarding expectation required");
@@ -382,11 +392,12 @@ public final class FinalRuntimeClientDriver {
             require(mc.getMainRenderTarget().width>=640&&mc.getMainRenderTarget().height>=360,"Keep both fleet test windows restored on display 3");
             if(step==0){vehicleDriveCamera=mc.options.getCameraType();mc.options.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK);loadStarted=mc.level.getGameTime();step=1;}
             boolean pilot=vehicle.isPilotPassenger(mc.player);long elapsed=mc.level.getGameTime()-loadStarted;
-            mc.player.setYRot(vehicle.getYRot());mc.player.setXRot(12);
+            mc.player.setYRot(vehicle.getYRot()+(step>=2?45:0));mc.player.setXRot(12);
             mc.options.keyUp.setDown(step==1&&pilot);mc.options.keyDown.setDown(step==1&&!pilot);
             mc.options.keyLeft.setDown(step==1&&pilot);mc.options.keyRight.setDown(step==1&&!pilot);
             var sample=new CompoundTag();sample.putUUID("UUID",vehicle.getUUID());sample.putLong("gameTime",mc.level.getGameTime());sample.putDouble("x",vehicle.getX());sample.putDouble("y",vehicle.getY());sample.putDouble("z",vehicle.getZ());sample.putFloat("yaw",vehicle.getYRot());sample.putBoolean("pilot",pilot);sample.putInt("riders",vehicle.getPassengers().size());vehicleMotion.add(sample);
             if(step==1&&elapsed>=45){mc.options.keyUp.setDown(false);mc.options.keyDown.setDown(false);mc.options.keyLeft.setDown(false);mc.options.keyRight.setDown(false);capture(mc,"vehicle-two-riders");step=2;}
+            if(step==2&&elapsed>=85){capture(mc,"vehicle-two-riders-quarter");step=3;}
             if(elapsed<145)return;
             mc.options.setCameraType(vehicleDriveCamera);vehicleDriveCamera=null;completed(mc);return;
         }
@@ -648,7 +659,8 @@ public final class FinalRuntimeClientDriver {
         if(Boolean.getBoolean("lotf.validation.finalLoad"))proof.put("loadSamples",loadSamples);
         if(Boolean.getBoolean("lotf.validation.finalGroups")){proof.put("groupSnapshots",groupSnapshots);proof.put("groupFlights",groupFlights);}
         if(Boolean.getBoolean("lotf.validation.finalWorkshop"))proof.put("workshopSnapshots",workshopSnapshots);
-        if(Boolean.getBoolean("lotf.validation.finalVehicle")){proof.put("vehicleSnapshots",vehicleSnapshots);proof.put("vehicleMotion",vehicleMotion);}
+        if(Boolean.getBoolean("lotf.validation.finalVehicle")){proof.put("vehicleSnapshots",vehicleSnapshots);proof.put("vehicleMotion",vehicleMotion);proof.put("vehicleWaits",vehicleWaits);
+            proof.putString("currentAction",current==null?"":current.kind());proof.putInt("currentStep",step);proof.putString("screen",mc.screen==null?"world":mc.screen.getClass().getSimpleName());}
         if(Boolean.getBoolean("lotf.validation.finalSystems"))proof.put("systemsFiles",systemsFiles);
         return proof;
     }

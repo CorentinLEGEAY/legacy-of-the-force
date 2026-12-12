@@ -11,3 +11,4 @@ gradlew.bat text eol=crlf
 *.jar -text
 *.nbt -text
 *.ogg -text
+docs/validation/global-redesign/rg15-technical/*.log -text

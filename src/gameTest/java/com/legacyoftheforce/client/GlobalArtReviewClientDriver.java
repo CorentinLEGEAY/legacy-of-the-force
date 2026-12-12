@@ -31,6 +31,7 @@ public final class GlobalArtReviewClientDriver {
         for(var ui:List.of("profile","journal","workshop","garage"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
         if(Boolean.getBoolean("lotf.validation.globalRemainingOnly"))CASES.removeIf(c->!c.category.equals("speeder")&&!c.category.equals("ui"));
         if(Boolean.getBoolean("lotf.validation.globalChangedOnly"))CASES.removeIf(c->c.category.equals("person"));
+        if(Boolean.getBoolean("lotf.validation.globalUiOnly"))CASES.removeIf(c->!c.category.equals("ui"));
         }
     }
     private static int index,joined,ticks,minFps,maxFps,failures;private static long frames;
@@ -77,6 +78,7 @@ public final class GlobalArtReviewClientDriver {
             proof.addProperty("nativeFrames",frames);proof.addProperty("minimumDisplayedFps",minFps);proof.addProperty("maximumDisplayedFps",maxFps);
             proof.addProperty("guiScale",mc.options.guiScale().get());proof.addProperty("programsReady",PrecisionMaterialRenderTypes.programsReady());
             proof.addProperty("x",mc.player.getX());proof.addProperty("y",mc.player.getY());proof.addProperty("z",mc.player.getZ());
+            proof.addProperty("onGround",mc.player.onGround());
             proof.addProperty("windowWidth",mc.getWindow().getWidth());proof.addProperty("windowHeight",mc.getWindow().getHeight());
             if(!expected)failures++;results.add(proof);write(mc,next.name()+".json",proof);
             index++;marked=false;sent=false;joined=160;return;
@@ -95,6 +97,7 @@ public final class GlobalArtReviewClientDriver {
             String type="legacyoftheforce:"+(next.category.equals("person")?"person_"+next.key:next.category.equals("speeder")?"speeder":next.key);
             for(var entity:mc.level.entitiesForRendering())if(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals(type)&&entity.distanceToSqr(mc.player)<144)expected=true;
         }
+        if(next.category.equals("ui"))expected&=Math.abs(mc.player.getY()-at.getY())<.1&&mc.level.getBlockState(mc.player.blockPosition().below()).isSolid();
         if(ticks<100||frames<120||!expected&&ticks<240)return;
         var file="global_"+next.name()+".png";var path=mc.gameDirectory.toPath().resolve("screenshots").resolve(file);
         if(Files.exists(path))throw new IllegalStateException("Preserve previous native photograph");

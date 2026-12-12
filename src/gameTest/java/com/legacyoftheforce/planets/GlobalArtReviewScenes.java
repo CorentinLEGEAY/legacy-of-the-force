@@ -72,9 +72,11 @@ public final class GlobalArtReviewScenes {
                     actor.setGameMode(category.equals("ui")?GameType.SURVIVAL:GameType.SPECTATOR);
                     double dx=view.equals("quarter")?3.5:view.equals("side")?5:0,dz=view.equals("rear")?5:view.equals("side")?0:-4.8;
                     if(category.equals("ui")){dx=0;dz=-3;actor.getAbilities().invulnerable=true;actor.onUpdateAbilities();}
-                    double eyeBase=category.equals("speeder")?119.7:120.8;
+                    double eyeBase=category.equals("ui")?STAGE.getY()+1.0:category.equals("speeder")?119.7:120.8;
                     double cameraX=STAGE.getX()+.5+dx,cameraZ=STAGE.getZ()+.5+dz;
                     TravelLifecycle.permit(actor,()->actor.teleportTo(level,cameraX,eyeBase,cameraZ,0,0));
+                    actor.setDeltaMovement(Vec3.ZERO);actor.fallDistance=0;
+                    if(category.equals("ui"))actor.setOnGround(true);
                     actor.lookAt(EntityAnchorArgument.Anchor.EYES,new Vec3(STAGE.getX()+.5,category.equals("speeder")?121.4:122.05,STAGE.getZ()+.5));
                     String scene=category+"_"+key+"_"+view;
                     var proof=new JsonObject();proof.addProperty("scene",scene);proof.addProperty("scope","Staged native art review; frozen subjects and demo vehicles, not paid crafting or combat");

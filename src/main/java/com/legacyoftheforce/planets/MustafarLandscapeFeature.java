@@ -34,7 +34,7 @@ public final class MustafarLandscapeFeature extends Feature<MustafarLandscapeFea
         }
         int x = chunk.getMinBlockX() + 8, z = chunk.getMinBlockZ() + 8;
         int base = world.getHeight(Heightmap.Types.WORLD_SURFACE_WG, x, z);
-        if (base < 68 || !world.getBlockState(new BlockPos(x, base - 1, z)).is(Blocks.BASALT) || random.nextInt(context.config().volcanoChance()) != 0) return true;
+        if (PlanetOutpostSites.clearing(world,chunk,"mustafar") || base < 68 || !world.getBlockState(new BlockPos(x, base - 1, z)).is(Blocks.BASALT) || random.nextInt(context.config().volcanoChance()) != 0) return true;
         int height = context.config().minimumHeight() + random.nextInt(context.config().maximumHeight() - context.config().minimumHeight() + 1);
         for (int dy = 0; dy <= height; dy++) {
             int radius = Math.max(2, 6 - dy * 4 / height);

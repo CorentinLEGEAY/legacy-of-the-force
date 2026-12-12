@@ -157,7 +157,8 @@ public final class AlienLandscapeFeature extends Feature<AlienLandscapeFeature.S
             "endor_forest_humus","endor_rootstone","mustafar_ash_crust","mustafar_obsidian_strata","mustafar_emberstone","dagobah_peat","dagobah_rootstone","jedha_sacred_stone","jedha_strata","jedha_windstone"};
     private static boolean isOutpostGround(net.minecraft.world.level.block.state.BlockState state){
         if(state.is(BlockTags.DIRT)||state.is(BlockTags.SAND)||state.is(BlockTags.STONE_ORE_REPLACEABLES)||state.is(BlockTags.DEEPSLATE_ORE_REPLACEABLES)
-                ||state.is(Blocks.SNOW_BLOCK)||state.is(Blocks.BASALT)||state.is(Blocks.BLACKSTONE)||state.is(Blocks.SANDSTONE)||state.is(Blocks.RED_SANDSTONE))return true;
+                ||state.is(Blocks.SNOW_BLOCK)||state.is(Blocks.BASALT)||state.is(Blocks.POLISHED_BASALT)||state.is(Blocks.BLACKSTONE)
+                ||state.is(Blocks.MAGMA_BLOCK)||state.is(Blocks.OBSIDIAN)||state.is(Blocks.SANDSTONE)||state.is(Blocks.RED_SANDSTONE))return true;
         for(var name:OUTPOST_GROUND)if(PlanetTerrainBlocks.is(state,name))return true;
         return false;
     }

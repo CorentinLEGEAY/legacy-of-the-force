@@ -14,10 +14,13 @@ final class PlanetOutpostSites {
         return Math.floorMod(n,chance)==0;
     }
     static boolean forestClearing(WorldGenLevel world,ChunkPos chunk){
+        return clearing(world,chunk,"endor");
+    }
+    static boolean clearing(WorldGenLevel world,ChunkPos chunk,String planet){
         var feature=world.registryAccess().registryOrThrow(Registries.CONFIGURED_FEATURE)
-                .get(ResourceLocation.fromNamespaceAndPath("legacyoftheforce","endor_alien_landscape"));
+                .get(ResourceLocation.fromNamespaceAndPath("legacyoftheforce",planet+"_alien_landscape"));
         return feature!=null&&feature.config() instanceof AlienLandscapeFeature.Settings cfg
-                &&selected(world.getSeed(),"endor",chunk.x,chunk.z,cfg.structureChance());
+                &&selected(world.getSeed(),planet,chunk.x,chunk.z,cfg.structureChance());
     }
     private PlanetOutpostSites(){}
 }

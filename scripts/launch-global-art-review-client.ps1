@@ -1,4 +1,4 @@
-param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly)
+param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly)
 $ErrorActionPreference='Stop'
 . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 $repoPath=[IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
@@ -33,6 +33,7 @@ foreach($arg in @('-Xms256M','-Xmx2048M','-Dlotf.dev.display=3','-Dlotf.validati
 if($SitesOnly){$arguments.Insert($main,'-Dlotf.validation.globalSitesOnly=true')}
 if($RemainingOnly){$arguments.Insert($main,'-Dlotf.validation.globalRemainingOnly=true')}
 if($ChangedOnly){$arguments.Insert($main,'-Dlotf.validation.globalChangedOnly=true')}
+if($UiOnly){$arguments.Insert($main,'-Dlotf.validation.globalUiOnly=true')}
 $arguments[$arguments.Count-1]='@'+$program.Replace('\','\\')
 $info=[Diagnostics.ProcessStartInfo]::new();$info.FileName=Join-Path $repoPath '.tools/java-client-one/bin/java.exe';$info.WorkingDirectory=$profile
 $info.UseShellExecute=$false;$info.CreateNoWindow=$true;$info.RedirectStandardOutput=$true;$info.RedirectStandardError=$true

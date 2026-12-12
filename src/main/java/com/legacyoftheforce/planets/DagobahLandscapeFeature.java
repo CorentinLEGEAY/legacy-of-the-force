@@ -38,7 +38,7 @@ public final class DagobahLandscapeFeature extends Feature<DagobahLandscapeFeatu
         int rootY = base - 1;
         for (int depth = 0; depth < 4 && world.getBlockState(new BlockPos(x, rootY, z)).is(Blocks.WATER); depth++) rootY--;
         var soil = world.getBlockState(new BlockPos(x, rootY, z));
-        if ((soil.is(Blocks.MUD) || soil.is(Blocks.GRASS_BLOCK)) && base >= 63 && random.nextInt(context.config().treeChance()) == 0) {
+        if (!PlanetOutpostSites.clearing(world,chunk,"dagobah") && (soil.is(Blocks.MUD) || soil.is(Blocks.GRASS_BLOCK)) && base >= 63 && random.nextInt(context.config().treeChance()) == 0) {
             int height = context.config().minimumHeight() + random.nextInt(context.config().maximumHeight() - context.config().minimumHeight() + 1);
             boolean clear = true;
             for (int y = 1; y <= height; y++) if (!world.getBlockState(new BlockPos(x, base + y, z)).canBeReplaced()) clear = false;

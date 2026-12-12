@@ -3,10 +3,18 @@ param(
     [ValidatePattern('^[a-z0-9_-]{1,12}$')][string]$TemplateRun = 'bn6',
     [switch]$Recover,
     [switch]$Fluids,
-    [string]$PythonPath = 'C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1110-973-0_26.1110.973.0_x64__3k8sg7r9htsxt/dependencies/python/python.exe'
+    [string]$PythonPath = ''
 )
 $ErrorActionPreference = 'Stop'
 $repoPath = [IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
+if(-not $PythonPath){
+    $runtimePath=(Get-AppxPackage '*CodexPrimaryRuntime*'|Select-Object -First 1).InstallLocation
+    if($runtimePath){$PythonPath=Join-Path $runtimePath 'dependencies/python/python.exe'}
+}
+if(-not $PythonPath -or -not(Test-Path -LiteralPath $PythonPath)){throw 'An existing Python runtime is required.'}
+. (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
+$candidateHash=(Get-FileHash -LiteralPath (Get-LotfArtifactPath -RepositoryRoot $repoPath) -Algorithm SHA256).Hash
+$source=(git -C $repoPath rev-parse HEAD).Trim()
 $profile = Join-Path $repoPath "run-boss-client-solo-$Run"
 if (Test-Path -LiteralPath $profile) { throw 'Use a new solo profile and preserve existing worlds.' }
 $templateWorld = if ($Recover) { Join-Path $repoPath "run-boss-client-solo-$TemplateRun/saves/BossValidation" } else { Join-Path $repoPath "run-boss-$TemplateRun/world" }
@@ -51,10 +59,10 @@ fullscreen:false
 enableVsync:false
 '@ | Set-Content -LiteralPath (Join-Path $profile 'options.txt') -Encoding ascii
 $programFile = Join-Path $repoPath ".tools/boss-solo-$Run-args.txt"
-($template.Substring(0, $marker) + "# User Supplied Program Arguments`n--username`nForceTesterSolo`n--quickPlaySingleplayer`nBossValidation`n") | Set-Content -LiteralPath $programFile -Encoding utf8NoBOM
+($template.Substring(0, $marker) + "# User Supplied Program Arguments`n--username`nForceTesterSolo`n--quickPlaySingleplayer`nBossValidation`n--width`n1280`n--height`n720`n") | Set-Content -LiteralPath $programFile -Encoding utf8NoBOM
 $arguments = [Collections.Generic.List[string]]::new(); foreach ($arg in $launch.arguments) { $arguments.Add([string]$arg) }
 $mainIndex = $arguments.IndexOf('net.neoforged.devlaunch.Main'); if ($mainIndex -lt 0) { throw 'Unexpected native client entry point.' }
-foreach ($arg in @('-Xms256M', '-Xmx2048M', '-Dlotf.validation.bossNetwork=true', '-Dlotf.validation.bossSolo=true')) { $arguments.Insert($mainIndex, $arg) }
+foreach ($arg in @('-Xms256M', '-Xmx2048M', '-Dlotf.validation.bossNetwork=true', '-Dlotf.validation.bossSolo=true', '-Dlotf.dev.display=3')) { $arguments.Insert($mainIndex, $arg) }
 if ($Fluids) { $arguments.Insert($mainIndex, '-Dlotf.validation.bossFluids=true') }
 if ($Recover) { $arguments.Insert($mainIndex, '-Dlotf.validation.bossSoloRecover=true') }
 $arguments[$arguments.Count - 1] = '@' + $programFile.Replace('\', '\\')
@@ -74,7 +82,7 @@ try {
 } finally {
     ($out.GetAwaiter().GetResult() + $err.GetAwaiter().GetResult()) | Set-Content -LiteralPath (Join-Path $repoPath ".tools/boss-solo-$Run-console.log")
     $exitCode = $client.ExitCode
-    @{run=$Run;templateRun=$TemplateRun;recover=[bool]$Recover;profile=$profile;pid=$client.Id;exitCode=$exitCode;forced=$forced;finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $repoPath ".tools/boss-solo-$Run-result.json")
+    @{run=$Run;templateRun=$TemplateRun;recover=[bool]$Recover;profile=$profile;pid=$client.Id;exitCode=$exitCode;forced=$forced;source=$source;jarSha256=$candidateHash;display=3;finishedUtc=[DateTime]::UtcNow.ToString('O')} | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $repoPath ".tools/boss-solo-$Run-result.json")
     $client.Dispose()
 }
 $serverProof = if ($Recover) { 'validation/boss-solo-recovered.nbt' } else { 'validation/boss-network-server.nbt' }

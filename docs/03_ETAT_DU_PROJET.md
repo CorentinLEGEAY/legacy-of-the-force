@@ -1,3 +1,7 @@
+## RG31 — préparation du contrôle solo, lancement différé — 12 décembre 2026
+
+Référence : exigences solo/sauvegarde de modules/bosses/SPEC.md et docs/05_TESTS_ET_SECURITE.md. Mini-plan du lanceur `scripts/test-boss-solo.ps1` : Python installé découvert comme les autres scripts, affichage3 explicite et fenêtre1280×720, source/JAR/écran conservés dans le résultat natif. Analyse syntaxique PowerShell verte. Aucun changement de production ni compilation pendant RG30 ; solo pas encore lancé pour laisser la paire réseau seule à l'écran. Après collecte réseau : rg31 depuis les seules métadonnées de monde dédié rg2601, puis rg31r copie complète du solo arrêté avec Recover. Exiger les oracles natifs et les vrais codes de sortie ; aucune victoire/relecture annoncée d'avance.
+
 ## RG29 — JAR installé, double démarrage vérifié — 12 décembre 2026
 
 `test-packaged-server.ps1 -Run rg29p2` vert : JAR D8960589… installé dans NeoForge21.1.265 autonome, JVM23720 puis24212, arrêts normaux0 et toutes dimensions sauvées. `check-packaged-server.py rg29p2` vert :0classe de harnais distribuée,25mixins communs requis/3mixins client déclarés séparément,12guides, dimensionIlum chargée et écoulement d'eau natif sauvegardé après redémarrage. Archive16fichiers avec logs, résultats/oracle, configuration et région native sous `packaged-rg29/`. Cela certifie le démarrage dédié installé et cette persistance, pas un parcours client complet.

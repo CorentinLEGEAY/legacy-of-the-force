@@ -1,3 +1,9 @@
+## RG30 — reprise ciblée et galerie19captures — 12 décembre 2026
+
+Campagne `test-boss-six-planets.ps1 -Run rg30 -Planets @('dagobah','jedha')` lancée sur D8960589… et254classes de harnais figées. Dans le premier combat, les deux sockets ont déjà des dégâts natifs autorisés après passage au socle ; la mécanique de phase2 de l'Ermite est observée. Ce sont des observations intermédiaires, pas encore deux victoires/une validation. Inspection du PNG natif phase2 : cartes Force/sabre à gauche, télégraphe à droite, centre dégagé et textes lisibles à échelle3/1280×720. Le bandeau de confirmation de coup demeure visible ; ne pas déclarer la finition artistique finale.
+
+Page `website/redesign.html#parcours` enrichie de deux vues de marche RG29, copies originales1280×720.19captures avec sources/empreintes dans captures.json ; contrôle des19copies exactes, deux nouvelles images réellement chargées dans le navigateur, section et rendu vérifiés. Rapport `validation/global-redesign/rg29-website.json`. Hébergement local127.0.0.1:8765, aucun déploiement public. Sources de jeu/JAR inchangées pendant la collecte. Restent fin RG30, solo/relecture, contrôle JAR installé et bilan artistique/global ; objectif actif.
+
 ## RG29 — six parcours natifs validés — 12 décembre 2026
 
 Génération native version3 : Ilum/Tatooine/Endor/Dagobah/Jedha reconnus dans zone offset512 ; Mustafar absent sur128chunks, résultat conservé, puis trouvé au67e chunk de la zone256. Deux serveurs24796/30168, deux arrêts normaux0 et dimensions sauvées. Aucun collage de structure ni modification des anciens sites.

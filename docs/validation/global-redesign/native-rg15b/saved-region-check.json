@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "scope": "Exact saved blocks after shutdown; shared production geometry, independent region decoder. No live reload or entrance traversal claimed.",
+  "cases": [
+    {
+      "planet": "ilum",
+      "chunkX": 103,
+      "chunkZ": 97,
+      "baseY": 96,
+      "verifiedSavedBlocks": 323,
+      "region": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-global-rg15\\world\\dimensions\\legacyoftheforce\\ilum\\region\\r.3.3.mca",
+      "regionSha256": "748E24A2EA4F392C050A6A1618CD174B690AF4353EFBFD6FFC69387290124C6F",
+      "probeSha256": "84C72BC68DDD68C152E895286838E870E857AAD8FB917DFDFC54B368DB64F8C3",
+      "layoutSha256": "5D0ADDA5ED46213FF95C1C2611AB4BE1393FFD793AB62877CEBD1FEA256FCE1C"
+    },
+    {
+      "planet": "tatooine",
+      "chunkX": 107,
+      "chunkZ": 96,
+      "baseY": 145,
+      "verifiedSavedBlocks": 317,
+      "region": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-global-rg15\\world\\dimensions\\legacyoftheforce\\tatooine\\region\\r.3.3.mca",
+      "regionSha256": "24C70B179B234E48F4AEAE5A9BBFC4D9435DDCE2E8C498D33DB559BC7F204E0D",
+      "probeSha256": "F49E8A1B3B6464636ACA7DFB387DA0A65195319B9D95AEDC2CFCCBBD755735CD",
+      "layoutSha256": "2C677A25B65DA4DDCA31108532796DB513F7C6A5B03C71511F4214EFDA068AD8"
+    },
+    {
+      "planet": "endor",
+      "chunkX": 102,
+      "chunkZ": 96,
+      "baseY": 85,
+      "verifiedSavedBlocks": 258,
+      "region": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-global-rg15\\world\\dimensions\\legacyoftheforce\\endor\\region\\r.3.3.mca",
+      "regionSha256": "94D9829B08758869501C6EF2E6CFC7836D17EABFE6353A708F40B0A3D37D266E",
+      "probeSha256": "D79EE0ECE2FBE3564E563C06E1DA94A1F371EE80D94AB4B499C9919F980F30C5",
+      "layoutSha256": "D9A74F6F3BFDBFC688EE53DC302F2900D16C1A2D73F5CFE25F74296EAB600A43"
+    },
+    {
+      "planet": "mustafar",
+      "chunkX": 98,
+      "chunkZ": 116,
+      "baseY": 73,
+      "verifiedSavedBlocks": 360,
+      "region": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-global-rg15\\world\\dimensions\\legacyoftheforce\\mustafar\\region\\r.3.3.mca",
+      "regionSha256": "15B720F4A1E748BB9D044BE294CE3E22A3BC61D31D5787D583AB688073606245",
+      "probeSha256": "AE9ED07AD73D10815D338F54A652057FFFE6DC74AD1AB775D9F77E99170D8F46",
+      "layoutSha256": "033185C1B37BD245D4BF4157819E14A6E51DD1BB2033D61291C948165BA1124E"
+    },
+    {
+      "planet": "dagobah",
+      "chunkX": 98,
+      "chunkZ": 96,
+      "baseY": 64,
+      "verifiedSavedBlocks": 206,
+      "region": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-global-rg15\\world\\dimensions\\legacyoftheforce\\dagobah\\region\\r.3.3.mca",
+      "regionSha256": "83A66CCA7B6D4AA45EBB88FB85CAEC392AEB69AA3FC1F61A0B99ACAF8BDF0A9B",
+      "probeSha256": "8FDCD37A6AB471CD8A41C8099F56CF4BFD55F33A86504A49CFF8AE92558FF5AE",
+      "layoutSha256": "533470133C04D84DCBF298CCB7AD5C1A2417A1735C51FCD41BCE4369F18EF76A"
+    },
+    {
+      "planet": "jedha",
+      "chunkX": 111,
+      "chunkZ": 99,
+      "baseY": 117,
+      "verifiedSavedBlocks": 309,
+      "region": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-global-rg15\\world\\dimensions\\legacyoftheforce\\jedha\\region\\r.3.3.mca",
+      "regionSha256": "385EF648ED1B1655CFC9A28D7DEBA63E354CBB892DEF7693C9D6E04A59F6B540",
+      "probeSha256": "3CAD5CA5F597103A4AA75E516FE05E45630C8B9BCC97C299EB0D61F2CF73FC1E",
+      "layoutSha256": "B48038D8B7D4E3B93003AD3B11E802EC88C30DA8F12B7502E3AB5B36718EABB8"
+    }
+  ]
+}

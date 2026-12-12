@@ -1,0 +1,300 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "artifact-audit.json",
+      "bytes": 994,
+      "sha256": "82326F30B1AD5CB97D1B297B3CA06241C7E04F46AD84F9C8CCE5F443BAB76131"
+    },
+    {
+      "path": "candidate-delta.json",
+      "bytes": 561,
+      "sha256": "4A39008C778146B8AD9702E6A40584A2DDBBB258C6699381A9850C019835EF2E"
+    },
+    {
+      "path": "chunk-snapshot-2.txt",
+      "bytes": 793,
+      "sha256": "DBB80AFC31B811A768BBBE5D80B13A3CFD51DADC1A25B52BF26D501CDAFEDEF2"
+    },
+    {
+      "path": "chunk-snapshot-3.txt",
+      "bytes": 988,
+      "sha256": "0B1E1866D3C084B1327A0F9B0F0CF07D0A305BE71A23F1440D9E59063E8C6546"
+    },
+    {
+      "path": "chunk-snapshot-4.txt",
+      "bytes": 13901,
+      "sha256": "669E720AE563DF614F0117EA93BFE6656E4C1C158490FEF4F9EA8AA6380880F7"
+    },
+    {
+      "path": "chunk-snapshot-5.txt",
+      "bytes": 57440,
+      "sha256": "DAFF48617E9A35D79E10AA7FA0A62BC61881C59F195130D9CA254C3E196765C5"
+    },
+    {
+      "path": "client-process.json",
+      "bytes": 397,
+      "sha256": "F3353527AE320AE224A32FC694AB4A2168F5F6C7BBE226B3962F648B6D83FFDE"
+    },
+    {
+      "path": "client.log",
+      "bytes": 9742,
+      "sha256": "F146EEB93D0099522BE0BC083194BBF88E3F618341BAD4025EFCBF9888D70053"
+    },
+    {
+      "path": "generation/dagobah.json",
+      "bytes": 489,
+      "sha256": "8FDCD37A6AB471CD8A41C8099F56CF4BFD55F33A86504A49CFF8AE92558FF5AE"
+    },
+    {
+      "path": "generation/endor.json",
+      "bytes": 481,
+      "sha256": "D79EE0ECE2FBE3564E563C06E1DA94A1F371EE80D94AB4B499C9919F980F30C5"
+    },
+    {
+      "path": "generation/ilum.json",
+      "bytes": 481,
+      "sha256": "84C72BC68DDD68C152E895286838E870E857AAD8FB917DFDFC54B368DB64F8C3"
+    },
+    {
+      "path": "generation/jedha.json",
+      "bytes": 481,
+      "sha256": "3CAD5CA5F597103A4AA75E516FE05E45630C8B9BCC97C299EB0D61F2CF73FC1E"
+    },
+    {
+      "path": "generation/mustafar-attempt-0.json",
+      "bytes": 323,
+      "sha256": "E0EACB1E15BE24B26E910AD5DDCDC40DE6870E24B44822024BB8713923EA60BE"
+    },
+    {
+      "path": "generation/mustafar.json",
+      "bytes": 494,
+      "sha256": "AE9ED07AD73D10815D338F54A652057FFFE6DC74AD1AB775D9F77E99170D8F46"
+    },
+    {
+      "path": "generation/tatooine.json",
+      "bytes": 495,
+      "sha256": "F49E8A1B3B6464636ACA7DFB387DA0A65195319B9D95AEDC2CFCCBBD755735CD"
+    },
+    {
+      "path": "global_site_dagobah_quarter.png",
+      "bytes": 81946,
+      "sha256": "4C2721247C490185EFC694A29C81403F413821236239C93EE81D8BF959ADB786"
+    },
+    {
+      "path": "global_site_endor_quarter.png",
+      "bytes": 1244506,
+      "sha256": "E1A2975C124D9BFBD4EFA0424A5CA36C9D70E193D19DC93EF10276D61F4B9D29"
+    },
+    {
+      "path": "global_site_ilum_quarter.png",
+      "bytes": 1371810,
+      "sha256": "37C6F4CEE95CCB7B56904AD4FB0AC37337E480D010BF2093F128D589ACE9AAA8"
+    },
+    {
+      "path": "global_site_jedha_quarter.png",
+      "bytes": 931136,
+      "sha256": "933D9A7DC440623EE217C02F9854181C6305DEC824778E1BE0E1518F286105E2"
+    },
+    {
+      "path": "global_site_mustafar_quarter.png",
+      "bytes": 1450807,
+      "sha256": "EC26A33376CEB04342852C67FDA3735658F687A365C7665D98A43DFAB75EA40A"
+    },
+    {
+      "path": "global_site_tatooine_quarter.png",
+      "bytes": 1546465,
+      "sha256": "55635AE3F5C85515F286B4700EFC14CE0F8C0E27722F1D97A8E1C651BAA27FD8"
+    },
+    {
+      "path": "global_speeder_small_front.png",
+      "bytes": 134243,
+      "sha256": "73D4EDB531625E5A722BBC958B36A2CC1268C0A8CF9D61C49F7C3A27FE545B97"
+    },
+    {
+      "path": "global_speeder_small_quarter.png",
+      "bytes": 245156,
+      "sha256": "7BE34F63971B19D37A17599817CDE6A91E6858DED3CA536FF114D3ACFB2033ED"
+    },
+    {
+      "path": "global_speeder_small_side.png",
+      "bytes": 121000,
+      "sha256": "82B4DE9035D9891CC1C18DE6B80B900A9576ABA05D308C5D18D242F4B69CAB29"
+    },
+    {
+      "path": "global_ui_garage_courier_scale2.png",
+      "bytes": 145050,
+      "sha256": "953BBFBE686A3CBC5F6610286440AB93315075A9442C35A55BBFD8EDA5CBB01A"
+    },
+    {
+      "path": "global_ui_garage_courier_scale3.png",
+      "bytes": 106264,
+      "sha256": "B378A335A4E3AD3552248586298DBAA216016FB909E00AB200055D5226586EA2"
+    },
+    {
+      "path": "global_ui_garage_scale2.png",
+      "bytes": 134950,
+      "sha256": "B60F9ED1F384D79232A9B830C5CF57BDFF99D8E7DF536EF83A2890C2AA5E6A75"
+    },
+    {
+      "path": "global_ui_garage_scale3.png",
+      "bytes": 84312,
+      "sha256": "8767E325BEF57DA12FC429CFE7A412C2A642522A64D78B9B651E6D8A77684B22"
+    },
+    {
+      "path": "global_ui_models_scale2.png",
+      "bytes": 356531,
+      "sha256": "CEFD47B4F16BE54B048BAD1B678161254D37A6443A3A6D78F30AAB149ABF7FA5"
+    },
+    {
+      "path": "global_ui_models_scale3.png",
+      "bytes": 146637,
+      "sha256": "0D4C01C42F78EB7D3587F0DD9CEDDEBFED934FB6295C9FD421BD542CC64D46BD"
+    },
+    {
+      "path": "global_ui_profile_scale2.png",
+      "bytes": 114298,
+      "sha256": "3F18E3A82DF3B43351650D797C75335E256288DCDE03BAF43CD47E12CB071488"
+    },
+    {
+      "path": "global_ui_profile_scale3.png",
+      "bytes": 51282,
+      "sha256": "0E49832F74D6CF8A6FC06DBBF7A58E18B0813F0C45A46DFA7A87C1632B2FEBA3"
+    },
+    {
+      "path": "mustafar-attempt-0.json",
+      "bytes": 323,
+      "sha256": "E0EACB1E15BE24B26E910AD5DDCDC40DE6870E24B44822024BB8713923EA60BE"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2091,
+      "sha256": "CDFC7E979C7A4EAE7EA68C27C4B03532D840548A8797D180981628A083C85645"
+    },
+    {
+      "path": "ReadOnlyShutdownProbe.java.txt",
+      "bytes": 6326,
+      "sha256": "AC9D0BB8F33462657826166645DDCB83ABCC7DE6FEDD288084E0240A5EF834D8"
+    },
+    {
+      "path": "review.json",
+      "bytes": 12407,
+      "sha256": "EE035813ACA13878601E837AF45EAD22D1941D195706BC63C17ABF984701481F"
+    },
+    {
+      "path": "saved-region-check.json",
+      "bytes": 3618,
+      "sha256": "E9D161DAB1B3C0C2CB7BACA5BAA052A7578775900D305914AB1F8B4D9CC33415"
+    },
+    {
+      "path": "server-final-hung.log",
+      "bytes": 9301,
+      "sha256": "83AC39F5BDCE9886160F19C6E163EB38E0D1C0F43DF2B5F24A00B4D38041BA70"
+    },
+    {
+      "path": "server-forced-stop.json",
+      "bytes": 476,
+      "sha256": "89FFADE75328B8434444CB1AAB178D57A67D8DC81967B3F5DADE441026E97A63"
+    },
+    {
+      "path": "server-generation-first.log",
+      "bytes": 14222,
+      "sha256": "85C76379E282B429207FB4306DECF386B861FE27E47B549C88E014F302C08B3C"
+    },
+    {
+      "path": "server-shutdown-1.txt",
+      "bytes": 39579,
+      "sha256": "BAD2A7AA7E2C8B30564760B42388F7C8934D3961FBD2FAFF24439CDCAACD1F05"
+    },
+    {
+      "path": "server-shutdown-2.txt",
+      "bytes": 30609,
+      "sha256": "1A70F3C2D75B2DE17E21A48F62797F16A9A14376922056B2CBE57EBFF599182B"
+    },
+    {
+      "path": "site_dagobah_quarter.json",
+      "bytes": 631,
+      "sha256": "78A1B94740C3392BED13F0E21083172FA310FC7B20650CBA2C29BA63F767CED2"
+    },
+    {
+      "path": "site_endor_quarter.json",
+      "bytes": 627,
+      "sha256": "3E597DD08CE9E2CB32DF670610D85B65BFDCD7C09CBEDA1CFAD2FF6D84307127"
+    },
+    {
+      "path": "site_ilum_quarter.json",
+      "bytes": 626,
+      "sha256": "C8AB7D295F5347CA4F25595FD70CF725483D07C970F57EB9ACEDD58D47BF0171"
+    },
+    {
+      "path": "site_jedha_quarter.json",
+      "bytes": 628,
+      "sha256": "949D2D6F85B8CC0BB7D96E536474841BA654EFEE865004E6E91656F79C1A3F48"
+    },
+    {
+      "path": "site_mustafar_quarter.json",
+      "bytes": 633,
+      "sha256": "3A1A18FA9350914E4D249FB8B48DA6FAE03739B4BD90C3AE402EA8EC7E2F4A93"
+    },
+    {
+      "path": "site_tatooine_quarter.json",
+      "bytes": 634,
+      "sha256": "D0520A7F310574EBA5DF2623B72259A7FCE61D79557448CB640BC081F26A04B9"
+    },
+    {
+      "path": "speeder_small_front.json",
+      "bytes": 625,
+      "sha256": "5956F6636B78B26E77723CCF6177FABEDC0C70F4CB03BF4FB5A0862C1CEAF558"
+    },
+    {
+      "path": "speeder_small_quarter.json",
+      "bytes": 627,
+      "sha256": "2F90F1238A75C0F48428FA59F1ADFA33015C31A89FD8BF2030C19259C32C5227"
+    },
+    {
+      "path": "speeder_small_side.json",
+      "bytes": 625,
+      "sha256": "2E1FF413BB474D2EB05E371FBBF96D7F65A68E55166C2BB6950E338482B14AAD"
+    },
+    {
+      "path": "ui_garage_courier_scale2.json",
+      "bytes": 643,
+      "sha256": "751DB5CB0011E51D3876CDE954E3884E315863D66909484E7895BFA8E1E5CD53"
+    },
+    {
+      "path": "ui_garage_courier_scale3.json",
+      "bytes": 643,
+      "sha256": "F3E72F4DD9F7EC0AD3DFD3CD37A5BCA90E8E5816A49A534CFF8F270F99721672"
+    },
+    {
+      "path": "ui_garage_scale2.json",
+      "bytes": 665,
+      "sha256": "7B87137D8A616F5A08A910A9F1D8FB8850BEB393093C2770FB8D65A33FD9428C"
+    },
+    {
+      "path": "ui_garage_scale3.json",
+      "bytes": 665,
+      "sha256": "8FF595F0B18134D2A62E84E49AD420A1DA26FE01842BF4E9AA6C0B47F8195184"
+    },
+    {
+      "path": "ui_models_scale2.json",
+      "bytes": 635,
+      "sha256": "35C117E094FB85DD128866713AC9B3F9FD0B4F4833EE44AE0AB2C0EBA9481A9A"
+    },
+    {
+      "path": "ui_models_scale3.json",
+      "bytes": 635,
+      "sha256": "B5362AB129627F87A1EDDCCED1D64352103AEDCA5267AED2EC10E73D510E34C9"
+    },
+    {
+      "path": "ui_profile_scale2.json",
+      "bytes": 628,
+      "sha256": "324F6A1ECF881BE9AC01224638854B0B115F83ECD0FF2B111BC99771B4D563D2"
+    },
+    {
+      "path": "ui_profile_scale3.json",
+      "bytes": 628,
+      "sha256": "CE21FD00917009EB368300050FEE3783C22267C06A606D5BDF54C19227022F86"
+    }
+  ]
+}

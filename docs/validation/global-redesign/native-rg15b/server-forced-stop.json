@@ -1,0 +1,10 @@
+{
+  "cpuSeconds": 595.671875,
+  "finalSaveValidated": false,
+  "pid": 2824,
+  "sourceWorldUntouched": true,
+  "reason": "Repeated ChunkMap.scheduleUnload/processUnloads loop; two thread dumps and read-only snapshots, orphan holders with generation refs>0",
+  "utc": "2026-12-12T12:07:35.4726511Z",
+  "world": "C:\\Users\\coren\\Documents\\ChatGPT\\legacy-of-the-force\\run-global-rg15\\world",
+  "action": "forced termination of owned hung isolated review server"
+}

@@ -1,0 +1,85 @@
+import java.lang.instrument.Instrumentation;
+import java.lang.reflect.*;
+import java.nio.file.*;
+import java.util.*;
+
+/** Read-only snapshot of our isolated review JVM. Never changes holders or futures. */
+public final class ShutdownProbe4 {
+    static Object field(Object o,String name) throws Exception {
+        for(Class<?> c=o.getClass();c!=null;c=c.getSuperclass())try {
+            Field f=c.getDeclaredField(name);f.setAccessible(true);return f.get(o);
+        }catch(NoSuchFieldException ignored){}
+        throw new NoSuchFieldException(name);
+    }
+    static Object call(Object o,String name) throws Exception {return o.getClass().getMethod(name).invoke(o);}
+    public static void agentmain(String output,Instrumentation inst) throws Exception {
+        Path root=Path.of(System.getProperty("user.dir")).toAbsolutePath().normalize();
+        if(!root.getFileName().toString().equals("run-global-rg15")||ProcessHandle.current().pid()!=2824)
+            throw new IllegalStateException("Wrong isolated review JVM");
+        inst.redefineModule(Object.class.getModule(),Set.of(),Map.of(),Map.of("java.util.concurrent",Set.of(ShutdownProbe4.class.getModule())),Set.of(),Map.of());
+        var text=new StringBuilder("READ ONLY chunk snapshot pid=2824 root="+root+"\n");
+        try {
+            Object server=null;
+            for(Class<?> c:inst.getAllLoadedClasses())if(c.getName().equals("net.neoforged.neoforge.server.ServerLifecycleHooks"))
+                server=c.getMethod("getCurrentServer").invoke(null);
+            if(server==null)throw new IllegalStateException("No current server");
+            for(Object level:(Iterable<?>)call(server,"getAllLevels")) {
+                Object map=field(call(level,"getChunkSource"),"chunkMap");
+                text.append("DIMENSION ").append(call(level,"dimension")).append(" queue=").append(((Collection<?>)field(map,"unloadQueue")).size()).append(" pending=").append(((Map<?,?>)field(map,"pendingUnloads")).size()).append(" updating=").append(((Map<?,?>)field(map,"updatingChunkMap")).size()).append('\n');
+                if(call(level,"dimension").toString().contains("jedha")) {
+                    var found=new IdentityHashMap<Object,Object>();
+                    var queue=(java.util.Queue<?>)field(map,"unloadQueue");
+                    Field fnField=null;
+                    for(int attempt=0;attempt<200000;attempt++) {
+                        Object task=queue.peek();if(task==null)continue;
+                        if(fnField==null){fnField=task.getClass().getDeclaredField("fn");fnField.setAccessible(true);}
+                        Object fn=fnField.get(task);if(fn==null)continue;
+                        Field arg=fn.getClass().getDeclaredField("arg$2");arg.setAccessible(true);
+                        Object h=arg.get(fn);found.put(h,h);
+                    }
+                    text.append("BUSY HOLDERS ").append(found.size()).append('\n');
+                    for(Object v:found.values()) {
+                        text.append("BUSY ").append(call(v,"getPos")).append(" refs=").append(call(v,"getGenerationRefCount"))
+                            .append(" ready=").append(call(v,"isReadyForSaving")).append(" save=").append(call(v,"getSaveSyncFuture")).append('\n');
+                        for(Class<?> c=v.getClass();c!=null;c=c.getSuperclass())for(Field h:c.getDeclaredFields()) {
+                            if(Modifier.isStatic(h.getModifiers()))continue;h.setAccessible(true);text.append("    ").append(h.getName()).append('=').append(h.get(v)).append('\n');
+                        }
+                    }
+                }
+                int shown=0;
+                for(Object task:((Collection<?>)field(map,"unloadQueue")).toArray()) {
+                    if(shown++>6)break;
+                    Object fn=field(task,"fn");if(fn==null)continue;
+                    text.append("QUEUED ").append(task.getClass()).append(" fn=").append(fn.getClass()).append('\n');
+                    for(Field f:fn.getClass().getDeclaredFields()) {
+                        f.setAccessible(true);Object v=f.get(fn);
+                        text.append(" CAPTURE ").append(f.getName()).append('=').append(v).append('\n');
+                        if(v!=null&&v.getClass().getName().equals("net.minecraft.server.level.ChunkHolder")) {
+                            text.append(" HOLDER pos=").append(call(v,"getPos")).append(" refs=").append(call(v,"getGenerationRefCount"))
+                                .append(" ready=").append(call(v,"isReadyForSaving")).append(" save=").append(call(v,"getSaveSyncFuture")).append('\n');
+                            for(Class<?> c=v.getClass();c!=null;c=c.getSuperclass())for(Field h:c.getDeclaredFields()) {
+                                if(Modifier.isStatic(h.getModifiers()))continue;h.setAccessible(true);text.append("    ").append(h.getName()).append('=').append(h.get(v)).append('\n');
+                            }
+                        }
+                    }
+                }
+                for(Object holder:((Map<?,?>)field(map,"pendingUnloads")).values()) {
+                    int refs=(Integer)call(holder,"getGenerationRefCount");
+                    if((Boolean)call(holder,"isReadyForSaving"))continue;
+                    text.append("PENDING ").append(call(holder,"getPos")).append(" refs=").append(refs)
+                        .append(" save=").append(call(holder,"getSaveSyncFuture")).append('\n');
+                    for(Class<?> c=holder.getClass();c!=null;c=c.getSuperclass())for(Field f:c.getDeclaredFields()) {
+                        if(Modifier.isStatic(f.getModifiers()))continue;
+                        f.setAccessible(true);text.append("  ").append(f.getName()).append('=').append(f.get(holder)).append('\n');
+                    }
+                }
+            }
+        }catch(Throwable failure){text.append(failure).append('\n');for(var e:failure.getStackTrace())text.append(e).append('\n');}
+        Files.writeString(Path.of(output),text,StandardOpenOption.CREATE_NEW);
+    }
+    public static void main(String[] args) throws Exception {
+        var vm=com.sun.tools.attach.VirtualMachine.attach(args[0]);
+        try{vm.loadAgent(Path.of(args[1]).toAbsolutePath().toString(),Path.of(args[2]).toAbsolutePath().toString());}
+        finally{vm.detach();}
+    }
+}

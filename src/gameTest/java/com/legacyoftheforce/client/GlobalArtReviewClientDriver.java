@@ -40,7 +40,7 @@ public final class GlobalArtReviewClientDriver {
             for(var planet:com.legacyoftheforce.planets.PlanetId.values())CASES.add(new Case("site",planet.key(),"quarter"));
         }
     }
-    private static int index,joined,ticks,minFps,maxFps,failures;private static long frames;
+    private static int index,joined,ticks,minFps,maxFps,failures,completionWait;private static long frames;
     private static boolean sent,marked,finished,expected,prototypeCheckSent,templateChosen;private static BlockPos at;
     private static CompletableFuture<Void> capture;
     private static final JsonArray results=new JsonArray();
@@ -78,6 +78,9 @@ public final class GlobalArtReviewClientDriver {
             mc.getConnection().sendCommand("lotf_global_check");prototypeCheckSent=true;return;
         }
         if(index==CASES.size()){
+            // Let asynchronous chunk work from the final dimension visit settle while
+            // the normal server loop still runs. This does not certify shutdown success.
+            if(Boolean.getBoolean("lotf.validation.globalStopServer")&&completionWait++<400)return;
             var proof=new JsonObject();proof.addProperty("passed",failures==0);proof.addProperty("cases",results.size());proof.addProperty("failures",failures);proof.add("results",results);
             write(mc,"review.json",proof);finished=true;
             if(Boolean.getBoolean("lotf.validation.globalStopServer"))mc.getConnection().sendCommand("stop");
@@ -124,7 +127,8 @@ public final class GlobalArtReviewClientDriver {
         if(ticks>30){minFps=Math.min(minFps,mc.getFps());maxFps=Math.max(maxFps,mc.getFps());}
         expected=false;
         if(next.category.equals("ui"))expected=mc.screen!=null&&mc.screen.getClass().getSimpleName().equals(switch(next.key){case "profile"->"SkillScreen";case "journal"->"QuestJournalScreen";case "workshop"->"SaberWorkshopScreen";case "models"->"SpeederDesignScreen";default->"SpeederGarageScreen";});
-        else if(next.category.equals("site"))expected=mc.level.dimension().location().toString().equals("legacyoftheforce:"+next.key);
+        else if(next.category.equals("site"))expected=mc.level.dimension().location().toString().equals("legacyoftheforce:"+next.key)
+                &&mc.level.getBlockState(BlockPos.containing(mc.gameRenderer.getMainCamera().getPosition())).isAir();
         else{
             String type="legacyoftheforce:"+(next.category.equals("person")?"person_"+next.key:next.category.equals("speeder")?"speeder":next.key);
             for(var entity:mc.level.entitiesForRendering())if(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals(type)&&entity.distanceToSqr(mc.player)<144)expected=true;

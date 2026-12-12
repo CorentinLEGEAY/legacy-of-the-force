@@ -1,0 +1,22 @@
+{
+  "case": "ui_profile_scale2",
+  "scope": "Staged native frozen-subject art review, not combat or paid crafting",
+  "pid": 21468,
+  "artifactSha256": "38B677211C097828F959E962F061728D51FDBD202A6F637010D356CA3A7B1371",
+  "source": "8b033e7f899f9d616f6e861ead7eb9102e0201d3",
+  "display": "3",
+  "dimension": "minecraft:overworld",
+  "screen": "SkillScreen",
+  "expectedSubjectOrScreen": true,
+  "nativeFrames": 509,
+  "minimumDisplayedFps": 142,
+  "maximumDisplayedFps": 144,
+  "guiScale": 2,
+  "programsReady": true,
+  "x": 1000.5,
+  "y": 121.0,
+  "z": 997.5,
+  "onGround": true,
+  "windowWidth": 1280,
+  "windowHeight": 720
+}

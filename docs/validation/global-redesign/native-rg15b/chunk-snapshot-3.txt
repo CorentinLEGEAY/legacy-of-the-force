@@ -1,0 +1,10 @@
+READ ONLY chunk snapshot pid=2824 root=C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\run-global-rg15
+DIMENSION ResourceKey[minecraft:dimension / minecraft:overworld] queue=0 pending=0 updating=0
+DIMENSION ResourceKey[minecraft:dimension / legacyoftheforce:tatooine] queue=0 pending=0 updating=0
+DIMENSION ResourceKey[minecraft:dimension / legacyoftheforce:endor] queue=0 pending=0 updating=0
+DIMENSION ResourceKey[minecraft:dimension / legacyoftheforce:mustafar] queue=0 pending=0 updating=0
+DIMENSION ResourceKey[minecraft:dimension / legacyoftheforce:jedha] queue=30 pending=0 updating=1034
+DIMENSION ResourceKey[minecraft:dimension / minecraft:the_end] queue=0 pending=0 updating=0
+DIMENSION ResourceKey[minecraft:dimension / legacyoftheforce:dagobah] queue=1106 pending=1076 updating=0
+DIMENSION ResourceKey[minecraft:dimension / minecraft:the_nether] queue=0 pending=0 updating=0
+DIMENSION ResourceKey[minecraft:dimension / legacyoftheforce:ilum] queue=0 pending=0 updating=0

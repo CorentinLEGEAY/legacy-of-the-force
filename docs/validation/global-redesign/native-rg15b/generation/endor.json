@@ -1,0 +1,20 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": true,
+  "layoutVersion": 2,
+  "startChunkIndex": 0,
+  "planet": "endor",
+  "serverPid": 20208,
+  "seed": 20261202,
+  "scannedChunks": 7,
+  "generationWallMs": 1019.2545,
+  "totalWallMs": 1024.0785,
+  "chunkX": 102,
+  "chunkZ": 96,
+  "baseY": 85,
+  "variant": 1,
+  "rotation": 1,
+  "exactNativeBlocks": 258,
+  "structureReferences": 0,
+  "generatedRatherThanPasted": true
+}

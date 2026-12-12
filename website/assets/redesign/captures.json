@@ -47,6 +47,16 @@
       "sha256": "88A4BAACC0959E33AF9319EBB894C7BA0B50262D061EB561CD18E907D237C6AC"
     },
     {
+      "image": "combat_hermit.png",
+      "nativeCapture": "docs/validation/global-redesign/combat-rg30/dagobah/client-one/screenshots/boss-force_hermit-phase2.png",
+      "sha256": "34AC9CCD78EFAFFE21CE296322D299BC0FBAC2C66038C90881EF74C6F78368A6"
+    },
+    {
+      "image": "combat_guardian.png",
+      "nativeCapture": "docs/validation/global-redesign/combat-rg30/jedha/client-one/screenshots/boss-temple_guardian-phase3.png",
+      "sha256": "AFF8C05ED4620B28D4E614A46BABF6BE2D4E5F986567C0D329FD7ABDA4CA072C"
+    },
+    {
       "image": "profile.png",
       "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_profile_scale2.png",
       "sha256": "3F18E3A82DF3B43351650D797C75335E256288DCDE03BAF43CD47E12CB071488"
@@ -97,5 +107,5 @@
       "sha256": "1242153FDB5CA71365F2C5F20A674175DF1B4804741DC4AEBE92A458DB014FE9"
     }
   ],
-  "scope": "Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
+  "scope": "Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Real socket combat RG30 uses initial equipment and between-fight placement fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval."
 }

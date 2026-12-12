@@ -19,6 +19,8 @@ def main():
         'cargo_driving': 'fleet-rg25/rg25c/client-one/screenshots/final-7-vehicle-two-riders-quarter.png',
         'walk_dagobah': 'walk-rg29/client/screenshots/outpost-walk-dagobah.png',
         'walk_endor': 'walk-rg29/client/screenshots/outpost-walk-endor.png',
+        'combat_hermit': 'combat-rg30/dagobah/client-one/screenshots/boss-force_hermit-phase2.png',
+        'combat_guardian': 'combat-rg30/jedha/client-one/screenshots/boss-temple_guardian-phase3.png',
         'profile': 'native-rg15b/global_ui_profile_scale2.png',
         'journal': 'native-rg12/ui-rg12/screenshots/global_ui_journal_scale2.png',
         'models': 'native-rg19/screenshots/global_ui_models_scale3.png',
@@ -39,7 +41,7 @@ def main():
     for name, relative in sources.items():
         shutil.copyfile(ARCHIVE / relative, output / (name+'.png'))
     (output / 'captures.json').write_text(json.dumps(dict(date='2026-12-12', images=images,
-        scope='Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval.'), indent=2)+'\n', encoding='utf-8')
+        scope='Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, staged fleet and garage RG19, two-socket fleet driving with exact restart RG25, natural sites RG15c, unchanged journal RG12. Natural version3 outpost walks RG29 use initial placement, health/food and operator fixtures. Real socket combat RG30 uses initial equipment and between-fight placement fixtures. Vehicles supplied for driving fixtures; not continuous survival or final aesthetic approval.'), indent=2)+'\n', encoding='utf-8')
     print(f'Copied {len(images)} original captures with SHA-256 provenance')
 
 

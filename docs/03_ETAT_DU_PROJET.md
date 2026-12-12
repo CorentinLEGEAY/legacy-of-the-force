@@ -1,3 +1,9 @@
+## RG31 — galerie21captures, solo en cours — 12 décembre 2026
+
+`website/redesign.html#combats` présente maintenant deux vues réelles de RG30 (Ermite phase2 et Gardien du Temple phase3), distinctes des portraits immobiles.21PNG originaux1280×720, copies/empreintes et tous liens locaux vérifiés ; les deux nouveaux fichiers ont réellement chargé dans le navigateur, rendu constaté. Rapport `validation/global-redesign/rg31-website.json`. `docs/16_REFONTE_GLOBALE.md` résume désormais les preuves courantes et leurs limites/candidats, avant l'historique conservé. Aucune publication1.3 ni hébergement public.
+
+Solo rg31 lancé avec le JAR D896… et le harnais courant, client23456/serveur intégré dans le même processus, écran3. Gardien vaincu, parades et ripostes natives observées ; Givre phase2 en cours. Aucun succès global ni code de sortie encore acquis. Après arrêt normal et oracle de ce solo : `scripts/test-boss-solo.ps1 -Run rg31r -TemplateRun rg31 -Recover`, puis `check-boss-solo.py rg31r` pour la sauvegarde native exacte. Aucun autre client de test lancé en parallèle.
+
 ## RG30 — deux paires réseau validées sur le candidat courant — 12 décembre 2026
 
 Dagobah rg3005 et Jedha rg3006 vertes : scénarios0/oracles indépendants0, quatre combats réels, deux contributeurs par victoire, effets phase2/signatures causant des dégâts observés, XP/butin/identités rares exacts, aucune victoire en attente et temporaires nettoyés.24PNG natifs et six processus distincts ; clients/serveurs arrêtés normalement sans fermeture forcée. Résultat final `frozenInputs=true`, JAR D896… et254classes inchangés. Sources de lancement1dca26b ; commits suivants uniquement documentation/présentation et futur lanceur solo, pas les classes chargées. Archive `combat-rg30/` conserve les données originales et empreintes.

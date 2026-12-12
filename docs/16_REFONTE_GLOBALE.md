@@ -1,6 +1,21 @@
 # Refonte globale — boss, habitants, mondes, speeders et interfaces
 
-## Lot RG25 — développé, campagne à exécuter
+## État de la refonte après RG29/RG30 — 12 décembre 2026
+
+Le candidat courant est **1.3.0-dev / D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A**. La refonte reste en cours ; les rubriques suivantes conservent l'historique des lots, leurs échecs et leurs reprises.
+
+| Domaine | Preuve acquise | Limite |
+|---|---|---|
+| Build |179JUnit verts, JAR/1766sorties préparées identiques,254classes de harnais exclues | Les178GameTests standards précédents précèdent les derniers changements de HUD/accès |
+| Mondes | Six nouveaux sites version3 générés naturellement, six parcours aller-retour réels et blocs sauvegardés vérifiés, archive `validation/global-redesign/walk-rg29/` | Placement/santé/équipement initiaux préparés ; pas un voyage payé continu |
+| Boss | Dagobah/Jedha : quatre combats réels avec deux sockets, deux contributeurs et récompenses exactes, archive `validation/global-redesign/combat-rg30/` | Les quatre autres paires RG26 utilisent le candidat précédent A941… |
+| Speeders | Duo/Cargo : deux passagers, conduite, permissions et relecture exacte, archive `validation/global-redesign/fleet-rg25/` | Candidat précédent A941… ; confort tous terrains et appréciation artistique distincts |
+| Interface | Cartes Force/sabre bornées à180pixels GUI ; télégraphe à droite ; captures de combat RG30 à1280×720/échelle3 | Bandeau natif de confirmation de coup encore visible ; pas une approbation artistique finale |
+| JAR installé | Deux JVM NeoForge autonomes, arrêts0, sauvegarde/écoulement d'eau et chargement d'Ilum, archive `validation/global-redesign/packaged-rg29/` | Ce contrôle dédié n'est pas une aventure client complète |
+
+Solo puis réouverture de la sauvegarde en cours de collecte RG31, résultats non anticipés. Le blocage historique d'arrêt RG15b reste sans cause racine établie ; les nouveaux arrêts réussis ne l'effacent pas. La galerie web distingue portraits de revue, conduite, marche et combats réels, avec sources et empreintes des images originales. Aucun JAR1.3 de livraison déclaré final ni remplacement des versions stables dans `dist/`.
+
+## Lot RG25 — historique du développement avant sa campagne
 
 La distance d’engagement tient compte de la portée de l’attaque directe ; les zones ciblées au sol gardent leur portée de lancement. Les attaques attendues ne sont plus sautées pendant l’approche ou la recharge d’énergie. Givre/Ermite alternent posture proche et phase de Force distante. Le HUD speeder partage les panneaux holographiques et affiche le rôle et la vraie occupation, sans «1place» figée. L’arrêt après descente devient un zéro numérique stable pour la sauvegarde ; aucune tolérance de récupération ajoutée.179JUnit verts ; la nouvelle matrice, les conduites à deux/relectures, puis sockets/solo doivent encore valider cet état. Les captures de Cargo RG24 prouvent une conduite native, mais sa relecture restait rouge ; pas d’approbation artistique finale sur une simple vue arrière.
 

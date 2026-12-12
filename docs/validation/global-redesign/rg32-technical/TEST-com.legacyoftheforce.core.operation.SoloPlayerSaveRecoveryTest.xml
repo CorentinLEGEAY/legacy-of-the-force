@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest" tests="5" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:56:47.940Z" hostname="DESKTOP-47D5994" time="0.045">
+  <properties/>
+  <testcase name="wrongIdentityAndMalformedNewerFileFailClosed()" classname="com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest" time="0.009"/>
+  <testcase name="generationSelectionDoesNotDependOnFileTimestamp()" classname="com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest" time="0.007"/>
+  <testcase name="newerNativeCheckpointSelectedWithoutRewritingEitherFile()" classname="com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest" time="0.008"/>
+  <testcase name="oldWorldMigratesButFutureSchemaAndNegativeGenerationAreRejected()" classname="com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest" time="0.009"/>
+  <testcase name="EqualOrNewerEmbeddedGenerationAndAbsentNativeKeepVanillaSelection()" classname="com.legacyoftheforce.core.operation.SoloPlayerSaveRecoveryTest" time="0.009"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

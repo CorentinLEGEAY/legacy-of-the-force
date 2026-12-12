@@ -1,0 +1,746 @@
+{
+  "player": {
+    "UUID": [
+      1958876648,
+      1532640696,
+      -1734347586,
+      -646676577
+    ],
+    "Pos": [
+      121.46150348621683,
+      122.0,
+      -184.56859497069445
+    ],
+    "Rotation": [
+      -143.34701538085938,
+      -7.4439544677734375
+    ],
+    "Health": 19.188335418701172,
+    "Pose": null,
+    "neoforge:attachments": {
+      "legacyoftheforce:learned_powers": {
+        "schemaVersion": 1,
+        "powers": []
+      },
+      "legacyoftheforce:quest_knowledge": {
+        "schemaVersion": 3,
+        "visitedIlum": 1,
+        "bosses": [
+          "legacyoftheforce:ilum_guardian"
+        ],
+        "crystal": [
+          1225910188,
+          -51950661,
+          -1149946374,
+          1760755820
+        ],
+        "holocrons": [],
+        "visitedPlanets": [
+          "legacyoftheforce:ilum"
+        ],
+        "milestones": [],
+        "planetCrystals": [
+          {
+            "planet": "legacyoftheforce:ilum",
+            "crystal": [
+              1225910188,
+              -51950661,
+              -1149946374,
+              1760755820
+            ]
+          }
+        ],
+        "revision": 3
+      },
+      "legacyoftheforce:rare_death_receipt": {
+        "retainedMenu": {
+          "schemaVersion": 2,
+          "items": []
+        },
+        "schemaVersion": 1,
+        "settled": 0,
+        "keep": 0,
+        "admission": 0,
+        "revision": 0
+      },
+      "legacyoftheforce:power_mastery": {
+        "entries": [
+          {
+            "uses": 3,
+            "power": "legacyoftheforce:telekinetic_impulse"
+          }
+        ],
+        "schemaVersion": 1,
+        "nextUse": 9485,
+        "windowStart": 0,
+        "windowUses": 3,
+        "contexts": [
+          {
+            "id": [
+              -1647549788,
+              923814488,
+              -1838818481,
+              -1013808980
+            ]
+          },
+          {
+            "id": [
+              -1410458467,
+              -1572322977,
+              -1130929177,
+              -1729438430
+            ]
+          },
+          {
+            "id": [
+              2146126842,
+              392119553,
+              -1365006162,
+              1003117582
+            ]
+          }
+        ]
+      },
+      "legacyoftheforce:relations": {
+        "nextTrade": 0,
+        "dialogues": [],
+        "schemaVersion": 1,
+        "reputation": {},
+        "helped": [],
+        "revision": 0
+      },
+      "legacyoftheforce:save_checkpoint": {
+        "generation": 14,
+        "schemaVersion": 1
+      },
+      "legacyoftheforce:saber_endurance": {
+        "schemaVersion": 2,
+        "recoveryAfter": 16381,
+        "nextAttack": 16176,
+        "nextGuard": 10506,
+        "style": "BALANCED",
+        "nextStyle": 0,
+        "nextDodge": 16401,
+        "energy": 82.0
+      },
+      "legacyoftheforce:boss_loot_receipt": {
+        "schemaVersion": 1,
+        "operation": [
+          842315110,
+          -1914550504,
+          -1436493396,
+          -1964141810
+        ],
+        "revision": 1
+      },
+      "legacyoftheforce:travel_state": {
+        "readyAt": 0,
+        "schemaVersion": 1,
+        "combatUntil": 16542,
+        "returnCredit": 0,
+        "knownPlanets": [],
+        "revision": 0
+      },
+      "legacyoftheforce:saber_discipline": {
+        "schemaVersion": 1,
+        "learned": [],
+        "nextChange": 0,
+        "selected": "basic"
+      },
+      "legacyoftheforce:adventure_milestones": {
+        "schemaVersion": 1,
+        "flags": 0
+      },
+      "legacyoftheforce:player_progress": {
+        "rewardEvents": [
+          {
+            "id": [
+              1623224959,
+              -1840558668,
+              -1210813450,
+              -1992293090
+            ]
+          },
+          {
+            "id": [
+              -1410458467,
+              -1572322977,
+              -1130929177,
+              -1729438430
+            ]
+          }
+        ],
+        "schemaVersion": 1,
+        "rewardRevision": 1,
+        "level": 19,
+        "skillPoints": 18,
+        "forceEnergy": 100.0,
+        "alignmentTenths": -250,
+        "recentKills": [],
+        "xpInLevel": 103,
+        "maxForceEnergy": 100.0,
+        "totalXpEarned": 2032,
+        "powerCooldowns": {
+          "legacyoftheforce:telekinetic_impulse": 9325
+        },
+        "bossRewardCooldowns": {
+          "legacyoftheforce:ilum_guardian": 81027
+        }
+      },
+      "legacyoftheforce:speeder_recharge_receipt": {
+        "schemaVersion": 1,
+        "revision": 0
+      },
+      "legacyoftheforce:speeder_assembly_receipt": {
+        "schemaVersion": 1,
+        "revision": 0
+      }
+    }
+  },
+  "bosses": [
+    {
+      "Brain": {
+        "memories": {}
+      },
+      "neoforge:attachments": {
+        "legacyoftheforce:kill_credit": {
+          "schemaVersion": 1,
+          "paid": 0
+        },
+        "legacyoftheforce:mob_impulse": {
+          "cooldownUntil": 9325,
+          "schemaVersion": 1,
+          "active": 0
+        }
+      },
+      "HurtByTimestamp": 7056,
+      "lotfBoss": {
+        "phase": 2,
+        "schemaVersion": 1,
+        "scaled": 1,
+        "windup": 0,
+        "controlImmunity": 0,
+        "combo": 0,
+        "sequence": 85,
+        "vulnerable": 0,
+        "altar": 32985348087930,
+        "attack": 0,
+        "aimedPlayer": [
+          1958876648,
+          1532640696,
+          -1734347586,
+          -646676577
+        ],
+        "cooldown": 8,
+        "aimZ": -185.615478559592,
+        "aimY": 122.0,
+        "contributors": [
+          {
+            "damage": 79.75500011444092,
+            "tick": 16163,
+            "support": 4,
+            "player": [
+              1958876648,
+              1532640696,
+              -1734347586,
+              -646676577
+            ]
+          }
+        ],
+        "aimX": 122.24173298424061,
+        "energy": 100.0
+      },
+      "Invulnerable": 0,
+      "FallFlying": 0,
+      "PortalCooldown": 0,
+      "AbsorptionAmount": 0.0,
+      "FallDistance": 0.0,
+      "DeathTime": 0,
+      "HandDropChances": [
+        0.08500000089406967,
+        0.08500000089406967
+      ],
+      "PersistenceRequired": 1,
+      "id": "legacyoftheforce:ilum_frost_lord",
+      "UUID": [
+        -1647549788,
+        923814488,
+        -1838818481,
+        -1013808980
+      ],
+      "Motion": [
+        0.0,
+        -0.0784000015258789,
+        0.0
+      ],
+      "Health": 140.24501037597656,
+      "LeftHanded": 0,
+      "Air": 300,
+      "OnGround": 1,
+      "Rotation": [
+        193.0037841796875,
+        0.0
+      ],
+      "HandItems": [
+        {},
+        {}
+      ],
+      "ArmorDropChances": [
+        0.08500000089406967,
+        0.08500000089406967,
+        0.08500000089406967,
+        0.08500000089406967
+      ],
+      "Pos": [
+        123.34999999403954,
+        122.0,
+        -187.10636819399824
+      ],
+      "Fire": -1,
+      "ArmorItems": [
+        {},
+        {},
+        {},
+        {}
+      ],
+      "CanPickUpLoot": 0,
+      "attributes": [
+        {
+          "id": "minecraft:generic.oxygen_bonus",
+          "base": 0.0
+        },
+        {
+          "id": "minecraft:generic.knockback_resistance",
+          "base": 0.7
+        },
+        {
+          "id": "minecraft:generic.movement_speed",
+          "base": 0.24
+        },
+        {
+          "id": "minecraft:generic.max_health",
+          "base": 220.0
+        }
+      ],
+      "HurtTime": 0
+    }
+  ],
+  "nearbyNonAir": [
+    {
+      "pos": [
+        121,
+        122,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        121,
+        123,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        121,
+        124,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        121,
+        125,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        122,
+        122,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        122,
+        122,
+        -188
+      ],
+      "block": "minecraft:polished_blackstone_bricks"
+    },
+    {
+      "pos": [
+        122,
+        123,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        122,
+        123,
+        -188
+      ],
+      "block": "minecraft:polished_blackstone_bricks"
+    },
+    {
+      "pos": [
+        122,
+        124,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        122,
+        124,
+        -188
+      ],
+      "block": "minecraft:polished_blackstone_bricks"
+    },
+    {
+      "pos": [
+        122,
+        125,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        122,
+        125,
+        -188
+      ],
+      "block": "minecraft:polished_blackstone_bricks"
+    },
+    {
+      "pos": [
+        123,
+        122,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        123,
+        123,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        123,
+        124,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        123,
+        125,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        122,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        122,
+        -189
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        122,
+        -188
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        122,
+        -187
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        122,
+        -186
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        123,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        123,
+        -189
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        123,
+        -188
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        123,
+        -187
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        123,
+        -186
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        124,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        124,
+        -189
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        124,
+        -188
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        124,
+        -187
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        124,
+        -186
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        125,
+        -190
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        125,
+        -189
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        125,
+        -188
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        125,
+        -187
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        124,
+        125,
+        -186
+      ],
+      "block": "minecraft:deepslate_bricks"
+    },
+    {
+      "pos": [
+        125,
+        122,
+        -190
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        122,
+        -189
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        122,
+        -188
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        122,
+        -187
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        122,
+        -186
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        123,
+        -190
+      ],
+      "block": "minecraft:snow"
+    },
+    {
+      "pos": [
+        125,
+        123,
+        -189
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        123,
+        -188
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        123,
+        -187
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        123,
+        -186
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        124,
+        -189
+      ],
+      "block": "minecraft:snow"
+    },
+    {
+      "pos": [
+        125,
+        124,
+        -188
+      ],
+      "block": "minecraft:snow"
+    },
+    {
+      "pos": [
+        125,
+        124,
+        -187
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        124,
+        -186
+      ],
+      "block": "minecraft:snow_block"
+    },
+    {
+      "pos": [
+        125,
+        125,
+        -187
+      ],
+      "block": "minecraft:snow"
+    },
+    {
+      "pos": [
+        125,
+        125,
+        -186
+      ],
+      "block": "minecraft:snow"
+    }
+  ]
+}

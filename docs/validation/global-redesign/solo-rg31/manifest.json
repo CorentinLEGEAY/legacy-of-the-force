@@ -1,0 +1,55 @@
+{
+  "scope": "Incomplete solo; guardian cleared, Frost phase2 stalled. Agent requested normal window close; native exit0/unforced and all dimensions saved. No completed solo proof, no recovery certification. Saved NBT and region establish both original global-X shard origins inside solid blocks.",
+  "files": [
+    {
+      "path": "client-server.log",
+      "bytes": 76590,
+      "sha256": "FAE09225188C64170633EA3F2CE36D13B0D874B4AD61160E13F3E114EF5E9A5F"
+    },
+    {
+      "path": "forensic.json",
+      "bytes": 14315,
+      "sha256": "25856ADD5B077D6A31FC1D5BA0FE496BA95DD1F46D4E20A813D5D26AF41BF7AA"
+    },
+    {
+      "path": "process/boss-solo-rg31-args.txt",
+      "bytes": 488,
+      "sha256": "52488F68AAAC4A5D4CA807279DB20ADC513212CACA2D8FA38B1F6F9EFF7260A9"
+    },
+    {
+      "path": "process/boss-solo-rg31-console.log",
+      "bytes": 69596,
+      "sha256": "646ADA739D10AB1756C88EAF997027C5B6C6B2D9403D47E127734D192DAB5C62"
+    },
+    {
+      "path": "process/boss-solo-rg31-launcher.log",
+      "bytes": 92,
+      "sha256": "FBE4ACA6CB4C179DE37250DA814C478E381298CC225FBEBF9DA23AB6A6DB9602"
+    },
+    {
+      "path": "process/boss-solo-rg31-result.json",
+      "bytes": 437,
+      "sha256": "36A36237944CD5308FD87F37685809614C103C0B0761DC4699FE00824A980A14"
+    },
+    {
+      "path": "world/ilum/entities/r.0.-1.mca",
+      "bytes": 16384,
+      "sha256": "71C3E4663FAB4265EDBF6D27D3D31225C8956864266A2E3AC79425A60A288111"
+    },
+    {
+      "path": "world/ilum/region/r.0.-1.mca",
+      "bytes": 2768896,
+      "sha256": "B15AAA01BAB0AE1C2E3618421A8508E5D76D108F7DBA80BF09514D304C1AE78C"
+    },
+    {
+      "path": "world/level.dat",
+      "bytes": 4600,
+      "sha256": "FE00032932AA97650F332F3F4D1E0646F61AA4AC0F0E0B59C456E61A65F08529"
+    },
+    {
+      "path": "world/playerdata/74c215e8-5b5a-3db8-989f-f4bed9747f9f.dat",
+      "bytes": 2596,
+      "sha256": "476E429295ECB0C52E7802B14DA49E7522D001950DB9AEF5ADB38E095E1592EB"
+    }
+  ]
+}

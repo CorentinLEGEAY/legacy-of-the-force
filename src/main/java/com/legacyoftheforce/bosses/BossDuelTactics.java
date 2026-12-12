@@ -6,6 +6,15 @@ import net.minecraft.world.phys.Vec3;
 
 /** Bounded footwork goals; vanilla pathfinding and ArenaMovement still decide actual motion. */
 final class BossDuelTactics {
+    static java.util.List<Vec3> shardOrigins(Vec3 source,Vec3 aim){
+        if(!Double.isFinite(source.lengthSqr())||!Double.isFinite(aim.lengthSqr()))return java.util.List.of();
+        var direction=aim.subtract(source).multiply(1,0,1);
+        if(direction.lengthSqr()<.001)direction=new Vec3(0,0,1);
+        direction=direction.normalize();var side=new Vec3(-direction.z,0,direction.x);
+        // Same physical forward/side spacing as the guardian's two arena objects.
+        var front=source.add(direction.scale(1.2));
+        return java.util.List.of(front.add(side.scale(-.55)),front.add(side.scale(.55)));
+    }
     static double attackApproachSquared(BossAttack attack,double stanceSquared,double range){
         // Guard/reposition actions and ground-targeted heat zones use stance distance.
         // Direct strikes and caster-centred waves must enter their real effect reach.

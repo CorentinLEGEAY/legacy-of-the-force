@@ -111,6 +111,9 @@ public final class BossNetworkClientDriver {
                 useAltar(mc);return;
             }
             previous=boss;var seen=SEEN.computeIfAbsent(boss.getUUID(),ignored->new Seen(previous));seen.phases.add(boss.phase());seen.ice|=ice!=null;if(ice!=null && ice.hurtTime>0) seen.iceInteracted=true;
+            if(seen.observedPhase!=boss.phase()){seen.observedPhase=boss.phase();seen.phaseAt=ticks;}
+            if(SOLO&&boss.phase()==2&&!seen.iceInteracted)
+                require(ticks-seen.phaseAt<1800,"Solo ice counter not observed within ninety native seconds");
             // Seeing an encounter does not enroll this socket. Use the production altar
             // and wait for its server acknowledgement before attempting combat.
             if(!boss.getUUID().equals(joinedEncounter)) {
@@ -120,7 +123,6 @@ public final class BossNetworkClientDriver {
                 useAltar(mc);return;
             }
             if(CAMPAIGN){
-                if(seen.observedPhase!=boss.phase()){seen.observedPhase=boss.phase();seen.phaseAt=ticks;}
                 if(boss.phase()==2&&!PHASE_TWO.contains(boss.getUUID())||boss.phase()==3&&!SIGNATURES.contains(boss.getUUID()))
                     require(ticks-seen.phaseAt<1800,"Specific phase effect not observed within ninety native seconds: "+boss.kind()+"/"+boss.attack());
                 if(boss.phase()>0&&seen.capturedPhase!=boss.phase()&&ticks-seen.phaseAt>=10){
@@ -178,7 +180,9 @@ public final class BossNetworkClientDriver {
             // Leave the obstacles alone only after both observations are complete.
             Entity target=ice!=null && seen.ice && !(CAMPAIGN&&PHASE_TWO.contains(boss.getUUID())&&seen.iceInteracted) && mc.player.hasLineOfSight(ice) ? ice : boss;
             face(mc,target.getEyePosition());double distance=mc.player.position().subtract(target.position()).multiply(1,0,1).length();
-            controls(mc,distance>2.15,distance<1.45,false);
+            // Give fast shards room to become visible and counterable by this real client.
+            boolean awaitShards=target==boss&&boss.kind()==BossKind.FROST_LORD&&boss.phase()==2&&!seen.iceInteracted;
+            controls(mc,distance>(awaitShards?4.8:2.15),distance<(awaitShards?4.2:1.45),false);
             if(!mc.player.hasLineOfSight(target))sidestepOccluder(mc,target);
             if(target==ice && !seen.iceInteracted && ticks-seen.lastIcePush>=40) {
                 // Native orientation precedes the command; a fast projectile cannot wait for next tick's movement packet.

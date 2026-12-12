@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.bosses.BossPhaseRulesTest" tests="3" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:56:42.860Z" hostname="DESKTOP-47D5994" time="0.001">
+  <properties/>
+  <testcase name="energyConfigurationCannotExceedTheExistingSaveSchemaSafetyLimit()" classname="com.legacyoftheforce.bosses.BossPhaseRulesTest" time="0.0"/>
+  <testcase name="defaultPhasesKeepTheExactOriginalDoubleComparisonAtFloatBoundaries()" classname="com.legacyoftheforce.bosses.BossPhaseRulesTest" time="0.001"/>
+  <testcase name="thresholdsAreValidatedTogetherIncludingOrderingAndFiniteNumbers()" classname="com.legacyoftheforce.bosses.BossPhaseRulesTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

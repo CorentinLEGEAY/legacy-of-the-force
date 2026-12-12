@@ -122,6 +122,51 @@ public final class IlumBossGameTests {
             }));
         });
     }
+    private static void frostShardsUseClearMuzzlesWithoutCrossingCover(GameTestHelper helper) throws Exception {
+        var f=fixture(helper,BossKind.FROST_LORD,1);
+        ready(helper,f,()->{
+            var center=f.altar.north(3);var level=f.level;
+            // Recreate the saved RG31 corner only in this declared synthetic arena.
+            for(int x=-5;x<=5;x++)for(int z=-5;z<=5;z++)for(int y=0;y<5;y++){
+                var at=center.offset(x,y,z);if(!at.equals(f.altar))level.setBlockAndUpdate(at,Blocks.AIR.defaultBlockState());
+            }
+            var service=BossArenaService.forServer(level.getServer());var actor=f.players.getFirst();
+            helper.assertTrue(service.challenge(actor,f.altar,BossKind.FROST_LORD),"Native Frost encounter required");
+            var boss=level.getEntitiesOfClass(IlumBossEntity.class,BossArenaService.bounds(f.altar),b->b.kind()==BossKind.FROST_LORD).getFirst();
+            try{
+                boss.setPos(center.getX()+4.34999999403954,center.getY(),center.getZ()-2.10636819399824);
+                actor.setPos(center.getX()+2.46150348621683,center.getY(),center.getZ()+.43140502930555);
+                for(int y=0;y<4;y++){
+                    level.setBlockAndUpdate(center.offset(3,y,-3),Blocks.POLISHED_BLACKSTONE_BRICKS.defaultBlockState());
+                    for(int z=-5;z<=4;z++)level.setBlockAndUpdate(center.offset(5,y,z),Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+                }
+                var source=boss.position().add(0,.8,0);
+                for(int sign:new int[]{-1,1})helper.assertTrue(level.getBlockState(BlockPos.containing(source.add(sign*.8,0,0))).isSolid(),"Both old global-X launch points must be inside native solid blocks");
+                boss.releaseShards(actor.position());
+                var shards=level.getEntitiesOfClass(ArenaIceEntity.class,BossArenaService.bounds(f.altar),ice->ice.isAlive()&&boss.getUUID().equals(ice.owner()));
+                helper.assertTrue(shards.size()==2,"Native clear-corner volley must spawn two real shards, got "+shards.size());
+                var proof=new net.minecraft.nbt.CompoundTag();proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putBoolean("oldOriginsBlocked",true);
+                var nativeShards=new net.minecraft.nbt.ListTag();
+                for(var shard:shards){helper.assertTrue(level.noCollision(shard,shard.getBoundingBox()),"Native shard bounds must be clear");nativeShards.add(shard.saveWithoutId(new net.minecraft.nbt.CompoundTag()));shard.discard();}
+                proof.put("nativeShards",nativeShards);
+                // At least one full destination box stays clear; its ray crosses cover.
+                level.setBlockAndUpdate(center.offset(4,0,-2),Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+                level.setBlockAndUpdate(center.offset(4,1,-2),Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+                int clearDestinations=0;
+                for(var point:BossDuelTactics.shardOrigins(source,actor.position())){
+                    var box=new net.minecraft.world.phys.AABB(point.x-.475,point.y,point.z-.475,point.x+.475,point.y+.95,point.z+.475);
+                    if(level.noCollision(box))clearDestinations++;
+                }
+                helper.assertTrue(clearDestinations>0,"Negative probe needs a fully clear destination rejected only by the intervening ray");
+                proof.putInt("clearDestinationBoxes",clearDestinations);
+                boss.releaseShards(actor.position());
+                helper.assertTrue(level.getEntitiesOfClass(ArenaIceEntity.class,BossArenaService.bounds(f.altar),ice->ice.isAlive()&&boss.getUUID().equals(ice.owner())).isEmpty(),"Shards cannot be placed through intervening cover");
+                proof.putBoolean("interveningCoverRejected",true);proof.putBoolean("passed",true);
+                AtomicNbtFile.write(level.getServer().getWorldPath(net.minecraft.world.level.storage.LevelResource.ROOT).resolve("validation/boss-shard-muzzles.nbt"),proof,32768);
+                helper.succeed();level.getServer().sendSystemMessage(net.minecraft.network.chat.Component.literal("BOSS_GAME_TEST_PASS kind=SHARDS nativeCorner=true throughCoverRejected=true"));
+            }finally{service.reset(boss);cleanup(f);}
+        });
+    }
     @GameTestGenerator
     public static Collection<TestFunction> dedicatedTests() {
         if (!Boolean.getBoolean("lotf.validation.bossDedicated")) return List.of();
@@ -129,6 +174,7 @@ public final class IlumBossGameTests {
             try { battle(helper, kind); } catch (Exception failure) { throw new RuntimeException(failure); }
         })).toList());
         tests.add(new TestFunction("boss_dedicated","bosses.sight","legacyoftheforce:empty",300,0L,true,helper -> { try { frostLordEngagesVisibleParticipantDespiteNearerOccludedPlayer(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));
+        tests.add(new TestFunction("boss_dedicated","bosses.shards","legacyoftheforce:empty",300,0L,true,helper -> { try { frostShardsUseClearMuzzlesWithoutCrossingCover(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));
         tests.add(new TestFunction("boss_dedicated","bosses.health","legacyoftheforce:empty",500,0L,true,helper -> { try { health(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));
         tests.add(new TestFunction("boss_dedicated","bosses.fluids","legacyoftheforce:empty",900,0L,true,helper -> { try { fluids(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));
         tests.add(new TestFunction("boss_dedicated","bosses.lifecycle","legacyoftheforce:empty",1200,0L,true,helper -> { try { lifecycle(helper); } catch(Exception failure) { throw new RuntimeException(failure); } }));

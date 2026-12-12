@@ -22,7 +22,10 @@ function Wait-Marker([string]$Pattern,[int]$Seconds) {
 }
 try {
     Wait-Marker 'Done \([0-9.,]+s\)!' 120
-    if($AllKinds){
+    if($AllKinds -or $BattlesOnly){
+        $runner.StandardInput.WriteLine('execute in minecraft:overworld positioned 100 100 100 run test run bosses.shards');$runner.StandardInput.Flush()
+        Wait-Marker 'BOSS_GAME_TEST_PASS kind=SHARDS' 60
+        Write-Output 'PASS: actual dedicated corner volley and intervening-cover rejection'
         $runner.StandardInput.WriteLine('execute in minecraft:overworld positioned 100 100 100 run test run bosses.sight');$runner.StandardInput.Flush()
         Wait-Marker 'BOSS_GAME_TEST_PASS kind=SIGHT' 60
         Write-Output 'PASS: actual dedicated visible target with a nearer occluded participant'

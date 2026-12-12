@@ -205,9 +205,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
             var direction = aim.subtract(position()).multiply(1, 0, 1).normalize(); var side = new Vec3(-direction.z, 0, direction.x);
             for (int sign : new int[]{-1, 1}) ArenaIceEntity.spawn(this, position().add(direction.scale(1.2)).add(side.scale(.55 * sign)), Vec3.ZERO, false);
         } else if (action == BossAttack.SHARDS && participant(target)) {
-            for (int sign : new int[]{-1, 1}) {
-                var start = position().add(sign * .8, .8, 0); ArenaIceEntity.spawn(this, start, aim.add(0, .8, 0).subtract(start).normalize().scale(BossConfig.ICE_SPEED.get()), true);
-            }
+            releaseShards(aim);
         } else if (action == BossAttack.NOVA) {
             for (var actor : serverLevel().getEntitiesOfClass(ServerPlayer.class, getBoundingBox().inflate(BossConfig.range(action)))) {
                 if (participant(actor) && actor.distanceToSqr(this) <= Math.pow(BossConfig.range(action), 2) && hasLineOfSight(actor)
@@ -229,6 +227,15 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
         if ((action == BossAttack.SLASH || action == BossAttack.CROSSCUT) && combo == 0) { combo = 1; entityData.set(WINDUP, BossConfig.windup(action)); return; }
         combo = 0; cooldown = BossConfig.cooldown(action); entityData.set(ATTACK, BossAttack.NONE.ordinal());
         bar.setName(Component.translatable("entity.legacyoftheforce." + kind.path));
+    }
+    void releaseShards(Vec3 lockedAim){
+        var source=position().add(0,.8,0);
+        for(var start:BossDuelTactics.shardOrigins(source,lockedAim)){
+            // A clear muzzle must also be reachable without crossing cover.
+            var ray=level().clip(new ClipContext(source,start,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
+            if(ray.getType()==net.minecraft.world.phys.HitResult.Type.MISS)
+                ArenaIceEntity.spawn(this,start,lockedAim.add(0,.8,0).subtract(start).normalize().scale(BossConfig.ICE_SPEED.get()),true);
+        }
     }
     void parried(ServerPlayer actor) { if (participant(actor)) { vulnerable = BossConfig.VULNERABILITY.get(); support(actor);
         if (kind.desert() || kind.forest() || kind.volcanic() || kind.swamp() || kind.sacred()) arenaObjectDisrupted();

@@ -5,6 +5,23 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BossDuelTacticsTest {
+    @Test void shardsFaceThePlayerInsteadOfStartingInsideBothWallsAtTheSavedSoloCorner(){
+        var source=new Vec3(123.34999999403954,122.8,-187.10636819399824);
+        var target=new Vec3(121.46150348621683,122,-184.56859497069445);
+        var pillar=new AABB(122,122,-188,123,126,-187);
+        var wall=new AABB(124,122,-190,125,126,-180);
+        assertTrue(pillar.contains(source.add(-.8,0,0)));
+        assertTrue(wall.contains(source.add(.8,0,0)));
+        var starts=BossDuelTactics.shardOrigins(source,target);assertEquals(2,starts.size());
+        for(var start:starts){
+            var bounds=new AABB(start.x-.475,start.y,start.z-.475,start.x+.475,start.y+.95,start.z+.475);
+            assertFalse(bounds.intersects(pillar));assertFalse(bounds.intersects(wall));
+            assertTrue(start.subtract(source).dot(target.subtract(source).multiply(1,0,1))>0);
+            assertEquals(source.y,start.y);
+        }
+        assertEquals(2,BossDuelTactics.shardOrigins(source,source).size());
+        assertTrue(BossDuelTactics.shardOrigins(new Vec3(Double.NaN,0,0),target).isEmpty());
+    }
     @Test void approachRespectsDirectEffectReachWithoutConfusingImpactRadiusAndCastDistance(){
         assertEquals(25,BossDuelTactics.attackApproachSquared(BossAttack.RELIC_DRAIN,36,5));
         assertEquals(20.25,BossDuelTactics.attackApproachSquared(BossAttack.MIRE_WAVE,36,4.5));

@@ -1,3 +1,11 @@
+## RG32 — salves du Givre dans un coin d'arène — 12 décembre 2026
+
+Solo rg31 non validé : Gardien passé, Givre phase2 sans interaction de glace. Fermeture normale demandée par Computer Use, finalement achevée par Alt-F4 ; client/serveur intégré23456 sort0, aucun kill, toutes dimensions sauvées. Le lanceur refuse correctement l'absence des deux preuves finales. Archive `solo-rg31/` avec processus/log, level.dat/playerdata et régions natives de l'incident. Pas de relecture d'un solo incomplet.
+
+Analyse sauvegardée (`forensic.json`) : boss actif, sequence85/cooldown8/énergie100, pas une IA désactivée. Les deux anciens départs fixes X±0,8 sont dans des blocs solides : pilier de blackstone à(122,122,-188), mur à(124,122,-188). Mini-plan réalisé dans BossDuelTactics/IlumBossEntity : départs devant le boss vers la cible avec espacement physique du motif existant ; rayon de collision entre source et départ pour ne pas tirer à travers le couvert ; mêmes vitesse/dégâts/coûts/limite de deux objets. Aucun mur supprimé ni attaque autorisée à travers un obstacle.
+
+Test JUnit reproduit les positions réelles et les volumes0,95des projectiles : anciens points bloqués, nouveaux volumes dégagés.180JUnit verts, build/compilation GameTest verts. Harnais : recul natif du client lors de l'attente de salve pour permettre le contre, garde de90secondes natives en solo pour éviter une attente indéfinie. Nouveau GameTest dédié SHARDS reproduit le coin puis teste un départ dégagé derrière un couvert interposé ; `test-bosses -BattlesOnly` l'exige avant visibilité et les deux combatsIlum. Ce contrôle natif et la reprise solo ne sont pas encore exécutés. Nouvelle production : les preuves D896… restent historiques, aucun résultat anticipé.
+
 ## RG31 — galerie21captures, solo en cours — 12 décembre 2026
 
 `website/redesign.html#combats` présente maintenant deux vues réelles de RG30 (Ermite phase2 et Gardien du Temple phase3), distinctes des portraits immobiles.21PNG originaux1280×720, copies/empreintes et tous liens locaux vérifiés ; les deux nouveaux fichiers ont réellement chargé dans le navigateur, rendu constaté. Rapport `validation/global-redesign/rg31-website.json`. `docs/16_REFONTE_GLOBALE.md` résume désormais les preuves courantes et leurs limites/candidats, avant l'historique conservé. Aucune publication1.3 ni hébergement public.

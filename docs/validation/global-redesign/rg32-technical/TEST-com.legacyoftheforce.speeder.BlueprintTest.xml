@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.legacyoftheforce.speeder.BlueprintTest" tests="8" skipped="0" failures="0" errors="0" timestamp="2026-12-12T15:56:49.376Z" hostname="DESKTOP-47D5994" time="0.011">
+  <properties/>
+  <testcase name="unknownBoundsAndOverlapAreRejectedBeforeTheFamilyGraph()" classname="com.legacyoftheforce.speeder.BlueprintTest" time="0.006"/>
+  <testcase name="aConnectedCoverBlockingTheSeatStillPreventsConstruction()" classname="com.legacyoftheforce.speeder.BlueprintTest" time="0.0"/>
+  <testcase name="invalidNumbersTypesAndNamesDoNotBecomeUsablePlans()" classname="com.legacyoftheforce.speeder.BlueprintTest" time="0.001"/>
+  <testcase name="fourConnectedFamiliesProduceBoundedStatsAndAnExactMaterialBill()" classname="com.legacyoftheforce.speeder.BlueprintTest" time="0.0"/>
+  <testcase name="massLiftEnergyAndStabilityMustBeSufficient()" classname="com.legacyoftheforce.speeder.BlueprintTest" time="0.0"/>
+  <testcase name="requiredPilotConnectivityAndRotationAreRealConstraints()" classname="com.legacyoftheforce.speeder.BlueprintTest" time="0.001"/>
+  <testcase name="paletteCopyIsBoundedAndPreservesOpaqueLayoutAndIdentityData()" classname="com.legacyoftheforce.speeder.BlueprintTest" time="0.001"/>
+  <testcase name="versionedPlanIsImmutableAndUnknownDataIsPreserved()" classname="com.legacyoftheforce.speeder.BlueprintTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

@@ -1,0 +1,19 @@
+{
+  "planet": "jedha",
+  "site": 1,
+  "serverPid": 20344,
+  "seed": 20261209,
+  "requestedChunks": 25,
+  "generationWallMs": 2661.233,
+  "minimumSampleHeight": 66,
+  "maximumSampleHeight": 78,
+  "nativeMaterialSamples": {
+    "legacyoftheforce:jedha_sacred_stone": 3968,
+    "legacyoftheforce:jedha_windstone": 64
+  },
+  "actors": [
+    "82216dfc-f1fa-3a55-95f9-db5471924c1a",
+    "16e5ef24-de54-314b-b93f-56f61030165e"
+  ],
+  "scope": "Fresh native terrain; OP spectator camera fixture, not paid travel"
+}

@@ -1,3 +1,18 @@
+## WEB-01 — page de présentation et 12 captures natives livrées
+
+12 décembre 2026 : jeu lancé sur l'écran 3, client natif 11720, serveur dédié sur copie isolée. Douze PNG originaux : Force, doubles sabres, speeder, atelier, profil, boss et les six mondes. Aucun photomontage de gameplay ; scènes préparées, boss immobilisé pour le portrait, pas de nouvelle victoire/fabrication revendiquée. Les 49 fichiers du monde source sont inchangés.
+
+`website/index.html`, `styles.css`, `app.js`, emblème original et assets : page française avec sélecteur planétaire, galerie native agrandissable et guide/téléchargements. Harnais sous `src/gameTest` uniquement ; import des originaux par `scripts/import-showcase-assets.py`. Mini-plan, préparation et résultats dans `docs/15_PAGE_PRESENTATION.md`. Compilation gameTest réussie, syntaxe JavaScript vérifiée ; 12 empreintes/dimensions/copies exactes, 28 références HTML et liens de fichiers vérifiés. Rendu grand/petit écran, six onglets, Home, menu, dialogue/Échap/focus et FAQ observés ; aucun débordement ni erreur console relevé. Preuves `docs/validation/web-showcase/`.
+
+Session laissée ouverte à Endor avec HUD, sabres et véhicule ; personnage de démonstration invulnérable. Aperçu web local `http://127.0.0.1:8765/` ; page également ouvrable directement depuis le dépôt, sans serveur ni build. Aucun site public annoncé. Aucun changement de production ni nouvelle campagne complète de gameplay nécessaire pour ce lot de présentation.
+
+## PLAN-ART-01 — aperçu 1.2.0 archivé, contrôle solo restant
+
+L'entrée précédente « vérification à lancer » est désormais historique. Développements et corrections regroupés, 158 JUnit sans échec, 24 images pa02 sur six dimensions/deux clients et huit vues pa03 Endor/Jedha archivées dans `docs/validation/planets-redesign/`. Reprise d'arches inspectée, serveur installé démarré deux fois avec données conservées ; les preuves distinguent les candidats. Rapport 14 mis à jour.
+
+`dist/legacyoftheforce-1.2.0.jar`, 7 303 390 octets, SHA256 E31D22D4A8728FCBA79BF900D3EDD432708B778A6FC308482EC25C01DE5B2ADC. Métadonnées/tag sand seuls modifiés depuis le candidat pa03. **Aperçu : passage solo des six mondes non validé**, précédemment suspendu à l'avertissement expérimental. Les photos web dédiées ne remplacent pas cette vérification. Versions livrées 1.0/1.1 préservées. Prochaine validation du mod : terminer ce passage solo ; ne pas annoncer une clôture 1.2.0 sur la seule page web.
+
+---
 ## PLAN-ART-01 — refonte des six mondes développée, vérification à lancer
 
 Demande9décembre2026 : univers planétaires distincts du vanilla. Mini-plan14, classes PlanetTerrainBlocks/AlienLandscapeFeature/PlanetAmbience, six reliefs propres dont Ilum,24matériaux/végétaux originaux et six boucles ambiantes originales. Palettes/sky/fog/eau et brumes client des six dimensions, formations glaciaires/hoodoos/arches/colonnes basaltiques/végétation à racines. Recettes de planches pour les nouveaux bois ; sols raccordés aux effets environnementaux existants et tags de récolte/construction.

@@ -43,7 +43,7 @@ public final class WebShowcaseScenes {
                     actor.getAbilities().invulnerable=true;actor.onUpdateAbilities();actor.setHealth(20);
                     if(key.equals("boss-stage")){
                         sceneLevel.setBlock(center.above(),BossContent.altar(BossKind.FLAME_LORD).defaultBlockState(),2);
-                        actor.teleportTo(sceneLevel,x+.5,y+1,z+2.5,180,0);
+                        actor.teleportTo(sceneLevel,x+1.5,y+1,z+.5,165,0);
                     }
                     return 1;
                 }
@@ -53,13 +53,16 @@ public final class WebShowcaseScenes {
                     actor.setGameMode(GameType.SURVIVAL);actor.teleportTo(sceneLevel,center.getX()+.5,center.getY()+1,center.getZ()+6.5,150,0);
                 }else if(key.equals("force")){
                     var target=center.above(2);
-                    for(int dx=-1;dx<=1;dx++)for(int dy=0;dy<=1;dy++)sceneLevel.setBlock(target.offset(dx,dy,0),Blocks.CHISELED_STONE_BRICKS.defaultBlockState(),2);
+                    for(int dx=-1;dx<=1;dx++)for(int dy=0;dy<=1;dy++)sceneLevel.setBlock(target.offset(dx,dy,0),Blocks.COBBLESTONE.defaultBlockState(),2);
                     actor.teleportTo(sceneLevel,center.getX()+.5,center.getY()+1,center.getZ()+6.5,180,0);
                     actor.lookAt(EntityAnchorArgument.Anchor.EYES,Vec3.atCenterOf(target));
-                    if(server.getCommands().getDispatcher().execute("lotf force group",actor.createCommandSourceStack())!=1)throw new IllegalStateException("Native Force grab refused");
-                    actor.lookAt(EntityAnchorArgument.Anchor.EYES,Vec3.atCenterOf(target.above(2)));
                 }else if(key.equals("speeder")){
                     server.getCommands().performPrefixedCommand(actor.createCommandSourceStack(),"lotf force cancel");
+                    // Clear only the photo props restored by the previous Force scene.
+                    for(int dx=-8;dx<=8;dx++)for(int dz=-8;dz<=8;dz++)for(int dy=1;dy<=10;dy++){
+                        var prop=center.offset(dx,dy,dz);
+                        if(sceneLevel.getBlockState(prop).is(Blocks.COBBLESTONE))sceneLevel.setBlock(prop,Blocks.AIR.defaultBlockState(),2);
+                    }
                     var modules=new ArrayList<SpeederBlueprint.PlacedModule>();
                     for(int x=0;x<5;x++)add(modules,"chassis_light",x,0,1);
                     for(int z:new int[]{0,2}){add(modules,"thruster_vector",0,0,z);add(modules,"armor_plate",2,0,z);add(modules,"lamp_module",4,0,z);}
@@ -68,7 +71,7 @@ public final class WebShowcaseScenes {
                     var at=Vec3.atCenterOf(center.above());var vehicle=new SpeederEntity(SpeederContent.VEHICLE.get(),sceneLevel);
                     vehicle.initialize(VehicleState.create(UUID.randomUUID(),actor.getUUID(),design,new VehicleState.Pose(sceneLevel.dimension().location(),at.x,at.y,at.z),100));
                     sceneLevel.addFreshEntity(vehicle);actor.setGameMode(GameType.SPECTATOR);
-                    actor.teleportTo(sceneLevel,at.x+3.1,at.y+.7,at.z+3.1,135,20);actor.lookAt(EntityAnchorArgument.Anchor.EYES,at.add(0,.35,0));
+                    actor.teleportTo(sceneLevel,center.getX()+2.4,center.getY()+1.4,center.getZ()+2.4,135,28);
                 }else if(key.equals("workshop")){
                     server.getCommands().performPrefixedCommand(actor.createCommandSourceStack(),"lotf force cancel");actor.setGameMode(GameType.SURVIVAL);
                     sceneLevel.setBlock(center.above(),com.legacyoftheforce.lightsaber.SaberContent.WORKSHOP.get().defaultBlockState(),2);

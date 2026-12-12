@@ -1,0 +1,16 @@
+{
+  "scope": "Native landscape/camera fixture; aesthetic review separate",
+  "pid": 6216,
+  "source": "ba67c7dc86e794fd4469c1f6bcdac9a0186f06ce",
+  "artifactSha256": "58EB2466A160AA893C8AA01721D8495EAE7D3917D636D7723117A59C65F530B7",
+  "case": "tatooine_0",
+  "dimension": "legacyoftheforce:tatooine",
+  "display": "3",
+  "nativeFrames": 869,
+  "minimumDisplayedFps": 140,
+  "maximumDisplayedFps": 144,
+  "x": 176.0,
+  "y": 129.0,
+  "z": 176.0,
+  "biome": "legacyoftheforce:tatooine_canyons"
+}

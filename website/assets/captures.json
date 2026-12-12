@@ -1,0 +1,137 @@
+{
+  "scope": "Original Minecraft framebuffer captures; staged demonstration, no invented gameplay images",
+  "images": [
+    {
+      "image": "sabers.png",
+      "sha256": "ee4e126d1c33c0e127c2ccde74434ccf49e177e5240b804f819c59d667d2a8de",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_sabers.png",
+      "scene": "sabers",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:endor",
+      "fps": 138,
+      "screen": "world"
+    },
+    {
+      "image": "force.png",
+      "sha256": "0782f9503eab2b3f02d77def4e037f1facfa36aabcc11b5a26ee89d488ea2bcb",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_force.png",
+      "scene": "force",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:endor",
+      "fps": 128,
+      "screen": "world"
+    },
+    {
+      "image": "workshop.png",
+      "sha256": "4310f725cdaec00b31ce6cc55aff04e71354ec7db6c8cefd939aa9a2ddf28314",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_workshop.png",
+      "scene": "workshop",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:endor",
+      "fps": 125,
+      "screen": "SaberWorkshopScreen"
+    },
+    {
+      "image": "progression.png",
+      "sha256": "8abe24713a6032b23ef31331e05c59ff5df96d12c73cbf01c790e561c5bf0dfa",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_progression.png",
+      "scene": "progression",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:endor",
+      "fps": 141,
+      "screen": "SkillScreen"
+    },
+    {
+      "image": "boss.png",
+      "sha256": "f760ba4971a336361918fe0388b8d13fa2f00f949258e57f985e6832407a5581",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_boss.png",
+      "scene": "boss",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:mustafar",
+      "fps": 133,
+      "screen": "world"
+    },
+    {
+      "image": "speeder.png",
+      "sha256": "1bab3939a8cbfa010cdf9ba546988ab7bd09b59b26f5676aed87f716ca515a87",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_speeder_detail.png",
+      "scene": "speeder_detail",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:endor",
+      "fps": 144,
+      "screen": "world"
+    },
+    {
+      "image": "planet-ilum.png",
+      "sha256": "1ca904f3711dc3e5f1e9dbc43801e319d04e8b34208f1fb764f56709768e69ef",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_planet_ilum.png",
+      "scene": "planet_ilum",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:ilum",
+      "fps": 139,
+      "screen": "world"
+    },
+    {
+      "image": "planet-tatooine.png",
+      "sha256": "c454d6dcda63ef39873a3cfb6dbbe5fe75b7a610e2161b1f9c2b62555342b6a7",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_planet_tatooine.png",
+      "scene": "planet_tatooine",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:tatooine",
+      "fps": 143,
+      "screen": "world"
+    },
+    {
+      "image": "planet-endor.png",
+      "sha256": "e552a2ed0eaf7bd95a09db9485fff6660b712c7734e5af69c1d88806540f94a4",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_planet_endor.png",
+      "scene": "planet_endor",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:endor",
+      "fps": 126,
+      "screen": "world"
+    },
+    {
+      "image": "planet-mustafar.png",
+      "sha256": "f8e9667130df735c2002db542ae7e53d4213a0535dd643f474c86deaf51ca268",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_planet_mustafar.png",
+      "scene": "planet_mustafar",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:mustafar",
+      "fps": 142,
+      "screen": "world"
+    },
+    {
+      "image": "planet-dagobah.png",
+      "sha256": "7d0da21d47337daf64e9a4fa3b775ba520b296d44007fb915e2357aa2398a00e",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_planet_dagobah.png",
+      "scene": "planet_dagobah",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:dagobah",
+      "fps": 142,
+      "screen": "world"
+    },
+    {
+      "image": "planet-jedha.png",
+      "sha256": "e8726dd9b53f73298ad5080ce7bc69a0aa58bd78a69be69da1618abbe3d4f46a",
+      "nativeCapture": "run-planets-client-web03-one/screenshots/showcase_planet_jedha.png",
+      "scene": "planet_jedha",
+      "scope": "Staged native demonstration; not paid crafting or a new progression validation",
+      "pid": 11720,
+      "dimension": "legacyoftheforce:jedha",
+      "fps": 143,
+      "screen": "world"
+    }
+  ]
+}

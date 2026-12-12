@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-12",
+  "scope": "Presentation website and native staged photography, not a new survival campaign",
+  "static": {
+    "htmlIdsUnique": 30,
+    "referencesChecked": 28,
+    "originalPngsHashChecked": 12,
+    "dimensions": [
+      1280,
+      720
+    ],
+    "totalPngBytes": 6073030,
+    "originalSourceWorldFilesUnchanged": 49,
+    "mainJarUnchangedSha256": "e31d22d4a8728fcba79bf900d3edd432708b778a6fc308482ec25c01de5b2adc",
+    "photoHarnessExcludedFromMainJar": true
+  },
+  "browserObserved": {
+    "desktop": [
+      1440,
+      1000
+    ],
+    "mobile": [
+      390,
+      844
+    ],
+    "horizontalOverflow": false,
+    "planetTabsAllSix": true,
+    "keyboardHome": true,
+    "nativeDialogOpenClose": true,
+    "escapeClosesAndRestoresFocus": true,
+    "mobileMenuAndAnchor": true,
+    "faqDisclosure": true,
+    "consoleErrorsOrWarnings": []
+  },
+  "nativeSession": {
+    "clientPid": 11720,
+    "display": 3,
+    "actor": "FinalOne",
+    "photoCopy": "run-design-web01/world",
+    "leftOpenAt": "Endor demo clearing, survival, invulnerable, two saved sabers, parked demo speeder, HUD visible"
+  }
+}

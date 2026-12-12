@@ -1,0 +1,16 @@
+{
+  "scope": "Native landscape/camera fixture; aesthetic review separate",
+  "pid": 14196,
+  "source": "89dd8dac7ebfaf13053d445f664d3fdd56fd4cab",
+  "artifactSha256": "263C1FF8605C0E3C0185243A8B962E9FEB063820FDC0AEE87276D213C5CCDD56",
+  "case": "ilum_0",
+  "dimension": "minecraft:overworld",
+  "display": "3",
+  "nativeFrames": 869,
+  "minimumDisplayedFps": 144,
+  "maximumDisplayedFps": 144,
+  "x": -6.5,
+  "y": 68.0,
+  "z": -12.5,
+  "biome": "minecraft:plains"
+}

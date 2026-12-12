@@ -1,0 +1,357 @@
+{
+  "scope": "Native dimensions, framebuffers, processes, saved construction and inventory; aesthetic/listening judgment separate",
+  "campaigns": [
+    {
+      "run": "pa02",
+      "artifactSha256": "58EB2466A160AA893C8AA01721D8495EAE7D3917D636D7723117A59C65F530B7",
+      "frames": [
+        {
+          "actor": "one",
+          "planet": "ilum",
+          "site": 0,
+          "sha256": "64CCDA8EE03ECB768826DA99CDB4D9213BD93184248A6A39DB79FC463638BB0F",
+          "pid": 6216,
+          "nativeFrames": 867,
+          "minimumDisplayedFps": 135,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "ilum",
+          "site": 0,
+          "sha256": "FEC7F7921E5660A941BA39C25CF51DB6F9F267B5B26C4A1F8817671BC4BD6185",
+          "pid": 8564,
+          "nativeFrames": 868,
+          "minimumDisplayedFps": 134,
+          "maximumDisplayedFps": 145
+        },
+        {
+          "actor": "one",
+          "planet": "ilum",
+          "site": 1,
+          "sha256": "389B9D112D19E8CBEB61A3F463FDE6C99FBA6E76D5C2649A60B3A2363F69037E",
+          "pid": 6216,
+          "nativeFrames": 857,
+          "minimumDisplayedFps": 136,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "ilum",
+          "site": 1,
+          "sha256": "9154CD0109AD619274AC6AEC515DD0455D746256D051A9F7E4F30CFF9EE9D433",
+          "pid": 8564,
+          "nativeFrames": 856,
+          "minimumDisplayedFps": 135,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "tatooine",
+          "site": 0,
+          "sha256": "DF595C7F8405796E4ABF1AD67C9F0C3207BFB4C2E47CD3170CAA93B0B36D9895",
+          "pid": 6216,
+          "nativeFrames": 869,
+          "minimumDisplayedFps": 140,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "tatooine",
+          "site": 0,
+          "sha256": "00BE8DDFE48CC504CFC110231C229494AF6676DC2A9BFE771C0FF3FE930CCFDE",
+          "pid": 8564,
+          "nativeFrames": 874,
+          "minimumDisplayedFps": 141,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "tatooine",
+          "site": 1,
+          "sha256": "91AEE9374405A0786FC5E3F50E3641A35BDCE954DF58B3B832E15036D3496AE7",
+          "pid": 6216,
+          "nativeFrames": 867,
+          "minimumDisplayedFps": 141,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "tatooine",
+          "site": 1,
+          "sha256": "EDFDD716573D41934F14EBC48C6E914905B14936F970CB42C0A4BD3CE4AE23E4",
+          "pid": 8564,
+          "nativeFrames": 865,
+          "minimumDisplayedFps": 141,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "endor",
+          "site": 0,
+          "sha256": "D99CDBE139DFB057437481639C5F749708DE1158E84BB147C2D183E6F982627C",
+          "pid": 6216,
+          "nativeFrames": 873,
+          "minimumDisplayedFps": 131,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "endor",
+          "site": 0,
+          "sha256": "4135352DD5A1B7D49ECEF09FC4F17527A4F4DE6A732FF860359F2BE2809601BE",
+          "pid": 8564,
+          "nativeFrames": 871,
+          "minimumDisplayedFps": 131,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "endor",
+          "site": 1,
+          "sha256": "75DBB6F6395063FE8718812E97503CA8A4AE66EF7D1290197711EF03557BE6C0",
+          "pid": 6216,
+          "nativeFrames": 867,
+          "minimumDisplayedFps": 139,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "endor",
+          "site": 1,
+          "sha256": "D5D65ABF76DBD99A466CF314088A29A18FAAF7BC93048123C7B3CE548862CF26",
+          "pid": 8564,
+          "nativeFrames": 876,
+          "minimumDisplayedFps": 142,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "mustafar",
+          "site": 0,
+          "sha256": "6222E1C82F31F870ED20169A7CBB5E33644AC67C7BEE3E5F3BE7A06CFC676C79",
+          "pid": 6216,
+          "nativeFrames": 878,
+          "minimumDisplayedFps": 139,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "mustafar",
+          "site": 0,
+          "sha256": "AD8A85E7D962BBB3A985E9810D944810A67371712315048062E79A76E8B50219",
+          "pid": 8564,
+          "nativeFrames": 878,
+          "minimumDisplayedFps": 138,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "mustafar",
+          "site": 1,
+          "sha256": "5408FBB7BB0B614B548234121E0F00FBB6CFE547E525F4EED48303CBB9684BC1",
+          "pid": 6216,
+          "nativeFrames": 864,
+          "minimumDisplayedFps": 140,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "mustafar",
+          "site": 1,
+          "sha256": "859F4795E67F8B21F0112FA1F489578F86C2AEF1C91AB71DB592ADFAA68CBA96",
+          "pid": 8564,
+          "nativeFrames": 861,
+          "minimumDisplayedFps": 139,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "dagobah",
+          "site": 0,
+          "sha256": "D8F11AF7410B57FFCD7CF273B0F2A6800B7F4B46AEBA97A5FD639043622EAEB0",
+          "pid": 6216,
+          "nativeFrames": 867,
+          "minimumDisplayedFps": 139,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "dagobah",
+          "site": 0,
+          "sha256": "FB29AF381A41CDEE73D29CD669D584B75F230B0C7D8AFAB6941D87FF65BF6F30",
+          "pid": 8564,
+          "nativeFrames": 869,
+          "minimumDisplayedFps": 141,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "dagobah",
+          "site": 1,
+          "sha256": "F4511BA3A4D427B3018CD135AA96E0CB31179FC061640562C58E311B897B67BC",
+          "pid": 6216,
+          "nativeFrames": 868,
+          "minimumDisplayedFps": 141,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "dagobah",
+          "site": 1,
+          "sha256": "9E0D5B231F65A75905CA001B91534C83FFF24D682EA11B03C385E9A18282232C",
+          "pid": 8564,
+          "nativeFrames": 870,
+          "minimumDisplayedFps": 143,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "jedha",
+          "site": 0,
+          "sha256": "9F42EDE9904BF6C359860E11701F3DD00A19F7934B6226AF3C5DD232F269168E",
+          "pid": 6216,
+          "nativeFrames": 864,
+          "minimumDisplayedFps": 138,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "jedha",
+          "site": 0,
+          "sha256": "C56F74C71C220768AFA305373D750B8B1DD85DD51640850D51144DD20C2E8055",
+          "pid": 8564,
+          "nativeFrames": 863,
+          "minimumDisplayedFps": 137,
+          "maximumDisplayedFps": 145
+        },
+        {
+          "actor": "one",
+          "planet": "jedha",
+          "site": 1,
+          "sha256": "55A628A38C0A8DFF97BCDB581FE52DF5D24676A87351EACABAF9480BDC622CCE",
+          "pid": 6216,
+          "nativeFrames": 869,
+          "minimumDisplayedFps": 140,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "jedha",
+          "site": 1,
+          "sha256": "6E4890ACB8477A5A5B8E865E68E269DD3B9ACDFBBA6F1FEFA197B821E3D2B5DC",
+          "pid": 8564,
+          "nativeFrames": 866,
+          "minimumDisplayedFps": 140,
+          "maximumDisplayedFps": 144
+        }
+      ],
+      "generationMs": [
+        2545.0411,
+        2318.8625,
+        3168.9651,
+        2909.0111,
+        2421.433,
+        2278.9167,
+        2360.4038,
+        2501.1068,
+        2439.1215,
+        2479.0567,
+        3180.179,
+        3361.983
+      ]
+    },
+    {
+      "run": "pa03",
+      "artifactSha256": "612078276D45C479827EA57512FB2ECEED2CE551174CDC07BCB79964617F4076",
+      "frames": [
+        {
+          "actor": "one",
+          "planet": "endor",
+          "site": 0,
+          "sha256": "29379F98C16FEB6DB56119B6359296716E716ADE0F3AC1EAF3B3B34A74FE1FAE",
+          "pid": 16708,
+          "nativeFrames": 848,
+          "minimumDisplayedFps": 130,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "endor",
+          "site": 0,
+          "sha256": "88B7CF49B65DA7EF411DD2E39FB9D510395B34F2D0438F7E3F0E7ACFE4F218D0",
+          "pid": 1524,
+          "nativeFrames": 845,
+          "minimumDisplayedFps": 130,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "endor",
+          "site": 1,
+          "sha256": "852F4A528A64FE373AC3983982DEF2AAAC29A3957B1AD97A51C4F163AA422163",
+          "pid": 16708,
+          "nativeFrames": 855,
+          "minimumDisplayedFps": 136,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "endor",
+          "site": 1,
+          "sha256": "FB22391B480DA02FE3D0F90C8E9769478C30155C5A6DB57E77CE4595103AF837",
+          "pid": 1524,
+          "nativeFrames": 860,
+          "minimumDisplayedFps": 135,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "jedha",
+          "site": 0,
+          "sha256": "8990C33F24EB7FC86DE00A3F56C361BEC439D94DCB14324126DB036E1DBC4AC8",
+          "pid": 16708,
+          "nativeFrames": 875,
+          "minimumDisplayedFps": 141,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "jedha",
+          "site": 0,
+          "sha256": "BBEAF1053E3BD304CC93BCF2E2AC7F4CBACDE7E8AB4FE8FB8B23F3BCF3AB565F",
+          "pid": 1524,
+          "nativeFrames": 871,
+          "minimumDisplayedFps": 139,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "one",
+          "planet": "jedha",
+          "site": 1,
+          "sha256": "726603B6249A8B5F83E7012293E44CC709A97DECA573FF77CB75919218752A40",
+          "pid": 16708,
+          "nativeFrames": 865,
+          "minimumDisplayedFps": 142,
+          "maximumDisplayedFps": 144
+        },
+        {
+          "actor": "two",
+          "planet": "jedha",
+          "site": 1,
+          "sha256": "80440ADCCEA46B5C1D9F9C4C251E83F8CBFD899AA8B9ACE79E76231B70217E6C",
+          "pid": 1524,
+          "nativeFrames": 861,
+          "minimumDisplayedFps": 141,
+          "maximumDisplayedFps": 144
+        }
+      ],
+      "generationMs": [
+        2473.2444,
+        2245.2867,
+        2778.207,
+        2661.233
+      ]
+    }
+  ]
+}

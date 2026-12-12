@@ -1,0 +1,16 @@
+{
+  "scope": "Native landscape/camera fixture; aesthetic review separate",
+  "pid": 8564,
+  "source": "ba67c7dc86e794fd4469c1f6bcdac9a0186f06ce",
+  "artifactSha256": "58EB2466A160AA893C8AA01721D8495EAE7D3917D636D7723117A59C65F530B7",
+  "case": "dagobah_1",
+  "dimension": "legacyoftheforce:dagobah",
+  "display": "3",
+  "nativeFrames": 870,
+  "minimumDisplayedFps": 143,
+  "maximumDisplayedFps": 144,
+  "x": 688.0,
+  "y": 86.0,
+  "z": 560.0,
+  "biome": "legacyoftheforce:dagobah_drowned_marsh"
+}

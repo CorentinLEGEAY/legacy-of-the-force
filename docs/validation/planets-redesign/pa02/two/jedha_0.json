@@ -1,0 +1,16 @@
+{
+  "scope": "Native landscape/camera fixture; aesthetic review separate",
+  "pid": 8564,
+  "source": "ba67c7dc86e794fd4469c1f6bcdac9a0186f06ce",
+  "artifactSha256": "58EB2466A160AA893C8AA01721D8495EAE7D3917D636D7723117A59C65F530B7",
+  "case": "jedha_0",
+  "dimension": "legacyoftheforce:jedha",
+  "display": "3",
+  "nativeFrames": 863,
+  "minimumDisplayedFps": 137,
+  "maximumDisplayedFps": 145,
+  "x": 176.0,
+  "y": 116.0,
+  "z": 176.0,
+  "biome": "legacyoftheforce:jedha_sacred_dunes"
+}

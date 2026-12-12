@@ -1,0 +1,7 @@
+{
+  "scope": "Connected arch branch correction; every other packaged byte unchanged",
+  "changed": [
+    "com/legacyoftheforce/planets/AlienLandscapeFeature.class",
+    "com/legacyoftheforce/planets/PlanetArchGeometry.class"
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "planet": "ilum",
+  "site": 0,
+  "serverPid": 21052,
+  "seed": 20261209,
+  "requestedChunks": 25,
+  "generationWallMs": 2545.0411,
+  "minimumSampleHeight": 103,
+  "maximumSampleHeight": 119,
+  "nativeMaterialSamples": {
+    "legacyoftheforce:ilum_glacier_stone": 3794,
+    "legacyoftheforce:ilum_rime": 64
+  },
+  "actors": [
+    "16e5ef24-de54-314b-b93f-56f61030165e",
+    "82216dfc-f1fa-3a55-95f9-db5471924c1a"
+  ],
+  "scope": "Fresh native terrain; OP spectator camera fixture, not paid travel"
+}

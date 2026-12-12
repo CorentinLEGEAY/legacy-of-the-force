@@ -1,0 +1,20 @@
+{
+  "planet": "endor",
+  "site": 1,
+  "serverPid": 20344,
+  "seed": 20261209,
+  "requestedChunks": 25,
+  "generationWallMs": 2245.2867,
+  "minimumSampleHeight": 109,
+  "maximumSampleHeight": 115,
+  "nativeMaterialSamples": {
+    "legacyoftheforce:endor_forest_humus": 64,
+    "legacyoftheforce:endor_lantern_fern": 7,
+    "legacyoftheforce:endor_rootstone": 3833
+  },
+  "actors": [
+    "82216dfc-f1fa-3a55-95f9-db5471924c1a",
+    "16e5ef24-de54-314b-b93f-56f61030165e"
+  ],
+  "scope": "Fresh native terrain; OP spectator camera fixture, not paid travel"
+}

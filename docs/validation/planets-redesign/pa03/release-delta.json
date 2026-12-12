@@ -1,0 +1,7 @@
+{
+  "scope": "Version metadata and native cactus support tag only; all executable bytes unchanged",
+  "changed": [
+    "META-INF/neoforge.mods.toml",
+    "data/minecraft/tags/block/sand.json"
+  ]
+}

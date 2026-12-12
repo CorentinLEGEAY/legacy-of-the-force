@@ -1,0 +1,95 @@
+[12déc.2026 16:19:57.244] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.265, --fml.neoFormVersion, 20240808.144430, --nogui]
+[12déc.2026 16:19:57.247] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13+9-LTS
+[12déc.2026 16:19:57.248] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[12déc.2026 16:19:57.366] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[12déc.2026 16:19:57.404] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/coren/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[12déc.2026 16:19:58.019] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[12déc.2026 16:19:58.021] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Legacy of the Force 1.3.0-dev (legacyoftheforce)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.265 (neoforge)
+[12déc.2026 16:19:59.128] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[12déc.2026 16:19:59.144] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[12déc.2026 16:20:00.861] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12déc.2026 16:20:06.044] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 16:20:06.045] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 16:20:06.047] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12déc.2026 16:20:06.048] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12déc.2026 16:20:06.049] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 16:20:06.116] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.265, for MC 1.21.1
+[12déc.2026 16:20:06.454] [modloading-worker-0/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: infrastructure loaded (Minecraft 1.21.1)
+[12déc.2026 16:20:07.016] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12déc.2026 16:20:07.123] [main/WARN] [net.neoforged.neoforge.common.CommonHooks/WP]: The following mods have version differences that were not resolved:
+legacyoftheforce (version 0.1.0-dev -> 1.3.0-dev)
+Things may not work well.
+[12déc.2026 16:20:07.139] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[12déc.2026 16:20:07.139] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[12déc.2026 16:20:08.436] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1362 recipes
+[12déc.2026 16:20:08.607] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1402 advancements
+[12déc.2026 16:20:08.614] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded saber finish prices
+[12déc.2026 16:20:08.615] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded seven optional adventure people
+[12déc.2026 16:20:08.620] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 12 optional quest guides
+[12déc.2026 16:20:08.625] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 17 speeder module definitions
+[12déc.2026 16:20:08.628] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 25 saber part definitions
+[12déc.2026 16:20:08.633] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 18 power definitions
+[12déc.2026 16:20:09.076] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[12déc.2026 16:20:09.076] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[12déc.2026 16:20:09.076] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[12déc.2026 16:20:09.077] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[12déc.2026 16:20:09.145] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on 127.0.0.1:25589
+[12déc.2026 16:20:09.203] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using default channel type
+[12déc.2026 16:20:09.234] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12déc.2026 16:20:09.234] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[12déc.2026 16:20:09.235] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12déc.2026 16:20:09.235] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[12déc.2026 16:20:09.254] [Server thread/INFO] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Found config file override in path .\world\serverconfig\legacyoftheforce-server.toml
+[12déc.2026 16:20:09.308] [Server thread/INFO] [net.neoforged.fml.config.ConfigTracker/CONFIG]: Found config file override in path .\world\serverconfig\legacyoftheforce-speeder.toml
+[12déc.2026 16:20:09.346] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[12déc.2026 16:20:09.554] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[12déc.2026 16:20:09.730] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 0%
+[12déc.2026 16:20:09.791] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 236 ms
+[12déc.2026 16:20:09.791] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (0.539s)! For help, type "help"
+[12déc.2026 16:20:09.825] [Server thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [legacyoftheforce]
+[12déc.2026 16:20:09.933] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[12déc.2026 16:20:16.688] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_BEGIN ilum
+[12déc.2026 16:20:19.121] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2056ms or 41 ticks behind
+[12déc.2026 16:20:23.267] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_END ilum true
+[12déc.2026 16:20:48.868] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_BEGIN tatooine
+[12déc.2026 16:20:50.255] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_END tatooine true
+[12déc.2026 16:21:01.168] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_BEGIN endor
+[12déc.2026 16:21:02.295] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_END endor true
+[12déc.2026 16:21:22.467] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_BEGIN mustafar
+[12déc.2026 16:21:26.289] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2024ms or 40 ticks behind
+[12déc.2026 16:21:33.595] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_END mustafar false
+[12déc.2026 16:21:43.216] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_BEGIN dagobah
+[12déc.2026 16:21:45.310] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_END dagobah true
+[12déc.2026 16:21:55.618] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_BEGIN jedha
+[12déc.2026 16:21:58.566] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2001ms or 40 ticks behind
+[12déc.2026 16:22:04.269] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: LOTF_GLOBAL_PROBE_END jedha true
+[12déc.2026 16:22:19.316] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping the server
+[12déc.2026 16:22:19.366] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[12déc.2026 16:22:19.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[12déc.2026 16:22:19.367] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[12déc.2026 16:22:19.385] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12déc.2026 16:22:19.400] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:dagobah
+[12déc.2026 16:22:19.407] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:jedha
+[12déc.2026 16:22:19.413] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:mustafar
+[12déc.2026 16:22:19.419] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:ilum
+[12déc.2026 16:22:19.424] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:endor
+[12déc.2026 16:22:19.431] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:tatooine
+[12déc.2026 16:22:19.437] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12déc.2026 16:22:19.444] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12déc.2026 16:22:19.459] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[12déc.2026 16:22:19.459] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (dagobah): All chunks are saved
+[12déc.2026 16:22:19.459] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (jedha): All chunks are saved
+[12déc.2026 16:22:19.460] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (mustafar): All chunks are saved
+[12déc.2026 16:22:19.460] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (ilum): All chunks are saved
+[12déc.2026 16:22:19.460] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (endor): All chunks are saved
+[12déc.2026 16:22:19.460] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (tatooine): All chunks are saved
+[12déc.2026 16:22:19.460] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12déc.2026 16:22:19.461] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12déc.2026 16:22:19.461] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12déc.2026 16:22:19.514] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: connection request gates cleared

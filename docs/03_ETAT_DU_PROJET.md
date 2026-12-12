@@ -1,3 +1,11 @@
+## RG29 — six parcours natifs validés — 12 décembre 2026
+
+Génération native version3 : Ilum/Tatooine/Endor/Dagobah/Jedha reconnus dans zone offset512 ; Mustafar absent sur128chunks, résultat conservé, puis trouvé au67e chunk de la zone256. Deux serveurs24796/30168, deux arrêts normaux0 et dimensions sauvées. Aucun collage de structure ni modification des anciens sites.
+
+Copie rg29 depuis rg29g sous verrou :96fichiers exacts. Client13256, écran3, six PNG1280×720 ; parcours réels10/18/26/16/18/18points et74/154/174/142/145/115ticks serveur. Dagobah franchit réellement sa marche dans les deux sens après dégagement. Client et serveur de marche arrêtés normalement0, aucune fermeture forcée. `check-outpost-walk.py rg29 --java <Java21>` vert : positions/ordre/aller-retour, sauvegardes natives, blocs conformes à la géométrie, source inchangée et artefact courant vérifiés. Archive54fichiers et manifest sous `walk-rg29/`. Les placements, santé/nourriture et OP de préparation restent des fixtures ; ce n'est pas une aventure continue ni un voyage payé.
+
+Inspection des PNG Dagobah/Jedha : matériaux/décors et nouvelles cartes latérales visibles, centre de visée libre ; détails sabre hors combat encore nombreux, pas une approbation artistique finale. Prochaine collecte groupée : Dagobah/Jedha deux sockets avec confirmation d'inscription native et cartes de combat compactes ; conserver tous résultats RG26 sans prétendre qu'ils certifient le nouveau JAR. Solo/relecture et installation restent ouverts.
+
 ## RG29 — dégagement des sauts et HUD de combat — 12 décembre 2026
 
 RG27 marche native : Ilum10points/79ticks, Tatooine18/89, Endor26/151 et Mustafar16/129 réussis ; Dagobah bloqué au cinquième point, Jedha non tenté. Poutre au-dessus du côté bas de la marche : deux blocs libres permettent de se tenir debout, pas de sauter sur la plateforme. Test de régression ajouté sur les72variantes/rotations : rouge avant correction,179JUnit verts ensuite, build/compilation GameTest verts. `PlanetOutpostGeometry.VERSION=3` libère la troisième hauteur du côté bas des dénivelés dans les deux sens ; génération nouvelle uniquement, aucun bloc de sauvegarde existante réécrit. Nouvelle reconnaissance naturelle six planètes RG29g, zone neuve offset512, lancée ; résultat non anticipé.

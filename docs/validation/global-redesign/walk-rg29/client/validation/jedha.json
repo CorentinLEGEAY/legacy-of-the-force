@@ -1,0 +1,11 @@
+{
+  "planet": "jedha",
+  "pid": 13256,
+  "dimension": "legacyoftheforce:jedha",
+  "nativeFrames": 659,
+  "checkpoints": 18,
+  "screenshot": "outpost-walk-jedha.png",
+  "passed": true,
+  "display": "3",
+  "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+}

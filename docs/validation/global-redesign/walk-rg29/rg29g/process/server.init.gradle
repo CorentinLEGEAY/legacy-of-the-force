@@ -1,0 +1,2 @@
+allprojects { afterEvaluate { neoForge.runs.server { gameDirectory = rootProject.file('run-global-rg29g'); systemProperty 'lotf.validation.globalArt', 'true'; systemProperty 'lotf.validation.globalWalk', 'false' } } }
+allprojects { afterEvaluate { neoForge.runs.server { systemProperty 'lotf.validation.generationOffset', '512' } } }

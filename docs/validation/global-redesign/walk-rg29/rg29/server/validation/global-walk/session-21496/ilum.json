@@ -1,0 +1,266 @@
+{
+  "schemaVersion": 1,
+  "planet": "ilum",
+  "serverPid": 21496,
+  "owner": "416f7098-70cf-322c-bfec-41907ec0fe18",
+  "layoutVersion": 3,
+  "dimension": "legacyoftheforce:ilum",
+  "initialPlacementFixture": true,
+  "paidTravelCertified": false,
+  "memoryConnection": false,
+  "endpoint": "/127.0.0.1:65277",
+  "initialHealthFoodFixture": true,
+  "inheritedEffectsCleared": true,
+  "operator": true,
+  "verifiedHeadroomBeforeAndAfter": true,
+  "origin": [
+    1783,
+    127,
+    2093
+  ],
+  "waypoints": [
+    [
+      1783,
+      127,
+      2092
+    ],
+    [
+      1783,
+      127,
+      2091
+    ],
+    [
+      1783,
+      127,
+      2090
+    ],
+    [
+      1783,
+      127,
+      2089
+    ],
+    [
+      1783,
+      127,
+      2088
+    ],
+    [
+      1783,
+      127,
+      2089
+    ],
+    [
+      1783,
+      127,
+      2090
+    ],
+    [
+      1783,
+      127,
+      2091
+    ],
+    [
+      1783,
+      127,
+      2092
+    ],
+    [
+      1783,
+      127,
+      2093
+    ]
+  ],
+  "verifiedBlocksBeforeAndAfter": 328,
+  "checkpoints": 10,
+  "nativeTicks": 74,
+  "visited": [
+    {
+      "tick": 8647,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2092.731216695594,
+      "onGround": true,
+      "index": 0
+    },
+    {
+      "tick": 8653,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2091.613222261595,
+      "onGround": true,
+      "index": 1
+    },
+    {
+      "tick": 8659,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2090.6934515818525,
+      "onGround": true,
+      "index": 2
+    },
+    {
+      "tick": 8664,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2089.7215714163212,
+      "onGround": true,
+      "index": 3
+    },
+    {
+      "tick": 8669,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2088.7202975519904,
+      "onGround": true,
+      "index": 4
+    },
+    {
+      "tick": 8684,
+      "x": 1783.5,
+      "y": 127.4952008770059,
+      "z": 2089.1502961795127,
+      "onGround": false,
+      "index": 5
+    },
+    {
+      "tick": 8691,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2090.2768666769844,
+      "onGround": true,
+      "index": 6
+    },
+    {
+      "tick": 8696,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2091.201832885926,
+      "onGround": true,
+      "index": 7
+    },
+    {
+      "tick": 8701,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2092.176643723638,
+      "onGround": true,
+      "index": 8
+    },
+    {
+      "tick": 8706,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2093.1795707091633,
+      "onGround": true,
+      "index": 9
+    }
+  ],
+  "samples": [
+    {
+      "tick": 8635,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2093.5,
+      "onGround": true
+    },
+    {
+      "tick": 8640,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2093.3745268625844,
+      "onGround": true
+    },
+    {
+      "tick": 8645,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2092.8649163340033,
+      "onGround": true
+    },
+    {
+      "tick": 8650,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2092.2853507618725,
+      "onGround": true
+    },
+    {
+      "tick": 8655,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2091.4350308315043,
+      "onGround": true
+    },
+    {
+      "tick": 8660,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2090.502326151543,
+      "onGround": true
+    },
+    {
+      "tick": 8665,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2089.5231502297606,
+      "onGround": true
+    },
+    {
+      "tick": 8670,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2088.5627422642324,
+      "onGround": true
+    },
+    {
+      "tick": 8675,
+      "x": 1783.5,
+      "y": 127.41999998688698,
+      "z": 2088.3224906410182,
+      "onGround": false
+    },
+    {
+      "tick": 8680,
+      "x": 1783.5,
+      "y": 128.25220334025371,
+      "z": 2088.6672947361485,
+      "onGround": false
+    },
+    {
+      "tick": 8685,
+      "x": 1783.5,
+      "y": 127.12129684053917,
+      "z": 2089.291850846255,
+      "onGround": true
+    },
+    {
+      "tick": 8690,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2090.1008290388286,
+      "onGround": true
+    },
+    {
+      "tick": 8695,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2091.0119223574807,
+      "onGround": true
+    },
+    {
+      "tick": 8700,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2091.978907833793,
+      "onGround": true
+    },
+    {
+      "tick": 8705,
+      "x": 1783.5,
+      "y": 127.0,
+      "z": 2092.977420722489,
+      "onGround": true
+    }
+  ],
+  "passed": true
+}

@@ -1,0 +1,275 @@
+{
+  "scope": "Six native survival walks in natural version3 outposts; initial placement/food/health/operator fixtures; original frames; absent first Mustafar search preserved.",
+  "files": [
+    {
+      "path": "client/latest.log",
+      "bytes": 10044,
+      "sha256": "638D650285AC249B8093265E35246C1BAB8032325526DD7BADF2FE92E5B6E715"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-dagobah.png",
+      "bytes": 572223,
+      "sha256": "968DCE55093F44093482B4C107FDEF7C81DC36540B76495A51574D353F670AE4"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-endor.png",
+      "bytes": 674389,
+      "sha256": "88A4BAACC0959E33AF9319EBB894C7BA0B50262D061EB561CD18E907D237C6AC"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-ilum.png",
+      "bytes": 561177,
+      "sha256": "6C09130A233CA66389473D2FB5CE7E2231E0B9665CF9F8CC4571D48E1CFF2782"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-jedha.png",
+      "bytes": 858324,
+      "sha256": "B8801208CE39F9A5942E27BC9E1E44DC372DB7518460146B5353FBDFC8447892"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-mustafar.png",
+      "bytes": 571704,
+      "sha256": "AAFDBA921F274FA64CF8168FEC367457B0F748A633376FF6E21910508EC0FEA0"
+    },
+    {
+      "path": "client/screenshots/outpost-walk-tatooine.png",
+      "bytes": 682678,
+      "sha256": "95235362146DDF618E10866841F6A4C5A2E3F2761BA95C1E69BE671AA13498BC"
+    },
+    {
+      "path": "client/validation/dagobah.json",
+      "bytes": 321,
+      "sha256": "9B7D77C9A3D9C513B3200BC1410E766BD7CF4E1C9840126C1E07F93F6F516853"
+    },
+    {
+      "path": "client/validation/endor.json",
+      "bytes": 315,
+      "sha256": "21657A7E8EB6862CD99A331284FC065D74504B49D77197F01B94B49310373162"
+    },
+    {
+      "path": "client/validation/ilum.json",
+      "bytes": 312,
+      "sha256": "6ADB3F7DBFBA0D3F21313AE22552B312EE4EE05B7CCECBA3BBD34D675F67D783"
+    },
+    {
+      "path": "client/validation/jedha.json",
+      "bytes": 315,
+      "sha256": "B62584323EDB32BD9DF2DB0971A686195EA62D5AF7291487C25EF00E45B403A9"
+    },
+    {
+      "path": "client/validation/mustafar.json",
+      "bytes": 324,
+      "sha256": "DFA52FD5199FDDBCC7A40758DBEA717C960EF2F27A2804184EF06028581EA561"
+    },
+    {
+      "path": "client/validation/review.json",
+      "bytes": 2459,
+      "sha256": "03DEB7526C054D0461EFEED7D088F1F61F1A547703DA3B28E50DD7A6E8C07B18"
+    },
+    {
+      "path": "client/validation/tatooine.json",
+      "bytes": 324,
+      "sha256": "87CCD742DA3615D406E6A06F49455A9916AB602028095D8FFDC70FFB2A069BF6"
+    },
+    {
+      "path": "rg29/process/client-console.log",
+      "bytes": 8153,
+      "sha256": "F08D3938A3F38F5105493F618A2A72B26093DB07109667D08A4B755D352AF76E"
+    },
+    {
+      "path": "rg29/process/client-process.json",
+      "bytes": 396,
+      "sha256": "EA7E62E4815BF21F5EA15845EC7DF6152479C439D673EB964A2A2A052E33EC8B"
+    },
+    {
+      "path": "rg29/process/client.args",
+      "bytes": 479,
+      "sha256": "AAF6918B48A05469B20E6A989B95D320A46C5BF9AF48D1F348AB1EE1F2E4A02A"
+    },
+    {
+      "path": "rg29/process/launcher.log",
+      "bytes": 123,
+      "sha256": "2C39E04B9C7DE261F94230E65B9D3260284F0EE80213234A0DD616FDCE8290AD"
+    },
+    {
+      "path": "rg29/process/oracle-error.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "rg29/process/oracle.json",
+      "bytes": 2176,
+      "sha256": "8CE3AA13257C050A6AAA754A346553A1AE0FE6871FFBBB63BD4B7C835CCB4511"
+    },
+    {
+      "path": "rg29/process/server-console.log",
+      "bytes": 11826,
+      "sha256": "216F55E4B6B692001FA89597D2F85DDA381C928AB370404D8178AED8F3DF7D08"
+    },
+    {
+      "path": "rg29/process/server-process.json",
+      "bytes": 106,
+      "sha256": "E7854E165C586CF278C5DE5A845911476C3A8F873DC5F29C4BF282FB731A37E5"
+    },
+    {
+      "path": "rg29/process/server.init.gradle",
+      "bytes": 218,
+      "sha256": "6CCF1796382DD0481A67DB84AFB8022792448D2F6B5DAE94052B8DBC03C70536"
+    },
+    {
+      "path": "rg29/process/source-world.json",
+      "bytes": 11821,
+      "sha256": "1C9AFE03A24A9592B682BEE7315F0467B909DA1B2A993975D3E74E75C71E8268"
+    },
+    {
+      "path": "rg29/server/latest.log",
+      "bytes": 13818,
+      "sha256": "72CD9A96BF3660870A9E3F4923DFB73E8F0FF7B1C217AB91962A33D67CE94240"
+    },
+    {
+      "path": "rg29/server/validation/global-generation/dagobah.json",
+      "bytes": 486,
+      "sha256": "72D290D445D4DEF2CEFD8FB6CF5813156F34B059A247FC89EEF32AFDEEE1574C"
+    },
+    {
+      "path": "rg29/server/validation/global-generation/endor.json",
+      "bytes": 484,
+      "sha256": "05274F6C21C10C98A79657FD8C057EE4C5CE3764F9796160B4632B2417D2DD6C"
+    },
+    {
+      "path": "rg29/server/validation/global-generation/ilum.json",
+      "bytes": 493,
+      "sha256": "09B9D41DA26C964C94395FF513E476DF21D5FBE9D96C88C464F3E4E5BAF43ADC"
+    },
+    {
+      "path": "rg29/server/validation/global-generation/jedha.json",
+      "bytes": 494,
+      "sha256": "DD49CFFEB11B1F9776A688C993BAF377111F4504C33B888FCBA336D5B1CA4153"
+    },
+    {
+      "path": "rg29/server/validation/global-generation/mustafar-attempt-0.json",
+      "bytes": 325,
+      "sha256": "3DBF18CD18E867B3AF75ADF76538CAA38F02CF3DE34DA64C85E8BAB1DC737DB9"
+    },
+    {
+      "path": "rg29/server/validation/global-generation/mustafar.json",
+      "bytes": 495,
+      "sha256": "2D33F824277CE713D8C5C29A23E50731F19FC6C900DADA6466E7C84440937D06"
+    },
+    {
+      "path": "rg29/server/validation/global-generation/tatooine.json",
+      "bytes": 488,
+      "sha256": "B1CBC5D235F6E8C631DFE22D1D43DFE650A463AAB60681E6B3F48F9DF4C51E14"
+    },
+    {
+      "path": "rg29/server/validation/global-walk/session-21496/dagobah.json",
+      "bytes": 8149,
+      "sha256": "217803447E50DCACE88875A5C05CD827E4BBF906073DF14092942784FB907890"
+    },
+    {
+      "path": "rg29/server/validation/global-walk/session-21496/endor.json",
+      "bytes": 10388,
+      "sha256": "56F5EA1F99F3883C8014FD402822E83AF24CE1B4BCF622B74D26E964278BC55E"
+    },
+    {
+      "path": "rg29/server/validation/global-walk/session-21496/ilum.json",
+      "bytes": 4431,
+      "sha256": "F84AE117DAFAD13D643EB0D647A897290EC7777046A29D47C4F962B60186768C"
+    },
+    {
+      "path": "rg29/server/validation/global-walk/session-21496/jedha.json",
+      "bytes": 6903,
+      "sha256": "5062B505DAA8C8F6D42652C6381C132EA5E8832F319E7BD22DF0AC40B3FB0263"
+    },
+    {
+      "path": "rg29/server/validation/global-walk/session-21496/mustafar.json",
+      "bytes": 7339,
+      "sha256": "B391AFC5183E9DD5923FDCC90FDC2B7FCCEE92518ED2771129AEF6EAE00BDEAC"
+    },
+    {
+      "path": "rg29/server/validation/global-walk/session-21496/tatooine.json",
+      "bytes": 7733,
+      "sha256": "154C3E98BB699BBB5C8EA43CCC6A91FBFEF2B48753702BF407EA21D98B61FED8"
+    },
+    {
+      "path": "rg29g/process/generation-first.json",
+      "bytes": 302,
+      "sha256": "A571FC9C6E0195E6EB1E0B0389C003C5C8CFC32AB9D304C8C0995ACA9EF96916"
+    },
+    {
+      "path": "rg29g/process/generation-processes.json",
+      "bytes": 384,
+      "sha256": "4BC967F4DC76EFFF459240376583E5445C5CABF1E54155FCBCB1CA144FC96632"
+    },
+    {
+      "path": "rg29g/process/second-region.init.gradle",
+      "bytes": 117,
+      "sha256": "EB2C4BF3A0E7038764FB5C7F318DBA1E6EF5FA5D5D54F52559D7F3AE27C58876"
+    },
+    {
+      "path": "rg29g/process/server-console.log",
+      "bytes": 15713,
+      "sha256": "0635FBB05245B27C0D59B85A7AA70EE8B0CC0503F9C3CD33596BF9599034F747"
+    },
+    {
+      "path": "rg29g/process/server-first.log",
+      "bytes": 13552,
+      "sha256": "9FFD632737130A62976762180D3099EA336C411FEF7FDA61FD9FE2765F167718"
+    },
+    {
+      "path": "rg29g/process/server-second-console.log",
+      "bytes": 11569,
+      "sha256": "10137416045A54561608F81050D1F96EE8507144FEF3B02316E608C38B0A6127"
+    },
+    {
+      "path": "rg29g/process/server.init.gradle",
+      "bytes": 336,
+      "sha256": "F096A89483C32E2A4EFE15E259421F09B643EFD42C7A2E12E94FF3311054380F"
+    },
+    {
+      "path": "rg29g/process/source-world.json",
+      "bytes": 5753,
+      "sha256": "C432E53983B0B058E1F36580C831BE3470644BEC36F207E8DB5C4D81F3103FC8"
+    },
+    {
+      "path": "rg29g/server/latest.log",
+      "bytes": 11764,
+      "sha256": "A2A88323434CE353B8E0876A3F35C92BCB028A14EE5FC1A737279AAEFF70C700"
+    },
+    {
+      "path": "rg29g/server/validation/global-generation/dagobah.json",
+      "bytes": 486,
+      "sha256": "72D290D445D4DEF2CEFD8FB6CF5813156F34B059A247FC89EEF32AFDEEE1574C"
+    },
+    {
+      "path": "rg29g/server/validation/global-generation/endor.json",
+      "bytes": 484,
+      "sha256": "05274F6C21C10C98A79657FD8C057EE4C5CE3764F9796160B4632B2417D2DD6C"
+    },
+    {
+      "path": "rg29g/server/validation/global-generation/ilum.json",
+      "bytes": 493,
+      "sha256": "09B9D41DA26C964C94395FF513E476DF21D5FBE9D96C88C464F3E4E5BAF43ADC"
+    },
+    {
+      "path": "rg29g/server/validation/global-generation/jedha.json",
+      "bytes": 494,
+      "sha256": "DD49CFFEB11B1F9776A688C993BAF377111F4504C33B888FCBA336D5B1CA4153"
+    },
+    {
+      "path": "rg29g/server/validation/global-generation/mustafar-attempt-0.json",
+      "bytes": 325,
+      "sha256": "3DBF18CD18E867B3AF75ADF76538CAA38F02CF3DE34DA64C85E8BAB1DC737DB9"
+    },
+    {
+      "path": "rg29g/server/validation/global-generation/mustafar.json",
+      "bytes": 495,
+      "sha256": "2D33F824277CE713D8C5C29A23E50731F19FC6C900DADA6466E7C84440937D06"
+    },
+    {
+      "path": "rg29g/server/validation/global-generation/tatooine.json",
+      "bytes": 488,
+      "sha256": "B1CBC5D235F6E8C631DFE22D1D43DFE650A463AAB60681E6B3F48F9DF4C51E14"
+    }
+  ]
+}

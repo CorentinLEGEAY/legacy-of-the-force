@@ -1,0 +1,1 @@
+allprojects { afterEvaluate { neoForge.runs.server { systemProperty 'lotf.validation.generationOffset', '256' } } }

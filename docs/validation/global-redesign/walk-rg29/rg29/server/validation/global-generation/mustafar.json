@@ -1,0 +1,20 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": true,
+  "layoutVersion": 3,
+  "startChunkIndex": 256,
+  "planet": "mustafar",
+  "serverPid": 30168,
+  "seed": 20261202,
+  "scannedChunks": 67,
+  "generationWallMs": 7607.105300000003,
+  "totalWallMs": 7930.8766,
+  "chunkX": 98,
+  "chunkZ": 116,
+  "baseY": 73,
+  "variant": 1,
+  "rotation": 2,
+  "exactNativeBlocks": 360,
+  "structureReferences": 0,
+  "generatedRatherThanPasted": true
+}

@@ -1,0 +1,18 @@
+{
+  "jarSha256": "D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A",
+  "servers": [
+    {
+      "forced": false,
+      "runnerExitCode": 0,
+      "serverPid": 24796,
+      "generationOffset": 512
+    },
+    {
+      "forced": false,
+      "runnerExitCode": 0,
+      "serverPid": 30168,
+      "generationOffset": 256
+    }
+  ],
+  "source": "569c836"
+}

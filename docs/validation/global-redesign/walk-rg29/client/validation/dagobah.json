@@ -1,0 +1,11 @@
+{
+  "planet": "dagobah",
+  "pid": 13256,
+  "dimension": "legacyoftheforce:dagobah",
+  "nativeFrames": 773,
+  "checkpoints": 18,
+  "screenshot": "outpost-walk-dagobah.png",
+  "passed": true,
+  "display": "3",
+  "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+}

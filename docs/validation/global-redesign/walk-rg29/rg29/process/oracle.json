@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "run": "rg29",
+  "jarSha256": "D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A",
+  "packagedFilesCompared": 1766,
+  "harnessClassesExcluded": 254,
+  "serverPid": 21496,
+  "clientPid": 13256,
+  "cases": [
+    {
+      "planet": "ilum",
+      "nativeCheckpoints": 10,
+      "nativeTicks": 74,
+      "screenshot": "run-global-client-rg29/screenshots/outpost-walk-ilum.png",
+      "sha256": "6C09130A233CA66389473D2FB5CE7E2231E0B9665CF9F8CC4571D48E1CFF2782"
+    },
+    {
+      "planet": "tatooine",
+      "nativeCheckpoints": 18,
+      "nativeTicks": 154,
+      "screenshot": "run-global-client-rg29/screenshots/outpost-walk-tatooine.png",
+      "sha256": "95235362146DDF618E10866841F6A4C5A2E3F2761BA95C1E69BE671AA13498BC"
+    },
+    {
+      "planet": "endor",
+      "nativeCheckpoints": 26,
+      "nativeTicks": 174,
+      "screenshot": "run-global-client-rg29/screenshots/outpost-walk-endor.png",
+      "sha256": "88A4BAACC0959E33AF9319EBB894C7BA0B50262D061EB561CD18E907D237C6AC"
+    },
+    {
+      "planet": "mustafar",
+      "nativeCheckpoints": 16,
+      "nativeTicks": 142,
+      "screenshot": "run-global-client-rg29/screenshots/outpost-walk-mustafar.png",
+      "sha256": "AAFDBA921F274FA64CF8168FEC367457B0F748A633376FF6E21910508EC0FEA0"
+    },
+    {
+      "planet": "dagobah",
+      "nativeCheckpoints": 18,
+      "nativeTicks": 145,
+      "screenshot": "run-global-client-rg29/screenshots/outpost-walk-dagobah.png",
+      "sha256": "968DCE55093F44093482B4C107FDEF7C81DC36540B76495A51574D353F670AE4"
+    },
+    {
+      "planet": "jedha",
+      "nativeCheckpoints": 18,
+      "nativeTicks": 115,
+      "screenshot": "run-global-client-rg29/screenshots/outpost-walk-jedha.png",
+      "sha256": "B8801208CE39F9A5942E27BC9E1E44DC372DB7518460146B5353FBDFC8447892"
+    }
+  ],
+  "verifiedSavedBlocks": 1765,
+  "sourceWorldUnchanged": true,
+  "scope": "One real socket, survival walking and native jumps; initial health/food/placement and OP command fixtures",
+  "paidTravelCertified": false,
+  "continuousSurvivalAdventureCertified": false,
+  "artisticApprovalCertified": false
+}

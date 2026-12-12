@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "passed": true,
+  "pid": 13256,
+  "owner": "416f7098-70cf-322c-bfec-41907ec0fe18",
+  "artifactSha256": "D89605892EBC567E5CB4D8ADD57CB4DB892047EAFFA954CA4AEFC7D10F32015A",
+  "source": "569c83669c6e7075d1c9ba4f7ef4452abf371668",
+  "results": [
+    {
+      "planet": "ilum",
+      "pid": 13256,
+      "dimension": "legacyoftheforce:ilum",
+      "nativeFrames": 462,
+      "checkpoints": 10,
+      "screenshot": "outpost-walk-ilum.png",
+      "passed": true,
+      "display": "3",
+      "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+    },
+    {
+      "planet": "tatooine",
+      "pid": 13256,
+      "dimension": "legacyoftheforce:tatooine",
+      "nativeFrames": 687,
+      "checkpoints": 18,
+      "screenshot": "outpost-walk-tatooine.png",
+      "passed": true,
+      "display": "3",
+      "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+    },
+    {
+      "planet": "endor",
+      "pid": 13256,
+      "dimension": "legacyoftheforce:endor",
+      "nativeFrames": 788,
+      "checkpoints": 26,
+      "screenshot": "outpost-walk-endor.png",
+      "passed": true,
+      "display": "3",
+      "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+    },
+    {
+      "planet": "mustafar",
+      "pid": 13256,
+      "dimension": "legacyoftheforce:mustafar",
+      "nativeFrames": 710,
+      "checkpoints": 16,
+      "screenshot": "outpost-walk-mustafar.png",
+      "passed": true,
+      "display": "3",
+      "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+    },
+    {
+      "planet": "dagobah",
+      "pid": 13256,
+      "dimension": "legacyoftheforce:dagobah",
+      "nativeFrames": 773,
+      "checkpoints": 18,
+      "screenshot": "outpost-walk-dagobah.png",
+      "passed": true,
+      "display": "3",
+      "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+    },
+    {
+      "planet": "jedha",
+      "pid": 13256,
+      "dimension": "legacyoftheforce:jedha",
+      "nativeFrames": 659,
+      "checkpoints": 18,
+      "screenshot": "outpost-walk-jedha.png",
+      "passed": true,
+      "display": "3",
+      "scope": "Native survival walking/jumping through saved worldgen, initial placement fixture; not paid travel"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": true,
+  "layoutVersion": 3,
+  "startChunkIndex": 512,
+  "planet": "jedha",
+  "serverPid": 24796,
+  "seed": 20261202,
+  "scannedChunks": 78,
+  "generationWallMs": 8503.609999999999,
+  "totalWallMs": 8650.0584,
+  "chunkX": 109,
+  "chunkZ": 132,
+  "baseY": 103,
+  "variant": 0,
+  "rotation": 3,
+  "exactNativeBlocks": 300,
+  "structureReferences": 0,
+  "generatedRatherThanPasted": true
+}

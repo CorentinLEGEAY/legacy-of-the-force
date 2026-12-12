@@ -1,0 +1,20 @@
+{
+  "scope": "Native generation and exact prefab recognition; no artificial structure placement",
+  "found": true,
+  "layoutVersion": 3,
+  "startChunkIndex": 512,
+  "planet": "tatooine",
+  "serverPid": 24796,
+  "seed": 20261202,
+  "scannedChunks": 6,
+  "generationWallMs": 1376.6523,
+  "totalWallMs": 1386.3719,
+  "chunkX": 101,
+  "chunkZ": 128,
+  "baseY": 145,
+  "variant": 2,
+  "rotation": 3,
+  "exactNativeBlocks": 317,
+  "structureReferences": 0,
+  "generatedRatherThanPasted": true
+}

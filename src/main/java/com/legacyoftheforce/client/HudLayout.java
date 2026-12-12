@@ -21,7 +21,8 @@ public final class HudLayout {
     }
     static int top() { return top; }
     static boolean bossBar() {return bossBar;}
-    static int instrumentWidth(int guiWidth) {return Math.min(180,Math.max(1,(guiWidth-24)/2));}
+    // Keep a full third of the viewport free between the two combat instruments.
+    static int instrumentWidth(int guiWidth) {return Math.min(160,Math.max(1,(guiWidth-24)/3));}
     static void progressBottom(int value) { progressBottom = value; }
     static void reserveTop(int value) {top=Math.max(top,value);}
     static int combatTop() {return Math.max(top,progressBottom+8);}

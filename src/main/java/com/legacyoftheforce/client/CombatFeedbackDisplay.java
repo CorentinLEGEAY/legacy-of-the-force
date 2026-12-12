@@ -19,7 +19,8 @@ public final class CombatFeedbackDisplay {
                 ||!ClientConfig.SHOW_HUD.get()||!SaberHud.isShowingVitals()||mc.options.narrator().get()!=NarratorStatus.OFF)return;
         // Normal-priority consumers still receive the original message before display filtering.
         if(event.getMessage().getContents() instanceof TranslatableContents text
-                &&text.getKey().equals("saber.legacyoftheforce.combo_hit"))event.setCanceled(true);
+                &&(text.getKey().equals("saber.legacyoftheforce.combo_hit")
+                ||text.getKey().equals("saber.legacyoftheforce.endurance")))event.setCanceled(true);
     }
     private CombatFeedbackDisplay(){}
 }

@@ -1,0 +1,151 @@
+{
+  "date": "2026-12-12",
+  "scope": "Original one-case native campaign, including failures; no discarded attempt or retouched framebuffer",
+  "files": [
+    {
+      "path": "campaign/artifact-final.json",
+      "bytes": 157,
+      "sha256": "832DC1F9C04DC26A283D66474973D51C4A6442CC6A723B3F3F7B07F8E31C32EF"
+    },
+    {
+      "path": "campaign/artifact-initial.json",
+      "bytes": 157,
+      "sha256": "832DC1F9C04DC26A283D66474973D51C4A6442CC6A723B3F3F7B07F8E31C32EF"
+    },
+    {
+      "path": "campaign/candidate-inputs.json",
+      "bytes": 46773,
+      "sha256": "E5DCF012BE15604AA59142710E290DE75AAD8AD2647B8D217A27035B2FEA9CC9"
+    },
+    {
+      "path": "campaign/ilum-oracle-error.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "campaign/ilum-oracle.json",
+      "bytes": 754,
+      "sha256": "F64891779F22437D6A2A62048B92A5C4C31FE85F9ABDCDD35F19F83B8A6CB2F4"
+    },
+    {
+      "path": "campaign/ilum-session.log",
+      "bytes": 339,
+      "sha256": "81AD9E2738D1A92ECF198CA11572E144E5E0ABDF8371DF4EF62BD0858066009D"
+    },
+    {
+      "path": "campaign/result.json",
+      "bytes": 470,
+      "sha256": "FCD1B3D162E0FC9A6FA1A5757083285F30906AA36F6F8E16BDE10D60F646F2B1"
+    },
+    {
+      "path": "ilum/client-one/client.log",
+      "bytes": 17175,
+      "sha256": "1E256EEA20A544F8CAFFA86C98EF398E4B417DA5EAFED65203DC522472D6D9C3"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-frost_lord-phase1.png",
+      "bytes": 381738,
+      "sha256": "C870CF7F14DCB104E101675BE116534F6BBDFA6F7C31635D34DCB78DC91FC958"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-frost_lord-phase2.png",
+      "bytes": 351596,
+      "sha256": "7404CE2300C4D5EE7BD5AD46D98F1EBB56A554797FAEA8A7037FA162FEE476BD"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-frost_lord-phase3.png",
+      "bytes": 204290,
+      "sha256": "D5AD6F02FE6AA83AD5BF6C300DBCB6B8113243486C78D6A93AD65705514C8236"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-guardian-phase1.png",
+      "bytes": 405464,
+      "sha256": "14B1462A6642FA50F6632BDE1FAD77857CD088B8684169B8736A255D5A022681"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-guardian-phase2.png",
+      "bytes": 402368,
+      "sha256": "77C1D2D2FA0AD839BC6645594DD20E89BACE512207021BFC787270FE99A0EF7D"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-guardian-phase3.png",
+      "bytes": 529890,
+      "sha256": "3B0AF2AC47D76CEF17A566319469E6F9A74480242ABB5E30793B29C463FFDD70"
+    },
+    {
+      "path": "ilum/client-one/validation/boss-network-client.nbt",
+      "bytes": 1216,
+      "sha256": "D90730BD65B99CA62C5293A82706E155689AA6435A3251C6A4DD92D3E5610FD2"
+    },
+    {
+      "path": "ilum/client-two/client.log",
+      "bytes": 16987,
+      "sha256": "F178514D8CCCA791100AA6840E9BBBB4A74F271B5C11901BDACA0CAF0DFB6D2F"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-frost_lord-phase1.png",
+      "bytes": 379557,
+      "sha256": "E023A8046EAD2D087E49E397334AEBDE588974ABD61D80BC844C42D2BC40C340"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-frost_lord-phase2.png",
+      "bytes": 386662,
+      "sha256": "9FE188D1E25796778A0828BF05BEDC1C6B849A18E61BCAABF4771EC0723F8067"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-frost_lord-phase3.png",
+      "bytes": 188227,
+      "sha256": "96B3A32D9292D1AD3460E251B45B7263132FCB0002F2224852345C7DB78901BD"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-guardian-phase1.png",
+      "bytes": 392608,
+      "sha256": "FE8F20E25B724DD06F0BFAD1761720CE14600681845001A1F51B2F59C641DD28"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-guardian-phase2.png",
+      "bytes": 455808,
+      "sha256": "1D3BFC095417EEBAA5FA419AF504436C832AEC722E663FABD4FDBA442101478E"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-guardian-phase3.png",
+      "bytes": 479762,
+      "sha256": "786549B0CDC31DAA1F9075C00B9C58EAF01EFFDEB7C95805FF667CEEF62B9661"
+    },
+    {
+      "path": "ilum/client-two/validation/boss-network-client.nbt",
+      "bytes": 1102,
+      "sha256": "D936FFBCC6F68C03369C58278305E5D4AA5D0394B57C04AD80BAA3CCB8732824"
+    },
+    {
+      "path": "ilum/processes.json",
+      "bytes": 640,
+      "sha256": "1ECCC3F4FCC4DA89004D18D986B62DAFBB2415AEB9374DBC0F8B103CDD6193A3"
+    },
+    {
+      "path": "ilum/server-players/1bb6a541-6980-38fc-a853-181de9eb31d8.dat",
+      "bytes": 2375,
+      "sha256": "FD2615EEB425B43F5B4245ED99E6E02176E4BE4C5C9A9B3C1195FC770D0250DD"
+    },
+    {
+      "path": "ilum/server-players/9713e147-c047-3ed9-aaac-6df18d3deefa.dat",
+      "bytes": 2549,
+      "sha256": "A33431CC147CFBF8049A596A9D9A0147976540945A6750D1735BEF6708E7C6B0"
+    },
+    {
+      "path": "ilum/server-validation/boss-network-server.nbt",
+      "bytes": 5924,
+      "sha256": "63091F17A8A0759F52595DA6DECAEAC43E99C2AE782DD071951E521E4CA362D5"
+    },
+    {
+      "path": "ilum/server.log",
+      "bytes": 51757,
+      "sha256": "83FEB38FE7420C83FC0DA007D398BE3E6194214B8375E2A693AD43692F71B7D2"
+    },
+    {
+      "path": "ilum/server.properties",
+      "bytes": 1627,
+      "sha256": "06C47E47549691243A416EC4502087F24DED2E55285A92E08556B397AFCDB0B5"
+    }
+  ]
+}

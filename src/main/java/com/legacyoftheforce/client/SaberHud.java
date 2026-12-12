@@ -46,6 +46,8 @@ public final class SaberHud {
         if(minecraft.player==null||minecraft.player!=owner||minecraft.level!=world||!minecraft.player.isAlive()||minecraft.player.isSpectator()
                 ||minecraft.screen!=null||minecraft.options.hideGui||!ClientConfig.SHOW_HUD.get()||value==null||!value.equipped())return;
         var lines=new ArrayList<Component>();
+        var discipline=Component.translatable("saberhud.legacyoftheforce.discipline",Component.translatable("saber.legacyoftheforce.style_"+new String[]{"defensive","balanced","aggressive"}[value.style()]),
+                    Component.translatable("saber.legacyoftheforce.form_"+new String[]{"basic","precision","ward","momentum","twin"}[value.form()]));
         if(System.nanoTime()-receivedAt>=4_000_000_000L)lines.add(Component.translatable("saberhud.legacyoftheforce.waiting"));
         else if(!value.available())lines.add(Component.translatable("saberhud.legacyoftheforce.unavailable"));
         else {
@@ -54,12 +56,12 @@ public final class SaberHud {
                 lines.add(Component.translatable("saberhud.legacyoftheforce.compact_parry",window(value.parryTicks())));
                 lines.add(Component.translatable("saberhud.legacyoftheforce.compact_counter",window(value.counterTicks())));
                 if(value.attackTicks()>0)lines.add(Component.translatable("saberhud.legacyoftheforce.compact_attack",timer(value.attackTicks())));
+                lines.add(discipline);
             } else {
             lines.add(Component.translatable("saberhud.legacyoftheforce."+((value.equipment()&1)!=0?"main":"off_only"),blade((value.equipment()&1)!=0?value.mainActive():value.offActive()),Math.round(value.endurance())));
             lines.add(Component.translatable("saberhud.legacyoftheforce.parry",window(value.parryTicks()),timer(value.guardTicks())));
             lines.add(Component.translatable("saberhud.legacyoftheforce.attack",timer(value.attackTicks()),window(value.counterTicks())));
-            lines.add(Component.translatable("saberhud.legacyoftheforce.discipline",Component.translatable("saber.legacyoftheforce.style_"+new String[]{"defensive","balanced","aggressive"}[value.style()]),
-                    Component.translatable("saber.legacyoftheforce.form_"+new String[]{"basic","precision","ward","momentum","twin"}[value.form()])));
+            lines.add(discipline);
             lines.add(Component.translatable("saberhud.legacyoftheforce.crystal",Component.translatable("saberhud.legacyoftheforce.crystal_"+value.crystalState()),value.bond(),value.condition()));
             if((value.equipment()&3)==3)lines.add(Component.translatable("saberhud.legacyoftheforce.secondary",blade(value.offActive())));
             }
@@ -71,7 +73,8 @@ public final class SaberHud {
         HolographicTheme.instrument(graphics,6,top,cardWidth,height+14);top+=7;
         for(var line:lines){graphics.drawWordWrap(minecraft.font,line,14,top,width,HolographicTheme.TEXT);top+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;}
         HudLayout.combatBottom(top+7);
-        if(value.available()&&System.nanoTime()-receivedAt<4_000_000_000L)lastVitalsRender=System.nanoTime();
+        if(value.available()&&lines.contains(discipline)&&System.nanoTime()-receivedAt<4_000_000_000L)lastVitalsRender=System.nanoTime();
+        else lastVitalsRender=0;
     }
     private static int height(List<Component> lines,int width,Minecraft minecraft){
         int height=0;for(var line:lines)height+=minecraft.font.split(line,width).size()*minecraft.font.lineHeight;return height;

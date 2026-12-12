@@ -1,3 +1,15 @@
+## RG36 vert / RG37 — finition HUD compilée — 12 décembre 2026
+
+RG36 terminé sur90C7… : scénario0/oracle0, deux contributeurs à chacune des deux victoires Ilum, interactions glace, signatures HEAVY/NOVA, XP1600/alignementnet0, butin partagé exact/quatre identités rares, aucune victoire en attente, temporaires supprimés. Clients4136/26552 et serveur28784 arrêtés0 sans fermeture forcée ;12PNG,29fichiers archivés sous `combat-rg36/`. Entrées figées et source5408e84 conservées ; les modifications source du HUD pendant la collecte n'ont pas été compilées avant la fin de celle-ci. Campagne ciblée Ilum uniquement.
+
+Correctif HUD développé dans les trois fichiers ci-dessous ; build/compileGameTest verts en22s, candidat37FEEF6065D4C63767030578470CBAF68BB8E602CCBEA9735CA02C6965B0584F. Reprise RG37 à exécuter. Mode narration/HUD masqué et petites hauteurs : procédure manuelle restante, vérifier que les messages endurance sont conservés lorsque style/forme/valeurs ne sont pas réellement rendus. Ne pas annoncer ces replis validés sur la seule lecture du code.
+
+## RG36 — revue en combat et finition HUD engagée — 12 décembre 2026
+
+Deux clients natifs en combat Ilum sur90C7… (entrées figées, compilation différée jusqu'à leur arrêt). Portraits RG35b raccordés, nouvelle silhouette du Gardien réellement rendue en phase2. Défaut UX observé dans les deux PNG : cartes de180pixels GUI très larges à échelle3 ; bandeau «Endurance … / style / forme» encore répété, car son identifiant est `saber.legacyoftheforce.endurance`, distinct de `combo_hit`. La première réduction ne couvrait donc pas tout le doublon. Aucun succès global RG36 anticipé.
+
+Mini-plan du correctif regroupé : `HudLayout.java` réserve au moins un tiers central à la visée (largeur instrument160maximum et un tiers disponible) ; `SaberHud.java` affiche aussi style/forme en combat et ne marque les valeurs comme visibles que si cette ligne tient réellement ; `CombatFeedbackDisplay.java` condense également le bandeau endurance dans ces seules conditions, conserve narration/écran/HUD absent/état indisponible et messages d'action/erreur. Code écrit, pas encore compilé ni photographié. Après RG36 : build puis reprise Ilum RG37 pour nouveaux cadrages/feedback ; pas de reprise des mondes/véhicules inchangés.
+
 ## RG35b — raccords corrigés et galerie actualisée — 12 décembre 2026
 
 Reprise ciblée rg35b :6captures natives inspectées (face/dos/trois-quarts du Gardien de la Nature et du Gardien du Temple) ; jonctions maintenant continues, aucun segment détaché observé dans ces vues. Client26928 et serveur arrêtés normalement0, toutes dimensions sauvées ; oracle de collecte vert,25fichiers archivés sous `native-rg35b/`. Build/compileGameTest verts en24s,181JUnit. Candidat90C75C76A7D46003E55FE24D04F6F91903047E3BAF34713F94D1196BFD8AA962 conservé par SHA. Comparaison ZIP stricte avec1011… :13classes modifiées/ajoutées, toutes sous client ; ressources et classes autoritaires identiques. Cela ne remplace pas l'observation des nouvelles animations.

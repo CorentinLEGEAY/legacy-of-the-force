@@ -373,7 +373,8 @@ public final class FinalRuntimeClientDriver {
         }
         if(kind.equals("vehicle_guest")){
             require(fields.length==2,"Native guest identity required");var guest=UUID.fromString(fields[1]);
-            if(step==0){mc.getConnection().sendCommand("lotf speeder guests allow "+guest);step=1;waitUntil=ticks+20;return;}
+            var info=mc.getConnection().getPlayerInfo(guest);require(info!=null,"Native guest must be in the actual player list");
+            if(step==0){mc.getConnection().sendCommand("lotf speeder guests allow "+info.getProfile().getName());step=1;waitUntil=ticks+20;return;}
             completed(mc);return;
         }
         if(kind.equals("vehicle_drive")){

@@ -153,7 +153,7 @@ public final class IlumBossGameTests {
                 level.setBlockAndUpdate(center.offset(4,0,-2),Blocks.DEEPSLATE_BRICKS.defaultBlockState());
                 level.setBlockAndUpdate(center.offset(4,1,-2),Blocks.DEEPSLATE_BRICKS.defaultBlockState());
                 int clearDestinations=0;
-                for(var point:BossDuelTactics.shardOrigins(source,actor.position())){
+                for(var point:BossDuelTactics.shardOrigins(source,actor.position(),boss.getBbWidth(),BossContent.ICE.get().getWidth())){
                     var box=new net.minecraft.world.phys.AABB(point.x-.475,point.y,point.z-.475,point.x+.475,point.y+.95,point.z+.475);
                     if(level.noCollision(box))clearDestinations++;
                 }

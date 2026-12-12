@@ -1,3 +1,7 @@
+## RG32 — volumes des deux projectiles, correction après contrôle natif — 12 décembre 2026
+
+Premier contrôle `rg32m` rouge : une seule entité native au lieu de deux. Les nouvelles positions évitaient les murs mais leurs boîtes0,95se chevauchaient en diagonale ; le second ajout était refusé par la collision native. Serveur arrêté normalement, trace conservée sous `rg32-shards-first/`, candidat452B… conservé par empreinte. Correction de BossDuelTactics : recul et espacement dérivés de la largeur réelle du boss et des projectiles, avec marge de collision, sans changer dimensions/vitesse/dégâts/cap. Test supplémentaire des deux AABB sur360directions.181JUnit/build/compilation GameTest verts après correction ; contrôle natif à reprendre, aucun succès anticipé. Le test négatif exige au moins une boîte de destination totalement libre, pour vérifier le rayon interposé plutôt qu'un simple refus de collision à l'arrivée.
+
 ## RG32 — salves du Givre dans un coin d'arène — 12 décembre 2026
 
 Solo rg31 non validé : Gardien passé, Givre phase2 sans interaction de glace. Fermeture normale demandée par Computer Use, finalement achevée par Alt-F4 ; client/serveur intégré23456 sort0, aucun kill, toutes dimensions sauvées. Le lanceur refuse correctement l'absence des deux preuves finales. Archive `solo-rg31/` avec processus/log, level.dat/playerdata et régions natives de l'incident. Pas de relecture d'un solo incomplet.

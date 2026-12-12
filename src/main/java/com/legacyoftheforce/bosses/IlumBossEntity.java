@@ -230,7 +230,7 @@ public final class IlumBossEntity extends PathfinderMob implements Enemy, ForceI
     }
     void releaseShards(Vec3 lockedAim){
         var source=position().add(0,.8,0);
-        for(var start:BossDuelTactics.shardOrigins(source,lockedAim)){
+        for(var start:BossDuelTactics.shardOrigins(source,lockedAim,getBbWidth(),BossContent.ICE.get().getWidth())){
             // A clear muzzle must also be reachable without crossing cover.
             var ray=level().clip(new ClipContext(source,start,ClipContext.Block.COLLIDER,ClipContext.Fluid.NONE,this));
             if(ray.getType()==net.minecraft.world.phys.HitResult.Type.MISS)

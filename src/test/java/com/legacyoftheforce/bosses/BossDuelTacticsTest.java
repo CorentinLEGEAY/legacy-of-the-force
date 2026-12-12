@@ -12,15 +12,25 @@ class BossDuelTacticsTest {
         var wall=new AABB(124,122,-190,125,126,-180);
         assertTrue(pillar.contains(source.add(-.8,0,0)));
         assertTrue(wall.contains(source.add(.8,0,0)));
-        var starts=BossDuelTactics.shardOrigins(source,target);assertEquals(2,starts.size());
+        var starts=BossDuelTactics.shardOrigins(source,target,.7,.95);assertEquals(2,starts.size());
         for(var start:starts){
             var bounds=new AABB(start.x-.475,start.y,start.z-.475,start.x+.475,start.y+.95,start.z+.475);
             assertFalse(bounds.intersects(pillar));assertFalse(bounds.intersects(wall));
             assertTrue(start.subtract(source).dot(target.subtract(source).multiply(1,0,1))>0);
             assertEquals(source.y,start.y);
         }
-        assertEquals(2,BossDuelTactics.shardOrigins(source,source).size());
-        assertTrue(BossDuelTactics.shardOrigins(new Vec3(Double.NaN,0,0),target).isEmpty());
+        assertEquals(2,BossDuelTactics.shardOrigins(source,source,.7,.95).size());
+        assertTrue(BossDuelTactics.shardOrigins(new Vec3(Double.NaN,0,0),target,.7,.95).isEmpty());
+    }
+    @Test void simultaneousShardBoxesNeverOverlapAtAnyHeading(){
+        for(int angle=0;angle<360;angle++){
+            double radians=Math.toRadians(angle);
+            var origins=BossDuelTactics.shardOrigins(Vec3.ZERO,new Vec3(Math.cos(radians)*5,0,Math.sin(radians)*5),.7,.95);
+            var a=origins.get(0);var b=origins.get(1);
+            var left=new AABB(a.x-.475,a.y,a.z-.475,a.x+.475,a.y+.95,a.z+.475);
+            var right=new AABB(b.x-.475,b.y,b.z-.475,b.x+.475,b.y+.95,b.z+.475);
+            assertFalse(left.intersects(right),"Overlapping native shard bounds at heading "+angle);
+        }
     }
     @Test void approachRespectsDirectEffectReachWithoutConfusingImpactRadiusAndCastDistance(){
         assertEquals(25,BossDuelTactics.attackApproachSquared(BossAttack.RELIC_DRAIN,36,5));

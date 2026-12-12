@@ -1,0 +1,43 @@
+{
+  "cases": [
+    {
+      "oracleExit": null,
+      "planet": "ilum",
+      "passed": false,
+      "run": "rg1601",
+      "scenarioExit": 1
+    },
+    {
+      "oracleExit": null,
+      "planet": "endor",
+      "passed": false,
+      "run": "rg1603",
+      "scenarioExit": 1
+    },
+    {
+      "oracleExit": null,
+      "planet": "mustafar",
+      "passed": false,
+      "run": "rg1604",
+      "scenarioExit": 1
+    },
+    {
+      "oracleExit": 0,
+      "planet": "dagobah",
+      "passed": true,
+      "run": "rg1605",
+      "scenarioExit": 0
+    },
+    {
+      "oracleExit": null,
+      "planet": "jedha",
+      "passed": false,
+      "run": "rg1606",
+      "scenarioExit": 1
+    }
+  ],
+  "stopped": false,
+  "complete": false,
+  "run": "rg16",
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat"
+}

@@ -19,8 +19,10 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.storage.LevelResource;
 import net.neoforged.bus.api.SubscribeEvent;
+import net.neoforged.bus.api.EventPriority;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.neoforge.event.entity.living.LivingDamageEvent;
+import net.neoforged.neoforge.event.entity.player.AttackEntityEvent;
 import net.neoforged.neoforge.event.server.*;
 import net.neoforged.neoforge.event.tick.ServerTickEvent;
 
@@ -38,6 +40,8 @@ public final class BossNetworkValidation {
         String stage="WAITING";int index;long ready;long initialXp;Site site;IlumBossEntity boss;UUID victory;Set<UUID> credited=Set.of();
         BossBattleObservation observation;ListTag publishedLoot=new ListTag();boolean phaseSignal,signatureSignal;
         final Set<Integer> phases=new TreeSet<>();final Map<UUID,Double> damage=new HashMap<>();final Map<UUID,Integer> hurt=new HashMap<>();
+        final Map<UUID,Integer> nativeAttacks=new HashMap<>(),nativeCanceled=new HashMap<>();
+        final Map<UUID,CompoundTag> lastNativeAttack=new HashMap<>();
         int parries,counters,iceForces,iceHits;boolean ice,signature;BossAttack oldAttack=BossAttack.NONE;int oldWindup,loggedPhase=-1;
         Session(MinecraftServer server,Path root) { this.root=root;started=server.overworld().getGameTime(); }
     }
@@ -89,6 +93,7 @@ public final class BossNetworkValidation {
                 require(!s.boss.isRemoved() || s.victory!=null,"Boss must not reset/despawn instead of a victory");
                 s.phases.add(s.boss.phase());s.ice|=!level(server).getEntitiesOfClass(ArenaIceEntity.class,BossArenaService.bounds(s.site.altar),i->i.isAlive() && s.boss.getUUID().equals(i.owner())).isEmpty();
                 if(s.loggedPhase!=s.boss.phase() || now%200==0) { s.loggedPhase=s.boss.phase();LegacyOfTheForce.LOGGER.info("BOSS_NETWORK_OBSERVE phase={} hp={} pose={} parries={} counters={} damage={} attack={} windup={} phase2Observed={} signatureDamageObserved={}",s.boss.phase(),s.boss.getHealth(),s.boss.position(),s.parries,s.counters,s.damage,s.boss.attack(),s.boss.windup(),s.observation.phaseTwoComplete(),s.observation.signatureComplete()); }
+                if(now%200==0)for(var actor:s.players)LegacyOfTheForce.LOGGER.info("BOSS_NATIVE_ATTACK_STATE {}",attackSnapshot(actor,s.boss,s));
                 s.observation.tick();
                 if(CAMPAIGN&&s.observation.phaseTwoComplete()&&!s.phaseSignal){s.phaseSignal=true;for(var actor:s.players)actor.sendSystemMessage(net.minecraft.network.chat.Component.literal("LOTF_BOSS_PHASE2 "+s.boss.getUUID()));}
                 if(CAMPAIGN&&s.observation.signatureComplete()&&!s.signatureSignal){s.signatureSignal=true;for(var actor:s.players)actor.sendSystemMessage(net.minecraft.network.chat.Component.literal("LOTF_BOSS_SIGNATURE "+s.boss.getUUID()));}
@@ -120,11 +125,37 @@ public final class BossNetworkValidation {
         } catch(Exception failure) {
             try {
                 var proof=new CompoundTag();proof.putString("stage",s.stage);proof.putString("error",failure.toString());proof.putInt("parries",s.parries);proof.putInt("counters",s.counters);
+                var attacks=new ListTag();for(var actor:s.players){var sample=attackSnapshot(actor,s.boss,s);var last=s.lastNativeAttack.get(actor.getUUID());if(last!=null)sample.put("lastNativeEvent",last.copy());attacks.add(sample);}proof.put("nativeAttackDiagnostics",attacks);
                 if(s.boss!=null) { proof.put("boss",s.boss.saveWithoutId(new CompoundTag()));proof.putBoolean("removed",s.boss.isRemoved()); }
                 var actors=new ListTag();for(var actor:s.players) actors.add(actor.saveWithoutId(new CompoundTag()));proof.put("players",actors);AtomicNbtFile.write(s.root.resolve("validation/boss-network-failed.nbt"),proof,1048576);
             } catch(Exception snapshotFailure) { failure.addSuppressed(snapshotFailure); }
             s.stage="FAILED";LegacyOfTheForce.LOGGER.error("BOSS_NETWORK_SERVER_FAILED",failure);
         }
+    }
+    @SubscribeEvent(priority=EventPriority.LOWEST,receiveCanceled=true)
+    public static void nativeAttack(AttackEntityEvent event){
+        if(!(event.getEntity() instanceof ServerPlayer actor))return;
+        var s=SESSIONS.get(actor.server);if(s==null||!s.stage.equals("FIGHT")||event.getTarget()!=s.boss||!s.players.contains(actor))return;
+        s.nativeAttacks.merge(actor.getUUID(),1,Integer::sum);
+        if(event.isCanceled())s.nativeCanceled.merge(actor.getUUID(),1,Integer::sum);
+        var sample=attackSnapshot(actor,s.boss,s);sample.putBoolean("eventCanceledAtObserver",event.isCanceled());
+        s.lastNativeAttack.put(actor.getUUID(),sample);
+    }
+    /** Read-only evidence. Never authorizes a hit or changes a guard, cost or cooldown. */
+    private static CompoundTag attackSnapshot(ServerPlayer actor,IlumBossEntity target,Session session){
+        var tag=new CompoundTag();tag.putInt("schemaVersion",1);tag.putUUID("actor",actor.getUUID());tag.putLong("tick",actor.server.overworld().getGameTime());
+        tag.putInt("nativeEvents",session.nativeAttacks.getOrDefault(actor.getUUID(),0));tag.putInt("canceledAtObserver",session.nativeCanceled.getOrDefault(actor.getUUID(),0));
+        tag.putString("menu",actor.containerMenu.getClass().getName());tag.putInt("menuId",actor.containerMenu.containerId);
+        tag.putBoolean("personalMenu",actor.containerMenu==actor.inventoryMenu);tag.putBoolean("cursorEmpty",actor.containerMenu.getCarried().isEmpty());
+        tag.putBoolean("personalCursorEmpty",actor.inventoryMenu.getCarried().isEmpty());tag.putBoolean("inventoryReady",PlayerInventoryHooks.ready(actor));
+        tag.putFloat("attackStrength",actor.getAttackStrengthScale(.5f));tag.putDouble("entityRange",actor.entityInteractionRange());
+        tag.putInt("heldCount",actor.getMainHandItem().getCount());
+        var data=actor.getMainHandItem().get(SaberContent.ASSEMBLY.get());tag.putBoolean("saberProfile",data!=null&&data.active()&&SaberStats.calculate(data,SaberCatalog.parts()).isPresent());
+        if(actor.hasData(SaberContent.ENDURANCE))tag.put("endurance",actor.getData(SaberContent.ENDURANCE).serializeNBT(actor.registryAccess()));
+        if(target!=null){tag.putUUID("target",target.getUUID());tag.putBoolean("targetAlive",target.isAlive());tag.putBoolean("targetInvulnerable",target.isInvulnerable());
+            tag.putBoolean("lineOfSight",actor.hasLineOfSight(target));tag.putDouble("eyeDistanceSquared",target.getBoundingBox().distanceToSqr(actor.getEyePosition()));
+            tag.putBoolean("protectionAllows",new com.legacyoftheforce.core.security.VanillaProtectedWorldService().mayAttack(actor,target));}
+        return tag;
     }
     private static void initialize(ServerPlayer actor,Session s) throws Exception {
         actor.setGameMode(GameType.SURVIVAL);actor.getInventory().clearContent();actor.setHealth(actor.getMaxHealth());actor.getFoodData().setFoodLevel(20);

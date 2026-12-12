@@ -1,0 +1,192 @@
+{
+  "scope": "Read-only original failure NBT comparison; client attack attempts are not proof of accepted server hits. No unproven cause asserted.",
+  "cases": [
+    {
+      "planet": "ilum",
+      "run": "rg1601",
+      "error": "java.lang.IllegalStateException: Both clients must qualify under the real contribution window",
+      "bossPosition": [
+        -228.34999999403954,
+        113.0808000010252,
+        -204.65000000596046
+      ],
+      "contributions": [
+        {
+          "player": [
+            -1760304825,
+            -1069072679,
+            -1431540239,
+            -1925320966
+          ],
+          "damage": 210.9427502155304,
+          "ticksBehindLatest": 0,
+          "support": 8
+        },
+        {
+          "player": [
+            464954689,
+            1770010876,
+            -1470949347,
+            -370462248
+          ],
+          "damage": 89.51699995994568,
+          "ticksBehindLatest": 800,
+          "support": 9
+        }
+      ],
+      "players": [
+        {
+          "player": [
+            -1760304825,
+            -1069072679,
+            -1431540239,
+            -1925320966
+          ],
+          "position": [
+            -230.47038101181542,
+            113.0,
+            -204.39416505953636
+          ],
+          "endurance": 22.5,
+          "nextAttack": 2904
+        },
+        {
+          "player": [
+            464954689,
+            1770010876,
+            -1470949347,
+            -370462248
+          ],
+          "position": [
+            -230.30000001192093,
+            113.0,
+            -203.75934719434338
+          ],
+          "endurance": 100.0,
+          "nextAttack": 2229
+        }
+      ]
+    },
+    {
+      "planet": "endor",
+      "run": "rg1603",
+      "error": "java.lang.IllegalStateException: Both clients must qualify under the real contribution window",
+      "bossPosition": [
+        -340.34999999403954,
+        82.0808000010252,
+        -187.35425352966016
+      ],
+      "contributions": [
+        {
+          "player": [
+            464954689,
+            1770010876,
+            -1470949347,
+            -370462248
+          ],
+          "damage": 267.04312562942505,
+          "ticksBehindLatest": 0,
+          "support": 22
+        }
+      ],
+      "players": [
+        {
+          "player": [
+            -1760304825,
+            -1069072679,
+            -1431540239,
+            -1925320966
+          ],
+          "position": [
+            -341.1125996154403,
+            82.0,
+            -185.8729314969615
+          ],
+          "endurance": 100.0,
+          "nextAttack": 0
+        },
+        {
+          "player": [
+            464954689,
+            1770010876,
+            -1470949347,
+            -370462248
+          ],
+          "position": [
+            -341.8353404376374,
+            82.0,
+            -186.30513298708755
+          ],
+          "endurance": 58.75,
+          "nextAttack": 3582
+        }
+      ]
+    },
+    {
+      "planet": "mustafar",
+      "run": "rg1604",
+      "error": "java.lang.IllegalStateException: Both clients must qualify under the real contribution window",
+      "bossPosition": [
+        -1276.3652827899582,
+        75.0808000010252,
+        1155.3499999940395
+      ],
+      "contributions": [
+        {
+          "player": [
+            464954689,
+            1770010876,
+            -1470949347,
+            -370462248
+          ],
+          "damage": 38.89425039291382,
+          "ticksBehindLatest": 2228,
+          "support": 5
+        },
+        {
+          "player": [
+            -1760304825,
+            -1069072679,
+            -1431540239,
+            -1925320966
+          ],
+          "damage": 367.1085002422333,
+          "ticksBehindLatest": 0,
+          "support": 3
+        }
+      ],
+      "players": [
+        {
+          "player": [
+            -1760304825,
+            -1069072679,
+            -1431540239,
+            -1925320966
+          ],
+          "position": [
+            -1276.3621001394638,
+            75.0,
+            1157.2192603497774
+          ],
+          "endurance": 43.75,
+          "nextAttack": 4220
+        },
+        {
+          "player": [
+            464954689,
+            1770010876,
+            -1470949347,
+            -370462248
+          ],
+          "position": [
+            -1275.65659719429,
+            75.0,
+            1157.300000011921
+          ],
+          "endurance": 100.0,
+          "nextAttack": 1992
+        }
+      ]
+    }
+  ]
+}

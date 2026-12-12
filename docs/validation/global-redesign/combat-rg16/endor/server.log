@@ -1,0 +1,116 @@
+[12déc.2026 13:15:17.183] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeserverdev, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.265, --fml.neoFormVersion, 20240808.144430, --nogui]
+[12déc.2026 13:15:17.187] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13+9-LTS
+[12déc.2026 13:15:17.188] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[12déc.2026 13:15:17.279] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: ImmediateWindowProvider not loading because launch target is forgeserverdev
+[12déc.2026 13:15:17.313] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/coren/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%2394!/ Service=ModLauncher Env=SERVER
+[12déc.2026 13:15:17.841] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[12déc.2026 13:15:17.842] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Legacy of the Force 1.3.0-dev (legacyoftheforce)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.265 (neoforge)
+[12déc.2026 13:15:18.731] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[12déc.2026 13:15:18.742] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeserverdev' with arguments [--gameDir, ., --nogui]
+[12déc.2026 13:15:20.163] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12déc.2026 13:15:24.573] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 13:15:24.575] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 13:15:24.577] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12déc.2026 13:15:24.579] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12déc.2026 13:15:24.579] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 13:15:24.640] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.265, for MC 1.21.1
+[12déc.2026 13:15:24.919] [modloading-worker-0/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: infrastructure loaded (Minecraft 1.21.1)
+[12déc.2026 13:15:25.333] [main/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12déc.2026 13:15:25.393] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23125!/assets/.mcassetsroot' uses unexpected schema
+[12déc.2026 13:15:25.393] [main/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23125!/data/.mcassetsroot' uses unexpected schema
+[12déc.2026 13:15:25.910] [main/INFO] [net.minecraft.server.Main/]: No existing world data, creating new world
+[12déc.2026 13:15:26.372] [main/INFO] [net.minecraft.world.item.crafting.RecipeManager/]: Loaded 1362 recipes
+[12déc.2026 13:15:26.512] [main/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 1402 advancements
+[12déc.2026 13:15:26.517] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded saber finish prices
+[12déc.2026 13:15:26.518] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded seven optional adventure people
+[12déc.2026 13:15:26.523] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 12 optional quest guides
+[12déc.2026 13:15:26.526] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 17 speeder module definitions
+[12déc.2026 13:15:26.530] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 25 saber part definitions
+[12déc.2026 13:15:26.534] [main/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Loaded 18 power definitions
+[12déc.2026 13:15:26.941] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting minecraft server version 1.21.1
+[12déc.2026 13:15:26.942] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Loading properties
+[12déc.2026 13:15:26.942] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Default game type: SURVIVAL
+[12déc.2026 13:15:26.943] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Generating keypair
+[12déc.2026 13:15:26.986] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Starting Minecraft server on 127.0.0.1:25588
+[12déc.2026 13:15:27.041] [Server thread/INFO] [net.minecraft.server.network.ServerConnectionListener/]: Using default channel type
+[12déc.2026 13:15:27.071] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[12déc.2026 13:15:27.072] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: The server will make no attempt to authenticate usernames. Beware.
+[12déc.2026 13:15:27.072] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[12déc.2026 13:15:27.072] [Server thread/WARN] [net.minecraft.server.dedicated.DedicatedServer/]: To change this, set "online-mode" to "true" in the server.properties file.
+[12déc.2026 13:15:27.188] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Preparing level "world"
+[12déc.2026 13:15:27.840] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Preparing start region for dimension minecraft:overworld
+[12déc.2026 13:15:27.872] [worldgen/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Preparing spawn area: 2%
+[12déc.2026 13:15:28.045] [Server thread/INFO] [net.minecraft.server.level.progress.LoggerChunkProgressListener/]: Time elapsed: 205 ms
+[12déc.2026 13:15:28.045] [Server thread/INFO] [net.minecraft.server.dedicated.DedicatedServer/]: Done (0.953s)! For help, type "help"
+[12déc.2026 13:15:28.071] [Server thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [legacyoftheforce]
+[12déc.2026 13:15:28.174] [Server thread/INFO] [net.neoforged.neoforge.server.permission.PermissionAPI/]: Successfully initialized permission handler neoforge:default_handler
+[12déc.2026 13:15:49.038] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: ForceTesterTwo[/127.0.0.1:52533] logged in with entity id 2 at (10.5, -60.0, 3.5)
+[12déc.2026 13:15:49.374] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ForceTesterTwo joined the game
+[12déc.2026 13:15:54.318] [Server thread/INFO] [net.minecraft.server.players.PlayerList/]: ForceTesterOne[/127.0.0.1:52535] logged in with entity id 11 at (1.5, -60.0, 2.5)
+[12déc.2026 13:15:54.321] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ForceTesterOne joined the game
+[12déc.2026 13:15:54.382] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ForceTesterOne has made the advancement [Cover Me with Diamonds]
+[12déc.2026 13:15:54.400] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ForceTesterTwo has made the advancement [Cover Me with Diamonds]
+[12déc.2026 13:15:56.404] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_PREPARED kind=NATURE_KEEPER naturalAltar=BlockPos{x=-345, y=82, z=-182}
+[12déc.2026 13:15:56.464] [Server thread/WARN] [net.minecraft.server.MinecraftServer/]: Can't keep up! Is the server overloaded? Running 2102ms or 42 ticks behind
+[12déc.2026 13:15:59.794] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=0 hp=265.0 pose=(-344.5, 82.0, -184.5) parries=0 counters=0 damage={} attack=NONE windup=0 phase2Observed=false signatureDamageObserved=false
+[12déc.2026 13:16:00.166] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=1 hp=265.0 pose=(-344.5, 82.0, -184.5) parries=0 counters=0 damage={} attack=NONE windup=0 phase2Observed=false signatureDamageObserved=false
+[12déc.2026 13:16:00.509] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=1 hp=257.5 pose=(-344.68752393977553, 82.0, -184.85547917241357) parries=0 counters=0 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=7.5} attack=NONE windup=0 phase2Observed=false signatureDamageObserved=false
+[12déc.2026 13:16:10.266] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=1 hp=235.1575 pose=(-342.71400160278233, 82.0, -182.21644102444023) parries=0 counters=0 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=29.84250020980835} attack=NONE windup=0 phase2Observed=false signatureDamageObserved=false
+[12déc.2026 13:16:20.264] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=1 hp=235.1575 pose=(-343.0808755285605, 82.0, -181.57853694567072) parries=0 counters=0 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=29.84250020980835} attack=VERDANT_GUARD windup=31 phase2Observed=false signatureDamageObserved=false
+[12déc.2026 13:16:30.265] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=1 hp=213.55 pose=(-342.6559025481813, 82.0, -180.34999999403954) parries=1 counters=1 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=51.450000286102295} attack=LEAP_STRIKE windup=21 phase2Observed=false signatureDamageObserved=false
+[12déc.2026 13:16:40.263] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=1 hp=195.74501 pose=(-344.63161827410124, 82.0, -184.30860911397153) parries=1 counters=1 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=69.25500059127808} attack=NONE windup=0 phase2Observed=false signatureDamageObserved=false
+[12déc.2026 13:16:43.015] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=2 hp=181.71626 pose=(-344.9068940402036, 82.0808000010252, -185.31911372940993) parries=2 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=83.28375053405762} attack=NONE windup=0 phase2Observed=false signatureDamageObserved=false
+[12déc.2026 13:16:50.264] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=2 hp=174.74126 pose=(-343.8292317159798, 82.0, -182.34999999403954) parries=2 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=90.25875043869019} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:17:00.264] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=2 hp=153.97375 pose=(-343.7582806290431, 82.0, -182.44452024749805) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=111.02625036239624} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:17:10.265] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=2 hp=140.47 pose=(-341.63611755095474, 82.0, -183.61466007751454) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=124.53000020980835} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:17:20.264] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=2 hp=113.777504 pose=(-340.34999999403954, 82.0, -184.15079098310582) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=151.22250032424927} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:17:30.265] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=2 hp=100.693756 pose=(-343.4264868570193, 82.0, -183.53752687894416) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=164.30625009536743} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:17:39.065] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=3 hp=74.841255 pose=(-341.6891157871201, 82.0808000010252, -185.44300744464329) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=190.15875005722046} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:17:40.264] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=3 hp=74.841255 pose=(-341.5102736437461, 82.0, -185.6598453292205) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=190.15875005722046} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:17:50.265] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=3 hp=74.841255 pose=(-342.2720371657611, 82.0, -186.6155030695709) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=190.15875005722046} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:18:00.263] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=3 hp=74.841255 pose=(-342.2720371657611, 82.0, -186.6155030695709) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=190.15875005722046} attack=CANOPY_WAVE windup=46 phase2Observed=true signatureDamageObserved=false
+[12déc.2026 13:18:10.265] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=3 hp=46.721878 pose=(-341.16493753028766, 82.0, -186.65000000596046) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=218.2781252861023} attack=NONE windup=0 phase2Observed=true signatureDamageObserved=true
+[12déc.2026 13:18:20.265] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_OBSERVE phase=3 hp=22.129377 pose=(-340.34999999403954, 82.0, -186.92541576365073) parries=3 counters=2 damage={1bb6a541-6980-38fc-a853-181de9eb31d8=242.87062549591064} attack=CANOPY_WAVE windup=46 phase2Observed=true signatureDamageObserved=true
+[12déc.2026 13:18:28.883] [Server thread/ERROR] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_SERVER_FAILED
+java.lang.IllegalStateException: Both clients must qualify under the real contribution window
+	at TRANSFORMER/legacyoftheforce@1.3.0-dev/com.legacyoftheforce.bosses.BossNetworkValidation.require(BossNetworkValidation.java:44) ~[%23127!/:?]
+	at TRANSFORMER/legacyoftheforce@1.3.0-dev/com.legacyoftheforce.bosses.BossNetworkValidation.tick(BossNetworkValidation.java:98) ~[%23127!/:?]
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:360) ~[bus-8.0.5.jar%23106!/:?]
+	at MC-BOOTSTRAP/net.neoforged.bus/net.neoforged.bus.EventBus.post(EventBus.java:328) ~[bus-8.0.5.jar%23106!/:?]
+	at TRANSFORMER/neoforge@21.1.265/net.neoforged.neoforge.event.EventHooks.fireServerTickPost(EventHooks.java:1033) ~[neoforge-21.1.265.jar%23126!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.tickServer(MinecraftServer.java:943) ~[neoforge-21.1.265.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:707) ~[neoforge-21.1.265.jar%23125!/:?]
+	at TRANSFORMER/minecraft@1.21.1/net.minecraft.server.MinecraftServer.lambda$spin$2(MinecraftServer.java:267) ~[neoforge-21.1.265.jar%23125!/:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[12déc.2026 13:18:28.965] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping the server
+[12déc.2026 13:18:29.013] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Stopping server
+[12déc.2026 13:18:29.014] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving players
+[12déc.2026 13:18:29.041] [Server thread/INFO] [net.minecraft.server.network.ServerGamePacketListenerImpl/]: ForceTesterOne lost connection: Server closed
+[12déc.2026 13:18:29.042] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ForceTesterOne left the game
+[12déc.2026 13:18:29.052] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving worlds
+[12déc.2026 13:18:29.616] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[12déc.2026 13:18:29.744] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:ilum
+[12déc.2026 13:18:29.752] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:jedha
+[12déc.2026 13:18:29.769] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[12déc.2026 13:18:29.779] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:endor
+[12déc.2026 13:18:30.160] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:dagobah
+[12déc.2026 13:18:30.167] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:tatooine
+[12déc.2026 13:18:30.173] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[12déc.2026 13:18:30.178] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: Saving chunks for level 'ServerLevel[world]'/legacyoftheforce:mustafar
+[12déc.2026 13:18:30.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (world): All chunks are saved
+[12déc.2026 13:18:30.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (ilum): All chunks are saved
+[12déc.2026 13:18:30.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (jedha): All chunks are saved
+[12déc.2026 13:18:30.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[12déc.2026 13:18:30.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (endor): All chunks are saved
+[12déc.2026 13:18:30.190] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (dagobah): All chunks are saved
+[12déc.2026 13:18:30.191] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (tatooine): All chunks are saved
+[12déc.2026 13:18:30.191] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[12déc.2026 13:18:30.191] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage (mustafar): All chunks are saved
+[12déc.2026 13:18:30.191] [Server thread/INFO] [net.minecraft.server.MinecraftServer/]: ThreadedAnvilChunkStorage: All dimensions are saved
+[12déc.2026 13:18:30.217] [Server thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: connection request gates cleared

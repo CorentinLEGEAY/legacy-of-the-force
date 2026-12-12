@@ -1,0 +1,14 @@
+{
+  "baselineSha256": "55F79493521C399E1C39C31C971C3AFD398F22CD34B8FE494CC30C429072522F",
+  "candidateSha256": "38B677211C097828F959E962F061728D51FDBD202A6F637010D356CA3A7B1371",
+  "unchangedGameplayClasses": 304,
+  "checkedPackages": [
+    "bosses",
+    "core",
+    "rpg",
+    "force",
+    "lightsaber"
+  ],
+  "changedClasses": [],
+  "scope": "Binary gameplay equivalence only; old crashing client renderer is not distributed or certified"
+}

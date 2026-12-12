@@ -1,3 +1,13 @@
+## RG19 — flotte et navigation, copie de développement isolée — 12 décembre 2026
+
+Lot implémenté dans `SpeederDesigns`/`SpeederGarageMenu` : Duo12pièces et Cargo17pièces, deux places chacun, équipements abaissés, trois caisses à l'arrière du Cargo. `SpeederDesignScreen`/générateur FR/EN proposent quatre choix ; `GlobalSpeederArtFixture` utilise ces mêmes modèles à la place des plateformes larges. Identité, coûts, sauvegardes et contraintes natives conservés. Duo occupe3×2×4 (UTILITY), Cargo5×2×5 (HEAVY) selon la configuration native par défaut ; aucune masse/portance falsifiée. Actions69/70 additives, refus inconnu déplacé à71, mêmes barrières de session/curseur/cadence/paiement.
+
+Correctif client de test préparé également : déplacement latéral si la ligne de vue est bloquée à courte portée, puis viser le boss lorsque l'interaction de glace requise est reconnue. RG18 Ilum reste rouge avec cadence espacée : NBT montre une absence d'événements natifs sur le boss pendant1119ticks et une ligne de vue finale bloquée. Aucun changement de garde serveur. Travail isolé dans `codex/rg19-fleet` pendant la campagne principale.
+
+Build complet corrigé :177JUnit/48suites verts, puis178GameTests requis verts, arrêt normal0/sauvegarde des dimensions. Deux vrais menus69/70, classification/deux places et sauvegarde du même plan, deux paiements natifs exacts12/17pièces et publication des véhicules testés. Premier build rouge : le lecteur du catalogue dans le test omettait `cargoSlots`/`armor` ; fixture corrigée, trace initiale conservée. Candidat **1BFEADBF22E294A34FD99FD860AEC307A9F40FC69B31C6102BB40F1F50997DED**. Preuves `validation/global-redesign/rg19-technical/`. Il s'agit d'acteurs embarqués, pas d'une validation graphique ou de deux passagers réseau.
+
+Suite : fusionner après fin de RG18, vérifier équivalence du build principal, collecte `-FleetOnly` (12vues, préflight des quatre modèles) sur écran3 ; puis reprendre Ilum/Mustafar avec la navigation corrigée. Conduite, passager, marche, solo/JAR installé et cause du blocage de sauvegarde restent ouverts. Aucune livraison1.3 annoncée.
+
 ## RG18 — Jedha verte, angle de vue encore bloquant — 12 décembre 2026
 
 Campagne terminée avec l'espacement des frappes : Jedha rg1806 verte, deux combats, mécaniques, deux contributeurs et butin exact vérifiés par oracle0 ; clients23128/25260 et serveur26616 arrêtés normalement. Ilum rg1801 et Mustafar rg1804 restent rouges sur la contribution ; tous leurs processus s'arrêtent aussi proprement. Réconciliation `rg13+rg16+rg17+rg18` : quatre paires admissibles (Tatooine, Dagobah, Endor, Jedha), manquent Ilum et Mustafar. Archive `validation/global-redesign/combat-rg18/`. La cadence seule n'est donc pas le correctif complet.

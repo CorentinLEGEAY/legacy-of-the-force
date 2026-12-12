@@ -38,7 +38,7 @@ public final class BossNetworkClientDriver {
     }
     private static long ticks,lastAction,lastUse,lastAttack,lastGuard,forceAt,lastFood;
     private static int attacks,guards,forces,menuClicks,itemUses;
-    private static int edgeRecoveryTicks,jumpInputTicks,attackPhase;
+    private static int edgeRecoveryTicks,jumpInputTicks,attackPhase,lineOfSightRecoveryTicks;
     private static double endurance=100;
     private static boolean connected,finished,failed,eating,backedUp;
     private static final boolean SOLO=Boolean.getBoolean("lotf.validation.bossSolo"), RECOVER=Boolean.getBoolean("lotf.validation.bossSoloRecover");
@@ -160,9 +160,10 @@ public final class BossNetworkClientDriver {
                 face(mc,boss.getEyePosition());double gap=mc.player.position().subtract(boss.position()).multiply(1,0,1).length();
                 controls(mc,gap>3.8,gap<3.2,false);return;
             }
-            Entity target=ice!=null && seen.ice && mc.player.hasLineOfSight(ice) ? ice : boss;
+            Entity target=ice!=null && seen.ice && !(CAMPAIGN&&PHASE_TWO.contains(boss.getUUID())) && mc.player.hasLineOfSight(ice) ? ice : boss;
             face(mc,target.getEyePosition());double distance=mc.player.position().subtract(target.position()).multiply(1,0,1).length();
             controls(mc,distance>2.15,distance<1.45,false);
+            if(!mc.player.hasLineOfSight(target))sidestepOccluder(mc,target);
             if(target==ice && !seen.iceInteracted && ticks-seen.lastIcePush>=40) {
                 // Native orientation precedes the command; a fast projectile cannot wait for next tick's movement packet.
                 mc.getConnection().send(new ServerboundMovePlayerPacket.Rot(mc.player.getYRot(),mc.player.getXRot(),mc.player.onGround()));
@@ -212,6 +213,19 @@ public final class BossNetworkClientDriver {
         boolean jump=forward&&mc.player!=null&&mc.player.horizontalCollision&&mc.player.onGround();
         mc.options.keyJump.setDown(jump);if(jump)jumpInputTicks++;
     }
+    private static void sidestepOccluder(Minecraft mc,Entity target){
+        // Distance alone parked a client behind an arena obstruction for over fifty
+        // seconds. Seek another real view angle; do not waive the server's sight check.
+        lineOfSightRecoveryTicks++;
+        var forward=target.position().subtract(mc.player.position()).multiply(1,0,1).normalize();
+        var right=new Vec3(-forward.z,0,forward.x);
+        var toCenter=Vec3.atBottomCenterOf(altar.north(3)).subtract(mc.player.position());
+        double edge=Math.max(Math.abs(toCenter.x),Math.abs(toCenter.z)),bias=right.dot(toCenter);
+        boolean moveRight=edge>3&&Math.abs(bias)>.1?bias>0:Math.floorMod(ticks/40+(attackPhase==20?1:0),2)==0;
+        mc.options.keyRight.setDown(moveRight);mc.options.keyLeft.setDown(!moveRight);
+        boolean jump=mc.player.horizontalCollision&&mc.player.onGround();
+        boolean alreadyJumping=mc.options.keyJump.isDown();mc.options.keyJump.setDown(jump);if(jump&&!alreadyJumping)jumpInputTicks++;
+    }
     private static void cache(Minecraft mc) {
         var tag=new CompoundTag();tag.putUUID("owner",mc.player.getUUID());tag.putString("dimension",mc.level.dimension().location().toString());tag.put("Inventory",mc.player.getInventory().save(new ListTag()));tag.putFloat("health",mc.player.getHealth());cached=tag;
     }
@@ -220,8 +234,8 @@ public final class BossNetworkClientDriver {
         var proof=new CompoundTag();attackTiming(proof);proof.putInt("schemaVersion",1);proof.putLong("pid",ProcessHandle.current().pid());proof.putString("planet",BossNetworkRoute.planet());proof.putBoolean("campaign",CAMPAIGN);proof.put("lastPlayer",cached);var battles=new ListTag();SEEN.values().forEach(s->battles.add(s.tag()));proof.put("battles",battles);
         if(Boolean.getBoolean("lotf.validation.bossFluids")) { require(fluidStage==2,"Native fluid rollback scenario required");proof.put("fluidPrediction",fluidPrediction); }
         proof.putInt("attacks",attacks);proof.putInt("guards",guards);proof.putInt("forces",forces);proof.putInt("menuClicks",menuClicks);proof.putInt("itemUses",itemUses);
-        proof.putInt("edgeRecoveryTicks",edgeRecoveryTicks);proof.putInt("jumpInputTicks",jumpInputTicks);
+        proof.putInt("edgeRecoveryTicks",edgeRecoveryTicks);proof.putInt("jumpInputTicks",jumpInputTicks);proof.putInt("lineOfSightRecoveryTicks",lineOfSightRecoveryTicks);
         AtomicNbtFile.write(mc.gameDirectory.toPath().resolve("validation/boss-network-client.nbt"),proof,262144);finished=true;LegacyOfTheForce.LOGGER.info("BOSS_NETWORK_CLIENT_PASS");mc.stop();
     }
-    private static void attackTiming(CompoundTag proof){proof.putInt("bossAttackPeriodTicks",CAMPAIGN?60:45);proof.putInt("bossAttackPhaseTicks",CAMPAIGN?attackPhase:0);}
+    private static void attackTiming(CompoundTag proof){proof.putInt("bossAttackPeriodTicks",CAMPAIGN?60:45);proof.putInt("bossAttackPhaseTicks",CAMPAIGN?attackPhase:0);proof.putInt("lineOfSightRecoveryTicks",lineOfSightRecoveryTicks);}
 }

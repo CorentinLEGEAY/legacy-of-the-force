@@ -1,0 +1,33 @@
+{
+  "scope": "static artifact only; no runtime claim",
+  "modId": "legacyoftheforce",
+  "modVersion": "1.3.0-dev",
+  "jarSha256": "1bfeadbf22e294a34fd99fd860aec307a9f40fc69b31c6102bb40f1f50997ded",
+  "jsonDocuments": 863,
+  "declaredCommonMixinClasses": 25,
+  "declaredClientMixinClasses": 3,
+  "harnessClassesDistributed": 0,
+  "planetDimensionResources": [
+    "dagobah",
+    "endor",
+    "ilum",
+    "jedha",
+    "mustafar",
+    "tatooine"
+  ],
+  "originalSoundEvents": 29,
+  "audioBytes": 139167,
+  "facetedCrystalMeshes": 8,
+  "referencedObjModels": 293,
+  "uniqueReferencedObjMeshes": 130,
+  "uniqueMeshFaces": 99060,
+  "resolvedTextureSlots": 1396,
+  "nativeMaterialPrograms": 2,
+  "roughnessSurfaceTextures": 11,
+  "planetExpansion": {
+    "originalPlanetMaterials": 24,
+    "ownPlanetDensityFields": 6,
+    "originalPlanetAmbiences": 6,
+    "scope": "Resource references and bounded settings only; not native terrain/visual/listening validation"
+  }
+}

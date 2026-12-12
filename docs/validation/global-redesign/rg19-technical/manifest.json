@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "artifact-audit.json",
+      "bytes": 994,
+      "sha256": "FF698D9C99F309148CA206DAA23523F0008D5103E9DF3824068668757A1F01E6"
+    },
+    {
+      "path": "build.log",
+      "bytes": 810,
+      "sha256": "2C347D7F8258351CA8798F993B65CA0F39082A8ACF42767E1A68C654D28D7499"
+    },
+    {
+      "path": "candidate-delta.json",
+      "bytes": 59599,
+      "sha256": "2EE9BF514A221FF88B7CC3A863F64920CFF99815D5C199CA18AC60BCB91031C9"
+    },
+    {
+      "path": "first-build.log",
+      "bytes": 8364,
+      "sha256": "08A4E320EDFC08C7D65785141E43940092C1E9308F14C5CBB76AB9759378BC66"
+    },
+    {
+      "path": "first-unit-failure.xml",
+      "bytes": 1933,
+      "sha256": "E0267E7599B669CED0B0481FBBC6B5B68512CCA0605AD29EA7B1BB4AE9D5BCBC"
+    },
+    {
+      "path": "gametest-result.json",
+      "bytes": 249,
+      "sha256": "B7847BEA31C3D78365977FFB646BCD7EB6CE9CAD9B1549BDF6A015D32A530B75"
+    },
+    {
+      "path": "gametest-server.log",
+      "bytes": 448973,
+      "sha256": "92B6E144243DD899F7252F27E206428AC89020E52BB2FB2D1099A1FA134DBC51"
+    },
+    {
+      "path": "gametest-server.properties",
+      "bytes": 1440,
+      "sha256": "C2DB4CD08FD00065E9269297B6647666FAEE60A3D8C0CF18AE4F01301760A07A"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1315,
+      "sha256": "212A3BDFB86040519ACD449611BF402EFE5A0EF41E9D77EF1143DBCFC521B1C9"
+    },
+    {
+      "path": "semantic-delta.json",
+      "bytes": 59574,
+      "sha256": "7A176A3E43467FFDC5DDB95A065A0A6C4DBC0FEB89FD91DCFA0C20E7ABF33E49"
+    },
+    {
+      "path": "unit-result.json",
+      "bytes": 112,
+      "sha256": "7C5D6476CE8F40F18C1862EEE5620B6090FA47ED92732D2A9FD44884BC0B7E6D"
+    }
+  ]
+}

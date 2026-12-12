@@ -204,7 +204,7 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
     @Override public boolean clickMenuButton(Player player, int button) {
         if (!(player instanceof ServerPlayer actor) || actor.isFakePlayer() || !actor.server.isSameThread() || actor.containerMenu != this || inventory.player != actor) return false;
         if (!stillValid(actor)) { status.set(Status.TOO_FAR.ordinal()); return false; }
-        if (!(button >= 0 && button < 45) && !(button >= 50 && button <= 68)
+        if (!(button >= 0 && button < 45) && !(button >= 50 && button <= SpeederDesigns.CARGO_ACTION)
                 && !(button>=1000&&button<1420) && !(button>=2000&&button<=2002)
                 && !(button >= 2100 && button <= 2100 + SpeederContent.PART_NAMES.size())) return false;
         long tick = actor.server.overworld().getGameTime();
@@ -249,9 +249,9 @@ public final class SpeederGarageMenu extends AbstractContainerMenu implements co
         }
         if (diagnostic()) return false;
         if (readOnly) { status.set(Status.READ_ONLY.ordinal()); return false; }
-        if(button==SpeederDesigns.COURIER_ACTION){
+        if(button>=SpeederDesigns.COURIER_ACTION&&button<=SpeederDesigns.CARGO_ACTION){
             if(!getCarried().isEmpty()){status.set(Status.BUILD_CLEAR_CURSOR.ordinal());return false;}
-            var candidate=SpeederDesigns.courier(draft);
+            var candidate=SpeederDesigns.fromAction(draft,button);
             if(!BlueprintValidator.inspect(candidate,SpeederCatalog.definitions(),SpeederConfig.limits()).valid()){
                 status.set(Status.BUILD_INVALID.ordinal());nextAction=tick+5;broadcastChanges();return false;
             }

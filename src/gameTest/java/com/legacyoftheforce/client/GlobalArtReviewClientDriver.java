@@ -28,7 +28,7 @@ public final class GlobalArtReviewClientDriver {
         for(var kind:BossKind.values())for(var view:List.of("front","rear","quarter"))CASES.add(new Case("boss",kind.path,view));
         for(var role:AdventureRole.values())for(var view:List.of("front","quarter"))CASES.add(new Case("person",role.key(),view));
         for(var size:List.of("starter","small","medium","large"))for(var view:List.of("front","side","quarter"))CASES.add(new Case("speeder",size,view));
-        for(var ui:List.of("profile","journal","workshop","garage","models","garage_courier"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
+        for(var ui:List.of("profile","journal","workshop","garage","models","garage_courier","garage_duo","garage_cargo"))for(var view:List.of("scale2","scale3"))CASES.add(new Case("ui",ui,view));
         if(Boolean.getBoolean("lotf.validation.globalRemainingOnly"))CASES.removeIf(c->!c.category.equals("speeder")&&!c.category.equals("ui"));
         if(Boolean.getBoolean("lotf.validation.globalChangedOnly"))CASES.removeIf(c->c.category.equals("person"));
         if(Boolean.getBoolean("lotf.validation.globalUiOnly"))CASES.removeIf(c->!c.category.equals("ui"));
@@ -36,6 +36,8 @@ public final class GlobalArtReviewClientDriver {
                 ||c.category.equals("speeder")||c.category.equals("ui")&&List.of("profile","garage").contains(c.key)));
         if(Boolean.getBoolean("lotf.validation.globalDevelopmentOnly"))CASES.removeIf(c->!(c.category.equals("speeder")&&c.key.equals("small")
                 ||c.category.equals("ui")&&List.of("profile","garage","models","garage_courier").contains(c.key)));
+        if(Boolean.getBoolean("lotf.validation.globalFleetOnly"))CASES.removeIf(c->!(c.category.equals("speeder")&&List.of("medium","large").contains(c.key)
+                ||c.category.equals("ui")&&List.of("models","garage_duo","garage_cargo").contains(c.key)));
         if(Boolean.getBoolean("lotf.validation.globalIncludeSites"))
             for(var planet:com.legacyoftheforce.planets.PlanetId.values())CASES.add(new Case("site",planet.key(),"quarter"));
         }
@@ -72,7 +74,7 @@ public final class GlobalArtReviewClientDriver {
         if(!enabled()||finished)return;
         var mc=Minecraft.getInstance();if(mc.level==null||mc.player==null||mc.getOverlay()!=null)return;
         if(++joined<160)return;
-        if(Boolean.getBoolean("lotf.validation.globalPolishOnly")&&!prototypeCheckSent){
+        if((Boolean.getBoolean("lotf.validation.globalPolishOnly")||Boolean.getBoolean("lotf.validation.globalFleetOnly"))&&!prototypeCheckSent){
             // Same ordered native connection as the photo commands. Root collector must
             // also verify LOTF_GLOBAL_PROTOTYPES_VALID 4 in the independent server log.
             mc.getConnection().sendCommand("lotf_global_check");prototypeCheckSent=true;return;
@@ -113,10 +115,10 @@ public final class GlobalArtReviewClientDriver {
             index++;marked=false;sent=false;templateChosen=false;joined=160;return;
         }
         ticks++;
-        if(next.category.equals("ui")&&List.of("models","garage_courier").contains(next.key)){
+        if(next.category.equals("ui")&&List.of("models","garage_courier","garage_duo","garage_cargo").contains(next.key)){
             if(mc.screen instanceof SpeederGarageScreen&&!templateChosen)pressButton(mc,"speeder.legacyoftheforce.models_open");
-            if(next.key.equals("garage_courier")&&mc.screen instanceof SpeederDesignScreen){
-                if(pressButton(mc,"speeder.legacyoftheforce.model_courier"))templateChosen=true;
+            if(!next.key.equals("models")&&mc.screen instanceof SpeederDesignScreen){
+                if(pressButton(mc,"speeder.legacyoftheforce.model_"+next.key.substring(7)))templateChosen=true;
             }
         }
         if(next.category.equals("ui")&&(ticks==30||ticks==70)&&mc.screen==null){
@@ -134,11 +136,11 @@ public final class GlobalArtReviewClientDriver {
             for(var entity:mc.level.entitiesForRendering())if(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).toString().equals(type)&&entity.distanceToSqr(mc.player)<144)expected=true;
         }
         if(next.category.equals("ui"))expected&=Math.abs(mc.player.getY()-at.getY())<.1&&mc.level.getBlockState(mc.player.blockPosition().below()).isSolid();
-        if(next.category.equals("ui")&&List.of("garage","garage_courier").contains(next.key))expected&=garageLabelOverflows(mc).isEmpty();
-        if(next.category.equals("ui")&&next.key.equals("garage_courier")){
+        if(next.category.equals("ui")&&List.of("garage","garage_courier","garage_duo","garage_cargo").contains(next.key))expected&=garageLabelOverflows(mc).isEmpty();
+        if(next.category.equals("ui")&&List.of("garage_courier","garage_duo","garage_cargo").contains(next.key)){
             if(mc.player.containerMenu instanceof com.legacyoftheforce.speeder.SpeederGarageMenu menu){
                 int count=0;for(int y=0;y<menu.gridHeight();y++)for(int x=0;x<menu.gridWidth();x++)for(int z=0;z<menu.gridDepth();z++)if(menu.gridModuleAt(x,y,z)>=0)count++;
-                expected&=templateChosen&&count==8&&menu.error()==com.legacyoftheforce.speeder.BlueprintValidator.Error.NONE;
+                expected&=templateChosen&&count==switch(next.key){case "garage_duo"->12;case "garage_cargo"->17;default->8;}&&menu.error()==com.legacyoftheforce.speeder.BlueprintValidator.Error.NONE;
             }else expected=false;
         }
         if(ticks<100||frames<120||!expected&&ticks<240)return;

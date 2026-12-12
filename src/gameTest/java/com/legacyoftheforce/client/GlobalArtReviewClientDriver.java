@@ -36,6 +36,8 @@ public final class GlobalArtReviewClientDriver {
                 ||c.category.equals("speeder")||c.category.equals("ui")&&List.of("profile","garage").contains(c.key)));
         if(Boolean.getBoolean("lotf.validation.globalDevelopmentOnly"))CASES.removeIf(c->!(c.category.equals("speeder")&&c.key.equals("small")
                 ||c.category.equals("ui")&&List.of("profile","garage","models","garage_courier").contains(c.key)));
+        if(Boolean.getBoolean("lotf.validation.globalIncludeSites"))
+            for(var planet:com.legacyoftheforce.planets.PlanetId.values())CASES.add(new Case("site",planet.key(),"quarter"));
         }
     }
     private static int index,joined,ticks,minFps,maxFps,failures;private static long frames;

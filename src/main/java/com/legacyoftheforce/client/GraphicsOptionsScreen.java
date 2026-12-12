@@ -30,6 +30,6 @@ public final class GraphicsOptionsScreen extends Screen {
         addRenderableWidget(HolographicButton.builder(Component.translatable("gui.done"),b->onClose()).bounds(x+40,height-27,w-80,20).build());
         addRenderableWidget(HolographicButton.builder(Component.translatable("visual.legacyoftheforce.next"),b->{page=(page+1)%pages;rebuildWidgets();}).bounds(x+w-35,height-27,35,20).build()).active=pages>1;
     }
-    @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partial){renderBackground(graphics,mouseX,mouseY,partial);super.render(graphics,mouseX,mouseY,partial);graphics.drawCenteredString(font,title,width/2,12,0xffffffff);graphics.drawCenteredString(font,Component.translatable("visual.legacyoftheforce.page",page+1),width/2,28,0xffb7d8ed);}
+    @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partial){super.render(graphics,mouseX,mouseY,partial);graphics.drawCenteredString(font,title,width/2,12,0xffffffff);graphics.drawCenteredString(font,Component.translatable("visual.legacyoftheforce.page",page+1),width/2,28,0xffb7d8ed);}
     @Override public void onClose(){ClientConfig.SPEC.save();minecraft.setScreen(parent);}
 }

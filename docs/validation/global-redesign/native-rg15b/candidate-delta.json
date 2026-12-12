@@ -1,0 +1,12 @@
+{
+  "fromSha256": "2F07D4DFCA39BB2ABA2848CCA2C53631DA48939DBA6C6F78ED35B0FAFED03E03",
+  "toSha256": "38B677211C097828F959E962F061728D51FDBD202A6F637010D356CA3A7B1371",
+  "changedEntries": [
+    "assets/legacyoftheforce/models/item/seat_passenger.json",
+    "assets/legacyoftheforce/models/item/seat_pilot.json",
+    "com/legacyoftheforce/client/GraphicsOptionsScreen.class",
+    "com/legacyoftheforce/client/SpeederDesignScreen.class"
+  ],
+  "allOtherEntriesIdentical": true,
+  "scope": "Client-only presentation; worldgen and gameplay unchanged"
+}

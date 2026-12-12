@@ -13,26 +13,31 @@ def seat_geometry(box, pilot):
     parts = [
         box([0, 3, 2], [16, 5, 14], 'alloy', True),
         box([.5, 5, 2.5], [15.5, 7, 12], 'grip'),
-        box([0, 7, 12.5], [16, 16, 15], 'alloy', True),
-        box([1, 7.3, 12], [15, 15, 12.6], 'grip'),
         box([4.5, 0, 4.5], [11.5, 2, 11.5], 'gunmetal'),
         box([6, 2, 6], [10, 3, 10], 'copper'),
-        box([0, 7, 5], [1, 9, 13], 'edge'),
-        box([15, 7, 5], [16, 9, 13], 'edge'),
-        box([.1, 9, 5], [.9, 9.5, 11.5], 'grip'),
-        box([15.1, 9, 5], [15.9, 9.5, 11.5], 'grip'),
         box([1, 4, 1], [15, 5, 2], 'gunmetal'),
         box([.5, 6.2, 2.4], [15.5, 6.8, 2.6], 'gunmetal'),
     ]
+    # A low reclining pilot back reads as vehicle seating. Cushion width and y=7
+    # are kept for the actual passenger attachment, rather than moving the rider.
+    top = 12.5 if pilot else 15
+    back = [box([1, 7, 12.4], [15, 9.5, 14.5], 'alloy', True),
+            box([2, 9.5, 12.4], [14, top, 14.5], 'alloy', True),
+            box([2, 7.3, 12], [14, 9.5, 12.5], 'grip'),
+            box([3, 9.5, 12], [13, top-.5, 12.5], 'grip')]
+    for y in (8, 10, 12):
+        if y < top-.5:
+            back.append(box([3, y, 11.94], [13, y+.14, 12.04], 'gunmetal'))
+    for x in (2, 13):
+        back.append(box([x, 7, 14.5], [x+1, top-.3, 15.1], 'gunmetal'))
+    for part in back:
+        part['rotation'] = {'origin': [8, 7, 12.5], 'axis': 'x', 'angle': 22.5}
+    parts += back
+    for x in (0, 15):
+        parts.append(box([x, 7, 5], [x+1, 8.4, 12], 'edge'))
     # Recessed upholstery channels, narrow piped edges and exposed rear ribs.
     for x in (4, 8, 12):
         parts.append(box([x-.08, 6.96, 3], [x+.08, 7, 11.6], 'gunmetal'))
-    for y in (8, 10, 12, 14):
-        parts.append(box([1.5, y, 11.94], [14.5, y+.18, 12.04], 'gunmetal'))
-    for x in (.6, 15.1):
-        parts.append(box([x, 7, 12], [x+.3, 15.3, 12.7], 'edge'))
-    for x in (2, 13):
-        parts.append(box([x, 5, 15], [x+1, 15.5, 15.6], 'gunmetal'))
     # Hinge axles and bolted mounting feet make the seat read as an assembled part.
     for x in (0, 14.5):
         parts.append(box([x, 5.2, 11.5], [x+1.5, 6.8, 13.2], 'copper'))
@@ -46,8 +51,10 @@ def seat_geometry(box, pilot):
                   box([10, 8, .5], [15, 9, 1.5], 'grip'),
                   box([6, 8, .5], [10, 10, 1.5], 'indicator')]
     else:
-        parts += [box([3, 10, 11.8], [4, 13, 12.05], 'button'),
-                  box([12, 10, 11.8], [13, 13, 12.05], 'button')]
+        for x in (3, 12):
+            button = box([x, 10, 11.8], [x+1, 13, 12.05], 'button')
+            button['rotation'] = {'origin': [8, 7, 12.5], 'axis': 'x', 'angle': 22.5}
+            parts.append(button)
     return parts
 
 

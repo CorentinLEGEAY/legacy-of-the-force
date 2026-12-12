@@ -35,14 +35,15 @@ final class SpeederDesignScreen extends Screen {
     }
     @Override public boolean isPauseScreen(){return false;}
     @Override public void tick(){if(minecraft.player==null||minecraft.player.containerMenu!=menu)minecraft.setScreen(null);}
-    @Override public void render(GuiGraphics graphics,int mouseX,int mouseY,float partial){
-        renderBackground(graphics,mouseX,mouseY,partial);
+    @Override public void renderBackground(GuiGraphics graphics,int mouseX,int mouseY,float partial){
+        // Screen.render invokes this before widgets. Drawing here avoids a second native
+        // blur over the panel and explanatory text in Minecraft 1.21.1.
+        super.renderBackground(graphics,mouseX,mouseY,partial);
         HolographicTheme.panel(graphics,left,top,panelWidth,panelHeight);
         graphics.drawString(font,title,left+10,top+9,HolographicTheme.GOLD,false);
         graphics.enableScissor(left+8,top+28,left+panelWidth-8,top+panelHeight-65);
         try{
             graphics.drawWordWrap(font,Component.translatable("speeder.legacyoftheforce.models_help"),left+10,top+32,panelWidth-28,HolographicTheme.TEXT);
         }finally{graphics.disableScissor();}
-        super.render(graphics,mouseX,mouseY,partial);
     }
 }

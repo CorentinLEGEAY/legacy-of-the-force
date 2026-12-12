@@ -1,0 +1,27 @@
+Starting a Gradle Daemon, 1 busy and 4 stopped Daemons could not be reused, use --status for details
+> Task :createMinecraftArtifacts UP-TO-DATE
+> Task :compileJava FROM-CACHE
+> Task :processResources
+> Task :classes
+
+> Task :compileGameTestJava
+C:\Users\coren\.codex\worktrees\rg19\legacy-of-the-force\src\gameTest\java\com\legacyoftheforce\speeder\SpeederForceGameTests.java:128: warning: [removal] makeMockServerPlayerInLevel() in GameTestHelper has been deprecated and marked for removal
+        var setup = setup(helper); var player = helper.makeMockServerPlayerInLevel();
+                                                      ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+1 warning
+
+> Task :processGameTestResources UP-TO-DATE
+> Task :gameTestClasses
+
+[Incubating] Problems report is available at: file:///C:/Users/coren/.codex/worktrees/rg19/legacy-of-the-force/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 1m 13s
+5 actionable tasks: 2 executed, 1 from cache, 2 up-to-date

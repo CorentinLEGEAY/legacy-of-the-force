@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "scope": "Compilation and script syntax only; native walking NOT executed",
+  "pythonAst": true,
+  "mainFrozenHarnessPreserved": true,
+  "mainHarnessClasses": 250,
+  "worktreeHarnessClasses": 254
+}

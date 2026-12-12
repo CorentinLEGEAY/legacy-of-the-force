@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-12",
+  "files": [
+    {
+      "path": "preflight.json",
+      "sha256": "ADAA34A4D60112CC7DA8D36C06F7FA16D748CD18D75FA6757A242A3A7611B04F"
+    },
+    {
+      "path": "rg27-walk-compile.log",
+      "sha256": "330B60EB36800D3EDFC63F365590ECA6E1B0E07966E06FF1F9E3AFDA3A689305"
+    },
+    {
+      "path": "rg27-walk-complete-compile.log",
+      "sha256": "422D2BEC6F9C6A888CE6E8B92FC653F147AF485DAFD1A7BD1CCB4A19D30DABCC"
+    },
+    {
+      "path": "rg27-walk-final-compile.log",
+      "sha256": "8017899FD9A4FC5A4683CB7005F7DFB986A1ABE3A8EE24A9AA3D6878ED1A74DE"
+    },
+    {
+      "path": "rg27-walk-ready-compile.log",
+      "sha256": "EF9B06F7F52551E5EC8CED3A3E92CCF21DA5AD6E449860BBCCF8904BF74C21F6"
+    }
+  ]
+}

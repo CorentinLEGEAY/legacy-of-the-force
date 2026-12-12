@@ -1,5 +1,6 @@
-param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$IncludeSites,[switch]$FleetOnly,[switch]$StopServerWhenDone)
+param([ValidatePattern('^rg[a-z0-9]{1,10}$')][string]$Run='rg10',[switch]$SitesOnly,[switch]$RemainingOnly,[switch]$ChangedOnly,[switch]$UiOnly,[switch]$PolishOnly,[switch]$DevelopmentOnly,[switch]$IncludeSites,[switch]$FleetOnly,[switch]$WalkOnly,[switch]$StopServerWhenDone)
 $ErrorActionPreference='Stop'
+if($WalkOnly -and ($SitesOnly -or $RemainingOnly -or $ChangedOnly -or $UiOnly -or $PolishOnly -or $DevelopmentOnly -or $IncludeSites -or $FleetOnly)){throw 'Native walking needs its own exclusive review scope.'}
 . (Join-Path $PSScriptRoot 'lotf-artifact.ps1')
 $repoPath=[IO.Path]::GetFullPath((Split-Path $PSScriptRoot -Parent))
 $profile=Join-Path $repoPath "run-global-client-$Run"
@@ -29,7 +30,9 @@ $source=(git -C $repoPath rev-parse HEAD).Trim()
 $arguments=[Collections.Generic.List[string]]::new()
 foreach($arg in $launch.arguments){$arguments.Add([string]$arg)}
 $main=$arguments.IndexOf('net.neoforged.devlaunch.Main');if($main -lt 0){throw 'Native launcher main missing'}
-foreach($arg in @('-Xms256M','-Xmx2048M','-Dlotf.dev.display=3','-Dlotf.validation.globalArt=true',"-Dlotf.validation.designSource=$source","-Dlotf.validation.designJar=$hash")){$arguments.Insert($main,$arg)}
+$artFlag=(-not $WalkOnly).ToString().ToLowerInvariant()
+foreach($arg in @('-Xms256M','-Xmx2048M','-Dlotf.dev.display=3',"-Dlotf.validation.globalArt=$artFlag","-Dlotf.validation.designSource=$source","-Dlotf.validation.designJar=$hash")){$arguments.Insert($main,$arg)}
+if($WalkOnly){$arguments.Insert($main,'-Dlotf.validation.globalWalk=true')}
 if($SitesOnly){$arguments.Insert($main,'-Dlotf.validation.globalSitesOnly=true')}
 if($RemainingOnly){$arguments.Insert($main,'-Dlotf.validation.globalRemainingOnly=true')}
 if($ChangedOnly){$arguments.Insert($main,'-Dlotf.validation.globalChangedOnly=true')}
@@ -52,4 +55,8 @@ $client.WaitForExit()
 [IO.File]::WriteAllText((Join-Path $repoPath ".tools/global-$Run/client-console.log"),$stdout.Result+$stderr.Result)
 $record.exitCode=$client.ExitCode;$record.finishedUtc=[DateTime]::UtcNow.ToString('O')
 $record | ConvertTo-Json | Set-Content -LiteralPath (Join-Path $repoPath ".tools/global-$Run/client-process.json") -Encoding utf8
+if($WalkOnly){
+    $walkReview=Join-Path $profile 'validation/global-walk/review.json'
+    if(-not(Test-Path -LiteralPath $walkReview) -or -not((Get-Content -LiteralPath $walkReview -Raw|ConvertFrom-Json).passed)){throw 'Native walk failed or incomplete; preserve client/server traces.'}
+}
 Write-Output "NATIVE EXIT=$($client.ExitCode)";exit $client.ExitCode

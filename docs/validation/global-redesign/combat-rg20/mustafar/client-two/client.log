@@ -1,0 +1,109 @@
+[12déc.2026 14:21:23.846] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher running: args [--launchTarget, forgeclientdev, --version, 21.1.265, --assetIndex, 17, --assetsDir, C:\\Users\\coren\\.gradle\\caches\\neoformruntime\\assets, --gameDir, ., --fml.fmlVersion, 4.0.45, --fml.mcVersion, 1.21.1, --fml.neoForgeVersion, 21.1.265, --fml.neoFormVersion, 20240808.144430, --username, ForceTesterTwo, --quickPlayMultiplayer, 127.0.0.1:25588]
+[12déc.2026 14:21:23.852] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: JVM identified as Eclipse Adoptium OpenJDK 64-Bit Server VM 21.0.13+9-LTS
+[12déc.2026 14:21:23.855] [main/INFO] [cpw.mods.modlauncher.Launcher/MODLAUNCHER]: ModLauncher 11.0.5+main.901c6ea8 starting: java version 21.0.13 by Eclipse Adoptium; OS Windows 11 arch amd64 version 10.0
+[12déc.2026 14:21:24.081] [main/INFO] [net.neoforged.fml.loading.ImmediateWindowHandler/]: Loading ImmediateWindowProvider fmlearlywindow
+[12déc.2026 14:21:24.311] [main/INFO] [EARLYDISPLAY/]: Trying GL version 4.6
+[12déc.2026 14:21:24.482] [main/INFO] [EARLYDISPLAY/]: Requested GL version 4.6 got version 4.6
+[12déc.2026 14:21:24.620] [main/INFO] [mixin/]: SpongePowered MIXIN Subsystem Version=0.8.7 Source=union:/C:/Users/coren/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.16.4+mixin.0.8.7/26d01f0567ab46e9ca0d2ed89d0ecc11aadbd433/sponge-mixin-0.16.4+mixin.0.8.7.jar%23138!/ Service=ModLauncher Env=CLIENT
+[12déc.2026 14:21:24.901] [pool-2-thread-1/INFO] [EARLYDISPLAY/]: GL info: AMD Radeon RX 6700 XT GL version 4.6.0 Core Profile Context 26.8.1.260806, ATI Technologies Inc.
+[12déc.2026 14:21:25.580] [main/INFO] [net.neoforged.fml.loading.moddiscovery.locators.JarInJarDependencyLocator/]: Found 2 dependencies adding them to mods collection
+[12déc.2026 14:21:25.583] [main/INFO] [net.neoforged.fml.loading.moddiscovery.ModDiscoverer/]: 
+     Mod List:
+		Name Version (Mod Id)
+
+		Legacy of the Force 1.3.0-dev (legacyoftheforce)
+		Minecraft 1.21.1 (minecraft)
+		NeoForge 21.1.265 (neoforge)
+[12déc.2026 14:21:29.825] [main/INFO] [mixin/]: Compatibility level set to JAVA_21
+[12déc.2026 14:21:29.848] [main/INFO] [cpw.mods.modlauncher.LaunchServiceHandler/MODLAUNCHER]: Launching target 'forgeclientdev' with arguments [--version, 21.1.265, --gameDir, ., --assetsDir, C:\Users\coren\.gradle\caches\neoformruntime\assets, --assetIndex, 17, --username, ForceTesterTwo, --quickPlayMultiplayer, 127.0.0.1:25588]
+[12déc.2026 14:21:30.640] [main/INFO] [MixinExtras|Service/]: Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[12déc.2026 14:21:33.297] [Datafixer Bootstrap/INFO] [com.mojang.datafixers.DataFixerBuilder/]: 229 Datafixer optimizations took 1016 milliseconds
+[12déc.2026 14:21:39.415] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 14:21:39.417] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, location] and [teleport, targets] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 14:21:39.421] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, destination] and [teleport, targets] with inputs: [Player, 0123, @e, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12déc.2026 14:21:39.422] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets] and [teleport, destination] with inputs: [Player, 0123, dd12be42-52a9-4a91-a8a1-11c01849e498]
+[12déc.2026 14:21:39.423] [main/WARN] [net.minecraft.commands.Commands/]: Ambiguity between arguments [teleport, targets, location] and [teleport, targets, destination] with inputs: [0.1 -0.5 .9, 0 0 0]
+[12déc.2026 14:21:39.630] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23189!/assets/.mcassetsroot' uses unexpected schema
+[12déc.2026 14:21:39.631] [Render thread/WARN] [net.minecraft.server.packs.VanillaPackResourcesBuilder/]: Assets URL 'union:/C:/Users/coren/Documents/ChatGPT/legacy-of-the-force/build/moddev/artifacts/neoforge-21.1.265.jar%23189!/data/.mcassetsroot' uses unexpected schema
+[12déc.2026 14:21:39.671] [Render thread/INFO] [com.mojang.authlib.yggdrasil.YggdrasilAuthenticationService/]: Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[12déc.2026 14:21:39.686] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Setting user: ForceTesterTwo
+[12déc.2026 14:21:39.803] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Backend library: LWJGL version 3.3.3+5
+[12déc.2026 14:21:40.248] [modloading-worker-0/INFO] [net.neoforged.neoforge.common.NeoForgeMod/NEOFORGE-MOD]: NeoForge mod loading, version 21.1.265, for MC 1.21.1
+[12déc.2026 14:21:40.788] [modloading-worker-0/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Legacy of the Force: infrastructure loaded (Minecraft 1.21.1)
+[12déc.2026 14:21:42.305] [Render thread/INFO] [net.neoforged.neoforge.gametest.GameTestHooks/]: Enabled Gametest Namespaces: [legacyoftheforce]
+[12déc.2026 14:21:42.858] [Render thread/INFO] [net.minecraft.server.packs.resources.ReloadableResourceManager/]: Reloading ResourceManager: vanilla, mod_resources, mod/legacyoftheforce, mod/neoforge
+[12déc.2026 14:21:43.193] [Worker-Main-10/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_all_no_pua-15.1.05.hex, loading
+[12déc.2026 14:21:43.471] [Worker-Main-5/INFO] [net.minecraft.client.gui.font.providers.UnihexProvider/]: Found unifont_jp_patch-15.1.05.hex, loading
+[12déc.2026 14:21:49.851] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:item.goat_horn.play
+[12déc.2026 14:21:49.852] [Render thread/WARN] [net.minecraft.client.sounds.SoundEngine/]: Missing sound for event: minecraft:entity.goat.screaming.horn_break
+[12déc.2026 14:21:50.010] [Render thread/INFO] [com.mojang.blaze3d.audio.Library/]: OpenAL initialized on device OpenAL Soft on Headset Earphone (CORSAIR VOID WIRELESS v2 Gaming Receiver)
+[12déc.2026 14:21:50.012] [Render thread/INFO] [net.minecraft.client.sounds.SoundEngine/SOUNDS]: Sound engine started
+[12déc.2026 14:21:50.192] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 2048x1024x4 minecraft:textures/atlas/blocks.png-atlas
+[12déc.2026 14:21:50.220] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[12déc.2026 14:21:50.221] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[12déc.2026 14:21:50.228] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[12déc.2026 14:21:50.232] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[12déc.2026 14:21:50.250] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[12déc.2026 14:21:50.252] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[12déc.2026 14:21:50.252] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[12déc.2026 14:21:50.252] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[12déc.2026 14:21:50.347] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[12déc.2026 14:21:50.348] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[12déc.2026 14:21:50.350] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[12déc.2026 14:21:50.350] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[12déc.2026 14:21:50.350] [Render thread/INFO] [net.minecraft.client.renderer.texture.TextureAtlas/]: Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[12déc.2026 14:21:50.436] [Render thread/WARN] [net.minecraft.client.renderer.ShaderInstance/]: Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[12déc.2026 14:21:50.588] [Render thread/INFO] [net.neoforged.neoforge.client.entity.animation.json.AnimationLoader/]: Loaded 0 entity animations
+[12déc.2026 14:21:50.660] [Render thread/INFO] [net.minecraft.client.gui.screens.ConnectScreen/]: Connecting to 127.0.0.1, 25588
+[12déc.2026 14:21:50.676] [Render thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: Development window display=3 monitor=Generic PnP Monitor position=2453,276 workArea=1920,0,1920,1032
+[12déc.2026 14:21:53.678] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 2 advancements
+[12déc.2026 14:21:53.737] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ForceTesterOne joined the game
+[12déc.2026 14:21:53.743] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ForceTesterOne has made the advancement [Cover Me with Diamonds]
+[12déc.2026 14:21:53.745] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] ForceTesterTwo has made the advancement [Cover Me with Diamonds]
+[12déc.2026 14:22:05.916] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 9 advancements
+[12déc.2026 14:22:06.302] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] You join the duel.
+[12déc.2026 14:22:32.794] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 45 advancements
+[12déc.2026 14:23:04.061] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] LOTF_BOSS_PHASE2 fc5f589e-d1b3-409b-ae22-0560a77483f2
+[12déc.2026 14:23:40.557] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 65 advancements
+[12déc.2026 14:24:32.558] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] LOTF_BOSS_SIGNATURE fc5f589e-d1b3-409b-ae22-0560a77483f2
+[12déc.2026 14:25:00.937] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Shared loot collected into your inventory.
+[12déc.2026 14:25:00.938] [Render thread/INFO] [net.minecraft.advancements.AdvancementTree/]: Loaded 66 advancements
+[12déc.2026 14:25:02.442] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:25:03.448] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:25:04.452] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:25:05.455] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:25:11.149] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial area is still loading; try again in a moment.
+[12déc.2026 14:25:12.153] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial area is still loading; try again in a moment.
+[12déc.2026 14:25:13.157] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] Trial accepted! Leaving the arena resets the fight.
+[12déc.2026 14:25:14.159] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] You join the duel.
+[12déc.2026 14:25:15.162] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] You join the duel.
+[12déc.2026 14:26:14.416] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] LOTF_BOSS_PHASE2 2cd0b3c4-bb2b-4d4b-b371-79cd9ea2e3b8
+[12déc.2026 14:27:27.220] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] LOTF_BOSS_SIGNATURE 2cd0b3c4-bb2b-4d4b-b371-79cd9ea2e3b8
+[12déc.2026 14:28:04.747] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:05.750] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:06.751] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:07.757] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:08.761] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:09.767] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:10.772] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:11.741] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:12.744] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:13.748] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:14.751] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:15.753] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:16.757] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:17.761] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:18.765] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:19.767] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:20.771] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:21.740] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:22.742] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:23.744] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:24.747] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:25.751] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:26.752] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:27.757] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:28.759] [Render thread/INFO] [net.minecraft.client.gui.components.ChatComponent/]: [System] [CHAT] The trial is resting. Return later.
+[12déc.2026 14:28:29.101] [Render thread/WARN] [net.minecraft.client.multiplayer.ClientCommonPacketListenerImpl/]: Client disconnected with reason: Server closed
+[12déc.2026 14:28:29.119] [Render thread/INFO] [com.legacyoftheforce.LegacyOfTheForce/]: BOSS_NETWORK_CLIENT_PASS
+[12déc.2026 14:28:29.121] [Render thread/INFO] [net.minecraft.client.Minecraft/]: Stopping!

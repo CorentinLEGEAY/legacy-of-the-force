@@ -160,7 +160,9 @@ public final class BossNetworkClientDriver {
                 face(mc,boss.getEyePosition());double gap=mc.player.position().subtract(boss.position()).multiply(1,0,1).length();
                 controls(mc,gap>3.8,gap<3.2,false);return;
             }
-            Entity target=ice!=null && seen.ice && !(CAMPAIGN&&PHASE_TWO.contains(boss.getUUID())) && mc.player.hasLineOfSight(ice) ? ice : boss;
+            // The phase signal confirms the boss mechanic, not the player's ice interaction.
+            // Leave the obstacles alone only after both observations are complete.
+            Entity target=ice!=null && seen.ice && !(CAMPAIGN&&PHASE_TWO.contains(boss.getUUID())&&seen.iceInteracted) && mc.player.hasLineOfSight(ice) ? ice : boss;
             face(mc,target.getEyePosition());double distance=mc.player.position().subtract(target.position()).multiply(1,0,1).length();
             controls(mc,distance>2.15,distance<1.45,false);
             if(!mc.player.hasLineOfSight(target))sidestepOccluder(mc,target);

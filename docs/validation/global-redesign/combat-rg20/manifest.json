@@ -1,0 +1,226 @@
+{
+  "date": "2026-12-12",
+  "scope": "Original two-case native campaign, including failed Ilum and successful Mustafar; no retouched framebuffer",
+  "files": [
+    {
+      "path": "campaign/ilum-session.log",
+      "bytes": 494,
+      "sha256": "23DA72078876BBA9441E15D5DA2DC692B155A124A0E580DFD3816418356B9719"
+    },
+    {
+      "path": "campaign/mustafar-oracle-error.log",
+      "bytes": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855"
+    },
+    {
+      "path": "campaign/mustafar-oracle.json",
+      "bytes": 772,
+      "sha256": "41FE3FD617732128DE1242D12A6C1CA312A2AA8AB29860378A7FC99761499333"
+    },
+    {
+      "path": "campaign/mustafar-session.log",
+      "bytes": 340,
+      "sha256": "9D1DBAEA9086BC1B4566CB700734EF3ABE880CCD465B02ADDFD241C09FB372A8"
+    },
+    {
+      "path": "campaign/result.json",
+      "bytes": 448,
+      "sha256": "993CE93402A29B102A0F8131ADAB1F6910CD6AF504682993EE0BD18F334C43C8"
+    },
+    {
+      "path": "ilum/client-one/client.log",
+      "bytes": 16649,
+      "sha256": "689F03A59B38AABF25971E6DD30AFEF13EDE1385D457CCDD9D90DAA964A84E63"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-guardian-phase1.png",
+      "bytes": 288691,
+      "sha256": "B09AFE9352C57B672A46FBE85BD708F1018A362E259F56608C5C5A18A6A18F11"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-guardian-phase2.png",
+      "bytes": 268051,
+      "sha256": "720BDCFB17463B92C9F06666B56975D202F3E7DB9B8A0E282953C5B7CEC9F50F"
+    },
+    {
+      "path": "ilum/client-one/screenshots/boss-guardian-phase3.png",
+      "bytes": 251702,
+      "sha256": "AE494B19699FB6AEC815458A273884F4AAA4AABC49E92262BD189C8E6D8818B6"
+    },
+    {
+      "path": "ilum/client-one/validation/boss-network-client-failed.nbt",
+      "bytes": 971,
+      "sha256": "9E6FA902E479ABBC8FA6315C9922CA70B6CAAA7AB8E5FF9F5287F4342FA9670A"
+    },
+    {
+      "path": "ilum/client-two/client.log",
+      "bytes": 16896,
+      "sha256": "2FD7FF28990F6E4D1CD263DF97D8CA3F6C48893AAD0A7749C4BCFEC78916E997"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-guardian-phase1.png",
+      "bytes": 300630,
+      "sha256": "B87B4179CD9517DAD11B6CAC0935D3A90F478B8B21A8C2C54E9F5460DC1D7F38"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-guardian-phase2.png",
+      "bytes": 272026,
+      "sha256": "C7937E33CB3C86439AD09B6EDE62558738772ECA0F201C21A5BFFD8D1BD560E4"
+    },
+    {
+      "path": "ilum/client-two/screenshots/boss-guardian-phase3.png",
+      "bytes": 244793,
+      "sha256": "BC0CFCE608224BC7B3A0959C4273EBB15173BD35708C8959E7DF8317AD945270"
+    },
+    {
+      "path": "ilum/client-two/validation/boss-network-client-failed.nbt",
+      "bytes": 1087,
+      "sha256": "D45ABF5EC9109D5C090C0C5A2F070E70FA56CD2167BB0AE20720904B6A701CF5"
+    },
+    {
+      "path": "ilum/processes.json",
+      "bytes": 642,
+      "sha256": "7534601E5752AA7AEE2669C940BDEBDA3897EEA34ADD951F7BD25B7614EC9A37"
+    },
+    {
+      "path": "ilum/server-players/1bb6a541-6980-38fc-a853-181de9eb31d8.dat",
+      "bytes": 2554,
+      "sha256": "8A8DE7E45B6418AF699FD4D9C3F983D9CBDAD7F29C008E79A83F7209AECD465C"
+    },
+    {
+      "path": "ilum/server-players/9713e147-c047-3ed9-aaac-6df18d3deefa.dat",
+      "bytes": 2293,
+      "sha256": "7ADB2023B15ADF9175A8699474BF776A8A6F228F74A029E33338AD4754F81E8A"
+    },
+    {
+      "path": "ilum/server-validation/boss-network-failed.nbt",
+      "bytes": 3841,
+      "sha256": "C87ADC88FE4A877EA2C8B043B1BC344C0E1EEA615E765C34D6C0683040EA1C2F"
+    },
+    {
+      "path": "ilum/server.log",
+      "bytes": 30625,
+      "sha256": "D4C62203A19A8C137E9918328DF0A1A37497059978EEFEB06139FF5E53331C98"
+    },
+    {
+      "path": "ilum/server.properties",
+      "bytes": 1627,
+      "sha256": "BBA9049BDF578682D6827936427C77642DFF1A1650A24A3F852C82835A304034"
+    },
+    {
+      "path": "mustafar/client-one/client.log",
+      "bytes": 16820,
+      "sha256": "1731ED7A81E2D740E0A4118031D73CB8EBB2DE45CDE91AA72F3CD2B21DCCEABF"
+    },
+    {
+      "path": "mustafar/client-one/screenshots/boss-flame_lord-phase1.png",
+      "bytes": 223491,
+      "sha256": "C3AB64642AACAFAC7E8CFB34340415842BDEB80E0728AF767B5ECBEC3FB855F0"
+    },
+    {
+      "path": "mustafar/client-one/screenshots/boss-flame_lord-phase2.png",
+      "bytes": 194296,
+      "sha256": "E2BC96CB19942C05FE85CD1B0EAB4E9429BD2FED5D76DC26927BF1AF651E1262"
+    },
+    {
+      "path": "mustafar/client-one/screenshots/boss-flame_lord-phase3.png",
+      "bytes": 141548,
+      "sha256": "3B943ADD6935974BCB132C4265C917340478BA9A6DDCF426EACF0D671516C5B3"
+    },
+    {
+      "path": "mustafar/client-one/screenshots/boss-ruins_protector-phase1.png",
+      "bytes": 239114,
+      "sha256": "52676628AFFA71621D78538998BCC05A37ADAF5AD9AF8E9AE96826ED3B980158"
+    },
+    {
+      "path": "mustafar/client-one/screenshots/boss-ruins_protector-phase2.png",
+      "bytes": 97445,
+      "sha256": "7E00948F3C2F9C61BE865EC09EC6713122FB1CCF8E684012BB8E8ADD12CF1687"
+    },
+    {
+      "path": "mustafar/client-one/screenshots/boss-ruins_protector-phase3.png",
+      "bytes": 114720,
+      "sha256": "97BB089185FDAD3C3847B7626C07026AA890CF0170357BFBFD1323AE7B1ACEF8"
+    },
+    {
+      "path": "mustafar/client-one/validation/boss-network-client.nbt",
+      "bytes": 1173,
+      "sha256": "6257264F7BF592F7DD5D604C21601F41166176A8C397485DECB28E04DE9AE3DB"
+    },
+    {
+      "path": "mustafar/client-two/client.log",
+      "bytes": 17264,
+      "sha256": "98899A9CB70DF3B0917E1481E4C4AF75D094C4BDDDA984A738E7D52F0DA70AF4"
+    },
+    {
+      "path": "mustafar/client-two/screenshots/boss-flame_lord-phase1.png",
+      "bytes": 201601,
+      "sha256": "26A5C3E413B5DBD2ADD1831DB3501CA9B026DFCA9EB57F09B158EAB6813A1AD8"
+    },
+    {
+      "path": "mustafar/client-two/screenshots/boss-flame_lord-phase2.png",
+      "bytes": 172681,
+      "sha256": "151BDF2E0E36D1C13D8CBDC56B6E3438B603980EA13C1D300DF6D89078BE1A23"
+    },
+    {
+      "path": "mustafar/client-two/screenshots/boss-flame_lord-phase3.png",
+      "bytes": 297677,
+      "sha256": "9A6E00D2A8FC3447620269BEAA6AD7369970EF7C6C6A3957E03A9940C5C73DD5"
+    },
+    {
+      "path": "mustafar/client-two/screenshots/boss-ruins_protector-phase1.png",
+      "bytes": 225321,
+      "sha256": "B9DDD44BF60CB88AA8DC15623559AAB5598393135F51273BA794C104D8DE0C78"
+    },
+    {
+      "path": "mustafar/client-two/screenshots/boss-ruins_protector-phase2.png",
+      "bytes": 126899,
+      "sha256": "3DA208F27D3A3B3E331F3D130EF9E9D721F2ACBBC4D7160A354B059974ACF079"
+    },
+    {
+      "path": "mustafar/client-two/screenshots/boss-ruins_protector-phase3.png",
+      "bytes": 95047,
+      "sha256": "415F5FB5648DDF4D42A5807498489213C9A1A6653909F7041633DE45C2FDE744"
+    },
+    {
+      "path": "mustafar/client-two/validation/boss-network-client.nbt",
+      "bytes": 1172,
+      "sha256": "B931EA05EA7BC62AB251FC91D63E60C9B57AA0F8C75A2F58FAEB5E882C247E8E"
+    },
+    {
+      "path": "mustafar/processes.json",
+      "bytes": 645,
+      "sha256": "A7C0642EDFD3462B44A82B196ADA92E4A48A92627BC31601D03C5850E51691E1"
+    },
+    {
+      "path": "mustafar/server-players/1bb6a541-6980-38fc-a853-181de9eb31d8.dat",
+      "bytes": 2574,
+      "sha256": "0714A02A11D0C5B01FB87DBEB97A49996A08B9D7B5BC72D7D02401A1ABD65C4D"
+    },
+    {
+      "path": "mustafar/server-players/9713e147-c047-3ed9-aaac-6df18d3deefa.dat",
+      "bytes": 2571,
+      "sha256": "0795D6EFB20F18BEA86A413DFA1B361A8AC936D362840F28B6481D1586141429"
+    },
+    {
+      "path": "mustafar/server-validation/boss-network-server.nbt",
+      "bytes": 6821,
+      "sha256": "041317083A25B7CEC26E64412475E699997ED665C35E094AA3203ACC10F5831E"
+    },
+    {
+      "path": "mustafar/server.log",
+      "bytes": 85557,
+      "sha256": "7D376E41B6C9BC2D0621DA63C4256235A166C56FAF4C0B03A7C1595B759E7C86"
+    },
+    {
+      "path": "mustafar/server.properties",
+      "bytes": 1627,
+      "sha256": "213AD185811B88F4D3076FC8A0BF2766C1F0AF2E4A808E231151A0B3D7F81E43"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1041,
+      "sha256": "CA84AEFF3E583F5649CEECD19BAB5B9BAC988B5AA89AB4337249256031336E06"
+    }
+  ]
+}

@@ -17,6 +17,16 @@
       "sha256": "7BE34F63971B19D37A17599817CDE6A91E6858DED3CA536FF114D3ACFB2033ED"
     },
     {
+      "image": "duo.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg19/screenshots/global_speeder_medium_quarter.png",
+      "sha256": "D145FC0F8817EC014731450B295411C1BBA93C7CF3B40C7B3AD0994CC8ED2A33"
+    },
+    {
+      "image": "cargo.png",
+      "nativeCapture": "docs/validation/global-redesign/native-rg19/screenshots/global_speeder_large_quarter.png",
+      "sha256": "8F43E5BE36A4C766C10B85D95B1B8019C0B98430DB3081AE7468BF1EABD138CA"
+    },
+    {
       "image": "profile.png",
       "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_profile_scale2.png",
       "sha256": "3F18E3A82DF3B43351650D797C75335E256288DCDE03BAF43CD47E12CB071488"
@@ -28,13 +38,13 @@
     },
     {
       "image": "models.png",
-      "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_models_scale2.png",
-      "sha256": "CEFD47B4F16BE54B048BAD1B678161254D37A6443A3A6D78F30AAB149ABF7FA5"
+      "nativeCapture": "docs/validation/global-redesign/native-rg19/screenshots/global_ui_models_scale3.png",
+      "sha256": "EA9385EA7C55543A977858A7FB0D16A88A49D31463055A5CFCDC727EC8E3341D"
     },
     {
       "image": "garage.png",
-      "nativeCapture": "docs/validation/global-redesign/native-rg15b/global_ui_garage_courier_scale2.png",
-      "sha256": "953BBFBE686A3CBC5F6610286440AB93315075A9442C35A55BBFD8EDA5CBB01A"
+      "nativeCapture": "docs/validation/global-redesign/native-rg19/screenshots/global_ui_garage_cargo_scale2.png",
+      "sha256": "248876D233D79F29D532A93E9EAA1F4BC49802706BFF70ECB2F7F35F73FABA7C"
     },
     {
       "image": "ilum.png",
@@ -67,5 +77,5 @@
       "sha256": "1242153FDB5CA71365F2C5F20A674175DF1B4804741DC4AEBE92A458DB014FE9"
     }
   ],
-  "scope": "Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, vehicle and menus RG15b, natural sites RG15c, unchanged journal RG12. Not final aesthetic approval, combat or driving proof."
+  "scope": "Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, fleet and garage RG19, natural sites RG15c, unchanged journal RG12. Not final aesthetic approval, combat or driving proof."
 }

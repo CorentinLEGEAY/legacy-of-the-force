@@ -13,10 +13,12 @@ def main():
         'guardian': 'native-rg14b/screenshots/global_boss_ilum_guardian_quarter.png',
         'hermit': 'native-rg14b/screenshots/global_boss_dagobah_force_hermit_quarter.png',
         'speeder': 'native-rg15b/global_speeder_small_quarter.png',
+        'duo': 'native-rg19/screenshots/global_speeder_medium_quarter.png',
+        'cargo': 'native-rg19/screenshots/global_speeder_large_quarter.png',
         'profile': 'native-rg15b/global_ui_profile_scale2.png',
         'journal': 'native-rg12/ui-rg12/screenshots/global_ui_journal_scale2.png',
-        'models': 'native-rg15b/global_ui_models_scale2.png',
-        'garage': 'native-rg15b/global_ui_garage_courier_scale2.png',
+        'models': 'native-rg19/screenshots/global_ui_models_scale3.png',
+        'garage': 'native-rg19/screenshots/global_ui_garage_cargo_scale2.png',
     }
     for planet in ('ilum', 'tatooine', 'endor', 'mustafar', 'dagobah', 'jedha'):
         sources[planet] = f'native-rg15c/global_site_{planet}_quarter.png'
@@ -33,7 +35,7 @@ def main():
     for name, relative in sources.items():
         shutil.copyfile(ARCHIVE / relative, output / (name+'.png'))
     (output / 'captures.json').write_text(json.dumps(dict(date='2026-12-12', images=images,
-        scope='Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, vehicle and menus RG15b, natural sites RG15c, unchanged journal RG12. Not final aesthetic approval, combat or driving proof.'), indent=2)+'\n', encoding='utf-8')
+        scope='Unedited native Minecraft framebuffers, development 1.3. Boss portraits RG14b, courier and profile RG15b, fleet and garage RG19, natural sites RG15c, unchanged journal RG12. Not final aesthetic approval, combat or driving proof.'), indent=2)+'\n', encoding='utf-8')
     print(f'Copied {len(images)} original captures with SHA-256 provenance')
 
 

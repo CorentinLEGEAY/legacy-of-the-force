@@ -1,0 +1,22 @@
+{
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat",
+  "complete": false,
+  "run": "rg20",
+  "cases": [
+    {
+      "run": "rg2001",
+      "planet": "ilum",
+      "oracleExit": null,
+      "scenarioExit": 1,
+      "passed": false
+    },
+    {
+      "run": "rg2004",
+      "planet": "mustafar",
+      "oracleExit": 0,
+      "scenarioExit": 0,
+      "passed": true
+    }
+  ],
+  "stopped": false
+}

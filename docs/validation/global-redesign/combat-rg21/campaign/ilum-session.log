@@ -1,0 +1,8 @@
+PREPARED: native launch metadata and pinned client assets.
+STARTED: native ForceTesterOne PID=27728
+STARTED: native ForceTesterTwo PID=21272
+Exception: C:\Users\coren\Documents\ChatGPT\legacy-of-the-force\scripts\test-boss-network.ps1:62
+Line |
+  62 |  … LIENT_FAILED') { throw "Native client driver failed: $($item.Name)" }
+     |                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+     | Native client driver failed: ForceTesterOne

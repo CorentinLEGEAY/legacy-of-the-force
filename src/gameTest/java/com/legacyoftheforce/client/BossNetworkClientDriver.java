@@ -112,6 +112,8 @@ public final class BossNetworkClientDriver {
                 if(boss.phase()==2&&!PHASE_TWO.contains(boss.getUUID())||boss.phase()==3&&!SIGNATURES.contains(boss.getUUID()))
                     require(ticks-seen.phaseAt<1800,"Specific phase effect not observed within ninety native seconds: "+boss.kind()+"/"+boss.attack());
                 if(boss.phase()>0&&seen.capturedPhase!=boss.phase()&&ticks-seen.phaseAt>=10){
+                    require(mc.getMainRenderTarget().width>=640&&mc.getMainRenderTarget().height>=360,
+                            "Native combat framebuffer is too small; keep both test windows restored on display 3");
                     seen.capturedPhase=boss.phase();net.minecraft.client.Screenshot.grab(mc.gameDirectory,"boss-"+boss.kind().name().toLowerCase(java.util.Locale.ROOT)+"-phase"+boss.phase()+".png",mc.getMainRenderTarget(),ignored->{});
                 }
             }

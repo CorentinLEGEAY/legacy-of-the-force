@@ -1,0 +1,9 @@
+# RG21 — Ilum non validée
+
+12 décembre 2026. Reprise ciblée avec interaction glace conservée jusqu'à observation joueur et accusé de mécanique. La compilation précédant le lancement est verte. Le correctif du harnais était compilé mais encore non commité au lancement ; son état exact est enregistré ensuite dans3072338. Les métadonnées antérieures58be626 ne décrivent donc pas seules le harnais RG21. JAR de production328FD3FE425771B8CD6F20F7C247B945495B0746049C897E3CF1256F638D1244 inchangé.
+
+Le Gardien passe : deux contributeurs réels et interaction glace exigée côté serveur. Le Seigneur du Givre reste en phase2, sans objet temporaire observé avant90secondes natives ; les deux clients échouent explicitement. Aucune réconciliation six planètes réussie revendiquée. Le ciblage, les lignes de vue et la navigation dans cette arène restent à examiner ; ce résultat seul ne justifie pas de relâcher les règles de combat.
+
+Les deux fenêtres étaient minimisées (constat Computer Use). Les10PNG originaux font1×1pixel et sont conservés comme diagnostics, pas comme captures artistiques ni preuves visuelles de combat. L'oracle indépendant aurait refusé leurs dimensions. Clients27728/21272 et serveur arrêtés normalement0, sans processus forcé ; scénario1. Tous les états originaux sont préservés.
+
+Après collecte seulement : garde de taille du framebuffer ajoutée au harnais pour échouer explicitement avant une telle capture, compilation GameTest verte. Cette garde n'a pas encore été exercée en client. Prochaine procédure : fenêtres restaurées sur écran3, vérifier leurs dimensions avant le duel, examiner le ciblage/les lignes de vue du Seigneur du Givre puis reprendre Ilum ; réconcilier avec RG13/RG16/RG17/RG18/RG20 uniquement si la paire et l'oracle passent. Aucun nouveau résultat anticipé.

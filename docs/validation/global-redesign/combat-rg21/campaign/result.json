@@ -1,0 +1,15 @@
+{
+  "cases": [
+    {
+      "passed": false,
+      "run": "rg2101",
+      "scenarioExit": 1,
+      "planet": "ilum",
+      "oracleExit": null
+    }
+  ],
+  "scope": "initial equipment and placement fixtures, genuine two-socket combat",
+  "run": "rg21",
+  "stopped": false,
+  "complete": false
+}
